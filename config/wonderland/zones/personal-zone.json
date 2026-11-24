@@ -1,0 +1,79 @@
+{
+  "apiVersion": "wonderland.dev/v1",
+  "kind": "PersonalZone",
+  "metadata": {
+    "id": "personal-zone",
+    "name": "Wonderland Personal Zone",
+    "description": "Primary personal zone for Matthew Mahaney across physical and computational environments.",
+    "labels": {
+      "owner": "matthew-mahaney",
+      "host": "macbook-air-m4"
+    }
+  },
+  "spec": {
+    "identity": {
+      "subject": "urn:wonderland:subject:matthew-mahaney"
+    },
+    "scope": {
+      "model": "universal",
+      "includeRealityAndNonReality": true
+    },
+    "environmentKinds": [
+      "physical",
+      "virtual",
+      "simulated",
+      "imagined",
+      "abstract",
+      "hybrid",
+      "computational"
+    ],
+    "discovery": {
+      "mode": "automatic",
+      "autoEnroll": false,
+      "sources": [
+        {
+          "id": "local-manifest-discovery",
+          "kind": "local-manifest",
+          "enabled": true,
+          "configurationRef": "config/wonderland/environments"
+        },
+        {
+          "id": "filesystem-workspace",
+          "kind": "filesystem",
+          "enabled": true,
+          "configurationRef": "/Users/Wonderland/wonderland"
+        }
+      ]
+    },
+    "enrollment": {
+      "mode": "explicit",
+      "approvalRequired": true,
+      "approverRef": "urn:wonderland:subject:matthew-mahaney"
+    },
+    "authorization": {
+      "mode": "explicit",
+      "defaultDecision": "deny",
+      "grantScope": "least-privilege",
+      "recheckAtUse": true,
+      "expiryRequired": true
+    },
+    "memory": {
+      "system": "crystal",
+      "executionLifetimeCoupled": false
+    },
+    "execution": {
+      "compute": "spark",
+      "isolationBoundary": "veil",
+      "executionRequiresAuthorization": true
+    },
+    "mesh": {
+      "fabric": "crystal-mesh",
+      "relationshipsRequireEvidence": true
+    },
+    "evidence": {
+      "requiredForTransitions": true,
+      "appendOnly": true,
+      "recordSecrets": false
+    }
+  }
+}
