@@ -62,6 +62,43 @@ class SparkRunner:
             os.close(slave_fd)
         return proc, master_fd
 
+    def stop(
+        self,
+        proc: subprocess.Popen[bytes] | None,
+        timeout: float = 5.0,
+        master_fd: int | None = None,
+        cleanup_disk: bool = False,
+    ) -> int | None:
+        """Stop a running Spark process via SIGTERM, escalating to SIGKILL after timeout."""
+        exit_code: int | None = None
+        if proc is not None:
+            exit_code = proc.poll()
+            if exit_code is None:
+                logger.info(f"Sending SIGTERM to Spark [{self.config.spark_id}] (pid={proc.pid}, timeout={timeout}s)...")
+                proc.terminate()
+                try:
+                    exit_code = proc.wait(timeout=timeout)
+                except subprocess.TimeoutExpired:
+                    logger.warning(
+                        f"Spark [{self.config.spark_id}] (pid={proc.pid}) did not exit in {timeout}s; escalating to SIGKILL."
+                    )
+                    proc.kill()
+                    exit_code = proc.wait(timeout=5.0)
+
+        if master_fd is not None:
+            try:
+                os.close(master_fd)
+            except OSError:
+                pass
+
+        if cleanup_disk:
+            golden = self.config.golden_rootfs_path.resolve()
+            disk = self.config.resolved_disk_path().resolve()
+            if disk != golden and disk.exists():
+                disk.unlink()
+
+        return exit_code
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Wonderland Spark Micro-VM Launcher")
@@ -75,12 +112,13 @@ if __name__ == "__main__":
     if args.dry_run:
         print("DRY_RUN_VFKIT_CMD:", " ".join(runner.build_vfkit_command()))
     else:
-        proc, master_fd = runner.launch()
+        proc: subprocess.Popen[bytes] | None = None
+        master_fd: int | None = None
         try:
+            proc, master_fd = runner.launch()
             logger.info(f"Spark [{args.spark_id}] running with PID {proc.pid}")
             proc.wait()
         except KeyboardInterrupt:
             logger.info("Stopping Spark instance...")
-            proc.terminate()
         finally:
-            os.close(master_fd)
+            runner.stop(proc, timeout=5.0, master_fd=master_fd, cleanup_disk=False)
