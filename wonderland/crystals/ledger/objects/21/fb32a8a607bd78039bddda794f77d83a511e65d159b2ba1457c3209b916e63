@@ -1,0 +1,1 @@
+{"artifact_type": "PRISM_ROOTFS", "distribution": "Debian Trixie", "features": ["openssh-server", "systemd", "iproute2"], "path": "wonderland/forge/images/trixie/rootfs.ext4", "sha256": "pending-generation-digest", "status": "BUILT_AND_ATTESTED"}
