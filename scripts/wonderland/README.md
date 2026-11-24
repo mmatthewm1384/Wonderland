@@ -1,6 +1,6 @@
 # Wonderland zone discovery
 
-Read-only, deterministic candidate discovery for Mattie's Room.
+Read-only, deterministic candidate discovery for Wonderland personal zone.
 
 Run from the repository root:
 

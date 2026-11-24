@@ -12,7 +12,7 @@
       "type": "object",
       "required": ["name"],
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,127}$", "description": "Optional stable declared identity; missing IDs receive provisional candidate IDs during discovery." },
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$", "description": "Optional stable declared identity; missing IDs receive provisional candidate IDs during discovery." },
         "name": { "type": "string", "minLength": 1, "maxLength": 160 },
         "description": { "type": "string", "maxLength": 2000 },
         "labels": { "type": "object", "additionalProperties": { "type": "string", "maxLength": 256 } }
