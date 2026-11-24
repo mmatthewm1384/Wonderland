@@ -1,0 +1,15 @@
+{
+  "apiVersion": "wonderland.dev/v1",
+  "kind": "Environment",
+  "metadata": {
+    "id": "golden-debian-trixie-spark",
+    "name": "Golden Debian Trixie 0.1.0 Spark Runtime"
+  },
+  "spec": {
+    "environmentKind": "computational",
+    "persistence": "ephemeral",
+    "parentEnvironmentRef": "personal-zone",
+    "rulesRef": "config/wonderland/environments/rules/golden-debian-trixie-0.1.0.rules.json",
+    "provenanceRef": "config/wonderland/environments/provenance/golden-debian-trixie-0.1.0.provenance.json"
+  }
+}
