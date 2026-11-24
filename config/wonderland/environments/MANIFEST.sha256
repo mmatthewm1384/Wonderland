@@ -1,3 +1,3 @@
-485e5bb39d9b5f8d71acc34cbf841c6bb7f70968809bd5df0f0f8c827cc2ac50  candidates/golden-debian-trixie-spark.json
-0da5cc1b8a1fabe54edb3bd70ca305d5309f74829a7a1e95f3ead5fe312c0986  provenance/golden-debian-trixie-0.1.0.provenance.json
-1cbd1543a097361399523911e97d074f2a239801195d5afe3cea560307ddf69e  rules/golden-debian-trixie-0.1.0.rules.json
+95c2e00353206c5aaebcd81ecf64a632c160f5a80ecf539442d1c313415fef9d  candidates/golden-debian-trixie-spark.json
+001746b5b0b763d5c47e392726276af0dfb64940dd7903a2fca00a236951b272  provenance/golden-debian-trixie-0.1.0.provenance.json
+a8781d43063d914cc273d5b57e39ec92cd52f92140e6814f23bcfb59056aab2c  rules/golden-debian-trixie-0.1.0.rules.json
