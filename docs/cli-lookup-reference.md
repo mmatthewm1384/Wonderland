@@ -1,3 +1,12 @@
+---
+title: Wonderland Local CLI Lookup & Operations Reference
+authority: Reference
+status: draft
+style: aura-visual-doc-v1
+source: docs/visual/out/cli-lookup-reference.svg
+source_sha256: 711d1ee507e0ca32372a9873023b1612c47971e0e4f67010c6b6a6a060314d90
+---
+
 # Wonderland Local CLI Lookup & Operations Reference
 * **Concepts:** help, commands, lookup, manual, reference, primitives, tools, cheat-sheet, wl, tree
 
@@ -24,3 +33,7 @@
 * **Sync docs + write `MANIFEST.sha256` + trigger Syncthing (`wonderland-shared-docs`):** `wl sync` (wraps `wdoc-sync`)
 * **Mirror docs to external `/Volumes/T7` if attached (no-op if unplugged):** `wl backup` (wraps `wbackup-ext`)
 * **Eject local encrypted vault (`WonderlandShared`):** `wl eject` (wraps `weject`)
+
+
+- [KNOWN] Bound to canonical AURA SVG visual artifact `docs/visual/out/cli-lookup-reference.svg`.
+- **`wl registry [--md]`**: Print `/Users/Wonderland/wonderland/images/manifest-ledger.json` (or `docs/artifacts-registry.md` with `--md`) to inspect active image baselines, retired manifests, and verified release metrics without searching [KNOWN].
