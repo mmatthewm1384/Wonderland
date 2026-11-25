@@ -1,5 +1,7 @@
-import numpy as np
 import threading
+
+import numpy as np
+
 
 class LockFreeRingBuffer:
     def __init__(self, capacity: int, n_channels: int = 1):
