@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-11-25T02:27:00-08:00",
+  "updated_at": "2026-11-25T02:51:33-08:00",
   "active_baselines": [
     {
       "id": "golden-debian-trixie-0.1.0",
@@ -18,17 +18,11 @@
       "id": "vm-candidate-20261116-01",
       "os": "debian-bookworm",
       "status": "retired-rootfs-purged",
-      "retired_at": "2026-11-25",
       "superseded_by": "golden-debian-trixie-0.1.0",
       "archived_manifest_dir": "/Users/Wonderland/wonderland/images/spark-debian/build/archived-manifests/vm-candidate-20261116-01",
       "retained_files": [
         "build-manifest.txt",
         "checksums.sha256"
-      ],
-      "purged_artifacts": [
-        "debian-bookworm-vm-rootfs.ext4 (4.0G)",
-        "initrd.img (34M)",
-        "vmlinuz (31M)"
       ]
     }
   ],
