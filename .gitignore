@@ -15,3 +15,17 @@ target/
 .DS_Store
 var/log/
 *.err
+.coverage
+wonderland/.coverage
+coverage.xml
+*.egg-info/
+wonderland.egg-info/
+artifacts/
+crystals/
+vaults/
+runtime/
+fzf
+wonderland/forge/images/trixie/rootfs/
+wonderland/forge/images/trixie/oci_tmp/
+wonderland/forge/images/trixie/oci-image.tar
+wonderland/forge/images/trixie/trixie.ext4

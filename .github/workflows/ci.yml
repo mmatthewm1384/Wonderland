@@ -1,0 +1,61 @@
+name: Wonderland CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validate:
+    name: Python ${{ matrix.python-version }} CI
+    runs-on: macos-14  # Apple Silicon runner environment
+
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: 'pip'
+
+      - name: Cache spaCy Model
+        id: cache-spacy
+        uses: actions/cache@v4
+        with:
+          path: ~/spacy_models
+          key: spacy-model-en_core_web_sm-${{ matrix.python-version }}
+
+      - name: Install Dependencies & spaCy Model
+        run: |
+          python3 -m venv venv
+          venv/bin/pip install --upgrade pip setuptools wheel
+          venv/bin/pip install -e ".[dev]"
+          
+          if [ ! -d ~/spacy_models/en_core_web_sm ]; then
+            venv/bin/python -m spacy download en_core_web_sm
+          else
+            venv/bin/pip install ~/spacy_models/en_core_web_sm
+          fi
+
+      - name: Run Tests with XML Coverage
+        run: |
+          # Ensure mock assets are generated and pytest-cov generates coverage.xml
+          make mock-assets
+          venv/bin/pytest -v --cov=wonderland --cov-report=xml:coverage.xml
+
+      - name: Upload Coverage to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }} # Required for private repositories
+          files: ./coverage.xml
+          flags: unittests
+          name: python-${{ matrix.python-version }}
+          fail_ci_if_error: false
