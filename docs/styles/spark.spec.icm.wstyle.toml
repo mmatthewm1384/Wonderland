@@ -1,0 +1,22 @@
+# /Users/Wonderland/wonderland/docs/styles/spark.spec.icm.wstyle.toml
+[meta]
+id = "wstyle.spark.spec.v1"
+status = "PROPOSED"
+primitive = "Spark"
+tier = "Technical Specifications"
+authority = "Crystal Mesh"
+
+[provenance]
+require_canonical_source = true
+require_source_digest = "sha256"
+allow_hand_overrides = false
+epistemic_tags = ["KNOWN", "INFERRED", "PROPOSED", "UNKNOWN"]
+
+[filter.sections]
+include = ["invariants", "isolation_boundaries", "state_transitions", "interfaces", "known_unknowns"]
+exclude = ["step_by_step_tutorials", "marketing_copy"]
+
+[render.tone]
+normative_keywords = ["MUST", "MUST NOT", "SHOULD", "MAY", "INFORMATIONAL"]
+max_sentence_words = 25
+prefer_active_voice = true

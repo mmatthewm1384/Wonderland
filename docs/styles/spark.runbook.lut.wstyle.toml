@@ -1,0 +1,23 @@
+# /Users/Wonderland/wonderland/docs/styles/spark.runbook.lut.wstyle.toml
+[meta]
+id = "wstyle.spark.runbook.v1"
+status = "PROPOSED"
+primitive = "Spark"
+tier = "Operational Runbooks"
+authority = "Node"
+
+[provenance]
+require_canonical_source = true
+require_source_digest = "sha256"
+allow_hand_overrides = false
+epistemic_tags = ["KNOWN", "INFERRED", "PROPOSED", "UNKNOWN"]
+
+[filter.sections]
+include = ["preconditions", "commands", "exit_criteria", "rollback_and_recovery", "evidence_checks"]
+exclude = ["philosophical_rationale", "long_background_history"]
+promote_to_top = ["preconditions", "rollback_and_recovery"]
+
+[render.tone]
+normative_keywords = ["MUST", "MUST NOT", "SHOULD", "MAY"]
+max_sentence_words = 22
+prefer_active_voice = true
