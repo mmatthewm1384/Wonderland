@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-11-25T02:27:00-08:00",
+  "active_baselines": [
+    {
+      "id": "golden-debian-trixie-0.1.0",
+      "status": "active",
+      "kernel": "6.12.118+deb13-arm64",
+      "rootfs_path": "/Users/Wonderland/wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.img",
+      "rootfs_sha256_file": "/Users/Wonderland/wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.img.sha256",
+      "tar_path": "/Users/Wonderland/wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.tar",
+      "tar_sha256_file": "/Users/Wonderland/wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.sha256",
+      "custom_manifest": "/Users/Wonderland/wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0-custom-files.manifest.json"
+    }
+  ],
+  "retired_candidates": [
+    {
+      "id": "vm-candidate-20261116-01",
+      "os": "debian-bookworm",
+      "status": "retired-rootfs-purged",
+      "retired_at": "2026-11-25",
+      "superseded_by": "golden-debian-trixie-0.1.0",
+      "archived_manifest_dir": "/Users/Wonderland/wonderland/images/spark-debian/build/archived-manifests/vm-candidate-20261116-01",
+      "retained_files": [
+        "build-manifest.txt",
+        "checksums.sha256"
+      ],
+      "purged_artifacts": [
+        "debian-bookworm-vm-rootfs.ext4 (4.0G)",
+        "initrd.img (34M)",
+        "vmlinuz (31M)"
+      ]
+    }
+  ],
+  "releases": [
+    {
+      "project": "the-daemonless-machine",
+      "tag": "v1.0.1",
+      "commit": "5704e5e",
+      "repo_root": "/Users/Wonderland/wonderland/vaults/daemonless-machine",
+      "policy_contract": "/Users/Wonderland/wonderland/vaults/daemonless-machine/reference-harness/policies/default-contract.json",
+      "max_execution_ms": 850,
+      "benchmark_summary": "/Users/Wonderland/wonderland/vaults/daemonless-machine/reference-harness/artifacts/compiled/latency-benchmark.json",
+      "metrics_ms": {
+        "min": 514,
+        "p50": 555,
+        "p99": 576,
+        "mean": 551.5
+      },
+      "compiled_artifacts": [
+        "artifacts/compiled/the-daemonless-machine.md",
+        "artifacts/compiled/the-daemonless-machine.html",
+        "artifacts/compiled/the-daemonless-machine.pdf"
+      ]
+    }
+  ]
+}
