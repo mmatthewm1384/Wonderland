@@ -154,8 +154,7 @@ vm-validate:
 # ARTIFACT ORCHESTRATION
 # ============================================================================
 
-vm-artifacts: vm-validate
-	@$(MAKE) --no-print-directory vm-check-artifacts
+vm-artifacts: vm-validate vm-check-artifacts
 
 # ============================================================================
 # SPARK BUILD

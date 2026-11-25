@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -106,6 +108,61 @@ class ZoneDiscoveryTests(unittest.TestCase):
         result = discover(self.root, Path("not-created"))
         self.assertEqual(result["candidate_count"], 0)
         self.assertFalse(result["side_effects"])
+
+
+    def run_cli(self):
+        repository_root = Path(__file__).resolve().parents[2]
+        script = repository_root / "scripts/wonderland/zone_discover.py"
+        return subprocess.run(
+            [sys.executable, str(script), "--root", str(self.root)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+    def test_cli_emits_valid_deterministic_json_without_mutation(self):
+        self.write_candidate("z.json", self.manifest("z"))
+        self.write_candidate("a.json", self.manifest("a"))
+
+        before = {
+            path.relative_to(self.root).as_posix(): path.read_bytes()
+            for path in self.candidates.iterdir()
+        }
+
+        first = self.run_cli()
+        second = self.run_cli()
+
+        self.assertEqual(first.returncode, 0, first.stderr)
+        self.assertEqual(second.returncode, 0, second.stderr)
+        self.assertEqual(first.stdout, second.stdout)
+
+        result = json.loads(first.stdout)
+        self.assertEqual(result["candidate_count"], 2)
+        self.assertEqual(
+            [candidate["id"] for candidate in result["candidates"]],
+            ["a", "z"],
+        )
+        self.assertEqual(result["mode"], "read-only")
+        self.assertFalse(result["side_effects"])
+
+        after = {
+            path.relative_to(self.root).as_posix(): path.read_bytes()
+            for path in self.candidates.iterdir()
+        }
+        self.assertEqual(after, before)
+
+    def test_cli_returns_error_exit_code_for_invalid_manifest(self):
+        (self.candidates / "broken.json").write_text("{", encoding="utf-8")
+
+        result = self.run_cli()
+
+        self.assertEqual(result.returncode, 1, result.stderr)
+        payload = json.loads(result.stdout)
+        self.assertEqual(payload["candidate_count"], 0)
+        self.assertIn(
+            "invalid_json",
+            [diagnostic["code"] for diagnostic in payload["diagnostics"]],
+        )
 
 
 if __name__ == "__main__":

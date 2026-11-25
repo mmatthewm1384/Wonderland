@@ -1,0 +1,14 @@
+{
+  "component": "podman",
+  "golden_version": "0.1.0",
+  "cli_version": "6.1.4",
+  "machine_name": "wonderland-podman-0-1-0",
+  "cpus": 4,
+  "memory_mib": 4096,
+  "disk_gib": 40,
+  "socket_path": "/var/folders/sy/ph7_034x7qb1xbwjkfbrk37w0000gn/T/podman/wonderland-podman-0-1-0-api.sock",
+  "replaces_legacy": "NLNights",
+  "status": "VERIFIED",
+  "rootless": true,
+  "storage_driver": "overlay"
+}
