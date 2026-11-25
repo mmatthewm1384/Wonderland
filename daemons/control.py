@@ -7,13 +7,21 @@ class ControlDaemonService:
         if action == "start":
             success = self.executor.spawn_service(service_name)
             status = "SUCCESS" if success else "FAILED"
-            self.audit_store.log_event(service_name, "START", {"service": service_name, "status": status})
+            self.audit_store.log_event(
+                service_name, "START", {"service": service_name, "status": status}
+            )
         elif action == "stop":
             success = self.executor.terminate_service(service_name)
             status = "SUCCESS" if success else "FAILED"
-            self.audit_store.log_event(service_name, "STOP", {"service": service_name, "status": status})
+            self.audit_store.log_event(
+                service_name, "STOP", {"service": service_name, "status": status}
+            )
         else:
-            self.audit_store.log_event(service_name, "UNKNOWN", {"service": service_name, "status": "FAILED", "action": action})
+            self.audit_store.log_event(
+                service_name,
+                "UNKNOWN",
+                {"service": service_name, "status": "FAILED", "action": action},
+            )
 
     def run_safely(self, command: str) -> bool:
         try:
