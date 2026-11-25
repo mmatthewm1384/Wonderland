@@ -1,16 +1,10 @@
 ---
-Title: Make Debian Trixie Image an Immutable Golden Starting Point
-Stable ID: ADR-001-GOLDEN-DEBIAN-TRIXIE
-Status: Accepted
-Version: 0.1.0
-Owner/Authority: Matthew Mahaney (Wonderland Architecture)
-Created: 2026-11-23
-Updated: 2026-11-23
-Governing Links:
-  - images/debian-golden/out/golden-debian-trixie-0.1.0.img.sha256
-  - images/debian-golden/out/golden-debian-trixie-0.1.0.manifest.json
-  - images/debian-golden/out/golden-debian-trixie-0.1.0-custom-files.manifest.json
-  - vaults/daemonless-machine/reference-harness/Makefile
+title: Make Debian Trixie Image an Immutable Golden Startin
+authority: Reference
+status: Accepted
+style: aura-visual-doc-v1
+source: docs/visual/out/ADR-001-golden-debian-trixie-immutable-baseline.svg
+source_sha256: 814a6f5a14cabaf34891b54f5fa4193a7d9997afe7ea5f8d90c85598da8dae0f
 ---
 
 * **Concepts:** adr, decision, debian, trixie, immutable, baseline, rootfs, image, golden, vm, micro-vm, linux, arm64
@@ -41,3 +35,6 @@ Governing Links:
 - **Consequences:** All default Debian workflows gain a reproducible, auditable starting point without accidental drift of the golden image. Teams must explicitly declare overrides when testing alternative Linux builds or suites.
 - **Alternatives Considered and Rejected:** Mutating `golden-debian-trixie-0.1.0.img` directly in place or rebuilding a fresh rootfs from scratch for every test run was rejected because direct mutation risks corrupting the baseline and ad-hoc rebuilds introduce avoidable drift and resource overhead.
 - **Recovery / Rollback:** If a test clone or temporary staging artifact becomes corrupted, delete the temporary clone (such as `/tmp/golden-debian-trixie-test.img`) and re-verify `shasum -a 256 -c golden-debian-trixie-0.1.0.img.sha256` from `/Users/Wonderland/wonderland/images/debian-golden/out`.
+
+
+- [KNOWN] Bound to canonical AURA SVG visual artifact `docs/visual/out/ADR-001-golden-debian-trixie-immutable-baseline.svg`.

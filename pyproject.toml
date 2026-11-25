@@ -14,6 +14,7 @@ authors = [
 dependencies = [
     "pyyaml>=6.0.1",
     "toml>=0.10.2",
+    "spacy>=3.7.0",
 ]
 
 [project.optional-dependencies]
@@ -27,7 +28,61 @@ dev = [
 
 [tool.setuptools.packages.find]
 where = ["."]
+include = ["wonderland*", "wonderland.*", "scripts*"]
+
+[tool.coverage.run]
+source = ["wonderland"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+fail_under = 80.0
 
 [tool.pytest.ini_options]
+minversion = "7.0"
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = [".", "scripts"]
+addopts = "-ra -q --cov=wonderland --cov-report=term-missing --cov-report=xml:coverage.xml"
+
+[tool.ruff]
+exclude = [
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".hg",
+    ".ipynb_checkpoints",
+    ".mypy_cache",
+    ".nox",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    "__pypackages__",
+    "build",
+    "dist",
+    "venv",
+]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = [
+    "E501",
+    "B008",
+]
+fixable = ["ALL"]
+unfixable = []
+dummy-variable-rgx = "^(_+|(_[a-zA-Z0-9_]*[a-zA-Z0-9]?))$"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = [
+    "S101",
+    "D100",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["wonderland"]

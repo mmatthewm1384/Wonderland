@@ -1,3 +1,12 @@
+---
+title: Wonderland macOS Configuration Profiles
+authority: Reference
+status: draft
+style: aura-visual-doc-v1
+source: docs/visual/out/mobileconfig-profiles.svg
+source_sha256: 82d69f2ce079a2b979c932ac8b846f21840bc601faeca2558f848817e8908aab
+---
+
 # Wonderland macOS Configuration Profiles
 * **Concepts:** mobileconfig, profile, mdm, configuration, apple, ios, macos, silent, spun, lockdown, restriction, payload
 
@@ -25,3 +34,6 @@
 
 ### Pairing with Kernel Power Assertion
 * Run alongside `caffeinate` to prevent macOS from overriding zero-sleep settings during heavy local workloads: `caffeinate -dims &`
+
+
+- [KNOWN] Bound to canonical AURA SVG visual artifact `docs/visual/out/mobileconfig-profiles.svg`.

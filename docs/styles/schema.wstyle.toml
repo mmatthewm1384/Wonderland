@@ -1,0 +1,29 @@
+# /Users/Wonderland/wonderland/docs/styles/schema.wstyle.toml
+[meta]
+id = "wstyle.base.v1"
+status = "PROPOSED"
+authority = "Crystal Mesh"
+governing_doc = "Operating Standard"
+applies_to_tiers = ["Technical Specifications", "Operational Runbooks", "Implementation Guides"]
+
+[provenance]
+require_canonical_source = true
+require_source_digest = "sha256" # or "blake3" where Crystal/PRISM digests apply
+allow_hand_overrides = false
+epistemic_tags = ["KNOWN", "INFERRED", "PROPOSED", "UNKNOWN"]
+
+[filter.sections]
+include = ["normative_requirements", "verification", "recovery", "interfaces"]
+exclude = ["marketing_rationale", "unverified_estimates"]
+promote_to_top = ["safety_and_recovery"]
+
+[render.tone]
+normative_keywords = ["MUST", "MUST NOT", "SHOULD", "MAY", "INFORMATIONAL"]
+max_sentence_words = 26
+prefer_active_voice = true
+inline_gloss_mode = "explicit_or_expansion"
+
+[render.target]
+format = "markdown" # markdown | terminal | brief
+theme_surface = "AURA"
+accent_hex = "#B00040"

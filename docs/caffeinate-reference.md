@@ -1,3 +1,12 @@
+---
+title: macOS `caffeinate` Quick Reference
+authority: Reference
+status: draft
+style: aura-visual-doc-v1
+source: docs/visual/out/caffeinate-reference.svg
+source_sha256: c1e66cf1b97a7c6d0b1ca7f2a6cc76b8a09c1ce01d43e27c7ca476b076fcb6dc
+---
+
 # macOS `caffeinate` Quick Reference
 * **Concepts:** caffeine, awake, stay-up, keep-awake, battery, sleep
 
@@ -17,3 +26,6 @@
 
 ## Verification & Inspection
 * **Check active power assertions:** `pmset -g assertions`
+
+
+- [KNOWN] Bound to canonical AURA SVG visual artifact `docs/visual/out/caffeinate-reference.svg`.

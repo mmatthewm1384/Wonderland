@@ -1,14 +1,10 @@
 ---
-Title: <Document Title>
-Stable ID: <DOC-TIER-###>
-Status: Draft
-Version: 0.1.0
-Owner/Authority: Matthew Mahaney (Wonderland Architecture)
-Created: 2026-11-23
-Updated: 2026-11-23
-Governing Links:
-  - images/debian-golden/out/golden-debian-trixie-0.1.0.img.sha256
-  - vaults/daemonless-machine/reference-harness/Makefile
+title: governed-doc-template
+authority: Reference
+status: draft
+style: aura-visual-doc-v1
+source: docs/visual/out/governed-doc-template.svg
+source_sha256: 496061299beff933c8a125bbb27cb63cccfdc94ea900d609ba6ac89be132fdb3
 ---
 
 * **Concepts:** template, scaffold, governed, doc-template, new-doc, boilerplate, standard, front-matter
@@ -36,3 +32,5 @@ Governing Links:
 
 - **Rationale & Examples:** Explain design trade-offs and concrete usage examples separately from normative requirements.
 - **Recovery / Rollback:** Document how to revert or recover cleanly if an operation fails.
+
+- [PROPOSED] Template baseline for AURA visual documentation metadata and provenance.

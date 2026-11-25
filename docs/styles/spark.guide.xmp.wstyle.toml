@@ -1,0 +1,22 @@
+# /Users/Wonderland/wonderland/docs/styles/spark.guide.xmp.wstyle.toml
+[meta]
+id = "wstyle.spark.guide.v1"
+status = "PROPOSED"
+primitive = "Spark"
+tier = "Implementation Guides"
+authority = "FORGE"
+
+[provenance]
+require_canonical_source = true
+require_source_digest = "sha256"
+allow_hand_overrides = false
+epistemic_tags = ["KNOWN", "INFERRED", "PROPOSED", "UNKNOWN"]
+
+[filter.sections]
+include = ["prerequisites", "workflow_steps", "expected_outputs", "canonical_links"]
+exclude = ["unverified_claims", "internal_governance_boilerplate"]
+
+[render.tone]
+normative_keywords = ["MUST", "SHOULD", "MAY", "INFORMATIONAL"]
+max_sentence_words = 24
+prefer_active_voice = true

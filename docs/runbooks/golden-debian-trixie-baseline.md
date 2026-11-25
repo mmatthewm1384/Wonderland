@@ -1,16 +1,10 @@
 ---
-Title: Immutable Golden Debian Trixie Baseline Operations
-Stable ID: RUN-DEBIAN-001
-Status: Active
-Version: 0.1.0
-Owner/Authority: Matthew Mahaney (Wonderland Architecture)
-Created: 2026-11-23
-Updated: 2026-11-23
-Governing Links:
-  - images/debian-golden/out/golden-debian-trixie-0.1.0.img.sha256
-  - images/debian-golden/out/golden-debian-trixie-0.1.0.manifest.json
-  - images/debian-golden/out/golden-debian-trixie-0.1.0-custom-files.manifest.json
-  - vaults/daemonless-machine/reference-harness/Makefile
+title: Immutable Golden Debian Trixie Baseline Operations
+authority: Reference
+status: Active
+style: aura-visual-doc-v1
+source: docs/visual/out/golden-debian-trixie-baseline.svg
+source_sha256: 3d81f2c4690dc093adf9f6537ca55df12af4c844cef57fb65a8a4dff5096913a
 ---
 
 * **Concepts:** runbook, debian, trixie, golden, baseline, build, rootfs, vfkit, vm, micro-vm, image, recovery
@@ -39,3 +33,6 @@ Governing Links:
 - **Rationale:** Keeping one verified base image as a read-only starting point prevents configuration drift across experiments and micro-VM runs.
 - **Example Clone Command:** `cp -c /Users/Wonderland/wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.img /tmp/golden-debian-trixie-test.img`
 - **Recovery / Rollback:** Remove temporary test clones (such as `/tmp/golden-debian-trixie-test.img`) and re-verify `shasum -a 256 -c golden-debian-trixie-0.1.0.img.sha256` from `/Users/Wonderland/wonderland/images/debian-golden/out`.
+
+
+- [KNOWN] Bound to canonical AURA SVG visual artifact `docs/visual/out/golden-debian-trixie-baseline.svg`.
