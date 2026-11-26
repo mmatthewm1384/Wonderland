@@ -1,0 +1,61 @@
+#!/usr/bin/env zsh
+set -euo pipefail
+
+DOCS_DIR="${WONDERLAND_DOCS_DIR:-/Users/Wonderland/wonderland/docs}"
+TARGET_DIR="${WONDERLAND_SYNC_DOCS_DIR:-}"
+SYNCTHING_FOLDER_ID="${WONDERLAND_ST_FOLDER_ID:-}"
+SYNCTHING_URL="${WONDERLAND_ST_URL:-https://127.0.0.1:8384}"
+DRY_RUN=0
+
+for arg in "$@"; do
+  [[ "$arg" == "--dry-run" ]] && DRY_RUN=1
+done
+
+if [[ ! -d "$DOCS_DIR" ]]; then
+  print -u2 "ERROR: Source docs directory missing: $DOCS_DIR"
+  exit 1
+fi
+
+if [[ -z "$TARGET_DIR" ]]; then
+  print -u2 "ERROR: WONDERLAND_SYNC_DOCS_DIR is unset."
+  exit 1
+fi
+
+PARENT_DIR="${TARGET_DIR:h}"
+if [[ ! -d "$PARENT_DIR" ]]; then
+  print -u2 "ERROR: Encrypted volume path not mounted: $PARENT_DIR"
+  exit 1
+fi
+
+(( ! DRY_RUN )) && mkdir -p "$TARGET_DIR"
+
+ST_API_KEY=$(security find-generic-password -a "$USER" -s "wonderland-syncthing-api" -w 2>/dev/null || true)
+if [[ -z "$ST_API_KEY" ]]; then
+  print -u2 "ERROR: Missing Keychain item 'wonderland-syncthing-api'."
+  exit 1
+fi
+
+RSYNC_FLAGS=(-av --checksum --delete --exclude='*.bak*' --exclude='MANIFEST.sha256' --exclude='.stfolder' --exclude='.stignore')
+(( DRY_RUN )) && RSYNC_FLAGS+=(--dry-run)
+
+print "Syncing $DOCS_DIR -> $TARGET_DIR (dry-run=$DRY_RUN)..."
+rsync "${RSYNC_FLAGS[@]}" "$DOCS_DIR/" "$TARGET_DIR/"
+
+if (( ! DRY_RUN )); then
+  (
+    cd "$TARGET_DIR"
+    find . -type f -name '*.md' | sort | xargs shasum -a 256 > MANIFEST.sha256
+  )
+
+  if [[ -n "$SYNCTHING_FOLDER_ID" ]]; then
+    HTTP_CODE=$(curl -sk -o /dev/null -w "%{http_code}" \
+      -X POST \
+      -H "X-API-Key: $ST_API_KEY" \
+      "$SYNCTHING_URL/rest/db/scan?folder=$SYNCTHING_FOLDER_ID")
+    if [[ "$HTTP_CODE" != "200" ]]; then
+      print -u2 "ERROR: Syncthing scan trigger failed (HTTP $HTTP_CODE)."
+      exit 1
+    fi
+    print "Syncthing scan triggered for folder '$SYNCTHING_FOLDER_ID' (HTTP 200)."
+  fi
+fi

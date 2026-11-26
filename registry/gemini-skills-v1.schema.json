@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WonderlandGeminiSkillRegistryV1",
+  "type": "object",
+  "required": ["schema_version", "registry_id", "skills"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "registry_id": { "type": "string", "minLength": 1 },
+    "skills": {
+      "type": "array",
+      "minItems": 50,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "domain",
+          "primary_responsibility",
+          "provenance_class",
+          "lifecycle_state",
+          "evidence_state",
+          "package_version",
+          "checksum_sha256",
+          "source_ref",
+          "transfer_status",
+          "repo_persistence",
+          "contract_alignment",
+          "validation_status",
+          "approval_status",
+          "boundaries",
+          "contract"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^(0[1-9]|[1-4][0-9]|50)$" },
+          "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "name": { "type": "string", "minLength": 1 },
+          "domain": {
+            "type": "string",
+            "enum": [
+              "Domain I: Foundation, Architecture & Governance",
+              "Domain II: Engineering, Operations & Control",
+              "Domain III: Security, Privacy & Resilience",
+              "Domain IV: Compute, Storage & Data Systems",
+              "Domain V: Integration, Automation & Experience",
+              "Domain VI: Intelligence, Evolution & Platform Stewardship"
+            ]
+          },
+          "primary_responsibility": { "type": "string", "minLength": 1 },
+          "provenance_class": {
+            "type": "string",
+            "enum": [
+              "KNOWN_IDENTITY",
+              "UNKNOWN_SOURCE_RECOVERY_REQUIRED",
+              "PROPOSED_NOT_YET_AUTHORED"
+            ]
+          },
+          "lifecycle_state": {
+            "type": "string",
+            "enum": [
+              "PROPOSED",
+              "APPROVED",
+              "IMPLEMENTED",
+              "VALIDATED",
+              "ACCEPTED",
+              "CERTIFIED"
+            ]
+          },
+          "evidence_state": {
+            "type": "string",
+            "enum": [
+              "PLANNED",
+              "EXECUTED",
+              "PASS",
+              "FAIL",
+              "BLOCKED",
+              "CERTIFIED"
+            ]
+          },
+          "package_version": { "type": "string" },
+          "checksum_sha256": { "type": "string" },
+          "source_ref": { "type": "string" },
+          "transfer_status": {
+            "type": "string",
+            "enum": ["TRANSFERRED", "PENDING_RECOVERY", "NOT_APPLICABLE", "UNKNOWN"]
+          },
+          "repo_persistence": {
+            "type": "string",
+            "enum": ["PERSISTED", "UNTRACKED_LOCAL", "MISSING", "UNKNOWN"]
+          },
+          "contract_alignment": {
+            "type": "string",
+            "enum": ["ALIGNED", "PARTIAL", "UNALIGNED", "UNKNOWN"]
+          },
+          "validation_status": {
+            "type": "string",
+            "enum": ["PLANNED", "EXECUTED", "PASS", "FAIL", "BLOCKED", "CERTIFIED"]
+          },
+          "approval_status": {
+            "type": "string",
+            "enum": ["UNAPPROVED", "PENDING_REVIEW", "APPROVED", "REVOKED"]
+          },
+          "boundaries": {
+            "type": "object",
+            "required": ["explicit_exclusions", "non_overlapping_peers"],
+            "additionalProperties": false,
+            "properties": {
+              "explicit_exclusions": { "type": "array", "items": { "type": "string" } },
+              "non_overlapping_peers": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["peer_id", "boundary_rule"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "peer_id": { "type": "string", "pattern": "^(0[1-9]|[1-4][0-9]|50)$" },
+                    "boundary_rule": { "type": "string", "minLength": 1 }
+                  }
+                }
+              }
+            }
+          },
+          "contract": {
+            "type": "object",
+            "required": [
+              "purpose",
+              "scope",
+              "exclusions",
+              "inputs",
+              "outputs",
+              "dependencies",
+              "validation",
+              "evidence",
+              "failure_behavior",
+              "handoffs"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "purpose": { "type": "string" },
+              "scope": { "type": "string" },
+              "exclusions": { "type": "array", "items": { "type": "string" } },
+              "inputs": { "type": "array", "items": { "type": "string" } },
+              "outputs": { "type": "array", "items": { "type": "string" } },
+              "dependencies": { "type": "array", "items": { "type": "string" } },
+              "validation": { "type": "array", "items": { "type": "string" } },
+              "evidence": { "type": "array", "items": { "type": "string" } },
+              "failure_behavior": { "type": "string" },
+              "handoffs": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    }
+  }
+}
