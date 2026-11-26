@@ -29,3 +29,11 @@ wonderland/forge/images/trixie/rootfs/
 wonderland/forge/images/trixie/oci_tmp/
 wonderland/forge/images/trixie/oci-image.tar
 wonderland/forge/images/trixie/trixie.ext4
+assets/.rootfs.built
+assets/Image
+assets/Image.sha256
+assets/initramfs-virt.img
+assets/initramfs-virt.img.sha256
+images/debian-golden/
+wonderland/forge/images/trixie/
+.build/
