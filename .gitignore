@@ -37,3 +37,10 @@ assets/initramfs-virt.img.sha256
 images/debian-golden/
 wonderland/forge/images/trixie/
 .build/
+
+# Local workspace, device profiles, and runtime scratch artifacts
+.obsidian/
+SilentProfile.mobileconfig
+SpunProfile.mobileconfig
+iPhone_images/
+localhost/
