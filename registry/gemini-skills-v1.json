@@ -1,0 +1,2205 @@
+{
+  "schema_version": "1.0.0",
+  "skills": [
+    {
+      "id": "01",
+      "slug": "architecture",
+      "name": "Architecture",
+      "domain": "Domain I: Foundation, Architecture & Governance",
+      "primary_responsibility": "Platform architecture, system composition, structural boundaries, architectural decisions.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "b9b977de985c4d6bf1a7ccbc6ac8d1a4144958cd65e4072201e5f5614de83962",
+      "archive_source": {
+        "archive_name": "wonderland-architecture.zip",
+        "archive_sha256": "40482cb7d118deeaaf603adf6bdc1723b972f22900f47834d1c270a47f769a66",
+        "skill_md_member": "wonderland-architecture/SKILL.md",
+        "skill_md_sha256": "1c68d609e211fe94041f7a6d9858dda32d70904c244914998c7cfedd2b48e05c",
+        "frontmatter_name": "wonderland-architecture",
+        "frontmatter_description": "Architect, review, and implement Wonderland platform changes while preserving architectural integrity, security, recoverability, and evidence-driven verification. Use when planning or changing Wonderland architecture, platform contracts, runtime boundaries, persistent memory, isolated compute, governance, lifecycle protocols, or implementation workflows.",
+        "headings_count": 15
+      },
+      "archive_sha256": "40482cb7d118deeaaf603adf6bdc1723b972f22900f47834d1c270a47f769a66",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/Wonderland/wonderland",
+        "archive_name": "wonderland-architecture.zip",
+        "archive_sha256_verified": "40482cb7d118deeaaf603adf6bdc1723b972f22900f47834d1c270a47f769a66",
+        "files": {
+          "wonderland-architecture/SKILL.md": "1c68d609e211fe94041f7a6d9858dda32d70904c244914998c7cfedd2b48e05c",
+          "wonderland-architecture/references/architecture-reference.md": "fa31ba333a736579ce6f303eb77ee4be5a0e9de2cc375c022c901d8e27239cf2"
+        }
+      },
+      "validation_record": {
+        "source_report": "/tmp/extracted-skills-validation.json",
+        "status": "PASS",
+        "files": [
+          {
+            "path": "/Users/Wonderland/wonderland/wonderland-architecture/SKILL.md",
+            "status": "PASS",
+            "frontmatter_name": "wonderland-architecture",
+            "headings_count": 15,
+            "issues": [],
+            "warnings": []
+          }
+        ],
+        "issues": [],
+        "warnings": []
+      },
+      "boundaries": {
+        "domain": "Domain I: Foundation, Architecture & Governance",
+        "primary_responsibility": "Platform architecture, system composition, structural boundaries, architectural decisions.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "06",
+            "boundary_rule": "Architecture owns structural composition; Systems Engineering owns requirements decomposition and trade-off analysis."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "02",
+      "slug": "governance",
+      "name": "Governance",
+      "domain": "Domain I: Foundation, Architecture & Governance",
+      "primary_responsibility": "Authority hierarchy, governance processes, decision rights, approval rules.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "cf2a90c436730b4e43042c4a52c65bfd6502222fd802b0acb0f82b6e9471ab3d",
+      "archive_source": {
+        "archive_name": "wonderland-governance.zip",
+        "archive_sha256": "62d9cf591d2b18e83ba1c45caed906c1dd8f51b9bd3d47944a73ce9aea8bb552",
+        "skill_md_member": "wonderland-governance/SKILL.md",
+        "skill_md_sha256": "ce402e9d746f27f1c291b37e2a79a5118f263aa94b733a267c958ec841219e11",
+        "frontmatter_name": "wonderland-governance",
+        "frontmatter_description": "Apply Wonderland's governance hierarchy, authority boundaries, decision rules, and change-control discipline.",
+        "headings_count": 5
+      },
+      "archive_sha256": "62d9cf591d2b18e83ba1c45caed906c1dd8f51b9bd3d47944a73ce9aea8bb552",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/Wonderland/wonderland",
+        "archive_name": "wonderland-governance.zip",
+        "archive_sha256_verified": "62d9cf591d2b18e83ba1c45caed906c1dd8f51b9bd3d47944a73ce9aea8bb552",
+        "files": {
+          "wonderland-governance/SKILL.md": "ce402e9d746f27f1c291b37e2a79a5118f263aa94b733a267c958ec841219e11",
+          "wonderland-governance/references/governance-reference.md": "e1b9c068333ebadcaae5342267f5dac34530c290fa47310f23cea7dcbc66b1bf"
+        }
+      },
+      "validation_record": {
+        "source_report": "/tmp/extracted-skills-validation.json",
+        "status": "PASS",
+        "files": [
+          {
+            "path": "/Users/Wonderland/wonderland/wonderland-governance/SKILL.md",
+            "status": "PASS",
+            "frontmatter_name": "wonderland-governance",
+            "headings_count": 6,
+            "issues": [],
+            "warnings": []
+          }
+        ],
+        "issues": [],
+        "warnings": []
+      },
+      "boundaries": {
+        "domain": "Domain I: Foundation, Architecture & Governance",
+        "primary_responsibility": "Authority hierarchy, governance processes, decision rights, approval rules.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "23",
+            "boundary_rule": "Governance owns authority hierarchy and approval rules; Policy & Authorization owns runtime access/capability evaluation."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "03",
+      "slug": "documentation",
+      "name": "Documentation",
+      "domain": "Domain I: Foundation, Architecture & Governance",
+      "primary_responsibility": "Technical documentation, information architecture, document standards, maintenance.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "14f7bbe08ec6ac9ee375bafe8b1858301115039553398bd89f73eae2b14d9031",
+      "archive_source": {
+        "archive_name": "wonderland-documentation.zip",
+        "archive_sha256": "b874ddfb6a27bc4080f81cd0d038e26db400bd830520ce439d6154ed1c443b72",
+        "skill_md_member": "wonderland-documentation/SKILL.md",
+        "skill_md_sha256": "fa49a3068bf3c181bbdcae5e7911e9ab0034faa06aa496b72a10262736ef0d35",
+        "frontmatter_name": "wonderland-documentation",
+        "frontmatter_description": "Create and maintain precise, layered, traceable Wonderland documentation.",
+        "headings_count": 4
+      },
+      "archive_sha256": "b874ddfb6a27bc4080f81cd0d038e26db400bd830520ce439d6154ed1c443b72",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/Wonderland/wonderland",
+        "archive_name": "wonderland-documentation.zip",
+        "archive_sha256_verified": "b874ddfb6a27bc4080f81cd0d038e26db400bd830520ce439d6154ed1c443b72",
+        "files": {
+          "wonderland-documentation/SKILL.md": "fa49a3068bf3c181bbdcae5e7911e9ab0034faa06aa496b72a10262736ef0d35",
+          "wonderland-documentation/references/documentation-reference.md": "2090840f7e8e580de3a9db6e77aa69eed5deb8768d0ff215b277fb3592abaf4a"
+        }
+      },
+      "validation_record": {
+        "source_report": "/tmp/extracted-skills-validation.json",
+        "status": "PASS",
+        "files": [
+          {
+            "path": "/Users/Wonderland/wonderland/wonderland-documentation/SKILL.md",
+            "status": "PASS",
+            "frontmatter_name": "wonderland-documentation",
+            "headings_count": 6,
+            "issues": [],
+            "warnings": []
+          }
+        ],
+        "issues": [],
+        "warnings": []
+      },
+      "boundaries": {
+        "domain": "Domain I: Foundation, Architecture & Governance",
+        "primary_responsibility": "Technical documentation, information architecture, document standards, maintenance.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "13",
+            "boundary_rule": "Documentation owns document standards and authored docs; Knowledge Architecture owns taxonomies, ontologies, and vocabularies."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "04",
+      "slug": "evidence",
+      "name": "Evidence",
+      "domain": "Domain I: Foundation, Architecture & Governance",
+      "primary_responsibility": "Evidence collection, provenance, traceability, claim substantiation, audit records.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "0d6bdedec57bedf8bdc12ffff2964ae14b6569915d93783831d122ce5c1e618d",
+      "archive_source": {
+        "archive_name": "wonderland-evidence.zip",
+        "archive_sha256": "fd555c204bcea953301a282ec5eac3dc14af835085b3aafe4c19e2a26f8f9018",
+        "skill_md_member": "wonderland-evidence/SKILL.md",
+        "skill_md_sha256": "47b04ec3ac3cc19f28863ec140b88e2cfb6e223f589f584459f6c2a1eefeefd6",
+        "frontmatter_name": "wonderland-evidence",
+        "frontmatter_description": "Design, collect, and evaluate verification evidence and provenance for Wonderland changes.",
+        "headings_count": 5
+      },
+      "archive_sha256": "fd555c204bcea953301a282ec5eac3dc14af835085b3aafe4c19e2a26f8f9018",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/Wonderland/wonderland",
+        "archive_name": "wonderland-evidence.zip",
+        "archive_sha256_verified": "fd555c204bcea953301a282ec5eac3dc14af835085b3aafe4c19e2a26f8f9018",
+        "files": {
+          "wonderland-evidence/SKILL.md": "47b04ec3ac3cc19f28863ec140b88e2cfb6e223f589f584459f6c2a1eefeefd6",
+          "wonderland-evidence/references/evidence-reference.md": "691096526052514b9a8c26fbb53aeee1d56b6360d576a64cf7f3fafcd0e32823"
+        }
+      },
+      "validation_record": {
+        "source_report": "/tmp/extracted-skills-validation.json",
+        "status": "PASS",
+        "files": [
+          {
+            "path": "/Users/Wonderland/wonderland/wonderland-evidence/SKILL.md",
+            "status": "PASS",
+            "frontmatter_name": "wonderland-evidence",
+            "headings_count": 7,
+            "issues": [],
+            "warnings": []
+          }
+        ],
+        "issues": [],
+        "warnings": []
+      },
+      "boundaries": {
+        "domain": "Domain I: Foundation, Architecture & Governance",
+        "primary_responsibility": "Evidence collection, provenance, traceability, claim substantiation, audit records.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "09",
+            "boundary_rule": "Evidence owns provenance and claim substantiation; Verification & Testing owns test design and test execution."
+          },
+          {
+            "peer_id": "17",
+            "boundary_rule": "Evidence owns claim substantiation and audit records; Content Identity & Provenance owns content hashes and immutable identity."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "05",
+      "slug": "skill-authoring",
+      "name": "Skill Authoring",
+      "domain": "Domain I: Foundation, Architecture & Governance",
+      "primary_responsibility": "Skill specifications, authoring standards, capability boundaries, skill packaging.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "ab587425f8ef32c3f599ebcb9d87b511e4eadf6c0701653bdc33eba496b26f92",
+      "archive_source": {
+        "archive_name": "wonderland-skill-authoring.zip",
+        "archive_sha256": "0d8dd05616eae85390a0929a043b2a79a5f3a5c05391fbc386d76712f20e1e72",
+        "skill_md_member": "wonderland-skill-authoring/SKILL.md",
+        "skill_md_sha256": "8a5bf771fb3cbcb6961c1b7078024365f09396e8bae26b515eae0bad0fbf6c28",
+        "frontmatter_name": "wonderland-skill-authoring",
+        "frontmatter_description": "Author modular, portable, testable skills for Gemini and other assistant environments.",
+        "headings_count": 5
+      },
+      "archive_sha256": "0d8dd05616eae85390a0929a043b2a79a5f3a5c05391fbc386d76712f20e1e72",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/Wonderland/wonderland",
+        "archive_name": "wonderland-skill-authoring.zip",
+        "archive_sha256_verified": "0d8dd05616eae85390a0929a043b2a79a5f3a5c05391fbc386d76712f20e1e72",
+        "files": {
+          "wonderland-skill-authoring/SKILL.md": "8a5bf771fb3cbcb6961c1b7078024365f09396e8bae26b515eae0bad0fbf6c28",
+          "wonderland-skill-authoring/references/skill-package-checklist.md": "518898f636b0b88667ae52da911ba6efa8c4b51b60aaa498742d51caf47b5254"
+        }
+      },
+      "validation_record": {
+        "source_report": "/tmp/extracted-skills-validation.json",
+        "status": "PASS",
+        "files": [
+          {
+            "path": "/Users/Wonderland/wonderland/wonderland-skill-authoring/SKILL.md",
+            "status": "PASS",
+            "frontmatter_name": "wonderland-skill-authoring",
+            "headings_count": 6,
+            "issues": [],
+            "warnings": []
+          }
+        ],
+        "issues": [],
+        "warnings": []
+      },
+      "boundaries": {
+        "domain": "Domain I: Foundation, Architecture & Governance",
+        "primary_responsibility": "Skill specifications, authoring standards, capability boundaries, skill packaging.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "06",
+      "slug": "systems-engineering",
+      "name": "Systems Engineering",
+      "domain": "Domain I: Foundation, Architecture & Governance",
+      "primary_responsibility": "Requirements engineering, constraints, system decomposition, trade-off analysis.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "2a00cb57ce4efa928ce857384571141104db051ef7a343dd6f5347bb604051c6",
+      "archive_source": {
+        "archive_name": "wonderland-systems-engineering.zip",
+        "archive_sha256": "64700b9668053f736a4cd487fa4c6149e8766335760eebbc8ccb23e674168473",
+        "skill_md_member": "wonderland-systems-engineering/SKILL.md",
+        "skill_md_sha256": "a485c726cf4c9f51436e214b27f2c50945fc6ef6ea1d78b62e0dced159a92e9a",
+        "frontmatter_name": "wonderland-systems-engineering",
+        "frontmatter_description": "Design and review Wonderland systems, requirements, interfaces, dependencies, and implementation plans using explicit contracts and traceable acceptance criteria.",
+        "headings_count": 12
+      },
+      "archive_sha256": "64700b9668053f736a4cd487fa4c6149e8766335760eebbc8ccb23e674168473",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/Wonderland/wonderland",
+        "archive_name": "wonderland-systems-engineering.zip",
+        "archive_sha256_verified": "64700b9668053f736a4cd487fa4c6149e8766335760eebbc8ccb23e674168473",
+        "files": {
+          "wonderland-systems-engineering/SKILL.md": "a485c726cf4c9f51436e214b27f2c50945fc6ef6ea1d78b62e0dced159a92e9a",
+          "wonderland-systems-engineering/references/shared-skill-contract.md": "9f2aacb8fcd081ec73fba5af00242002d2171b21d2a6226a1c248fa503542125",
+          "wonderland-systems-engineering/references/systems-engineering-reference.md": "fb6ebdea3841409657f59a589663e4f5b91c75289fec7754f1b4ee9ccca1f069"
+        }
+      },
+      "validation_record": {
+        "source_report": "/tmp/extracted-skills-validation.json",
+        "status": "PASS",
+        "files": [
+          {
+            "path": "/Users/Wonderland/wonderland/wonderland-systems-engineering/SKILL.md",
+            "status": "PASS",
+            "frontmatter_name": "wonderland-systems-engineering",
+            "headings_count": 12,
+            "issues": [],
+            "warnings": []
+          }
+        ],
+        "issues": [],
+        "warnings": []
+      },
+      "boundaries": {
+        "domain": "Domain I: Foundation, Architecture & Governance",
+        "primary_responsibility": "Requirements engineering, constraints, system decomposition, trade-off analysis.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "01",
+            "boundary_rule": "Architecture owns structural composition; Systems Engineering owns requirements decomposition and trade-off analysis."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "07",
+      "slug": "runtime-infrastructure",
+      "name": "Runtime & Infrastructure",
+      "domain": "Domain I: Foundation, Architecture & Governance",
+      "primary_responsibility": "Execution substrates, infrastructure architecture, runtime environments.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "bdea9eb5992c32f46d9c9b985f569283086e0ba168b3a15048cfe8ed666551c3",
+      "archive_source": {
+        "archive_name": "wonderland-runtime-infrastructure.zip",
+        "archive_sha256": "944ba27f1828a9b43b5f1422562350140ee566ec97bbe1beb89e269250ed52f5",
+        "skill_md_member": "wonderland-runtime-infrastructure/SKILL.md",
+        "skill_md_sha256": "513e0a57a8611a942fb0ed83d155e78831e03e36a11aa51bb6f86dc2b73a8169",
+        "frontmatter_name": "wonderland-runtime-infrastructure",
+        "frontmatter_description": "Design, operate, and review Wonderland runtime infrastructure and Spark execution environments with explicit isolation, lifecycle, and evidence boundaries.",
+        "headings_count": 12
+      },
+      "archive_sha256": "944ba27f1828a9b43b5f1422562350140ee566ec97bbe1beb89e269250ed52f5",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/Wonderland/wonderland",
+        "archive_name": "wonderland-runtime-infrastructure.zip",
+        "archive_sha256_verified": "944ba27f1828a9b43b5f1422562350140ee566ec97bbe1beb89e269250ed52f5",
+        "files": {
+          "wonderland-runtime-infrastructure/SKILL.md": "513e0a57a8611a942fb0ed83d155e78831e03e36a11aa51bb6f86dc2b73a8169",
+          "wonderland-runtime-infrastructure/references/runtime-infrastructure-reference.md": "d554d5cfc4b3f79ccc7944dd435f4e3e2300a416f1d3aa18465a7a3bacdffaad",
+          "wonderland-runtime-infrastructure/references/shared-skill-contract.md": "9f2aacb8fcd081ec73fba5af00242002d2171b21d2a6226a1c248fa503542125"
+        }
+      },
+      "validation_record": {
+        "source_report": "/tmp/extracted-skills-validation.json",
+        "status": "PASS",
+        "files": [
+          {
+            "path": "/Users/Wonderland/wonderland/wonderland-runtime-infrastructure/SKILL.md",
+            "status": "PASS",
+            "frontmatter_name": "wonderland-runtime-infrastructure",
+            "headings_count": 12,
+            "issues": [],
+            "warnings": []
+          }
+        ],
+        "issues": [],
+        "warnings": []
+      },
+      "boundaries": {
+        "domain": "Domain I: Foundation, Architecture & Governance",
+        "primary_responsibility": "Execution substrates, infrastructure architecture, runtime environments.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "10",
+            "boundary_rule": "Runtime & Infrastructure owns execution substrates and runtime environments; Operations & Recovery owns runbooks and incident response."
+          },
+          {
+            "peer_id": "36",
+            "boundary_rule": "Runtime & Infrastructure owns execution environments; Compute & Workload Scheduling owns placement and scheduling policies."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "08",
+      "slug": "memory-data-integrity",
+      "name": "Memory & Data Integrity",
+      "domain": "Domain I: Foundation, Architecture & Governance",
+      "primary_responsibility": "Durable memory, persistence, lineage, consistency, recovery of stored state.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "986b59da0fe8f704d788103901310f1aad38a2cb4d4b6b2dd713a88ab6885849",
+      "archive_source": {
+        "archive_name": "wonderland-memory-integrity.zip",
+        "archive_sha256": "2a23b43947e3382045b42c083baa9f32b91e262ad61089a04540991d08c5ae60",
+        "skill_md_member": "wonderland-memory-integrity/SKILL.md",
+        "skill_md_sha256": "ae22c7ee51ae475d79b935bf6005cfa5e8fe90d80293f2562c45a014e4bca0de",
+        "frontmatter_name": "wonderland-memory-integrity",
+        "frontmatter_description": "Design and review Wonderland durable-state schemas, content identity, commits, snapshots, lineage, atomic publication, integrity checks, and recovery.",
+        "headings_count": 12
+      },
+      "archive_sha256": "2a23b43947e3382045b42c083baa9f32b91e262ad61089a04540991d08c5ae60",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/Wonderland/wonderland",
+        "archive_name": "wonderland-memory-integrity.zip",
+        "archive_sha256_verified": "2a23b43947e3382045b42c083baa9f32b91e262ad61089a04540991d08c5ae60",
+        "files": {
+          "wonderland-memory-integrity/SKILL.md": "ae22c7ee51ae475d79b935bf6005cfa5e8fe90d80293f2562c45a014e4bca0de",
+          "wonderland-memory-integrity/references/memory-integrity-reference.md": "26d7b87799d70785e834ff8a1b9570f14d7984c8d84ca3384867b33a63c5545e",
+          "wonderland-memory-integrity/references/shared-skill-contract.md": "9f2aacb8fcd081ec73fba5af00242002d2171b21d2a6226a1c248fa503542125"
+        }
+      },
+      "validation_record": {
+        "source_report": "/tmp/extracted-skills-validation.json",
+        "status": "PASS",
+        "files": [
+          {
+            "path": "/Users/Wonderland/wonderland/wonderland-memory-integrity/SKILL.md",
+            "status": "PASS",
+            "frontmatter_name": "wonderland-memory-integrity",
+            "headings_count": 12,
+            "issues": [],
+            "warnings": []
+          }
+        ],
+        "issues": [],
+        "warnings": []
+      },
+      "boundaries": {
+        "domain": "Domain I: Foundation, Architecture & Governance",
+        "primary_responsibility": "Durable memory, persistence, lineage, consistency, recovery of stored state.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "37",
+            "boundary_rule": "Memory & Data Integrity owns durable state consistency and recovery; Storage Architecture owns storage substrates and volumes."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "09",
+      "slug": "verification-testing",
+      "name": "Verification & Testing",
+      "domain": "Domain I: Foundation, Architecture & Governance",
+      "primary_responsibility": "Test strategy, test design, verification, validation, evaluation results.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "117953708af4466ae328728fdeb9a9a858c5489ca47634775387b385e38b319e",
+      "archive_source": {
+        "archive_name": "wonderland-verification-testing.zip",
+        "archive_sha256": "a85f4a7375482f4a0e6a0f13ac91972358fb2a7168672b8042db2c58198f171c",
+        "skill_md_member": "wonderland-verification-testing/SKILL.md",
+        "skill_md_sha256": "04e70ccb0c4149a344d7d5dd093bb797ffc521dbae11305d4d39dc1d5354aa61",
+        "frontmatter_name": "wonderland-verification-testing",
+        "frontmatter_description": "Build traceable, reproducible Wonderland verification plans and test suites, and distinguish executed results from plans, interpretation, and certification.",
+        "headings_count": 12
+      },
+      "archive_sha256": "a85f4a7375482f4a0e6a0f13ac91972358fb2a7168672b8042db2c58198f171c",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/Wonderland/wonderland",
+        "archive_name": "wonderland-verification-testing.zip",
+        "archive_sha256_verified": "a85f4a7375482f4a0e6a0f13ac91972358fb2a7168672b8042db2c58198f171c",
+        "files": {
+          "wonderland-verification-testing/SKILL.md": "04e70ccb0c4149a344d7d5dd093bb797ffc521dbae11305d4d39dc1d5354aa61",
+          "wonderland-verification-testing/references/shared-skill-contract.md": "9f2aacb8fcd081ec73fba5af00242002d2171b21d2a6226a1c248fa503542125",
+          "wonderland-verification-testing/references/verification-testing-reference.md": "f4fc29334da5f68800d98a6b000ef260be6d0fd25bf33bbd8c5968a021452a61"
+        }
+      },
+      "validation_record": {
+        "source_report": "/tmp/extracted-skills-validation.json",
+        "status": "PASS",
+        "files": [
+          {
+            "path": "/Users/Wonderland/wonderland/wonderland-verification-testing/SKILL.md",
+            "status": "PASS",
+            "frontmatter_name": "wonderland-verification-testing",
+            "headings_count": 12,
+            "issues": [],
+            "warnings": []
+          }
+        ],
+        "issues": [],
+        "warnings": []
+      },
+      "boundaries": {
+        "domain": "Domain I: Foundation, Architecture & Governance",
+        "primary_responsibility": "Test strategy, test design, verification, validation, evaluation results.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "04",
+            "boundary_rule": "Evidence owns provenance and claim substantiation; Verification & Testing owns test design and test execution."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "10",
+      "slug": "operations-recovery",
+      "name": "Operations & Recovery",
+      "domain": "Domain I: Foundation, Architecture & Governance",
+      "primary_responsibility": "Operational procedures, incident response, continuity, restoration, runbooks.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "8e1354e5c604770172addd4e38ce1543677c55d29d659456408193c20c56e610",
+      "archive_source": {
+        "archive_name": "wonderland-operations-recovery.zip",
+        "archive_sha256": "610cf4fd5d03960ac315f844dfa435b624e2829c04f041fb679e2ac24738120f",
+        "skill_md_member": "wonderland-operations-recovery/SKILL.md",
+        "skill_md_sha256": "34423336643304ec3f411257490612f9a7aec17e7ad28d43b4021f99f1c79c3c",
+        "frontmatter_name": "wonderland-operations-recovery",
+        "frontmatter_description": "Design and review Wonderland operational runbooks, health checks, incident response, rollback, backup restoration, and recovery evidence.",
+        "headings_count": 12
+      },
+      "archive_sha256": "610cf4fd5d03960ac315f844dfa435b624e2829c04f041fb679e2ac24738120f",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/Wonderland/wonderland",
+        "archive_name": "wonderland-operations-recovery.zip",
+        "archive_sha256_verified": "610cf4fd5d03960ac315f844dfa435b624e2829c04f041fb679e2ac24738120f",
+        "files": {
+          "wonderland-operations-recovery/SKILL.md": "34423336643304ec3f411257490612f9a7aec17e7ad28d43b4021f99f1c79c3c",
+          "wonderland-operations-recovery/references/operations-recovery-reference.md": "51c95c11e33201cbed9404e2801b6e13e4ddb8e5311c03c546f78199b0f5ca6d",
+          "wonderland-operations-recovery/references/shared-skill-contract.md": "9f2aacb8fcd081ec73fba5af00242002d2171b21d2a6226a1c248fa503542125"
+        }
+      },
+      "validation_record": {
+        "source_report": "/tmp/extracted-skills-validation.json",
+        "status": "PASS",
+        "files": [
+          {
+            "path": "/Users/Wonderland/wonderland/wonderland-operations-recovery/SKILL.md",
+            "status": "PASS",
+            "frontmatter_name": "wonderland-operations-recovery",
+            "headings_count": 12,
+            "issues": [],
+            "warnings": []
+          }
+        ],
+        "issues": [],
+        "warnings": []
+      },
+      "boundaries": {
+        "domain": "Domain I: Foundation, Architecture & Governance",
+        "primary_responsibility": "Operational procedures, incident response, continuity, restoration, runbooks.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "07",
+            "boundary_rule": "Runtime & Infrastructure owns execution substrates and runtime environments; Operations & Recovery owns runbooks and incident response."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "11",
+      "slug": "risk-assurance-engineering",
+      "name": "Risk & Assurance Engineering",
+      "domain": "Domain I: Foundation, Architecture & Governance",
+      "primary_responsibility": "Risk identification, impact analysis, assurance cases, risk treatment tracking.",
+      "provenance_class": "UNKNOWN_SOURCE_RECOVERY_REQUIRED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "PENDING_RECOVERY",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "1880d9e4f6845f8965690bcae1be61d3761f7511358500f0a05113e0b72ae640",
+      "boundaries": {
+        "domain": "Domain I: Foundation, Architecture & Governance",
+        "primary_responsibility": "Risk identification, impact analysis, assurance cases, risk treatment tracking.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "15",
+            "boundary_rule": "Risk Assurance Engineering owns structured risk evaluation, control assurance, and residual risk findings; Lifecycle & Configuration Governance owns lifecycle state transitions, configuration baseline governance, and release/config controls."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "12",
+      "slug": "standards-specification-engineering",
+      "name": "Standards & Specification Engineering",
+      "domain": "Domain I: Foundation, Architecture & Governance",
+      "primary_responsibility": "Technical standards, normative requirements, specification structure, conformance criteria.",
+      "provenance_class": "UNKNOWN_SOURCE_RECOVERY_REQUIRED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "PENDING_RECOVERY",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "eb4fa859be17271998aef7c7aad30e46b198222acf53b4f0795beb9337ffcc22",
+      "boundaries": {
+        "domain": "Domain I: Foundation, Architecture & Governance",
+        "primary_responsibility": "Technical standards, normative requirements, specification structure, conformance criteria.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "13",
+      "slug": "knowledge-architecture",
+      "name": "Knowledge Architecture",
+      "domain": "Domain I: Foundation, Architecture & Governance",
+      "primary_responsibility": "Knowledge models, taxonomies, semantic relationships, controlled vocabularies.",
+      "provenance_class": "UNKNOWN_SOURCE_RECOVERY_REQUIRED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "PENDING_RECOVERY",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "0d6dbc3877421b868f2457ab0112ceccee95f3109795187d9aeaf53931a8271b",
+      "boundaries": {
+        "domain": "Domain I: Foundation, Architecture & Governance",
+        "primary_responsibility": "Knowledge models, taxonomies, semantic relationships, controlled vocabularies.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "03",
+            "boundary_rule": "Documentation owns document standards and authored docs; Knowledge Architecture owns taxonomies, ontologies, and vocabularies."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "14",
+      "slug": "security-architecture",
+      "name": "Security Architecture",
+      "domain": "Domain I: Foundation, Architecture & Governance",
+      "primary_responsibility": "Security boundaries, defense-in-depth architecture, security design principles.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "1cb4c73fe2a18a1ab7f75fc036290f743c82a712037a4a7491f2444bfc268daa",
+      "archive_source": {
+        "archive_name": "wonderland-security.zip",
+        "archive_sha256": "882757ccda96f3a16c0bf22d96f585141c7a48b273b746991970bfa86566de90",
+        "skill_md_member": "wonderland-security/SKILL.md",
+        "skill_md_sha256": "bdcefc951750713ac964baed5e657814e39d338fefd74dbbe65ab6da96331b55",
+        "frontmatter_name": "wonderland-security",
+        "frontmatter_description": "Security Architecture & Trust Boundaries. Apply Wonderland's adopted governance contracts to this domain without claiming unauthorized approval, validation, or certification.",
+        "headings_count": 11
+      },
+      "archive_sha256": "882757ccda96f3a16c0bf22d96f585141c7a48b273b746991970bfa86566de90",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/Wonderland/wonderland",
+        "archive_name": "wonderland-security.zip",
+        "archive_sha256_verified": "882757ccda96f3a16c0bf22d96f585141c7a48b273b746991970bfa86566de90",
+        "files": {
+          "wonderland-security/README.md": "ec6963fb3b1a59effab7ea2e4b1571df82edf2199497cf3cba431088374c0246",
+          "wonderland-security/SKILL.md": "bdcefc951750713ac964baed5e657814e39d338fefd74dbbe65ab6da96331b55",
+          "wonderland-security/references/security-controls.md": "2e237cb7726cdb93849295df9efe5a1bfbb683aa2c56ca5e516d2820e97089e7",
+          "wonderland-security/references/shared-skill-contract.md": "32da95cca670231f4399c3f997399bd7cbb93b875eb43647ef5b68c801b7a29f",
+          "wonderland-security/references/threat-modeling.md": "2c82a8ab78c56f1bcb6ee4682614931824d2b20eae40c5311943f2ae4893c0cf"
+        }
+      },
+      "validation_record": {
+        "source_report": "/tmp/extracted-skills-validation.json",
+        "status": "PASS",
+        "files": [
+          {
+            "path": "/Users/Wonderland/wonderland/wonderland-security/SKILL.md",
+            "status": "PASS",
+            "frontmatter_name": "wonderland-security",
+            "headings_count": 11,
+            "issues": [],
+            "warnings": []
+          }
+        ],
+        "issues": [],
+        "warnings": []
+      },
+      "boundaries": {
+        "domain": "Domain I: Foundation, Architecture & Governance",
+        "primary_responsibility": "Security boundaries, defense-in-depth architecture, security design principles.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "26",
+            "boundary_rule": "Security Architecture owns security boundaries and defense-in-depth design; Threat Modeling owns attack-surface and adversarial scenarios."
+          },
+          {
+            "peer_id": "29",
+            "boundary_rule": "Security Architecture owns security architecture; Secrets & Credential Operations owns secret storage, rotation, and revocation."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "15",
+      "slug": "lifecycle-configuration-governance",
+      "name": "Lifecycle & Configuration Governance",
+      "domain": "Domain I: Foundation, Architecture & Governance",
+      "primary_responsibility": "Configuration baselines, controlled states, lifecycle definitions, configuration traceability.",
+      "provenance_class": "UNKNOWN_SOURCE_RECOVERY_REQUIRED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "PENDING_RECOVERY",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "1acde20ecd819cba2870b4ea7886ca7ea1847871f6fb31967e34814fa0a5c70e",
+      "boundaries": {
+        "domain": "Domain I: Foundation, Architecture & Governance",
+        "primary_responsibility": "Configuration baselines, controlled states, lifecycle definitions, configuration traceability.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "11",
+            "boundary_rule": "Risk Assurance Engineering owns structured risk evaluation, control assurance, and residual risk findings; Lifecycle & Configuration Governance owns lifecycle state transitions, configuration baseline governance, and release/config controls."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "16",
+      "slug": "observability",
+      "name": "Observability",
+      "domain": "Domain II: Engineering, Operations & Control",
+      "primary_responsibility": "Telemetry, diagnostics, runtime visibility, operational signals.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "d39cd87f2bf3374821a7e65a29b918bc23ca379f852fbf67392507f8507b183d",
+      "archive_source": {
+        "archive_name": "wonderland-observability.zip",
+        "archive_sha256": "d21e6a79a4aa924c1b71ae1c1e516faf21a8ab8b8a7b634527fcf5914d96b0df",
+        "skill_md_member": "wonderland-observability/SKILL.md",
+        "skill_md_sha256": "921912a66cf9eb923b92068064649c9bc3a011063e33b5ac218503d24a1e8c51",
+        "frontmatter_name": "wonderland-observability",
+        "frontmatter_description": "Telemetry, Diagnostics & Operational Visibility. Apply Wonderland's adopted governance contracts to observability without claiming unauthorized approval, validation, or certification.",
+        "headings_count": 14
+      },
+      "archive_sha256": "d21e6a79a4aa924c1b71ae1c1e516faf21a8ab8b8a7b634527fcf5914d96b0df",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/Wonderland/wonderland",
+        "archive_name": "wonderland-observability.zip",
+        "archive_sha256_verified": "d21e6a79a4aa924c1b71ae1c1e516faf21a8ab8b8a7b634527fcf5914d96b0df",
+        "files": {
+          "wonderland-observability/README.md": "38168757323153970a808ad69a194f410aece3e855439bb7b3fcb6fb0c52c434",
+          "wonderland-observability/SKILL.md": "921912a66cf9eb923b92068064649c9bc3a011063e33b5ac218503d24a1e8c51",
+          "wonderland-observability/references/diagnostics-and-privacy.md": "6954688ff931353ce0fbc73c0e74675bcbca2034e98e8266e173ef9b28a95f90",
+          "wonderland-observability/references/shared-skill-contract.md": "fe3b3c5c1e78ef98874a9cfe7419f00b3d39f7cfb46dd18638a3f24fb9cba586",
+          "wonderland-observability/references/telemetry-contracts.md": "fbc23caf7eb60c3c8c6c0d1323d932ae6c27df2e6abb6508964f75bab54a2533"
+        }
+      },
+      "validation_record": {
+        "source_report": "/tmp/extracted-skills-validation.json",
+        "status": "PASS",
+        "files": [
+          {
+            "path": "/Users/Wonderland/wonderland/wonderland-observability/SKILL.md",
+            "status": "PASS",
+            "frontmatter_name": "wonderland-observability",
+            "headings_count": 14,
+            "issues": [],
+            "warnings": []
+          }
+        ],
+        "issues": [],
+        "warnings": []
+      },
+      "boundaries": {
+        "domain": "Domain II: Engineering, Operations & Control",
+        "primary_responsibility": "Telemetry, diagnostics, runtime visibility, operational signals.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "17",
+      "slug": "content-identity-provenance",
+      "name": "Content Identity & Provenance",
+      "domain": "Domain II: Engineering, Operations & Control",
+      "primary_responsibility": "Content hashes, immutable identity, source attribution, integrity verification.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "d32a86ae18575e4fcec15776c6c62887e2015a5163786e441f39dd5cdcd5942a",
+      "archive_source": {
+        "archive_name": "wonderland-data-integrity.zip",
+        "archive_sha256": "ff8adf602eb6e2b8f79dca506e79df80cc4d8171ce017c18a1019fab4fd322f8",
+        "skill_md_member": "wonderland-data-integrity/SKILL.md",
+        "skill_md_sha256": "bf94319f1f347e1c50b750bf42e2132e97b66b64c4a790c6de01722800e77e64",
+        "frontmatter_name": "wonderland-data-integrity",
+        "frontmatter_description": "Content Identity, Provenance & Persistence. Apply Wonderland\u2019s adopted governance contracts to data integrity without claiming unauthorized approval, validation, or certification.",
+        "headings_count": 14
+      },
+      "archive_sha256": "ff8adf602eb6e2b8f79dca506e79df80cc4d8171ce017c18a1019fab4fd322f8",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/Wonderland/wonderland",
+        "archive_name": "wonderland-data-integrity.zip",
+        "archive_sha256_verified": "ff8adf602eb6e2b8f79dca506e79df80cc4d8171ce017c18a1019fab4fd322f8",
+        "files": {
+          "wonderland-data-integrity/README.md": "ffac0a96bd305d3ea7464e72919d600ec56ddfeef5b190416e10606f5548c4d1",
+          "wonderland-data-integrity/SKILL.md": "bf94319f1f347e1c50b750bf42e2132e97b66b64c4a790c6de01722800e77e64",
+          "wonderland-data-integrity/references/identity-and-provenance.md": "35256e4553aa1ec1d818af9db6e860d5572920ca80b782e37e1c70d54dba525a",
+          "wonderland-data-integrity/references/persistence-and-recovery.md": "344c75c47a50809a3fd0e89a018de008a9562a8665382771c04664c5f896c1df",
+          "wonderland-data-integrity/references/shared-skill-contract.md": "fe3b3c5c1e78ef98874a9cfe7419f00b3d39f7cfb46dd18638a3f24fb9cba586"
+        }
+      },
+      "validation_record": {
+        "source_report": "/tmp/extracted-skills-validation.json",
+        "status": "PASS",
+        "files": [
+          {
+            "path": "/Users/Wonderland/wonderland/wonderland-data-integrity/SKILL.md",
+            "status": "PASS",
+            "frontmatter_name": "wonderland-data-integrity",
+            "headings_count": 14,
+            "issues": [],
+            "warnings": []
+          }
+        ],
+        "issues": [],
+        "warnings": []
+      },
+      "boundaries": {
+        "domain": "Domain II: Engineering, Operations & Control",
+        "primary_responsibility": "Content hashes, immutable identity, source attribution, integrity verification.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "04",
+            "boundary_rule": "Evidence owns claim substantiation and audit records; Content Identity & Provenance owns content hashes and immutable identity."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "18",
+      "slug": "change-management",
+      "name": "Change Management",
+      "domain": "Domain II: Engineering, Operations & Control",
+      "primary_responsibility": "Change proposals, impact assessment, review coordination, change records.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "d357e6b98b7314f0667ec1409e0d746073fe928ec071fd5440a711df26478900",
+      "archive_source": {
+        "archive_name": "wonderland-change-management.zip",
+        "archive_sha256": "e9c08e876bc44272b94e4f31968271e59e00339c4d8b8f488eece0089753960c",
+        "skill_md_member": "wonderland-change-management/SKILL.md",
+        "skill_md_sha256": "adf84c985eef1ed6d83e1d68598ec8793667ee3497b1d621fd45a176fda02c9f",
+        "frontmatter_name": "wonderland-change-management",
+        "frontmatter_description": "Controlled Changes, Migration & Rollback. Apply Wonderland\u2019s adopted governance contracts to change management without claiming unauthorized approval, validation, or certification.",
+        "headings_count": 14
+      },
+      "archive_sha256": "e9c08e876bc44272b94e4f31968271e59e00339c4d8b8f488eece0089753960c",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/Wonderland/wonderland",
+        "archive_name": "wonderland-change-management.zip",
+        "archive_sha256_verified": "e9c08e876bc44272b94e4f31968271e59e00339c4d8b8f488eece0089753960c",
+        "files": {
+          "wonderland-change-management/README.md": "e2dd13d87aec0abf2e330705113221e893b0c222d49c8556dbbcd08bda2f3d8d",
+          "wonderland-change-management/SKILL.md": "adf84c985eef1ed6d83e1d68598ec8793667ee3497b1d621fd45a176fda02c9f",
+          "wonderland-change-management/references/change-classification.md": "15a3f3e36edb2ac62c788b3877d7f74ec2cebdf87bece4968fe4d22467cd4523",
+          "wonderland-change-management/references/migration-and-rollback.md": "360df9b4d1c96c9dfe1ae8c6a0f4650e6d709c6d8f51c600a2cda6d9b4c46916",
+          "wonderland-change-management/references/shared-skill-contract.md": "fe3b3c5c1e78ef98874a9cfe7419f00b3d39f7cfb46dd18638a3f24fb9cba586"
+        }
+      },
+      "validation_record": {
+        "source_report": "/tmp/extracted-skills-validation.json",
+        "status": "PASS",
+        "files": [
+          {
+            "path": "/Users/Wonderland/wonderland/wonderland-change-management/SKILL.md",
+            "status": "PASS",
+            "frontmatter_name": "wonderland-change-management",
+            "headings_count": 14,
+            "issues": [],
+            "warnings": []
+          }
+        ],
+        "issues": [],
+        "warnings": []
+      },
+      "boundaries": {
+        "domain": "Domain II: Engineering, Operations & Control",
+        "primary_responsibility": "Change proposals, impact assessment, review coordination, change records.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "24",
+            "boundary_rule": "Artifact Lifecycle & Release Control owns release promotion and retirement; Change Management owns change proposals and impact review."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "19",
+      "slug": "resource-governance",
+      "name": "Resource Governance",
+      "domain": "Domain II: Engineering, Operations & Control",
+      "primary_responsibility": "Resource budgets, allocation rules, quotas, capacity constraints.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "c4bad4116593790f75e19492ab810023e047eed76e5ba1e3cfc4bec14b0cb570",
+      "archive_source": {
+        "archive_name": "wonderland-resource-governance.zip",
+        "archive_sha256": "3b2723313bad9e8c9e9a180948277b4d94321235fe631563e2e68a636cc3222f",
+        "skill_md_member": "wonderland-resource-governance/SKILL.md",
+        "skill_md_sha256": "02ec660a65b15eaab600b3fe5bbbc6c91f7f44cf42c06b6b8653c88906fc41d6",
+        "frontmatter_name": "wonderland-resource-governance",
+        "frontmatter_description": "Capacity, Quotas & Resource Boundaries. Apply Wonderland\\u2019s adopted governance contracts to resource governance without claiming unauthorized approval, validation, or certification.",
+        "headings_count": 14
+      },
+      "archive_sha256": "3b2723313bad9e8c9e9a180948277b4d94321235fe631563e2e68a636cc3222f",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/Wonderland/wonderland",
+        "archive_name": "wonderland-resource-governance.zip",
+        "archive_sha256_verified": "3b2723313bad9e8c9e9a180948277b4d94321235fe631563e2e68a636cc3222f",
+        "files": {
+          "wonderland-resource-governance/README.md": "4cc7fb0c3815f6297c29c2a81119a83e5d122988918fb4e55cd0b0855b4e48fe",
+          "wonderland-resource-governance/SKILL.md": "02ec660a65b15eaab600b3fe5bbbc6c91f7f44cf42c06b6b8653c88906fc41d6",
+          "wonderland-resource-governance/references/exhaustion-and-capacity-tests.md": "c8784f8270f19a48512b48f2e2e7608d59d10bcb6b821af334f5b60e299e22b2",
+          "wonderland-resource-governance/references/resource-budgets.md": "264c41525f3896e59c133651e882b3267b8136d1d6e992330564cfc65cf2aef4",
+          "wonderland-resource-governance/references/shared-skill-contract.md": "fe3b3c5c1e78ef98874a9cfe7419f00b3d39f7cfb46dd18638a3f24fb9cba586"
+        }
+      },
+      "validation_record": {
+        "source_report": "/tmp/extracted-skills-validation.json",
+        "status": "PASS",
+        "files": [
+          {
+            "path": "/Users/Wonderland/wonderland/wonderland-resource-governance/SKILL.md",
+            "status": "PASS",
+            "frontmatter_name": "wonderland-resource-governance",
+            "headings_count": 14,
+            "issues": [],
+            "warnings": []
+          }
+        ],
+        "issues": [],
+        "warnings": []
+      },
+      "boundaries": {
+        "domain": "Domain II: Engineering, Operations & Control",
+        "primary_responsibility": "Resource budgets, allocation rules, quotas, capacity constraints.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "20",
+      "slug": "interface-design",
+      "name": "Interface Design",
+      "domain": "Domain II: Engineering, Operations & Control",
+      "primary_responsibility": "Interface contracts, interaction behavior, API and system boundary design.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "c9c67b2e89319ecde46d640b028a2b25945790af94a1ca2da2410e868adc9a33",
+      "archive_source": {
+        "archive_name": "wonderland-interface-design.zip",
+        "archive_sha256": "f8eb865742afb9125671d5435fc552c7e0e80535d31d87a6f36630cfb66341b5",
+        "skill_md_member": "wonderland-interface-design/SKILL.md",
+        "skill_md_sha256": "2aea7255f9855efb7f397c44667663b4ce4f05e0d0495c44f3d7436458732ae0",
+        "frontmatter_name": "wonderland-interface-design",
+        "frontmatter_description": "Human Interfaces, Interaction Contracts & Accessibility. Apply Wonderland\u2019s adopted governance contracts to interface design without claiming unauthorized approval, validation, or certification.",
+        "headings_count": 14
+      },
+      "archive_sha256": "f8eb865742afb9125671d5435fc552c7e0e80535d31d87a6f36630cfb66341b5",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/Wonderland/wonderland",
+        "archive_name": "wonderland-interface-design.zip",
+        "archive_sha256_verified": "f8eb865742afb9125671d5435fc552c7e0e80535d31d87a6f36630cfb66341b5",
+        "files": {
+          "wonderland-interface-design/README.md": "88ce0192233ad2f7c2b9a96c1df3665b0eb79fd7f52dc57077fa5c2a66155a0c",
+          "wonderland-interface-design/SKILL.md": "2aea7255f9855efb7f397c44667663b4ce4f05e0d0495c44f3d7436458732ae0",
+          "wonderland-interface-design/references/accessibility-and-conformance.md": "c183e8567308fd2218644e34344caebe04d92fe7afe49b55cc84e8155be2a9f0",
+          "wonderland-interface-design/references/interaction-contracts.md": "851b23015bd41b33df2595d1d37518358fe819e4bf8314e006dfba0d7c155efe",
+          "wonderland-interface-design/references/shared-skill-contract.md": "fe3b3c5c1e78ef98874a9cfe7419f00b3d39f7cfb46dd18638a3f24fb9cba586"
+        }
+      },
+      "validation_record": {
+        "source_report": "/tmp/extracted-skills-validation.json",
+        "status": "PASS",
+        "files": [
+          {
+            "path": "/Users/Wonderland/wonderland/wonderland-interface-design/SKILL.md",
+            "status": "PASS",
+            "frontmatter_name": "wonderland-interface-design",
+            "headings_count": 14,
+            "issues": [],
+            "warnings": []
+          }
+        ],
+        "issues": [],
+        "warnings": []
+      },
+      "boundaries": {
+        "domain": "Domain II: Engineering, Operations & Control",
+        "primary_responsibility": "Interface contracts, interaction behavior, API and system boundary design.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "21",
+      "slug": "identity-trust-management",
+      "name": "Identity & Trust Management",
+      "domain": "Domain II: Engineering, Operations & Control",
+      "primary_responsibility": "Principal identity, credential relationships, trust establishment and lifecycle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "a71b34cda0996ae014e329ba408cf70b7c0a7cbf421181ff69b4da61c5bd2256",
+      "archive_source": {
+        "archive_name": "wonderland-identity-trust.zip",
+        "archive_sha256": "4ab87929f3a92e2c7bac98490b24d4bf080132442d2f896243f1c38056945ea2",
+        "skill_md_member": "wonderland-identity-trust/SKILL.md",
+        "skill_md_sha256": "fecb3ad42fe948a3cdea9b859ee0acc271448c99ac9c12c46797071214d4c63f",
+        "frontmatter_name": "wonderland-identity-trust",
+        "frontmatter_description": "Identity, Trust & Principal Management. Apply Wonderland's governance contracts to this domain without claiming unauthorized approval, validation, or certification.",
+        "headings_count": 16
+      },
+      "archive_sha256": "4ab87929f3a92e2c7bac98490b24d4bf080132442d2f896243f1c38056945ea2",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/Wonderland/wonderland",
+        "archive_name": "wonderland-identity-trust.zip",
+        "archive_sha256_verified": "4ab87929f3a92e2c7bac98490b24d4bf080132442d2f896243f1c38056945ea2",
+        "files": {
+          "wonderland-identity-trust/README.md": "e570aab2d2c51cbbab99cb608e35d6e2acd06a327fd4ec12df3c04e953ba76ae",
+          "wonderland-identity-trust/SKILL.md": "fecb3ad42fe948a3cdea9b859ee0acc271448c99ac9c12c46797071214d4c63f",
+          "wonderland-identity-trust/references/principal-and-identifier-model.md": "5411e3856c06fbad37f69fd21b9c20d237300b27ba5e738f082418e2bc813a41",
+          "wonderland-identity-trust/references/shared-skill-contract.md": "38afcf94c416e39fa76233f6311f54d3d1fea4a2895308a8bff17c6243509922",
+          "wonderland-identity-trust/references/trust-assessment-and-credential-lifecycle.md": "6cf1bb566160d58b19858b91e18c24ed96575fea7b8fde7596161081ad107e23"
+        }
+      },
+      "validation_record": {
+        "source_report": "/tmp/extracted-skills-validation.json",
+        "status": "PASS",
+        "files": [
+          {
+            "path": "/Users/Wonderland/wonderland/wonderland-identity-trust/SKILL.md",
+            "status": "PASS",
+            "frontmatter_name": "wonderland-identity-trust",
+            "headings_count": 16,
+            "issues": [],
+            "warnings": []
+          }
+        ],
+        "issues": [],
+        "warnings": []
+      },
+      "boundaries": {
+        "domain": "Domain II: Engineering, Operations & Control",
+        "primary_responsibility": "Principal identity, credential relationships, trust establishment and lifecycle.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "22",
+      "slug": "topology-federation",
+      "name": "Topology & Federation",
+      "domain": "Domain II: Engineering, Operations & Control",
+      "primary_responsibility": "Entity relationships, membership models, topology, federation structures.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "0c87c7338bd5f087c191261c018647fc7ebd81667ea2a619cd4ea9478dbc2f5d",
+      "archive_source": {
+        "archive_name": "wonderland-topology-federation.zip",
+        "archive_sha256": "ac471a74697750342e0ec08a68dbe20ac56431ca00f3b5acf62aff1e30e29541",
+        "skill_md_member": "wonderland-topology-federation/SKILL.md",
+        "skill_md_sha256": "ae2fd33e0f1cac15d8994fe987a2a7c5a831294f152eba961a427f4409cddafb",
+        "frontmatter_name": "wonderland-topology-federation",
+        "frontmatter_description": "Topology, Federation & Mesh Governance. Apply Wonderland's governance contracts to this domain without claiming unauthorized approval, validation, or certification.",
+        "headings_count": 16
+      },
+      "archive_sha256": "ac471a74697750342e0ec08a68dbe20ac56431ca00f3b5acf62aff1e30e29541",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/Wonderland/wonderland",
+        "archive_name": "wonderland-topology-federation.zip",
+        "archive_sha256_verified": "ac471a74697750342e0ec08a68dbe20ac56431ca00f3b5acf62aff1e30e29541",
+        "files": {
+          "wonderland-topology-federation/README.md": "59ee55f09a786a1e26e87bbd856f297f0449c9d7b6c502868bfd79d4d9e5bf7c",
+          "wonderland-topology-federation/SKILL.md": "ae2fd33e0f1cac15d8994fe987a2a7c5a831294f152eba961a427f4409cddafb",
+          "wonderland-topology-federation/references/federation-discovery-and-partition-handling.md": "cd91ad3934115c11bc5f353def0ff08b91427a27ee095881845297d876a8840a",
+          "wonderland-topology-federation/references/mesh-topology-and-relationship-model.md": "f79c5dbb817f18111e784e771709748a7c78dbf47be74865908c4ffa6b62f12d",
+          "wonderland-topology-federation/references/shared-skill-contract.md": "38afcf94c416e39fa76233f6311f54d3d1fea4a2895308a8bff17c6243509922"
+        }
+      },
+      "validation_record": {
+        "source_report": "/tmp/extracted-skills-validation.json",
+        "status": "PASS",
+        "files": [
+          {
+            "path": "/Users/Wonderland/wonderland/wonderland-topology-federation/SKILL.md",
+            "status": "PASS",
+            "frontmatter_name": "wonderland-topology-federation",
+            "headings_count": 16,
+            "issues": [],
+            "warnings": []
+          }
+        ],
+        "issues": [],
+        "warnings": []
+      },
+      "boundaries": {
+        "domain": "Domain II: Engineering, Operations & Control",
+        "primary_responsibility": "Entity relationships, membership models, topology, federation structures.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "23",
+      "slug": "policy-authorization",
+      "name": "Policy & Authorization",
+      "domain": "Domain II: Engineering, Operations & Control",
+      "primary_responsibility": "Policy application, access decisions, capabilities, authorization evaluation.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "86116b55f94857371a47b7d29b4f30006eff2230a2ca276523d267fe67995196",
+      "archive_source": {
+        "archive_name": "wonderland-policy-authorization.zip",
+        "archive_sha256": "5c3eb01ae99e65916e6e2ccddf49facd2e0a40f5c2d1a43d64d101142224e847",
+        "skill_md_member": "wonderland-policy-authorization/SKILL.md",
+        "skill_md_sha256": "c7364da36eed38e6369d528d9befbe51d3f4d540e7a859a6e9368b194c375aa0",
+        "frontmatter_name": "wonderland-policy-authorization",
+        "frontmatter_description": "Policy, Authorization & Capability Control. Apply Wonderland's governance contracts to this domain without claiming unauthorized approval, validation, or certification.",
+        "headings_count": 16
+      },
+      "archive_sha256": "5c3eb01ae99e65916e6e2ccddf49facd2e0a40f5c2d1a43d64d101142224e847",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/Wonderland/wonderland",
+        "archive_name": "wonderland-policy-authorization.zip",
+        "archive_sha256_verified": "5c3eb01ae99e65916e6e2ccddf49facd2e0a40f5c2d1a43d64d101142224e847",
+        "files": {
+          "wonderland-policy-authorization/README.md": "324f73aedd007477d9598b53e83eead1690d77e5a1c487dc6f9b0fbb718ce8a8",
+          "wonderland-policy-authorization/SKILL.md": "c7364da36eed38e6369d528d9befbe51d3f4d540e7a859a6e9368b194c375aa0",
+          "wonderland-policy-authorization/references/authorization-decision-model.md": "6cf8c5c7d34412a18c54d1333904f750d7cf12deec01f7d2475fbde8f8a111c6",
+          "wonderland-policy-authorization/references/capability-delegation-and-enforcement.md": "48e5482f0b7de14d25405d792fee2fb5d08a2826a641ed2ba09b81f9fefe2ca8",
+          "wonderland-policy-authorization/references/shared-skill-contract.md": "38afcf94c416e39fa76233f6311f54d3d1fea4a2895308a8bff17c6243509922"
+        }
+      },
+      "validation_record": {
+        "source_report": "/tmp/extracted-skills-validation.json",
+        "status": "PASS",
+        "files": [
+          {
+            "path": "/Users/Wonderland/wonderland/wonderland-policy-authorization/SKILL.md",
+            "status": "PASS",
+            "frontmatter_name": "wonderland-policy-authorization",
+            "headings_count": 16,
+            "issues": [],
+            "warnings": []
+          }
+        ],
+        "issues": [],
+        "warnings": []
+      },
+      "boundaries": {
+        "domain": "Domain II: Engineering, Operations & Control",
+        "primary_responsibility": "Policy application, access decisions, capabilities, authorization evaluation.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "02",
+            "boundary_rule": "Governance owns authority hierarchy and approval rules; Policy & Authorization owns runtime access/capability evaluation."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "24",
+      "slug": "artifact-lifecycle-release-control",
+      "name": "Artifact Lifecycle & Release Control",
+      "domain": "Domain II: Engineering, Operations & Control",
+      "primary_responsibility": "Artifact transitions, release preparation, promotion controls, rollback and retirement.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "25a20c0f6390768b8d5ca042c42cec48d412f7c2e513de8406e5b27b484d7ad3",
+      "archive_source": {
+        "archive_name": "artifact-lifecycle-release-control.zip",
+        "archive_sha256": "1a4e95f9ccc89585d0158be710aead470ef6ca5da9a6cb9bb3027c3b890fa09b",
+        "skill_md_member": "artifact-lifecycle-release-control/SKILL.md",
+        "skill_md_sha256": "862008dc355c861748a598b572aac564a6ac7351c30a87bc95a6fe7d6052db46",
+        "frontmatter_name": "artifact-lifecycle-release-control",
+        "frontmatter_description": "Artifact Lifecycle & Release Governance. Apply Wonderland's governance contracts to this domain without claiming unauthorized approval, validation, or certification.",
+        "headings_count": 16
+      },
+      "archive_sha256": "1a4e95f9ccc89585d0158be710aead470ef6ca5da9a6cb9bb3027c3b890fa09b",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/Wonderland/wonderland",
+        "archive_name": "artifact-lifecycle-release-control.zip",
+        "archive_sha256_verified": "1a4e95f9ccc89585d0158be710aead470ef6ca5da9a6cb9bb3027c3b890fa09b",
+        "files": {
+          "artifact-lifecycle-release-control/README.md": "db1d02073ef00c3ab85b621c92c80cd3406bcd40158e48c54501d3e7f3ffd979",
+          "artifact-lifecycle-release-control/SKILL.md": "862008dc355c861748a598b572aac564a6ac7351c30a87bc95a6fe7d6052db46",
+          "artifact-lifecycle-release-control/references/artifact-identity-and-provenance.md": "94044cf1e6a7c25106bab11ea0c57e4bd049b0fda17d4e434242c055e475b253",
+          "artifact-lifecycle-release-control/references/release-promotion-rollback-retirement.md": "493177a90926c4b1db7d7426435522da6b31c047d4d5c7d328cd2972806e9541",
+          "artifact-lifecycle-release-control/references/shared-skill-contract.md": "38afcf94c416e39fa76233f6311f54d3d1fea4a2895308a8bff17c6243509922"
+        }
+      },
+      "validation_record": {
+        "source_report": "/tmp/extracted-skills-validation.json",
+        "status": "PASS",
+        "files": [
+          {
+            "path": "/Users/Wonderland/wonderland/artifact-lifecycle-release-control/SKILL.md",
+            "status": "PASS",
+            "frontmatter_name": "artifact-lifecycle-release-control",
+            "headings_count": 16,
+            "issues": [],
+            "warnings": []
+          }
+        ],
+        "issues": [],
+        "warnings": []
+      },
+      "boundaries": {
+        "domain": "Domain II: Engineering, Operations & Control",
+        "primary_responsibility": "Artifact transitions, release preparation, promotion controls, rollback and retirement.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "18",
+            "boundary_rule": "Artifact Lifecycle & Release Control owns release promotion and retirement; Change Management owns change proposals and impact review."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "25",
+      "slug": "dependency-compatibility-management",
+      "name": "Dependency & Compatibility Management",
+      "domain": "Domain II: Engineering, Operations & Control",
+      "primary_responsibility": "Dependency relationships, version compatibility, evolution and migration analysis.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "48c8ebe72978f3c520d17063780000907df1eee200d5fba406a569dadeaee1a6",
+      "archive_source": {
+        "archive_name": "wonderland-dependency-compatibility-evolution.zip",
+        "archive_sha256": "7bead4d6ee94246fde1dffdb764435fa5e104886e56200c3d38155e700c3fe5e",
+        "skill_md_member": "wonderland-dependency-compatibility-evolution/SKILL.md",
+        "skill_md_sha256": "98c809fcb5be7bb94f4a0ce28ce4d6f3ea74c09e275787df95c288c1e31f801f",
+        "frontmatter_name": "wonderland-dependency-compatibility-evolution",
+        "frontmatter_description": "Dependency, Compatibility & Evolution Management. Apply Wonderland's governance contracts to this domain without claiming unauthorized approval, validation, or certification.",
+        "headings_count": 16
+      },
+      "archive_sha256": "7bead4d6ee94246fde1dffdb764435fa5e104886e56200c3d38155e700c3fe5e",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/Wonderland/wonderland",
+        "archive_name": "wonderland-dependency-compatibility-evolution.zip",
+        "archive_sha256_verified": "7bead4d6ee94246fde1dffdb764435fa5e104886e56200c3d38155e700c3fe5e",
+        "files": {
+          "wonderland-dependency-compatibility-evolution/README.md": "842a572a5b9e26645238908424bd8670116430151099850a5bc735992e2e4d2a",
+          "wonderland-dependency-compatibility-evolution/SKILL.md": "98c809fcb5be7bb94f4a0ce28ce4d6f3ea74c09e275787df95c288c1e31f801f",
+          "wonderland-dependency-compatibility-evolution/references/dependency-model-and-compatibility-contracts.md": "4853858a26cadbfa9e57e9e047c00e8e19d6fe3bdd3c3256b1a679d8c286d0ed",
+          "wonderland-dependency-compatibility-evolution/references/shared-skill-contract.md": "38afcf94c416e39fa76233f6311f54d3d1fea4a2895308a8bff17c6243509922",
+          "wonderland-dependency-compatibility-evolution/references/upgrade-migration-and-deprecation.md": "92e91ffef21cb499269052035e5aec51fd63d17fdbd9b615ffc75661ebf3395a"
+        }
+      },
+      "validation_record": {
+        "source_report": "/tmp/extracted-skills-validation.json",
+        "status": "PASS",
+        "files": [
+          {
+            "path": "/Users/Wonderland/wonderland/wonderland-dependency-compatibility-evolution/SKILL.md",
+            "status": "PASS",
+            "frontmatter_name": "wonderland-dependency-compatibility-evolution",
+            "headings_count": 16,
+            "issues": [],
+            "warnings": []
+          }
+        ],
+        "issues": [],
+        "warnings": []
+      },
+      "boundaries": {
+        "domain": "Domain II: Engineering, Operations & Control",
+        "primary_responsibility": "Dependency relationships, version compatibility, evolution and migration analysis.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "26",
+      "slug": "threat-modeling",
+      "name": "Threat Modeling",
+      "domain": "Domain III: Security, Privacy & Resilience",
+      "primary_responsibility": "Threat identification, attack-surface analysis, adversarial scenarios, mitigations.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "NOT_APPLICABLE",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "14fe98779fb3712d10dc98183f3932cc4deeb5b5bf2d16e8658c2f820a019b2f",
+      "boundaries": {
+        "domain": "Domain III: Security, Privacy & Resilience",
+        "primary_responsibility": "Threat identification, attack-surface analysis, adversarial scenarios, mitigations.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "14",
+            "boundary_rule": "Security Architecture owns security boundaries and defense-in-depth design; Threat Modeling owns attack-surface and adversarial scenarios."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "27",
+      "slug": "cryptography-key-management",
+      "name": "Cryptography & Key Management",
+      "domain": "Domain III: Security, Privacy & Resilience",
+      "primary_responsibility": "Cryptographic design, key lifecycle, signing, encryption, rotation.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "NOT_APPLICABLE",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "2b6a953201093ac1f77793c4cd5b2d1c956b3f768af2b1ca0716c73d79ee229a",
+      "boundaries": {
+        "domain": "Domain III: Security, Privacy & Resilience",
+        "primary_responsibility": "Cryptographic design, key lifecycle, signing, encryption, rotation.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "29",
+            "boundary_rule": "Cryptography & Key Management owns cryptographic algorithms, key hierarchies, and key lifecycle policies; Secrets & Credential Operations owns runtime secret injection, rotation mechanics, and credential hygiene."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "28",
+      "slug": "privacy-engineering",
+      "name": "Privacy Engineering",
+      "domain": "Domain III: Security, Privacy & Resilience",
+      "primary_responsibility": "Data minimization, privacy boundaries, retention controls, privacy impact analysis.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "NOT_APPLICABLE",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "d858f5b7071eb20bc1c7e1b79bc32f8f02e72c954e108098b22e4a0830a39467",
+      "boundaries": {
+        "domain": "Domain III: Security, Privacy & Resilience",
+        "primary_responsibility": "Data minimization, privacy boundaries, retention controls, privacy impact analysis.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "29",
+      "slug": "secrets-credential-operations",
+      "name": "Secrets & Credential Operations",
+      "domain": "Domain III: Security, Privacy & Resilience",
+      "primary_responsibility": "Secret storage, distribution, rotation, revocation, exposure response.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "NOT_APPLICABLE",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "9e154c939dfc243bcb38dbe352bb81ac680791e4f77564e9adb3c512318c06d0",
+      "boundaries": {
+        "domain": "Domain III: Security, Privacy & Resilience",
+        "primary_responsibility": "Secret storage, distribution, rotation, revocation, exposure response.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "14",
+            "boundary_rule": "Security Architecture owns security architecture; Secrets & Credential Operations owns secret storage, rotation, and revocation."
+          },
+          {
+            "peer_id": "27",
+            "boundary_rule": "Cryptography & Key Management owns cryptographic algorithms, key hierarchies, and key lifecycle policies; Secrets & Credential Operations owns runtime secret injection, rotation mechanics, and credential hygiene."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "30",
+      "slug": "supply-chain-security",
+      "name": "Supply Chain Security",
+      "domain": "Domain III: Security, Privacy & Resilience",
+      "primary_responsibility": "Component provenance, dependency integrity, build-chain security, artifact authenticity.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "NOT_APPLICABLE",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "168486c2feb2277cfef3bc9d998647e0f49bc9458b2411ced22fdad32083f3a8",
+      "boundaries": {
+        "domain": "Domain III: Security, Privacy & Resilience",
+        "primary_responsibility": "Component provenance, dependency integrity, build-chain security, artifact authenticity.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "31",
+      "slug": "network-connectivity-engineering",
+      "name": "Network & Connectivity Engineering",
+      "domain": "Domain III: Security, Privacy & Resilience",
+      "primary_responsibility": "Network design, routing, connectivity, segmentation, transport behavior.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "NOT_APPLICABLE",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "54bb79afa81b0a8d18798ef2e2d46438b16e48cd645d9c86be5edb11ef0e5eef",
+      "boundaries": {
+        "domain": "Domain III: Security, Privacy & Resilience",
+        "primary_responsibility": "Network design, routing, connectivity, segmentation, transport behavior.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "32",
+      "slug": "isolation-containment-engineering",
+      "name": "Isolation & Containment Engineering",
+      "domain": "Domain III: Security, Privacy & Resilience",
+      "primary_responsibility": "Veil boundaries, workload isolation, sandboxing, containment guarantees.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "NOT_APPLICABLE",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "fd303392c5e3efdfe80a6ca6d178fad2a211f18a944ac39f9ea3ed85c4d792e6",
+      "boundaries": {
+        "domain": "Domain III: Security, Privacy & Resilience",
+        "primary_responsibility": "Veil boundaries, workload isolation, sandboxing, containment guarantees.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "33",
+      "slug": "backup-disaster-recovery",
+      "name": "Backup & Disaster Recovery",
+      "domain": "Domain III: Security, Privacy & Resilience",
+      "primary_responsibility": "Backup architecture, recovery objectives, restoration strategies, disaster exercises.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "NOT_APPLICABLE",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "6f73f61b7d2f4444f9fe62c66d951d4301d49005b238f44f04773cc5cabb6813",
+      "boundaries": {
+        "domain": "Domain III: Security, Privacy & Resilience",
+        "primary_responsibility": "Backup architecture, recovery objectives, restoration strategies, disaster exercises.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "34",
+            "boundary_rule": "Backup & Disaster Recovery owns backup snapshots, restore procedures, and disaster recovery execution; Reliability & Resilience Engineering owns fault tolerance, service availability targets, and resilience engineering."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "34",
+      "slug": "reliability-resilience-engineering",
+      "name": "Reliability & Resilience Engineering",
+      "domain": "Domain III: Security, Privacy & Resilience",
+      "primary_responsibility": "Failure models, fault tolerance, graceful degradation, resilience measurement.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "NOT_APPLICABLE",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "839f10f991a91e728a06287ff83c5ea6eef4e73797cd8852adfb941549d4e0a0",
+      "boundaries": {
+        "domain": "Domain III: Security, Privacy & Resilience",
+        "primary_responsibility": "Failure models, fault tolerance, graceful degradation, resilience measurement.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "33",
+            "boundary_rule": "Backup & Disaster Recovery owns backup snapshots, restore procedures, and disaster recovery execution; Reliability & Resilience Engineering owns fault tolerance, service availability targets, and resilience engineering."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "35",
+      "slug": "incident-forensics-response",
+      "name": "Incident Forensics & Response",
+      "domain": "Domain III: Security, Privacy & Resilience",
+      "primary_responsibility": "Incident evidence preservation, investigation, containment coordination, post-incident analysis.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "NOT_APPLICABLE",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "ed775985e7b00eeb17ee28ba79af285690b0c514f9337726d524b8df39fc679d",
+      "boundaries": {
+        "domain": "Domain III: Security, Privacy & Resilience",
+        "primary_responsibility": "Incident evidence preservation, investigation, containment coordination, post-incident analysis.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "36",
+      "slug": "compute-workload-scheduling",
+      "name": "Compute & Workload Scheduling",
+      "domain": "Domain IV: Compute, Storage & Data Systems",
+      "primary_responsibility": "Workload placement, scheduling policies, execution priorities, compute allocation.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "NOT_APPLICABLE",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "e35707a9352133aaadf282869b5d52a5f78a3b4d18298cfa171cbdb74159faf5",
+      "boundaries": {
+        "domain": "Domain IV: Compute, Storage & Data Systems",
+        "primary_responsibility": "Workload placement, scheduling policies, execution priorities, compute allocation.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "07",
+            "boundary_rule": "Runtime & Infrastructure owns execution environments; Compute & Workload Scheduling owns placement and scheduling policies."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "37",
+      "slug": "storage-architecture",
+      "name": "Storage Architecture",
+      "domain": "Domain IV: Compute, Storage & Data Systems",
+      "primary_responsibility": "Storage substrates, volume design, storage classes, durability characteristics.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "NOT_APPLICABLE",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "9af8310711218c3fbcd138bb19ab67103c96e1ccf39619f967b738f133f46c9b",
+      "boundaries": {
+        "domain": "Domain IV: Compute, Storage & Data Systems",
+        "primary_responsibility": "Storage substrates, volume design, storage classes, durability characteristics.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "08",
+            "boundary_rule": "Memory & Data Integrity owns durable state consistency and recovery; Storage Architecture owns storage substrates and volumes."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "38",
+      "slug": "data-architecture-modeling",
+      "name": "Data Architecture & Modeling",
+      "domain": "Domain IV: Compute, Storage & Data Systems",
+      "primary_responsibility": "Data schemas, domain models, data relationships, structural evolution.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "NOT_APPLICABLE",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "6b6d9d85120ed5489dcbeca64ed0327b47177c05acdbb1e042650b6c185bc506",
+      "boundaries": {
+        "domain": "Domain IV: Compute, Storage & Data Systems",
+        "primary_responsibility": "Data schemas, domain models, data relationships, structural evolution.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "39",
+            "boundary_rule": "Data Architecture & Modeling owns canonical schemas, entity models, and storage layout contracts; Data Pipelines & Transformation owns ingestion, ETL/ELT execution, and stream/batch transformations."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "39",
+      "slug": "data-pipelines-transformation",
+      "name": "Data Pipelines & Transformation",
+      "domain": "Domain IV: Compute, Storage & Data Systems",
+      "primary_responsibility": "Data ingestion, transformation, processing pipelines, reproducible data flows.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "NOT_APPLICABLE",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "ad172cd337055913ddb0a4c41fa6968f93bf1f181293f3793f1c1b962950e564",
+      "boundaries": {
+        "domain": "Domain IV: Compute, Storage & Data Systems",
+        "primary_responsibility": "Data ingestion, transformation, processing pipelines, reproducible data flows.",
+        "non_overlapping_peers": [
+          {
+            "peer_id": "38",
+            "boundary_rule": "Data Architecture & Modeling owns canonical schemas, entity models, and storage layout contracts; Data Pipelines & Transformation owns ingestion, ETL/ELT execution, and stream/batch transformations."
+          }
+        ],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "40",
+      "slug": "distributed-systems-engineering",
+      "name": "Distributed Systems Engineering",
+      "domain": "Domain IV: Compute, Storage & Data Systems",
+      "primary_responsibility": "Distributed coordination, consistency models, replication, synchronization.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "NOT_APPLICABLE",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "f37b76d57853d510f3944e2d1c7c9a843a5743a9a570d54273351c8862b8085c",
+      "boundaries": {
+        "domain": "Domain IV: Compute, Storage & Data Systems",
+        "primary_responsibility": "Distributed coordination, consistency models, replication, synchronization.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "41",
+      "slug": "api-protocol-engineering",
+      "name": "API & Protocol Engineering",
+      "domain": "Domain V: Integration, Automation & Experience",
+      "primary_responsibility": "Protocol definitions, API semantics, interoperability, compatibility contracts.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "NOT_APPLICABLE",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "5a69cbfd8f74e0672ed7bad63b10d37d92f5577ba8ed17ec1b10c02b202c5a6b",
+      "boundaries": {
+        "domain": "Domain V: Integration, Automation & Experience",
+        "primary_responsibility": "Protocol definitions, API semantics, interoperability, compatibility contracts.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "42",
+      "slug": "integration-adapter-engineering",
+      "name": "Integration & Adapter Engineering",
+      "domain": "Domain V: Integration, Automation & Experience",
+      "primary_responsibility": "System adapters, connector boundaries, external-system integration.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "7d218e013ea0d9b5dd10d4d1c6572a07b742a93ff12deb2974a0f42a1ae4af1d",
+      "archive_source": {
+        "archive_name": "wonderland-integration.zip",
+        "archive_sha256": "23c8ee3b3eb3eb0f6627e440d802dd8a7492cd3585c3b66f264dfd1b7bfa53d2",
+        "skill_md_member": "wonderland-integration/SKILL.md",
+        "skill_md_sha256": "5cbdb1d2450ed83e48eab166dd75f700f45a3e6324f4283363f8de17473c5cfb",
+        "frontmatter_name": "wonderland-integration",
+        "frontmatter_description": "Interfaces, Adapters & Modular Composition. Apply Wonderland's adopted governance contracts to this domain without claiming unauthorized approval, validation, or certification.",
+        "headings_count": 11
+      },
+      "archive_sha256": "23c8ee3b3eb3eb0f6627e440d802dd8a7492cd3585c3b66f264dfd1b7bfa53d2",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/Wonderland/wonderland",
+        "archive_name": "wonderland-integration.zip",
+        "archive_sha256_verified": "23c8ee3b3eb3eb0f6627e440d802dd8a7492cd3585c3b66f264dfd1b7bfa53d2",
+        "files": {
+          "wonderland-integration/README.md": "2a5cd0a361f06da92b85ddf75190feeea22da88c8dde49dc60ece862d33b22ae",
+          "wonderland-integration/SKILL.md": "5cbdb1d2450ed83e48eab166dd75f700f45a3e6324f4283363f8de17473c5cfb",
+          "wonderland-integration/references/compatibility-and-adapters.md": "1d801f47e2b88d3fd4cb6d05a8ba4d66c5d8bc84ec513fecf9a64ee408464a5a",
+          "wonderland-integration/references/interface-contract-template.md": "beccb80fb6547082c06f128e2e12771b44217943e560bff8836723a485ebf024",
+          "wonderland-integration/references/shared-skill-contract.md": "32da95cca670231f4399c3f997399bd7cbb93b875eb43647ef5b68c801b7a29f"
+        }
+      },
+      "validation_record": {
+        "source_report": "/tmp/extracted-skills-validation.json",
+        "status": "PASS",
+        "files": [
+          {
+            "path": "/Users/Wonderland/wonderland/wonderland-integration/SKILL.md",
+            "status": "PASS",
+            "frontmatter_name": "wonderland-integration",
+            "headings_count": 11,
+            "issues": [],
+            "warnings": []
+          }
+        ],
+        "issues": [],
+        "warnings": []
+      },
+      "boundaries": {
+        "domain": "Domain V: Integration, Automation & Experience",
+        "primary_responsibility": "System adapters, connector boundaries, external-system integration.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "43",
+      "slug": "automation-workflow-engineering",
+      "name": "Automation & Workflow Engineering",
+      "domain": "Domain V: Integration, Automation & Experience",
+      "primary_responsibility": "Reproducible automation, workflow orchestration, task execution controls.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "f4a6b7c4a91dd5e611542928cd53f8d27ab667422cf21d6a175be9396b07f18b",
+      "archive_source": {
+        "archive_name": "wonderland-automation.zip",
+        "archive_sha256": "bc72a85e4805fc3975dd809c04d956008fcad988709295f16deae02fa3bc5fd9",
+        "skill_md_member": "wonderland-automation/SKILL.md",
+        "skill_md_sha256": "ba0d3107590ba9c1f9f37134911529f9f795dbc76795ab4f7bc035dd2d0377e4",
+        "frontmatter_name": "wonderland-automation",
+        "frontmatter_description": "Reproducible Workflows & Change Control. Apply Wonderland's adopted governance contracts to this domain without claiming unauthorized approval, validation, or certification.",
+        "headings_count": 11
+      },
+      "archive_sha256": "bc72a85e4805fc3975dd809c04d956008fcad988709295f16deae02fa3bc5fd9",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/Wonderland/wonderland",
+        "archive_name": "wonderland-automation.zip",
+        "archive_sha256_verified": "bc72a85e4805fc3975dd809c04d956008fcad988709295f16deae02fa3bc5fd9",
+        "files": {
+          "wonderland-automation/README.md": "78bc85349913ac8336ac4ac87dedd63ff5a355a74877330231ae5167d76052e0",
+          "wonderland-automation/SKILL.md": "ba0d3107590ba9c1f9f37134911529f9f795dbc76795ab4f7bc035dd2d0377e4",
+          "wonderland-automation/references/automation-contract.md": "ed0b782a5685d9827088a1e39ea40bd9f59e9ef255cdf4c5221618c3933989b4",
+          "wonderland-automation/references/failure-and-rollback.md": "8ebab803764cdc86f32aef4e7d42a62d7faf2180b102ac2a931d2700bd9426b3",
+          "wonderland-automation/references/shared-skill-contract.md": "32da95cca670231f4399c3f997399bd7cbb93b875eb43647ef5b68c801b7a29f"
+        }
+      },
+      "validation_record": {
+        "source_report": "/tmp/extracted-skills-validation.json",
+        "status": "PASS",
+        "files": [
+          {
+            "path": "/Users/Wonderland/wonderland/wonderland-automation/SKILL.md",
+            "status": "PASS",
+            "frontmatter_name": "wonderland-automation",
+            "headings_count": 11,
+            "issues": [],
+            "warnings": []
+          }
+        ],
+        "issues": [],
+        "warnings": []
+      },
+      "boundaries": {
+        "domain": "Domain V: Integration, Automation & Experience",
+        "primary_responsibility": "Reproducible automation, workflow orchestration, task execution controls.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "44",
+      "slug": "developer-experience-tooling",
+      "name": "Developer Experience & Tooling",
+      "domain": "Domain V: Integration, Automation & Experience",
+      "primary_responsibility": "Developer interfaces, CLI tooling, SDKs, local development workflows.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "NOT_APPLICABLE",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "85f97c69107fbb1798fe9de6f59d8bacfa408a007f56d705767beb9f360b62ca",
+      "boundaries": {
+        "domain": "Domain V: Integration, Automation & Experience",
+        "primary_responsibility": "Developer interfaces, CLI tooling, SDKs, local development workflows.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "45",
+      "slug": "human-experience-interaction-architecture",
+      "name": "Human Experience & Interaction Architecture",
+      "domain": "Domain V: Integration, Automation & Experience",
+      "primary_responsibility": "Human-facing workflows, usability, interaction models, accessibility.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "NOT_APPLICABLE",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "f02560d8a5c690838424e025cb6ad1fdf3584da68a59ca9273155b456dc46c48",
+      "boundaries": {
+        "domain": "Domain V: Integration, Automation & Experience",
+        "primary_responsibility": "Human-facing workflows, usability, interaction models, accessibility.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "46",
+      "slug": "discovery-catalog-engineering",
+      "name": "Discovery & Catalog Engineering",
+      "domain": "Domain VI: Intelligence, Evolution & Platform Stewardship",
+      "primary_responsibility": "Resource discovery, registries, indexing, metadata search, catalog integrity.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "NOT_APPLICABLE",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "601c0a8d2cf8d0bb9fed0c597a3d4724f487f5daf1385332c6ca2e146cac74fa",
+      "boundaries": {
+        "domain": "Domain VI: Intelligence, Evolution & Platform Stewardship",
+        "primary_responsibility": "Resource discovery, registries, indexing, metadata search, catalog integrity.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "47",
+      "slug": "semantic-intelligence-reasoning",
+      "name": "Semantic Intelligence & Reasoning",
+      "domain": "Domain VI: Intelligence, Evolution & Platform Stewardship",
+      "primary_responsibility": "Semantic interpretation, relationship reasoning, knowledge synthesis, inference boundaries.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "NOT_APPLICABLE",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "abcf274cde83e8a9b115d145628506029b0e672ad30fa9b69d6f5e8c306da155",
+      "boundaries": {
+        "domain": "Domain VI: Intelligence, Evolution & Platform Stewardship",
+        "primary_responsibility": "Semantic interpretation, relationship reasoning, knowledge synthesis, inference boundaries.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "48",
+      "slug": "performance-engineering",
+      "name": "Performance Engineering",
+      "domain": "Domain VI: Intelligence, Evolution & Platform Stewardship",
+      "primary_responsibility": "Profiling, benchmarking, optimization, performance budgets and regression analysis.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "NOT_APPLICABLE",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "7a73a8ed34b0dae01fdc3074a1869a1d0644df2fe6760c305c3b5009ae5fd149",
+      "boundaries": {
+        "domain": "Domain VI: Intelligence, Evolution & Platform Stewardship",
+        "primary_responsibility": "Profiling, benchmarking, optimization, performance budgets and regression analysis.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "49",
+      "slug": "migration-evolution-engineering",
+      "name": "Migration & Evolution Engineering",
+      "domain": "Domain VI: Intelligence, Evolution & Platform Stewardship",
+      "primary_responsibility": "System migrations, schema evolution, compatibility transitions, deprecation planning.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "NOT_APPLICABLE",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "e4f18635cdd1d6ba7d30441ef2f0d2b50628c12fa70403f3435f8755870ebb49",
+      "boundaries": {
+        "domain": "Domain VI: Intelligence, Evolution & Platform Stewardship",
+        "primary_responsibility": "System migrations, schema evolution, compatibility transitions, deprecation planning.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    },
+    {
+      "id": "50",
+      "slug": "platform-integration-conformance",
+      "name": "Platform Integration & Conformance",
+      "domain": "Domain VI: Intelligence, Evolution & Platform Stewardship",
+      "primary_responsibility": "Cross-domain integration assessment, contract conformance, system-wide consistency verification.",
+      "provenance_class": "PROPOSED_NOT_YET_AUTHORED",
+      "lifecycle_state": "PROPOSED",
+      "evidence_state": "PLANNED",
+      "transfer_status": "NOT_APPLICABLE",
+      "repo_persistence": "DRAFT_SCAFFOLD",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "5c9ef9481f4e4dc91186681e756f66a9071e4550fb133c987940bcfcd086102e",
+      "boundaries": {
+        "domain": "Domain VI: Intelligence, Evolution & Platform Stewardship",
+        "primary_responsibility": "Cross-domain integration assessment, contract conformance, system-wide consistency verification.",
+        "non_overlapping_peers": [],
+        "exclusions": [
+          "Does not grant self-approval or treat validation/persistence as governance approval.",
+          "Does not claim authority outside primary_responsibility or assigned domain."
+        ]
+      }
+    }
+  ],
+  "inspection_merge_meta": {
+    "source_inspection": "/tmp/skill-zip-inspection.json",
+    "resolutions_file": "/tmp/zip-resolutions.json",
+    "bound_skills_count": 23,
+    "unassigned_archives": [
+      "wonderland-runtime-operations.zip (DEFER)",
+      "wonderland-testing.zip (REJECT_OVERLAP)"
+    ]
+  },
+  "extraction_meta": {
+    "zip_dir": "/tmp/wonderland-25-zips",
+    "target_root": "/Users/Wonderland/wonderland",
+    "dry_run": false,
+    "bound_skills_seen": 23,
+    "archives_extracted": 23,
+    "archives_verified_persisted": 23,
+    "errors_count": 0,
+    "errors": []
+  },
+  "validation_sync_meta": {
+    "source_validation_report": "/tmp/extracted-skills-validation.json",
+    "skills_synced": 23,
+    "validation_passed": 23,
+    "validation_failed": 0,
+    "dry_run": false
+  },
+  "boundaries_meta": {
+    "skills_with_boundaries": 50,
+    "critical_overlap_pairs_count": 15,
+    "total_directed_peer_edges": 30,
+    "dry_run": false
+  }
+}
