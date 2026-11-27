@@ -1,0 +1,107 @@
+#!/usr/bin/env zsh
+set -euo pipefail
+
+SCRIPTS_DIR="/Users/Wonderland/wonderland/scripts"
+
+# Dynamic runtime root detection using absolute paths
+get_runtime_root() {
+    for path in "/Volumes/WonderlandRuntime" "/Volumes/T7_VAULT_HOT"; do
+        if [ -d "$path" ] && { /sbin/mount | /usr/bin/grep -q "$path" || [ -f "$path/disk.img" ]; }; then
+            echo "$path"
+            return
+        fi
+    done
+    echo "/Volumes/T7_VAULT_HOT"
+}
+
+# Parse optional custom mount flag (-m / --mount)
+CUSTOM_MOUNT=""
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        -m|--mount)
+            CUSTOM_MOUNT="$2"
+            shift 2
+            ;;
+        *)
+            break
+            ;;
+    esac
+done
+
+ACTION="${1:-status}"
+shift || true
+
+# Resolve mount root: explicit flag overrides auto-detection
+if [ -n "$CUSTOM_MOUNT" ]; then
+    MOUNT_ROOT="$CUSTOM_MOUNT"
+else
+    MOUNT_ROOT="$(get_runtime_root)"
+fi
+
+case "$ACTION" in
+    status)
+        echo "=== Wonderland T7 Runtime Status ==="
+        echo "Target Runtime Root: $MOUNT_ROOT"
+        if df -h "$MOUNT_ROOT" >/dev/null 2>&1; then
+            df -h "$MOUNT_ROOT"
+        else
+            echo "[!] T7 SSD not mounted at $MOUNT_ROOT"
+        fi
+        ;;
+    dash)
+        # Pass custom mount path via environment variable to dashboard if specified
+        export WONDERLAND_RUNTIME_ROOT="$MOUNT_ROOT"
+        python3 "$SCRIPTS_DIR/t7_dashboard.py"
+        ;;
+    verify)
+        python3 "$SCRIPTS_DIR/verify_mirror.py" --target "$MOUNT_ROOT"
+        python3 "$SCRIPTS_DIR/provenance_logger.py" verify
+        ;;
+    sync)
+        python3 "$SCRIPTS_DIR/sync_mirror.py" --target "$MOUNT_ROOT"
+        ;;
+    repair)
+        python3 "$SCRIPTS_DIR/repair_ledger.py" --target "$MOUNT_ROOT"
+        ;;
+    passport-gen)
+        NODE_ID="${1:-m4-workstation}"
+        NAMESPACE="${2:-wonderland-default}"
+        python3 "$SCRIPTS_DIR/crystal_passport.py" generate --node "$NODE_ID" --namespace "$NAMESPACE" --target "$MOUNT_ROOT"
+        ;;
+    passport-validate)
+        python3 "$SCRIPTS_DIR/crystal_passport.py" validate --target "$MOUNT_ROOT"
+        ;;
+    boot)
+        SPARK_ID="${1:-spark-runtime-01}"
+        python3 "$SCRIPTS_DIR/repair_ledger.py" --target "$MOUNT_ROOT"
+        python3 "$SCRIPTS_DIR/crystal_passport.py" validate --target "$MOUNT_ROOT"
+        python3 "$SCRIPTS_DIR/provenance_logger.py" attest "BOOT" "$SPARK_ID"
+        python3 "$SCRIPTS_DIR/boot_runtime.py" --target "$MOUNT_ROOT"
+        ;;
+    eject)
+        python3 "$SCRIPTS_DIR/eject_runtime.py" --target "$MOUNT_ROOT"
+        ;;
+    help|*)
+        echo "======================================================================"
+        echo " WONDERLAND T7 RUNTIME CLI CONTROL PLANE"
+        echo "======================================================================"
+        echo " Usage: t7 [-m|--mount <path>] {dash|status|verify|sync|repair|passport-gen|passport-validate|boot [spark_id]|eject|help}"
+        echo ""
+        echo " Global Flags:"
+        echo "   -m, --mount <path>  Override default mount path with a custom directory."
+        echo ""
+        echo " Actions:"
+        echo "   status            - Queries storage usage for the target runtime path."
+        echo "   dash              - Launches the interactive telemetry dashboard."
+        echo "   verify            - Executes storage mirror and provenance verification."
+        echo "   sync              - Triggers storage synchronization."
+        echo "   repair            - Runs ledger repair utility to clear WAL frames."
+        echo "   passport-gen      - Generates and signs a Crystal Passport."
+        echo "   passport-validate - Validates active passport seal."
+        echo "   boot              - Validates ledger/passport and boots micro-VM."
+        echo "   eject             - Safely unmounts runtime storage."
+        echo "   help              - Displays this help menu."
+        echo "======================================================================"
+        exit 1
+        ;;
+esac
