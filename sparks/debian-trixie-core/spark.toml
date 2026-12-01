@@ -1,0 +1,38 @@
+[spark]
+name = "debian-trixie-core"
+veil = "spark-ephemeral"
+node = "Matthews-MacBook-Air.local"
+
+[compute]
+vcpus = 4
+memory_mib = 4096
+
+[image]
+distro = "debian:trixie-slim"
+arch = "arm64"
+kernel_path = "/Users/wonderland/Wonderland/runtime/kernels/vmlinuz"
+initrd_path = "/Users/wonderland/Wonderland/runtime/kernels/initrd.img"
+rootfs_path = "/Users/wonderland/wonderland/sparks/debian-trixie-core/disk/rootfs-trixie-arm64.raw"
+cmdline = "console=hvc0 root=/dev/vda rw"
+
+[network]
+mode = "gvproxy"
+gvproxy_bin = "/Users/wonderland/go/bin/gvproxy"
+vfkit_bin = "/opt/homebrew/bin/vfkit"
+mac_address = "52:54:00:64:72:01"
+port_forwards = [
+  { host_ip = "127.0.0.1", host_port = 18080, guest_port = 8080 }
+]
+
+[vsock]
+enabled = true
+agent_port = 1024
+
+[mounts]
+shares = [
+  { tag = "wonderland_ws", host_path = "/Users/wonderland/wonderland", mount_point = "/mnt/wonderland", read_only = false }
+]
+
+[container_runtime]
+engine = "containerd"
+cli = "nerdctl"

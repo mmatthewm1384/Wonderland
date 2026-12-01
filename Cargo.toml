@@ -4,6 +4,7 @@ members = [
     "crates/cas-store",
     "crates/crystal-ledger",
     "crates/prism-core",
+  "crates/wonderland-spark",
 ]
 
 [workspace.package]
