@@ -65,12 +65,6 @@ pub fn spawn_vfkit(cfg: &SparkConfig, paths: &RuntimePaths) -> Result<Child> {
         .open(&paths.serial_log)?;
     let err_file = log_file.try_clone()?;
 
-    let bootloader = format!(
-        "linux,kernel={},initrd={},cmdline=\"{}\"",
-        cfg.image.kernel_path.display(),
-        cfg.image.initrd_path.display(),
-        cfg.image.cmdline
-    );
     let rootfs_dev = format!("virtio-blk,path={}", cfg.image.rootfs_path.display());
     let net_dev = format!(
         "virtio-net,unixSocketPath={},mac={}",
@@ -83,8 +77,12 @@ pub fn spawn_vfkit(cfg: &SparkConfig, paths: &RuntimePaths) -> Result<Child> {
         .arg(cfg.compute.vcpus.to_string())
         .arg("--memory")
         .arg(cfg.compute.memory_mib.to_string())
-        .arg("--bootloader")
-        .arg(bootloader)
+        .arg("--kernel")
+        .arg(&cfg.image.kernel_path)
+        .arg("--initrd")
+        .arg(&cfg.image.initrd_path)
+        .arg("--kernel-cmdline")
+        .arg(&cfg.image.cmdline)
         .arg("--device")
         .arg(rootfs_dev)
         .arg("--device")
