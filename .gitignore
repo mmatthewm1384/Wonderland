@@ -59,3 +59,7 @@ AttenuationPolicy
 AuraTheme
 SpeechGateCoordinator
 nospeaker/
+
+# Wonderland Spark disk images and runtime artifacts
+sparks/*/disk/
+sparks/*/run/
