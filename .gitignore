@@ -45,3 +45,10 @@ SpunProfile.mobileconfig
 iPhone_images/
 localhost/
 reports/
+.backups/
+docs/notes/
+notes/
+*.p12
+infra/ios-profiles/certs/
+infra/ios-profiles/src/
+infra/ios-profiles/dist/

@@ -1,2 +1,2 @@
 #!/bin/zsh
-cd /Users/Wonderland/wonderland && make control-daemon-run
+cd /Users/wonderland/Wonderland && make control-daemon-run

@@ -1,5 +1,5 @@
 SHELL := /bin/zsh
-WORKSPACE_ROOT ?= /Users/Wonderland/wonderland
+WORKSPACE_ROOT ?= /Users/Wonderland/Wonderland
 ASSET_DIR ?= $(WORKSPACE_ROOT)/assets
 ROOTFS ?= $(ASSET_DIR)/rootfs.img
 SENTINEL ?= $(ASSET_DIR)/.rootfs.built
@@ -261,8 +261,8 @@ control-daemon-run: py-venv
 	PYTHONPATH=. python3 -m wonderland.control
 
 # --- AURA Visual Docs & Governance (on-demand) ---
-DOCS_ROOT    := /Users/Wonderland/wonderland/docs
-DOCS_OUT     := /Users/Wonderland/wonderland/docs/visual/out
+DOCS_ROOT    := /Users/Wonderland/Wonderland/docs
+DOCS_OUT     := /Users/Wonderland/Wonderland/docs/visual/out
 EVIDENCE_DIR ?= $(WORKSPACE_ROOT)/evidence
 INV_SCRIPT   ?= $(WORKSPACE_ROOT)/scripts/check_docs_inventory.py
 DRIFT_SCRIPT ?= $(WORKSPACE_ROOT)/scripts/check_style_drift.py
@@ -270,14 +270,14 @@ DRIFT_SCRIPT ?= $(WORKSPACE_ROOT)/scripts/check_style_drift.py
 .PHONY: docs-render docs-apply docs-verify docs-sync docs-tamper-check docs-evidence-record docs-evidence-and-tamper
 
 docs-render:
-	python3 /Users/Wonderland/wonderland/scripts/render_aura_docs.py --docs-root $(DOCS_ROOT) --out-dir $(DOCS_OUT) --dry-run
+	python3 /Users/Wonderland/Wonderland/scripts/render_aura_docs.py --docs-root $(DOCS_ROOT) --out-dir $(DOCS_OUT) --dry-run
 
 docs-apply:
-	python3 /Users/Wonderland/wonderland/scripts/render_aura_docs.py --docs-root $(DOCS_ROOT) --out-dir $(DOCS_OUT) --apply
+	python3 /Users/Wonderland/Wonderland/scripts/render_aura_docs.py --docs-root $(DOCS_ROOT) --out-dir $(DOCS_OUT) --apply
 
 docs-verify:
-	python3 /Users/Wonderland/wonderland/scripts/check_style_drift.py $(DOCS_ROOT)
-	python3 /Users/Wonderland/wonderland/scripts/check_docs_inventory.py --docs-root $(DOCS_ROOT) --workspace-root /Users/Wonderland/wonderland
+	python3 /Users/Wonderland/Wonderland/scripts/check_style_drift.py $(DOCS_ROOT)
+	python3 /Users/Wonderland/Wonderland/scripts/check_docs_inventory.py --docs-root $(DOCS_ROOT) --workspace-root /Users/Wonderland/Wonderland
 
 docs-sync: docs-apply docs-verify
 

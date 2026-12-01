@@ -1,7 +1,7 @@
 #!/usr/bin/env zsh
 set -euo pipefail
 
-SCRIPTS_DIR="/Users/Wonderland/wonderland/scripts"
+SCRIPTS_DIR="/Users/Wonderland/Wonderland/scripts"
 
 # Dynamic runtime root detection using absolute paths
 get_runtime_root() {

@@ -2,8 +2,8 @@
 resolver = "2"
 members = [
     "crates/cas-store",
-    "crates/supervisor",
-    "reference-harness/crates/shm-ring",
+    "crates/crystal-ledger",
+    "crates/prism-core",
 ]
 
 [workspace.package]
