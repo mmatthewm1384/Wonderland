@@ -55,3 +55,6 @@ infra/ios-profiles/dist/
 .tmp.driveupload/
 _staging/
 *.bak.*
+AttenuationPolicy
+AuraTheme
+SpeechGateCoordinator
