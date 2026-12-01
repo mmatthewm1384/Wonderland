@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Providence" />
+  <meta name="theme-color" content="#05070A" />
+  <link id="faviconLink" rel="icon" type="image/png" href="" />
+  <link id="appleTouchIconLink" rel="apple-touch-icon" href="" />
+  <link id="manifestLink" rel="manifest" href="" />
+  <title>Providence — Portland Observational Prototype</title>
+  <style>
+    :root {
+      --bg-obsidian: #05070A;
+      --bg-elevated: rgba(14, 18, 28, 0.72);
+      --glass-card: rgba(255, 255, 255, 0.045);
+      --glass-card-strong: rgba(255, 255, 255, 0.075);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-border-highlight: rgba(255, 255, 255, 0.22);
+      --accent-crimson: #B00040;
+      --accent-crimson-glow: rgba(176, 0, 64, 0.35);
+      --accent-cyan: #00F0FF;
+      --accent-violet: #AA00FF;
+      --accent-emerald: #00FF66;
+      --text-primary: #F4F7FB;
+      --text-secondary: rgba(244, 247, 251, 0.68);
+      --text-muted: rgba(244, 247, 251, 0.44);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(176, 0, 64, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 18%, rgba(0, 240, 255, 0.12) 0%, transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(170, 0, 255, 0.11) 0%, transparent 50%);
+      display: flex;
+      justify-content: center;
+    }
+
+    .mono {
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Main App Container: Edge-to-edge on iPhone, centered 480px glass shell on Desktop */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: linear-gradient(180deg, rgba(10, 14, 22, 0.78) 0%, rgba(5, 7, 10, 0.94) 100%);
+    }
+
+    @media (min-width: 520px) {
+      body {
+        padding: 18px 12px;
+        align-items: flex-start;
+      }
+      .app-shell {
+        min-height: calc(100dvh - 36px);
+        border-radius: 38px;
+        border: 1px solid var(--glass-border-highlight);
+        box-shadow:
+          0 32px 80px rgba(0, 0, 0, 0.85),
+          inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        overflow: hidden;
+      }
+    }
+
+    /* Sticky Top Dynamic Island Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: calc(var(--safe-top) + 12px) 16px 12px;
+      background: rgba(5, 7, 10, 0.78);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 0 16px var(--accent-crimson-glow);
+      object-fit: cover;
+      background: #0b0f18;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-card-strong);
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: var(--glass-border-highlight);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Dynamic Island Ambient Telemetry Pill */
+    .dynamic-island {
+      background: rgba(12, 16, 26, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 7px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .island-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 8px var(--accent-emerald);
+      flex-shrink: 0;
+      animation: pulseGlow 2.4s infinite ease-in-out;
+    }
+
+    .pulse-dot.crimson {
+      background: var(--accent-crimson);
+      box-shadow: 0 0 8px var(--accent-crimson);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.84); }
+    }
+
+    .island-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      background: rgba(0, 255, 102, 0.12);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(0, 255, 102, 0.28);
+      flex-shrink: 0;
+    }
+
+    .island-badge.open {
+      background: rgba(176, 0, 64, 0.2);
+      color: #ff6b9d;
+      border-color: rgba(176, 0, 64, 0.45);
+    }
+
+    /* Main Scrollable Content Area */
+    .viewport-scroll {
+      flex: 1;
+      padding: 14px 16px calc(var(--safe-bottom) + 92px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Liquid Glass Card Surfaces */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.025) 100%);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow:
+        0 14px 34px -12px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .glass-card.crimson-focus {
+      border-color: rgba(176, 0, 64, 0.38);
+      box-shadow:
+        0 16px 38px -12px rgba(176, 0, 64, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 4px;
+    }
+
+    .eyebrow.crimson { color: #ff5c93; }
+    .eyebrow.violet { color: #d580ff; }
+    .eyebrow.emerald { color: var(--accent-emerald); }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .card-desc {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .metric-box {
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .metric-lbl {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Toggle Switch */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 50px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      transition: background 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch.on {
+      background: var(--accent-crimson);
+      border-color: rgba(255, 110, 160, 0.5);
+      box-shadow: 0 0 16px var(--accent-crimson-glow);
+    }
+
+    .toggle-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .toggle-switch.on .toggle-knob {
+      transform: translateX(22px);
+    }
+
+    /* Neighborhood Pulse List */
+    .pulse-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .pulse-item {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pulse-item-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .pulse-item-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .tag-chip {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(0, 240, 255, 0.1);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      white-space: nowrap;
+    }
+
+    .tag-chip.crimson {
+      background: rgba(176, 0, 64, 0.18);
+      color: #ff6b9d;
+      border-color: rgba(176, 0, 64, 0.4);
+    }
+
+    .tag-chip.violet {
+      background: rgba(170, 0, 255, 0.16);
+      color: #d98cff;
+      border-color: rgba(170, 0, 255, 0.35);
+    }
+
+    .tag-chip.emerald {
+      background: rgba(0, 255, 102, 0.12);
+      color: var(--accent-emerald);
+      border-color: rgba(0, 255, 102, 0.3);
+    }
+
+    /* Action Buttons */
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      appearance: none;
+      border: 1px solid rgba(255, 110, 160, 0.45);
+      background: linear-gradient(135deg, var(--accent-crimson) 0%, #7c0032 100%);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 11px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(176, 0, 64, 0.32);
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      flex: 1;
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 11px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    /* Resonance Meter Bar */
+    .meter-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-violet), var(--accent-crimson));
+      transition: width 0.35s ease;
+    }
+
+    /* Sliders & Vectors */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    input[type="range"].glass-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].glass-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--accent-crimson);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .vector-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .vector-btn {
+      appearance: none;
+      text-align: left;
+      padding: 10px 11px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .vector-btn.selected {
+      background: rgba(176, 0, 64, 0.2);
+      border-color: rgba(255, 92, 147, 0.5);
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    /* Burnside Rain Scene Canvas */
+    .scene-visual {
+      position: relative;
+      height: 132px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0b111e 0%, #140a18 65%, #070a10 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin: 12px 0;
+    }
+
+    .rain-line {
+      position: absolute;
+      width: 1px;
+      height: 22px;
+      background: linear-gradient(180deg, transparent, rgba(0, 240, 255, 0.45));
+      animation: fallRain linear infinite;
+    }
+
+    @keyframes fallRain {
+      0% { transform: translateY(-24px); opacity: 0; }
+      30% { opacity: 0.8; }
+      100% { transform: translateY(145px); opacity: 0; }
+    }
+
+    /* Loom SVG Box */
+    .loom-canvas-wrap {
+      background: rgba(3, 5, 9, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 10px;
+      margin-top: 10px;
+    }
+
+    .segmented-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      margin-top: 10px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .seg-btn.active-cyan {
+      background: rgba(0, 240, 255, 0.14);
+      border-color: rgba(0, 240, 255, 0.35);
+      color: var(--accent-cyan);
+    }
+
+    .seg-btn.active-crimson {
+      background: rgba(176, 0, 64, 0.24);
+      border-color: rgba(255, 92, 147, 0.45);
+      color: #ff7aa8;
+    }
+
+    /* Form Inputs */
+    .glass-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 10px 12px;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .glass-input:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    /* Bottom Glassmorphic Dock (6 Tabs) */
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 35;
+      padding: 8px 8px calc(var(--safe-bottom) + 8px);
+      background: rgba(6, 9, 14, 0.84);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 3px;
+    }
+
+    @media (min-width: 520px) {
+      .bottom-dock {
+        position: sticky;
+        left: auto;
+        transform: none;
+        border-bottom-left-radius: 38px;
+        border-bottom-right-radius: 38px;
+      }
+    }
+
+    .dock-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 14px;
+      padding: 6px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dock-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .dock-btn span {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .dock-btn.active {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .dock-btn.active svg {
+      color: #ff5c93;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(3, 4, 7, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 430px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, rgba(18, 24, 38, 0.96) 0%, rgba(8, 11, 18, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 28px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .close-x {
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Toast Notification */
+    .toast-banner {
+      position: fixed;
+      top: calc(var(--safe-top) + 74px);
+      left: 50%;
+      transform: translate(-50%, -12px);
+      z-index: 70;
+      width: calc(100% - 32px);
+      max-width: 440px;
+      background: rgba(14, 20, 32, 0.95);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      border-radius: 16px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #fff;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Sticky Dynamic Island Header -->
+    <header class="top-header">
+      <div class="header-row">
+        <div class="brand-lockup">
+          <img id="headerBrandIcon" class="brand-icon" alt="Providence Icon" />
+          <div>
+            <div class="brand-title">Providence</div>
+            <div class="brand-sub">Portland, OR · Observational Prototype</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="pill-btn" onclick="openVaultModal()" title="Open State Vault">
+            <span style="color: var(--accent-emerald);">●</span> Vault
+          </button>
+          <button class="pill-btn" onclick="openInstallModal()" title="App Icon & Install Guide">
+            Install
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Island Ambient Telemetry -->
+      <div class="dynamic-island">
+        <div class="island-left">
+          <span id="islandDot" class="pulse-dot"></span>
+          <span id="islandTelemetryText">48°F · Overcast · Willamette Mist</span>
+        </div>
+        <span id="islandSafeguardPill" class="island-badge">Safeguard 98%</span>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Viewport -->
+    <main class="viewport-scroll" id="mainViewport">
+
+      <!-- ===============================================================
+           TAB 1: STILLNESS
+      ================================================================ -->
+      <section id="tab-stillness" class="tab-panel active">
+        <div class="glass-card crimson-focus">
+          <div class="eyebrow crimson">Observational Posture</div>
+          <div class="card-title">Radical Anonymity &amp; Quiet Presence</div>
+          <p class="card-desc">
+            Observing the city without spectacle. Every micro-nudge remains bounded beneath plausible human coincidence so moral agency stays wholly uncoerced.
+          </p>
+
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <div class="metric-val" id="statResonance" style="color: var(--accent-cyan);">94.6%</div>
+              <div class="metric-lbl">Stillness Index</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val" id="statRipples" style="color: #ff6b9d;">3</div>
+              <div class="metric-lbl">Woven Ripples</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val" id="statHonored" style="color: var(--accent-emerald);">5</div>
+              <div class="metric-lbl">Agency Honored</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Free Will Safeguard Toggle -->
+        <div class="glass-card">
+          <div class="switch-row">
+            <div>
+              <div class="eyebrow emerald">Ethical Boundary</div>
+              <div class="card-title" style="font-size: 15.5px;">Free Will Safeguard</div>
+              <p class="card-desc" id="safeguardDescText">
+                Enforces a strict 98% subtlety ceiling across Nudge Engine &amp; The Loom.
+              </p>
+            </div>
+            <div id="safeguardSwitch" class="toggle-switch on" role="switch" aria-checked="true" tabindex="0" onclick="toggleSafeguard()">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Portland Neighborhood Pulse -->
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div class="eyebrow">Live Portland Telemetry</div>
+              <div class="card-title" style="font-size: 16px;">Neighborhood Pulse</div>
+            </div>
+            <button class="pill-btn" onclick="refreshNeighborhoodPulse()">Refresh</button>
+          </div>
+          <div class="pulse-list" id="neighborhoodPulseList"></div>
+        </div>
+
+        <!-- Quiet Ambient Reflection Log -->
+        <div class="glass-card">
+          <div class="eyebrow violet">Contemplative Note</div>
+          <div class="card-title" style="font-size: 15.5px;">Field Reflection</div>
+          <p class="card-desc" id="stillnessReflectionQuote" style="font-style: italic; color: var(--text-primary); margin-top: 6px;">
+            “Mist drifts beneath the Burnside trusses at 48°F. The deepest grace is the kind that leaves the credit entirely in human hands.”
+          </p>
+          <div class="btn-row">
+            <button class="btn-secondary" onclick="cycleStillnessQuote()">Next Reflection</button>
+            <button class="btn-primary" onclick="recordStillnessToWonder()">Archive to Wonder Log</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           TAB 2: THE STREAM
+      ================================================================ -->
+      <section id="tab-stream" class="tab-panel">
+        <div class="glass-card">
+          <div class="eyebrow">Triage Feed · Portland Metro</div>
+          <div class="card-title">The Stream</div>
+          <p class="card-desc">
+            Unspoken moments across river crossings, rainy bus shelters, and late bookshop aisles. Choose whether to offer a subtle nudge or honor the moment in silence.
+          </p>
+        </div>
+
+        <div id="streamFeedContainer" style="display:flex; flex-direction:column; gap:12px;"></div>
+      </section>
+
+      <!-- ===============================================================
+           TAB 3: NUDGE ENGINE
+      ================================================================ -->
+      <section id="tab-nudge" class="tab-panel">
+        <div class="glass-card crimson-focus">
+          <div class="eyebrow crimson">Subtle Providence Composer</div>
+          <div class="card-title">Nudge Engine</div>
+          <p class="card-desc">
+            Calibrate low-footprint coincidences that open a doorway without pushing anyone through it.
+          </p>
+
+          <!-- Target Location -->
+          <div class="control-group">
+            <div class="control-header">
+              <span>Portland Corridor</span>
+              <span class="mono" style="color: var(--accent-cyan);">PDX-CORE</span>
+            </div>
+            <select id="nudgeLocationSelect" class="glass-input" onchange="updateNudgePreview()">
+              <option value="Burnside Bridge Eastbank">Burnside Bridge Eastbank</option>
+              <option value="Willamette Waterfront Esplanade">Willamette Waterfront Esplanade</option>
+              <option value="SE Division & 34th Crosswalk">SE Division &amp; 34th Crosswalk</option>
+              <option value="Powell's City of Books · Gold Room">Powell's City of Books · Gold Room</option>
+              <option value="Forest Park · Lower Macleay Trail">Forest Park · Lower Macleay Trail</option>
+            </select>
+          </div>
+
+          <!-- Subtlety Ceiling Slider -->
+          <div class="control-group">
+            <div class="control-header">
+              <span>Subtlety Ceiling (Plausible Deniability)</span>
+              <span class="mono" id="subtletyValueLabel" style="color: var(--accent-emerald);">96%</span>
+            </div>
+            <input type="range" id="subtletySlider" class="glass-range" min="70" max="100" value="96" oninput="handleSubtletyInput(this.value)" />
+          </div>
+
+          <!-- Timing Offset Slider -->
+          <div class="control-group">
+            <div class="control-header">
+              <span>Timing Offset</span>
+              <span class="mono" id="timingValueLabel" style="color: var(--accent-cyan);">+4 min</span>
+            </div>
+            <input type="range" id="timingSlider" class="glass-range" min="1" max="30" value="4" oninput="handleTimingInput(this.value)" />
+          </div>
+
+          <!-- Coincidence Vectors -->
+          <div class="control-group">
+            <div class="control-header">
+              <span>Coincidence Vector</span>
+              <span id="selectedVectorTag" style="color:#ff7aa8;">Overheard Phrase</span>
+            </div>
+            <div class="vector-grid" id="vectorGrid"></div>
+          </div>
+
+          <!-- Free-Will Preservation Check -->
+          <div style="margin-top: 14px; padding: 11px 12px; border-radius: 14px; background: rgba(0, 255, 102, 0.06); border: 1px solid rgba(0, 255, 102, 0.22);">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; font-weight:600; color: var(--accent-emerald);">
+              <span>Free-Will Preservation Check</span>
+              <span class="mono" id="agencyCheckStatus">PASSED · UNCOERCED</span>
+            </div>
+            <p id="nudgePreviewSummary" style="font-size: 11.5px; color: var(--text-secondary); margin-top: 4px; line-height: 1.45;"></p>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-primary" onclick="dispatchComposedNudge()">Dispatch Subtle Ripple</button>
+          </div>
+        </div>
+
+        <!-- Active Ripple History -->
+        <div class="glass-card">
+          <div class="eyebrow">Active &amp; Recent Ripples</div>
+          <div class="card-title" style="font-size: 16px;">Dispatched Ripple Log</div>
+          <div class="pulse-list" id="nudgeHistoryList"></div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           TAB 4: BURNSIDE SCENE
+      ================================================================ -->
+      <section id="tab-burnside" class="tab-panel">
+        <div class="glass-card crimson-focus">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div class="eyebrow crimson">Interactive Night Vignette</div>
+              <div class="card-title">Burnside Bridge in Rain</div>
+            </div>
+            <button class="pill-btn" onclick="resetBurnsideScene()">Restart</button>
+          </div>
+
+          <!-- Atmospheric Rain & Bridge Span Illustration -->
+          <div class="scene-visual" id="burnsideRainCanvas">
+            <svg viewBox="0 0 400 132" width="100%" height="100%" preserveAspectRatio="none" style="position:relative; z-index:2;">
+              <defs>
+                <linearGradient id="riverGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.1" />
+                  <stop offset="50%" stop-color="#B00040" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="#AA00FF" stop-opacity="0.15" />
+                </linearGradient>
+              </defs>
+              <!-- Willamette Water Reflection -->
+              <rect x="0" y="96" width="400" height="36" fill="url(#riverGlow)" />
+              <line x1="0" y1="96" x2="400" y2="96" stroke="rgba(0, 240, 255, 0.3)" stroke-width="1" />
+              <!-- Burnside Drawbridge Towers & Deck -->
+              <path d="M 0 82 Q 200 72 400 82" stroke="rgba(255,255,255,0.45)" stroke-width="2" fill="none" />
+              <rect x="115" y="34" width="14" height="62" rx="2" fill="rgba(20,26,38,0.9)" stroke="rgba(255,255,255,0.28)" />
+              <rect x="271" y="34" width="14" height="62" rx="2" fill="rgba(20,26,38,0.9)" stroke="rgba(255,255,255,0.28)" />
+              <circle cx="122" cy="30" r="3" fill="#ff5c93" />
+              <circle cx="278" cy="30" r="3" fill="#00F0FF" />
+              <!-- Shimmering Streetlamp Reflections -->
+              <line x1="70" y1="104" x2="110" y2="104" stroke="rgba(255,92,147,0.45)" stroke-width="2" stroke-linecap="round" />
+              <line x1="220" y1="112" x2="290" y2="112" stroke="rgba(0,240,255,0.4)" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <div id="burnsideChapterBadge" class="tag-chip crimson" style="display:inline-block; margin-bottom:8px;">Beat 1 of 3 · Mid-Span Walkway</div>
+          <div id="burnsideSceneTitle" class="card-title" style="font-size: 16.5px;"></div>
+          <p id="burnsideSceneBody" class="card-desc" style="margin-top: 6px; color: var(--text-primary);"></p>
+
+          <div id="burnsideChoices" style="display:flex; flex-direction:column; gap:8px; margin-top:14px;"></div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           TAB 5: THE LOOM (24-HOUR RIPPLE HORIZON)
+      ================================================================ -->
+      <section id="tab-loom" class="tab-panel">
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div class="eyebrow violet">24-Hour Ripple Horizon</div>
+              <div class="card-title">The Loom</div>
+            </div>
+            <span class="tag-chip violet mono" id="loomHourReadout">NOW · 0h</span>
+          </div>
+
+          <p class="card-desc">
+            Scrub across past echoes and upcoming morning horizons to compare unassisted human trajectories against gentle 98%-subtle ripples.
+          </p>
+
+          <!-- SVG Branching Probability Curve -->
+          <div class="loom-canvas-wrap">
+            <svg id="loomSvg" viewBox="0 0 360 118" width="100%" height="118">
+              <line x1="16" y1="59" x2="344" y2="59" stroke="rgba(255,255,255,0.1)" stroke-dasharray="3 3" />
+              <!-- NOW marker at x = 132 -->
+              <line x1="132" y1="10" x2="132" y2="108" stroke="rgba(0,240,255,0.35)" stroke-width="1" />
+              <text x="136" y="18" fill="#00F0FF" font-size="8.5" font-weight="700">NOW</text>
+
+              <!-- Unassisted Free Will Curve (Cyan) -->
+              <path id="curveUnassisted" d="M 20 59 C 75 59, 100 32, 165 28 C 230 24, 285 36, 340 30" fill="none" stroke="#00F0FF" stroke-width="2.2" />
+
+              <!-- Gentle Nudge Curve (Crimson-Magenta) -->
+              <path id="curveNudge" d="M 20 59 C 75 59, 100 84, 165 88 C 230 92, 285 78, 340 84" fill="none" stroke="#ff5c93" stroke-width="2.2" stroke-dasharray="5 3" />
+
+              <!-- Scrubber Cursor Line -->
+              <line id="loomScrubLine" x1="132" y1="6" x2="132" y2="112" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.2" />
+
+              <!-- Interactive Nodes Container -->
+              <g id="loomNodesLayer"></g>
+            </svg>
+
+            <div class="control-group" style="margin-top: 6px;">
+              <input type="range" id="loomScrubber" class="glass-range" min="-6" max="12" step="1" value="0" oninput="handleLoomScrub(this.value)" />
+              <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--text-muted);" class="mono">
+                <span>-6h Echoes</span>
+                <span>NOW</span>
+                <span>+6h Dawn</span>
+                <span>+12h Morning</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Path Comparison Toggle -->
+          <div class="segmented-bar">
+            <button id="pathBtnUnassisted" class="seg-btn active-cyan" onclick="setLoomPathMode('unassisted')">Unassisted Path</button>
+            <button id="pathBtnNudge" class="seg-btn" onclick="setLoomPathMode('nudge')">Gentle Nudge Path</button>
+          </div>
+        </div>
+
+        <!-- Selected Loom Node Inspector -->
+        <div class="glass-card crimson-focus" id="loomNodeInspector"></div>
+      </section>
+
+      <!-- ===============================================================
+           TAB 6: WONDER LOG
+      ================================================================ -->
+      <section id="tab-wonder" class="tab-panel">
+        <div class="glass-card">
+          <div class="eyebrow emerald">Curated Archive</div>
+          <div class="card-title">Wonder Log</div>
+          <p class="card-desc">
+            Unforced human courage, honored agency, and quiet ripples preserved across Portland.
+          </p>
+
+          <!-- Category Filter Pills -->
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:10px;" id="wonderFilterBar">
+            <button class="pill-btn" data-wfilter="all" onclick="setWonderFilter('all')" style="border-color: var(--accent-cyan); color: var(--accent-cyan);">All Entries</button>
+            <button class="pill-btn" data-wfilter="agency" onclick="setWonderFilter('agency')">Agency Honored</button>
+            <button class="pill-btn" data-wfilter="ripple" onclick="setWonderFilter('ripple')">Woven Ripples</button>
+            <button class="pill-btn" data-wfilter="note" onclick="setWonderFilter('note')">Field Notes</button>
+          </div>
+
+          <!-- Personal Field Note Entry -->
+          <form onsubmit="addWonderFieldNote(event)" style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+            <input type="text" id="wonderNoteLocation" class="glass-input" placeholder="Location (e.g., Laurelhurst Park Bench)" required />
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="wonderNoteText" class="glass-input" placeholder="Record an unforced moment witnessed..." required />
+              <button type="submit" class="btn-primary" style="flex:0 0 auto; padding: 10px 14px;">Save</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="wonderEntriesList" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Glassmorphic Dock (6 Tabs) -->
+    <nav class="bottom-dock" aria-label="Primary Navigation">
+      <button class="dock-btn active" data-tab="stillness" onclick="switchTab('stillness')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        <span>Stillness</span>
+      </button>
+
+      <button class="dock-btn" data-tab="stream" onclick="switchTab('stream')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+        <span>Stream</span>
+      </button>
+
+      <button class="dock-btn" data-tab="nudge" onclick="switchTab('nudge')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v3m0 12v3m9-9h-3M6 12H3m14.5-6.5l-2.1 2.1M8.6 15.4l-2.1 2.1m11 0l-2.1-2.1M8.6 8.6L6.5 6.5"/></svg>
+        <span>Nudge</span>
+      </button>
+
+      <button class="dock-btn" data-tab="burnside" onclick="switchTab('burnside')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 17h18M6 17V9l6 4 6-4v8"/></svg>
+        <span>Burnside</span>
+      </button>
+
+      <button class="dock-btn" data-tab="loom" onclick="switchTab('loom')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>The Loom</span>
+      </button>
+
+      <button class="dock-btn" data-tab="wonder" onclick="switchTab('wonder')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2l2.6 6.4L21 9.2l-4.8 4.4L17.5 20 12 16.6 6.5 20l1.3-6.4L3 9.2l6.4-.8L12 2z"/></svg>
+        <span>Wonder</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===================================================================
+       STATE VAULT MODAL (LOCALSTORAGE + JSON EXPORT / IMPORT / RESET)
+  ==================================================================== -->
+  <div id="vaultModal" class="modal-backdrop" onclick="closeVaultModal()">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow emerald">Local Device Persistence</div>
+          <div class="card-title">State Vault</div>
+        </div>
+        <button class="close-x" onclick="closeVaultModal()" aria-label="Close Vault">✕</button>
+      </div>
+
+      <div style="padding: 12px; border-radius: 16px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);">
+        <div style="font-size: 12.5px; font-weight: 600; color: var(--accent-emerald);" id="vaultSyncStatus">● Auto-saved locally</div>
+        <div class="mono" style="font-size: 10.5px; color: var(--text-muted); margin-top: 3px;" id="vaultStorageSummary">Key: providence_ios_state_v2</div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <button class="btn-primary" onclick="exportVaultJson()">↓ Export JSON</button>
+        <label class="btn-secondary" style="text-align:center; display:flex; align-items:center; justify-content:center;">
+          ↑ Import JSON
+          <input type="file" id="vaultImportInput" accept=".json,application/json" style="display:none;" onchange="importVaultJson(event)" />
+        </label>
+      </div>
+
+      <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px; display:flex; align-items:center; justify-content:space-between; gap: 10px;">
+        <span style="font-size: 11px; color: var(--text-muted);">Restore default Portland initial state:</span>
+        <button id="twoStepResetBtn" class="pill-btn" style="border-color: rgba(255,92,147,0.45); color: #ff7aa8;" onclick="handleTwoStepReset()">Reset State</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       APP ICON & PWA INSTALL MODAL
+  ==================================================================== -->
+  <div id="installModal" class="modal-backdrop" onclick="closeInstallModal()">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">Standalone Web App</div>
+          <div class="card-title">App Icon &amp; Home Screen Install</div>
+        </div>
+        <button class="close-x" onclick="closeInstallModal()" aria-label="Close Install Guide">✕</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 12px; text-align:center;">
+          <img id="previewPng192" alt="192x192 App Icon" style="width:72px; height:72px; border-radius:16px; border:1px solid rgba(255,255,255,0.22);" />
+          <div class="mono" style="font-size:10.5px; color:var(--accent-cyan); margin-top:6px;">192 × 192 PNG</div>
+        </div>
+        <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 12px; text-align:center;">
+          <img id="previewPng512" alt="512x512 App Icon" style="width:72px; height:72px; border-radius:16px; border:1px solid rgba(255,255,255,0.22);" />
+          <div class="mono" style="font-size:10.5px; color:#ff7aa8; margin-top:6px;">512 × 512 PNG</div>
+        </div>
+      </div>
+
+      <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.5; display:flex; flex-direction:column; gap:8px;">
+        <div style="padding:10px 12px; border-radius:14px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.09);">
+          <strong style="color:#fff;">iPhone (Safari):</strong> Tap <strong>Share → Add to Home Screen</strong> with <strong>Open as Web App</strong> toggled on.
+        </div>
+        <div style="padding:10px 12px; border-radius:14px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.09);">
+          <strong style="color:#fff;">Desktop (Chrome):</strong> Open <strong>⋮ → Cast, save, and share → Install page as app…</strong> to launch with the rasterized PNG icon.
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="downloadIconPng()">↓ Download 512×512 PNG Icon</button>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="toast-banner">
+    <span class="pulse-dot"></span>
+    <span id="toastMessage"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. PERSISTENCE & DEFAULT DATA MODELS (providence_ios_state_v2)
+    // =========================================================================
+    const STORAGE_KEY = 'providence_ios_state_v2';
+
+    const DEFAULT_NEIGHBORHOODS = [
+      { id: 'nb1', name: 'Burnside Bridge', status: 'Mist & Sodium Glow · 48°F', resonance: '96% Quiet' },
+      { id: 'nb2', name: 'Willamette Waterfront', status: 'Low River Current · Calm', resonance: '93% Still' },
+      { id: 'nb3', name: 'SE Division Corridor', status: 'Late Café & Rain Shelter', resonance: '91% Open' },
+      { id: 'nb4', name: "Powell's City of Books", status: 'Gold Room Poetry Aisle', resonance: '95% Reflective' },
+      { id: 'nb5', name: 'Forest Park Canopy', status: 'Wildwood Trail · Unobserved', resonance: '99% Pure' }
+    ];
+
+    const DEFAULT_STREAM_ITEMS = [
+      {
+        id: 'st1',
+        location: 'Burnside Bridge West Approach',
+        time: '2m ago',
+        resonance: 94,
+        moment: 'A night-shift nurse pauses at the railing, watching tugboat lights cut through river fog before catching the Line 20 bus.',
+        nudgeIdea: 'Align a warm break in the east wind right as the bus doors open.',
+        status: 'unobserved'
+      },
+      {
+        id: 'st2',
+        location: 'SE Division & 34th Crosswalk',
+        time: '7m ago',
+        resonance: 88,
+        moment: 'Two estranged siblings hesitate outside the same lit bakery window, neither realizing the other is three paces away.',
+        nudgeIdea: 'Hold the pedestrian walk signal for one extra cycle.',
+        status: 'unobserved'
+      },
+      {
+        id: 'st3',
+        location: "Powell's City of Books · Pearl District",
+        time: '14m ago',
+        resonance: 92,
+        moment: 'A young illustrator searches the used philosophy shelves for a book her late grandfather used to quote.',
+        nudgeIdea: 'Leave a sun-faded bookmark protruding slightly from the second shelf.',
+        status: 'unobserved'
+      },
+      {
+        id: 'st4',
+        location: 'Willamette Waterfront Esplanade',
+        time: '21m ago',
+        resonance: 97,
+        moment: 'A runner slows to a walk under the Hawthorne spans, choosing gratitude over rushing home.',
+        nudgeIdea: 'No ripple needed — pure unforced stillness.',
+        status: 'honored'
+      }
+    ];
+
+    const COINCIDENCE_VECTORS = [
+      { id: 'Overheard Phrase', label: 'Overheard Phrase', hint: 'A passing stranger speaks the exact reassurance needed.' },
+      { id: 'Missed Light', label: 'Missed Light', hint: 'A 12-second crosswalk pause creates room to breathe.' },
+      { id: 'Familiar Song', label: 'Familiar Song', hint: 'An acoustic melody drifts from an open café doorway.' },
+      { id: 'Book Spine', label: 'Book Spine', hint: 'An eye catches a tilted title on a rainy windowsill.' },
+      { id: 'Rain Pause', label: 'Rain Pause', hint: 'Drizzle softens for ninety seconds beneath an awning.' }
+    ];
+
+    const BURNSIDE_BEATS = {
+      1: {
+        badge: 'Beat 1 of 3 · Mid-Span Walkway',
+        title: 'Rain on the Drawbridge Grating',
+        body: 'Fine mist drifts off the Willamette at 48°F. Ahead on the Burnside walkway, a soaked commuter stops beside a flickering sodium lamp, staring at an unsent apology message on his phone.',
+        choices: [
+          { label: 'Observe silently without altering the wind', next: 2, outcomeType: 'agency', note: 'Held back every external nudge on Burnside Bridge; left the decision wholly to human courage.' },
+          { label: 'Soften the river gust for 15 seconds (96% subtle)', next: 2, outcomeType: 'ripple', note: 'A brief lull in the Willamette mist gave a hesitant heart space to reconsider.' }
+        ]
+      },
+      2: {
+        badge: 'Beat 2 of 3 · Eastbank Descent',
+        title: 'The Threshold of Choice',
+        body: 'A westbound cyclist rings a soft brass bell as she passes. The commuter pockets his phone, takes a deep breath of cedar-scented air, and steps toward the Eastbank stairs.',
+        choices: [
+          { label: 'Honor his unforced step toward reconciliation', next: 3, outcomeType: 'agency', note: 'Witnessed an uncoerced turn toward grace beneath the Burnside trusses.' },
+          { label: 'Weave a familiar song from the corner café below', next: 3, outcomeType: 'ripple', note: 'A warm acoustic chord drifted up from the Eastbank steps at 97% plausible deniability.' }
+        ]
+      },
+      3: {
+        badge: 'Beat 3 of 3 · Willamette Mist',
+        title: 'Quiet Resolution',
+        body: 'No thunder broke the overcast sky; no headline recorded the moment. Yet one life turned gently toward peace while remaining completely free.',
+        choices: [
+          { label: 'Archive this Burnside vigil to Wonder Log', next: 1, outcomeType: 'archive', note: 'Burnside Bridge Vigil: Unforced human agency preserved in the night rain.' }
+        ]
+      }
+    };
+
+    const DEFAULT_LOOM_NODES = [
+      {
+        id: 'ln_past',
+        offset: -5,
+        timeStr: '5:10 AM · -5h Echo',
+        location: 'Forest Park · Lower Macleay',
+        title: 'Fallen Cedar Branch Cleared Before Dawn',
+        unassisted: 'An early trail runner pauses to drag a storm-broken branch off the footpath so hikers behind her pass safely.',
+        nudge: 'A subtle shaft of pre-dawn twilight catches the wet bark just before her headlamp sweeps past.',
+        status: 'honored'
+      },
+      {
+        id: 'ln_now',
+        offset: 0,
+        timeStr: '10:10 AM · NOW',
+        location: 'Burnside Bridge & Willamette',
+        title: '48°F Overcast & Quiet Morning Crossing',
+        unassisted: 'Pedestrians cross at an unhurried Sunday rhythm; two neighbors share an umbrella near the east tower.',
+        nudge: 'Align the bridge lift bell with a brief clearing of mist over Mount Hood.',
+        status: 'pending'
+      },
+      {
+        id: 'ln_plus3',
+        offset: 3,
+        timeStr: '1:10 PM · +3h Horizon',
+        location: 'SE Division & 34th',
+        title: 'Two Old Friends Cross Paths Outside a Café',
+        unassisted: 'Both step under the same awning to shake out wet coats and strike up a long-overdue conversation.',
+        nudge: 'Delay the cross-street delivery van by eight seconds so their paths intersect naturally.',
+        status: 'pending'
+      },
+      {
+        id: 'ln_plus7',
+        offset: 7,
+        timeStr: '5:10 PM · +7h Dusk Horizon',
+        location: "Powell's City of Books",
+        title: 'Shared Poetry Volume in the Gold Room',
+        unassisted: 'Two readers reach for the same worn anthology and end up trading bookshop recommendations over tea.',
+        nudge: 'Tilt a warm reading lamp slightly toward the lower shelf as dusk settles outside.',
+        status: 'pending'
+      },
+      {
+        id: 'ln_plus11',
+        offset: 11,
+        timeStr: '9:10 PM · +11h Night Horizon',
+        location: 'Willamette Waterfront',
+        title: 'Evening Stillness Along the Esplanade',
+        unassisted: 'City lights shimmer on calm dark water as the city settles into unforced rest.',
+        nudge: 'Let the east wind carry the distant chime of a river tug across the water.',
+        status: 'pending'
+      }
+    ];
+
+    const STILLNESS_QUOTES = [
+      '“Mist drifts beneath the Burnside trusses at 48°F. The deepest grace is the kind that leaves the credit entirely in human hands.”',
+      '“Love refuses coercion. When power restrains itself to a whisper, human courage becomes unmistakably real.”',
+      '“Across 600,000 lives in Portland, the quietest miracles look indistinguishable from ordinary kindness.”'
+    ];
+
+    let appState = {
+      activeTab: 'stillness',
+      safeguardEnabled: true,
+      quoteIndex: 0,
+      neighborhoods: JSON.parse(JSON.stringify(DEFAULT_NEIGHBORHOODS)),
+      streamItems: JSON.parse(JSON.stringify(DEFAULT_STREAM_ITEMS)),
+      nudgeConfig: {
+        location: 'Burnside Bridge Eastbank',
+        subtlety: 96,
+        timing: 4,
+        vector: 'Overheard Phrase'
+      },
+      rippleHistory: [
+        { id: 'rp1', title: 'Overheard Phrase · Burnside Bridge Eastbank', meta: '96% subtle · +4m offset · Uncoerced' },
+        { id: 'rp2', title: 'Rain Pause · SE Division & 34th', meta: '98% subtle · +2m offset · Uncoerced' },
+        { id: 'rp3', title: "Book Spine · Powell's Gold Room", meta: '95% subtle · +6m offset · Uncoerced' }
+      ],
+      burnsideBeat: 1,
+      loomOffset: 0,
+      loomPathMode: 'unassisted',
+      selectedLoomNodeId: 'ln_now',
+      loomNodes: JSON.parse(JSON.stringify(DEFAULT_LOOM_NODES)),
+      wonderFilter: 'all',
+      wonderEntries: [
+        {
+          id: 'wn1',
+          type: 'agency',
+          location: 'Willamette Waterfront Esplanade',
+          time: '10:02 AM',
+          text: 'A runner slowed to a walk beneath the bridge spans, choosing gratitude without any external prompt.'
+        },
+        {
+          id: 'wn2',
+          type: 'ripple',
+          location: 'SE Division & 34th',
+          time: '9:34 AM',
+          text: '98% subtle rain pause allowed two neighbors to share a quiet laugh under the bakery awning.'
+        },
+        {
+          id: 'wn3',
+          type: 'note',
+          location: 'Burnside Bridge',
+          time: '8:50 AM',
+          text: 'Overcast 48°F morning air; Willamette mist clearing gently toward the West Hills.'
+        }
+      ]
+    };
+
+    let lastSavedTime = null;
+    let resetArmed = false;
+    let resetTimer = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        lastSavedTime = new Date();
+        updateVaultMetadata();
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          appState = Object.assign({}, appState, parsed);
+          lastSavedTime = new Date();
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    // =========================================================================
+    // 2. OFFSCREEN CANVAS ICON RASTERIZATION (192x192 & 512x512) & PWA MANIFEST
+    // =========================================================================
+    let iconPng192 = '';
+    let iconPng512 = '';
+    let manifestUrl = null;
+
+    function buildProvidenceIconSvg() {
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+          <defs>
+            <linearGradient id="obsBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#111726" />
+              <stop offset="55%" stop-color="#05070A" />
+              <stop offset="100%" stop-color="#0A040A" />
+            </linearGradient>
+            <radialGradient id="crimsonGlow" cx="35%" cy="30%" r="58%">
+              <stop offset="0%" stop-color="#B00040" stop-opacity="0.65" />
+              <stop offset="100%" stop-color="#B00040" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="cyanGlow" cx="72%" cy="72%" r="52%">
+              <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#00F0FF" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="512" height="512" fill="url(#obsBg)" />
+          <rect width="512" height="512" fill="url(#crimsonGlow)" />
+          <rect width="512" height="512" fill="url(#cyanGlow)" />
+          <circle cx="256" cy="256" r="154" fill="none" stroke="#00F0FF" stroke-opacity="0.3" stroke-width="4" stroke-dasharray="10 8" />
+          <circle cx="256" cy="256" r="114" fill="none" stroke="#B00040" stroke-opacity="0.7" stroke-width="7" />
+          <circle cx="256" cy="256" r="74" fill="#0B0F19" fill-opacity="0.92" stroke="#F4F7FB" stroke-opacity="0.55" stroke-width="4" />
+          <path d="M 164 274 Q 256 234 348 274" fill="none" stroke="#00F0FF" stroke-width="6" stroke-linecap="round" />
+          <circle cx="256" cy="222" r="12" fill="#ff5c93" />
+        </svg>
+      `.trim();
+    }
+
+    function rasterizeIcon(svgMarkup, size) {
+      return new Promise((resolve, reject) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return reject(new Error('Canvas unavailable'));
+
+        const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          ctx.drawImage(img, 0, 0, size, size);
+          URL.revokeObjectURL(url);
+          resolve(canvas.toDataURL('image/png'));
+        };
+        img.onerror = err => {
+          URL.revokeObjectURL(url);
+          reject(err);
+        };
+        img.src = url;
+      });
+    }
+
+    async function setupIconsAndManifest() {
+      const svgMarkup = buildProvidenceIconSvg();
+      try {
+        const [p192, p512] = await Promise.all([
+          rasterizeIcon(svgMarkup, 192),
+          rasterizeIcon(svgMarkup, 512)
+        ]);
+        iconPng192 = p192;
+        iconPng512 = p512;
+
+        document.getElementById('faviconLink').href = p512;
+        document.getElementById('appleTouchIconLink').href = p512;
+        document.getElementById('headerBrandIcon').src = p192;
+        document.getElementById('previewPng192').src = p192;
+        document.getElementById('previewPng512').src = p512;
+
+        const manifest = {
+          name: 'Providence — Portland Observational Prototype',
+          short_name: 'Providence',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#05070A',
+          theme_color: '#05070A',
+          icons: [
+            { src: p192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: p192, sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+            { src: p512, sizes: '512x512', type: 'image/png', purpose: 'any' },
+            { src: p512, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+          ]
+        };
+
+        if (manifestUrl) URL.revokeObjectURL(manifestUrl);
+        manifestUrl = URL.createObjectURL(new Blob([JSON.stringify(manifest, null, 2)], { type: 'application/manifest+json' }));
+        document.getElementById('manifestLink').href = manifestUrl;
+      } catch (e) {
+        const fallback = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
+        document.getElementById('faviconLink').href = fallback;
+        document.getElementById('appleTouchIconLink').href = fallback;
+        document.getElementById('headerBrandIcon').src = fallback;
+      }
+    }
+
+    // =========================================================================
+    // 3. NAVIGATION & DYNAMIC ISLAND UPDATES
+    // =========================================================================
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.dock-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      saveState();
+    }
+
+    function updateDynamicIsland(customMessage) {
+      const dot = document.getElementById('islandDot');
+      const text = document.getElementById('islandTelemetryText');
+      const pill = document.getElementById('islandSafeguardPill');
+
+      if (customMessage) {
+        text.textContent = customMessage;
+      } else {
+        text.textContent = '48°F · Overcast · Willamette Mist';
+      }
+
+      if (appState.safeguardEnabled) {
+        dot.classList.remove('crimson');
+        pill.className = 'island-badge';
+        pill.textContent = 'Safeguard 98%';
+      } else {
+        dot.classList.add('crimson');
+        pill.className = 'island-badge open';
+        pill.textContent = 'Ceiling 100%';
+      }
+    }
+
+    // =========================================================================
+    // 4. TAB 1: STILLNESS
+    // =========================================================================
+    function toggleSafeguard() {
+      appState.safeguardEnabled = !appState.safeguardEnabled;
+      const sw = document.getElementById('safeguardSwitch');
+      const desc = document.getElementById('safeguardDescText');
+
+      sw.classList.toggle('on', appState.safeguardEnabled);
+      sw.setAttribute('aria-checked', String(appState.safeguardEnabled));
+
+      if (appState.safeguardEnabled) {
+        desc.textContent = 'Enforces a strict 98% subtlety ceiling across Nudge Engine & The Loom.';
+        if (appState.nudgeConfig.subtlety > 98) {
+          appState.nudgeConfig.subtlety = 98;
+          document.getElementById('subtletySlider').value = 98;
+        }
+        showToast('Free Will Safeguard Active — 98% max subtlety enforced.');
+      } else {
+        desc.textContent = 'Safeguard relaxed — full 100% range unlocked for exploration.';
+        showToast('Free Will Safeguard relaxed — 100% ceiling permitted.');
+      }
+
+      updateDynamicIsland();
+      updateNudgePreview();
+      saveState();
+    }
+
+    function renderStillness() {
+      const sw = document.getElementById('safeguardSwitch');
+      sw.classList.toggle('on', appState.safeguardEnabled);
+      sw.setAttribute('aria-checked', String(appState.safeguardEnabled));
+
+      const ripplesCount = appState.rippleHistory.length;
+      const honoredCount = appState.wonderEntries.filter(w => w.type === 'agency').length +
+        appState.streamItems.filter(s => s.status === 'honored').length;
+
+      document.getElementById('statRipples').textContent = ripplesCount;
+      document.getElementById('statHonored').textContent = honoredCount;
+      document.getElementById('stillnessReflectionQuote').textContent = STILLNESS_QUOTES[appState.quoteIndex % STILLNESS_QUOTES.length];
+
+      const list = document.getElementById('neighborhoodPulseList');
+      list.innerHTML = appState.neighborhoods.map(n => `
+        <div class="pulse-item">
+          <div>
+            <div class="pulse-item-title">${n.name}</div>
+            <div class="pulse-item-sub">${n.status}</div>
+          </div>
+          <span class="tag-chip">${n.resonance}</span>
+        </div>
+      `).join('');
+    }
+
+    function refreshNeighborhoodPulse() {
+      const shifts = ['95% Quiet', '97% Still', '92% Gentle', '98% Clear', '94% Calm'];
+      appState.neighborhoods = appState.neighborhoods.map((n, idx) => ({
+        ...n,
+        resonance: shifts[(idx + Math.floor(Math.random() * shifts.length)) % shifts.length]
+      }));
+      renderStillness();
+      saveState();
+      showToast('Portland neighborhood telemetry refreshed.');
+    }
+
+    function cycleStillnessQuote() {
+      appState.quoteIndex = (appState.quoteIndex + 1) % STILLNESS_QUOTES.length;
+      renderStillness();
+      saveState();
+    }
+
+    function recordStillnessToWonder() {
+      const quote = STILLNESS_QUOTES[appState.quoteIndex % STILLNESS_QUOTES.length];
+      appState.wonderEntries.unshift({
+        id: 'wn_' + Date.now(),
+        type: 'note',
+        location: 'Portland Quiet Watch',
+        time: 'Just now',
+        text: quote.replace(/[“”]/g, '')
+      });
+      renderWonderLog();
+      saveState();
+      showToast('Field reflection archived to Wonder Log.');
+    }
+
+    // =========================================================================
+    // 5. TAB 2: THE STREAM
+    // =========================================================================
+    function renderStream() {
+      const container = document.getElementById('streamFeedContainer');
+      container.innerHTML = appState.streamItems.map(item => {
+        let badgeClass = 'tag-chip';
+        let badgeLabel = `Resonance ${item.resonance}%`;
+        if (item.status === 'nudged') {
+          badgeClass = 'tag-chip crimson';
+          badgeLabel = 'Subtle Ripple Offered';
+        } else if (item.status === 'honored') {
+          badgeClass = 'tag-chip emerald';
+          badgeLabel = 'Observed Silently';
+        }
+
+        return `
+          <article class="glass-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <div class="eyebrow">${item.location}</div>
+                <div class="mono" style="font-size:10.5px; color:var(--text-muted);">${item.time}</div>
+              </div>
+              <span class="${badgeClass}">${badgeLabel}</span>
+            </div>
+
+            <p class="card-desc" style="color: var(--text-primary); margin-top: 8px;">${item.moment}</p>
+
+            <div class="meter-track">
+              <div class="meter-fill" style="width:${item.resonance}%;"></div>
+            </div>
+
+            <p style="font-size:11.5px; color:var(--text-secondary); margin-top:8px;">
+              <strong style="color:#ff7aa8;">Possible Coincidence:</strong> ${item.nudgeIdea}
+            </p>
+
+            <div class="btn-row">
+              <button class="btn-primary" onclick="actOnStreamItem('${item.id}', 'nudged')">Offer Subtle Nudge</button>
+              <button class="btn-secondary" onclick="actOnStreamItem('${item.id}', 'honored')">Observe Silently</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function actOnStreamItem(id, action) {
+      const item = appState.streamItems.find(s => s.id === id);
+      if (!item) return;
+      item.status = action;
+
+      if (action === 'nudged') {
+        appState.rippleHistory.unshift({
+          id: 'rp_' + Date.now(),
+          title: `${item.location} · Subtle Coincidence`,
+          meta: `${appState.safeguardEnabled ? '97%' : '99%'} subtle · ${item.nudgeIdea}`
+        });
+        updateDynamicIsland(`Ripple offered near ${item.location.split(' ')[0]}`);
+        showToast(`Subtle nudge offered at ${item.location}.`);
+      } else {
+        appState.wonderEntries.unshift({
+          id: 'wn_' + Date.now(),
+          type: 'agency',
+          location: item.location,
+          time: 'Just now',
+          text: `Observed silently without intervention: ${item.moment}`
+        });
+        updateDynamicIsland(`Observed silently · ${item.location.split(' ')[0]}`);
+        showToast(`Moment observed silently & archived to Wonder Log.`);
+      }
+
+      renderStream();
+      renderNudgeEngine();
+      renderWonderLog();
+      renderStillness();
+      saveState();
+    }
+
+    // =========================================================================
+    // 6. TAB 3: NUDGE ENGINE
+    // =========================================================================
+    function handleSubtletyInput(val) {
+      let num = parseInt(val, 10);
+      if (appState.safeguardEnabled && num > 98) {
+        num = 98;
+        document.getElementById('subtletySlider').value = 98;
+        showToast('Free Will Safeguard caps subtlety at 98%.');
+      }
+      appState.nudgeConfig.subtlety = num;
+      updateNudgePreview();
+      saveState();
+    }
+
+    function handleTimingInput(val) {
+      appState.nudgeConfig.timing = parseInt(val, 10);
+      updateNudgePreview();
+      saveState();
+    }
+
+    function selectVector(vecId) {
+      appState.nudgeConfig.vector = vecId;
+      renderNudgeEngine();
+      saveState();
+    }
+
+    function updateNudgePreview() {
+      const locSelect = document.getElementById('nudgeLocationSelect');
+      appState.nudgeConfig.location = locSelect.value;
+
+      const sub = appState.nudgeConfig.subtlety;
+      const tim = appState.nudgeConfig.timing;
+      const vec = COINCIDENCE_VECTORS.find(v => v.id === appState.nudgeConfig.vector) || COINCIDENCE_VECTORS[0];
+
+      document.getElementById('subtletyValueLabel').textContent = `${sub}%`;
+      document.getElementById('timingValueLabel').textContent = `+${tim} min`;
+      document.getElementById('selectedVectorTag').textContent = vec.label;
+
+      const checkEl = document.getElementById('agencyCheckStatus');
+      if (sub <= 98) {
+        checkEl.textContent = 'PASSED · UNCOERCED';
+        checkEl.style.color = 'var(--accent-emerald)';
+      } else {
+        checkEl.textContent = 'HIGH VISIBILITY · 99-100%';
+        checkEl.style.color = '#ff7aa8';
+      }
+
+      document.getElementById('nudgePreviewSummary').textContent =
+        `At ${appState.nudgeConfig.location} in +${tim} min (${sub}% plausible deniability): ${vec.hint}`;
+    }
+
+    function renderNudgeEngine() {
+      document.getElementById('nudgeLocationSelect').value = appState.nudgeConfig.location;
+      document.getElementById('subtletySlider').value = appState.nudgeConfig.subtlety;
+      document.getElementById('timingSlider').value = appState.nudgeConfig.timing;
+
+      const grid = document.getElementById('vectorGrid');
+      grid.innerHTML = COINCIDENCE_VECTORS.map(v => `
+        <button type="button" class="vector-btn ${v.id === appState.nudgeConfig.vector ? 'selected' : ''}" onclick="selectVector('${v.id}')">
+          ${v.label}
+        </button>
+      `).join('');
+
+      updateNudgePreview();
+
+      const histList = document.getElementById('nudgeHistoryList');
+      histList.innerHTML = appState.rippleHistory.slice(0, 6).map(r => `
+        <div class="pulse-item">
+          <div>
+            <div class="pulse-item-title">${r.title}</div>
+            <div class="pulse-item-sub">${r.meta}</div>
+          </div>
+          <span class="tag-chip crimson">Active</span>
+        </div>
+      `).join('');
+    }
+
+    function dispatchComposedNudge() {
+      const { location, subtlety, timing, vector } = appState.nudgeConfig;
+      const vecObj = COINCIDENCE_VECTORS.find(v => v.id === vector) || COINCIDENCE_VECTORS[0];
+
+      appState.rippleHistory.unshift({
+        id: 'rp_' + Date.now(),
+        title: `${vector} · ${location}`,
+        meta: `${subtlety}% subtle · +${timing}m offset · ${vecObj.hint}`
+      });
+
+      appState.wonderEntries.unshift({
+        id: 'wn_' + Date.now(),
+        type: 'ripple',
+        location,
+        time: 'Just now',
+        text: `Dispatched ${vector} (${subtlety}% subtle, +${timing}m): ${vecObj.hint}`
+      });
+
+      updateDynamicIsland(`Ripple woven · ${vector}`);
+      renderNudgeEngine();
+      renderWonderLog();
+      renderStillness();
+      saveState();
+      showToast(`Ripple dispatched to ${location} (${subtlety}% subtle).`);
+    }
+
+    // =========================================================================
+    // 7. TAB 4: BURNSIDE SCENE
+    // =========================================================================
+    function initBurnsideRain() {
+      const container = document.getElementById('burnsideRainCanvas');
+      if (!container || container.dataset.rained) return;
+      container.dataset.rained = 'true';
+      for (let i = 0; i < 18; i++) {
+        const drop = document.createElement('div');
+        drop.className = 'rain-line';
+        drop.style.left = `${(i * 5.6 + 3) % 98}%`;
+        drop.style.animationDuration = `${1.1 + (i % 5) * 0.25}s`;
+        drop.style.animationDelay = `${(i % 7) * 0.2}s`;
+        container.appendChild(drop);
+      }
+    }
+
+    function renderBurnsideScene() {
+      initBurnsideRain();
+      const beat = BURNSIDE_BEATS[appState.burnsideBeat] || BURNSIDE_BEATS[1];
+      document.getElementById('burnsideChapterBadge').textContent = beat.badge;
+      document.getElementById('burnsideSceneTitle').textContent = beat.title;
+      document.getElementById('burnsideSceneBody').textContent = beat.body;
+
+      const choicesBox = document.getElementById('burnsideChoices');
+      choicesBox.innerHTML = beat.choices.map((c, idx) => `
+        <button type="button" class="${idx === 0 ? 'btn-primary' : 'btn-secondary'}" onclick="advanceBurnsideScene(${idx})">
+          ${c.label}
+        </button>
+      `).join('');
+    }
+
+    function advanceBurnsideScene(choiceIndex) {
+      const beat = BURNSIDE_BEATS[appState.burnsideBeat] || BURNSIDE_BEATS[1];
+      const choice = beat.choices[choiceIndex];
+      if (!choice) return;
+
+      if (choice.outcomeType === 'agency') {
+        appState.wonderEntries.unshift({
+          id: 'wn_' + Date.now(),
+          type: 'agency',
+          location: 'Burnside Bridge',
+          time: 'Just now',
+          text: choice.note
+        });
+        showToast('Unforced agency honored on Burnside Bridge.');
+      } else if (choice.outcomeType === 'ripple') {
+        appState.rippleHistory.unshift({
+          id: 'rp_' + Date.now(),
+          title: 'Burnside Bridge Micro-Ripple',
+          meta: choice.note
+        });
+        appState.wonderEntries.unshift({
+          id: 'wn_' + Date.now(),
+          type: 'ripple',
+          location: 'Burnside Bridge',
+          time: 'Just now',
+          text: choice.note
+        });
+        showToast('Gentle Burnside ripple woven & logged.');
+      } else if (choice.outcomeType === 'archive') {
+        appState.wonderEntries.unshift({
+          id: 'wn_' + Date.now(),
+          type: 'agency',
+          location: 'Burnside Bridge',
+          time: 'Just now',
+          text: choice.note
+        });
+        showToast('Burnside vigil archived to Wonder Log.');
+      }
+
+      appState.burnsideBeat = choice.next;
+      renderBurnsideScene();
+      renderNudgeEngine();
+      renderWonderLog();
+      renderStillness();
+      saveState();
+    }
+
+    function resetBurnsideScene() {
+      appState.burnsideBeat = 1;
+      renderBurnsideScene();
+      saveState();
+      showToast('Burnside Bridge vignette reset to Beat 1.');
+    }
+
+    // =========================================================================
+    // 8. TAB 5: THE LOOM (24-HOUR RIPPLE HORIZON)
+    // =========================================================================
+    function handleLoomScrub(val) {
+      const offset = parseInt(val, 10);
+      appState.loomOffset = offset;
+
+      // Snap to nearest node
+      let closest = appState.loomNodes[0];
+      let bestDist = Math.abs(offset - closest.offset);
+      appState.loomNodes.forEach(n => {
+        const d = Math.abs(offset - n.offset);
+        if (d < bestDist) {
+          bestDist = d;
+          closest = n;
+        }
+      });
+      appState.selectedLoomNodeId = closest.id;
+      renderLoom();
+      saveState();
+    }
+
+    function setLoomPathMode(mode) {
+      appState.loomPathMode = mode;
+      renderLoom();
+      saveState();
+    }
+
+    function selectLoomNode(nodeId) {
+      const found = appState.loomNodes.find(n => n.id === nodeId);
+      if (!found) return;
+      appState.selectedLoomNodeId = found.id;
+      appState.loomOffset = found.offset;
+      renderLoom();
+      saveState();
+    }
+
+    function renderLoom() {
+      const offset = appState.loomOffset;
+      const label = offset === 0 ? 'NOW · 0h' : offset > 0 ? `Future · +${offset}h` : `Echo · ${offset}h`;
+      document.getElementById('loomHourReadout').textContent = label;
+      document.getElementById('loomScrubber').value = offset;
+
+      // Update Scrubber SVG Cursor X (range -6..12 -> x 24..336)
+      const cursorX = 24 + ((offset + 6) / 18) * 312;
+      const scrubLine = document.getElementById('loomScrubLine');
+      scrubLine.setAttribute('x1', cursorX);
+      scrubLine.setAttribute('x2', cursorX);
+
+      // Update Path Buttons & Curve Opacities
+      const isUnassisted = appState.loomPathMode === 'unassisted';
+      document.getElementById('pathBtnUnassisted').className = `seg-btn ${isUnassisted ? 'active-cyan' : ''}`;
+      document.getElementById('pathBtnNudge').className = `seg-btn ${!isUnassisted ? 'active-crimson' : ''}`;
+      document.getElementById('curveUnassisted').setAttribute('stroke-opacity', isUnassisted ? '1' : '0.32');
+      document.getElementById('curveNudge').setAttribute('stroke-opacity', !isUnassisted ? '1' : '0.35');
+
+      // Render Interactive Nodes on SVG
+      const layer = document.getElementById('loomNodesLayer');
+      layer.innerHTML = appState.loomNodes.map(node => {
+        const nx = 24 + ((node.offset + 6) / 18) * 312;
+        const ny = node.offset <= 0 ? 59 : (isUnassisted ? 29 : 86);
+        const selected = node.id === appState.selectedLoomNodeId;
+        const fill = node.status === 'woven' ? '#ff5c93' : node.status === 'honored' ? '#00FF66' : '#00F0FF';
+
+        return `
+          <g style="cursor:pointer;" onclick="selectLoomNode('${node.id}')">
+            ${selected ? `<circle cx="${nx}" cy="${ny}" r="11" fill="rgba(255,255,255,0.14)" stroke="#fff" stroke-width="1.2" />` : ''}
+            <circle cx="${nx}" cy="${ny}" r="${selected ? 5.5 : 4.2}" fill="${fill}" stroke="#05070A" stroke-width="1.5" />
+          </g>
+        `;
+      }).join('');
+
+      // Inspector Card
+      const activeNode = appState.loomNodes.find(n => n.id === appState.selectedLoomNodeId) || appState.loomNodes[1];
+      let statusBadge = '<span class="tag-chip">Horizon Open</span>';
+      if (activeNode.status === 'woven') statusBadge = '<span class="tag-chip crimson">Micro-Nudge Woven</span>';
+      if (activeNode.status === 'honored') statusBadge = '<span class="tag-chip emerald">Agency Honored</span>';
+
+      document.getElementById('loomNodeInspector').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+          <div>
+            <div class="eyebrow violet">${activeNode.timeStr} · ${activeNode.location}</div>
+            <div class="card-title" style="font-size:16px;">${activeNode.title}</div>
+          </div>
+          ${statusBadge}
+        </div>
+
+        <div style="margin-top:10px; padding:11px 12px; border-radius:14px; background:rgba(0,0,0,0.34); border:1px solid rgba(255,255,255,0.09);">
+          <div style="font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:${isUnassisted ? 'var(--accent-cyan)' : '#ff7aa8'};">
+            ${isUnassisted ? 'Unassisted Free-Will Trajectory' : 'Gentle 98%-Subtle Nudge Trajectory'}
+          </div>
+          <p class="card-desc" style="color:var(--text-primary); margin-top:4px;">
+            ${isUnassisted ? activeNode.unassisted : activeNode.nudge}
+          </p>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="resolveLoomNode('${activeNode.id}', 'honored')">Honor Agency</button>
+          <button class="btn-primary" onclick="resolveLoomNode('${activeNode.id}', 'woven')">Weave Micro-Nudge</button>
+        </div>
+      `;
+    }
+
+    function resolveLoomNode(nodeId, decision) {
+      const node = appState.loomNodes.find(n => n.id === nodeId);
+      if (!node) return;
+      node.status = decision;
+
+      if (decision === 'woven') {
+        appState.rippleHistory.unshift({
+          id: 'rp_' + Date.now(),
+          title: `Loom Thread · ${node.title}`,
+          meta: `${node.timeStr} · 98% subtle · ${node.nudge}`
+        });
+        appState.wonderEntries.unshift({
+          id: 'wn_' + Date.now(),
+          type: 'ripple',
+          location: node.location,
+          time: node.timeStr,
+          text: `Wove micro-nudge along The Loom: ${node.nudge}`
+        });
+        updateDynamicIsland(`Loom woven · ${node.location.split(' ')[0]}`);
+        showToast(`Micro-nudge woven into Nudge Engine & Wonder Log.`);
+      } else {
+        appState.wonderEntries.unshift({
+          id: 'wn_' + Date.now(),
+          type: 'agency',
+          location: node.location,
+          time: node.timeStr,
+          text: `Honored unassisted agency: ${node.unassisted}`
+        });
+        updateDynamicIsland(`Agency honored · ${node.location.split(' ')[0]}`);
+        showToast(`Unassisted agency honored & archived in Wonder Log.`);
+      }
+
+      renderLoom();
+      renderNudgeEngine();
+      renderWonderLog();
+      renderStillness();
+      saveState();
+    }
+
+    // =========================================================================
+    // 9. TAB 6: WONDER LOG
+    // =========================================================================
+    function setWonderFilter(filter) {
+      appState.wonderFilter = filter;
+      renderWonderLog();
+      saveState();
+    }
+
+    function addWonderFieldNote(e) {
+      e.preventDefault();
+      const locInput = document.getElementById('wonderNoteLocation');
+      const txtInput = document.getElementById('wonderNoteText');
+      const loc = locInput.value.trim();
+      const txt = txtInput.value.trim();
+      if (!loc || !txt) return;
+
+      appState.wonderEntries.unshift({
+        id: 'wn_' + Date.now(),
+        type: 'note',
+        location: loc,
+        time: 'Just now',
+        text: txt
+      });
+
+      locInput.value = '';
+      txtInput.value = '';
+      renderWonderLog();
+      saveState();
+      showToast('Personal field note preserved in Wonder Log.');
+    }
+
+    function renderWonderLog() {
+      document.querySelectorAll('#wonderFilterBar .pill-btn').forEach(btn => {
+        const active = btn.dataset.wfilter === appState.wonderFilter;
+        btn.style.borderColor = active ? 'var(--accent-cyan)' : 'var(--glass-border)';
+        btn.style.color = active ? 'var(--accent-cyan)' : 'var(--text-primary)';
+      });
+
+      const filtered = appState.wonderEntries.filter(entry => {
+        if (appState.wonderFilter === 'all') return true;
+        return entry.type === appState.wonderFilter;
+      });
+
+      const container = document.getElementById('wonderEntriesList');
+      container.innerHTML = filtered.map(entry => {
+        let chipClass = 'tag-chip emerald';
+        let chipLabel = 'Agency Honored';
+        if (entry.type === 'ripple') {
+          chipClass = 'tag-chip crimson';
+          chipLabel = 'Woven Ripple';
+        } else if (entry.type === 'note') {
+          chipClass = 'tag-chip';
+          chipLabel = 'Field Note';
+        }
+
+        return `
+          <article class="glass-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="eyebrow" style="margin:0;">${entry.location}</span>
+              <span class="${chipClass}">${chipLabel}</span>
+            </div>
+            <p class="card-desc" style="color:var(--text-primary); margin-top:7px;">${entry.text}</p>
+            <div class="mono" style="font-size:10px; color:var(--text-muted); margin-top:6px;">${entry.time}</div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 10. STATE VAULT MODAL & INSTALL MODAL
+    // =========================================================================
+    function updateVaultMetadata() {
+      const statusEl = document.getElementById('vaultSyncStatus');
+      const summaryEl = document.getElementById('vaultStorageSummary');
+      if (!statusEl || !summaryEl) return;
+
+      const t = lastSavedTime ? lastSavedTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : 'Ready';
+      statusEl.textContent = `● Auto-saved locally · ${t}`;
+      summaryEl.textContent = `${appState.rippleHistory.length} ripples · ${appState.wonderEntries.length} wonder entries (${STORAGE_KEY})`;
+    }
+
+    function openVaultModal() {
+      updateVaultMetadata();
+      document.getElementById('vaultModal').classList.add('open');
+    }
+
+    function closeVaultModal() {
+      document.getElementById('vaultModal').classList.remove('open');
+      resetArmed = false;
+      clearTimeout(resetTimer);
+      document.getElementById('twoStepResetBtn').textContent = 'Reset State';
+    }
+
+    function exportVaultJson() {
+      saveState();
+      const payload = JSON.stringify({ exportedAt: new Date().toISOString(), state: appState }, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `providence-snapshot-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Providence JSON snapshot exported.');
+    }
+
+    function importVaultJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const incoming = parsed.state || parsed;
+          if (!incoming || typeof incoming !== 'object') throw new Error('Invalid JSON');
+          appState = Object.assign({}, appState, incoming);
+          saveState();
+          renderAll();
+          closeVaultModal();
+          showToast('Providence snapshot restored from JSON.');
+        } catch (err) {
+          showToast('Invalid JSON file selected.');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function handleTwoStepReset() {
+      const btn = document.getElementById('twoStepResetBtn');
+      if (!resetArmed) {
+        resetArmed = true;
+        btn.textContent = 'Confirm Reset';
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          resetArmed = false;
+          btn.textContent = 'Reset State';
+        }, 4000);
+        return;
+      }
+
+      clearTimeout(resetTimer);
+      resetArmed = false;
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    function openInstallModal() {
+      document.getElementById('installModal').classList.add('open');
+    }
+
+    function closeInstallModal() {
+      document.getElementById('installModal').classList.remove('open');
+    }
+
+    function downloadIconPng() {
+      if (!iconPng512) return;
+      const a = document.createElement('a');
+      a.href = iconPng512;
+      a.download = 'providence-icon-512x512.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('Downloaded 512×512 Providence PNG icon.');
+    }
+
+    // =========================================================================
+    // 11. TOAST & BOOTSTRAP
+    // =========================================================================
+    let toastTimeout = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      banner.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => banner.classList.remove('show'), 2800);
+    }
+
+    function renderAll() {
+      updateDynamicIsland();
+      renderStillness();
+      renderStream();
+      renderNudgeEngine();
+      renderBurnsideScene();
+      renderLoom();
+      renderWonderLog();
+      switchTab(appState.activeTab || 'stillness');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setupIconsAndManifest();
+      loadState();
+      renderAll();
+      saveState();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		16F2A6D6B15852ACDAD29828 /* SpeechGateCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23C21109F95179F74763240B /* SpeechGateCoordinator.swift */; };
+		241A62A8BC43FC20A09A31D9 /* CrystalVaultStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11AC8DB7686403E5415ABAE /* CrystalVaultStore.swift */; };
+		8BC8688023A1ECB8E58A0016 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 326E2A744CCEEDFF781A6A9A /* Assets.xcassets */; };
+		A248CB37F9BFD9CCBECDA7B6 /* AuraTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15AE7DBCC73591BCEF9E78C2 /* AuraTheme.swift */; };
+		A8E8A960364B739FC46C28F3 /* AudioVeilEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AA7465A2BAB8F7C6AF8333E /* AudioVeilEngine.swift */; };
+		AF1592DC084204CB9BED4B40 /* AcousticVeilApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60B9F92830B114D05C2C4528 /* AcousticVeilApp.swift */; };
+		C961308F622020BB7E2B58BB /* VeilDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 895024EE3135FE259A5305E7 /* VeilDashboardView.swift */; };
+		D8BBD61862CD4D6E7B7AB862 /* AttenuationPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB66DA1B5F814140D911E22 /* AttenuationPolicy.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		15AE7DBCC73591BCEF9E78C2 /* AuraTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuraTheme.swift; sourceTree = "<group>"; };
+		23C21109F95179F74763240B /* SpeechGateCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechGateCoordinator.swift; sourceTree = "<group>"; };
+		326E2A744CCEEDFF781A6A9A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5AA7465A2BAB8F7C6AF8333E /* AudioVeilEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioVeilEngine.swift; sourceTree = "<group>"; };
+		60B9F92830B114D05C2C4528 /* AcousticVeilApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AcousticVeilApp.swift; sourceTree = "<group>"; };
+		895024EE3135FE259A5305E7 /* VeilDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VeilDashboardView.swift; sourceTree = "<group>"; };
+		9B45F797442789AA00D87060 /* AcousticVeil.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = AcousticVeil.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A11AC8DB7686403E5415ABAE /* CrystalVaultStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrystalVaultStore.swift; sourceTree = "<group>"; };
+		BBB66DA1B5F814140D911E22 /* AttenuationPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttenuationPolicy.swift; sourceTree = "<group>"; };
+		F5138770F03EF9227F3CF5D1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		029A0479383A5D05B4DE1075 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				BBB66DA1B5F814140D911E22 /* AttenuationPolicy.swift */,
+				5AA7465A2BAB8F7C6AF8333E /* AudioVeilEngine.swift */,
+				A11AC8DB7686403E5415ABAE /* CrystalVaultStore.swift */,
+				23C21109F95179F74763240B /* SpeechGateCoordinator.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		098C13BAC98A000D4CEACF0C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9B45F797442789AA00D87060 /* AcousticVeil.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9A394A220DC76ABB104C93B4 = {
+			isa = PBXGroup;
+			children = (
+				326E2A744CCEEDFF781A6A9A /* Assets.xcassets */,
+				F5138770F03EF9227F3CF5D1 /* Info.plist */,
+				029A0479383A5D05B4DE1075 /* Core */,
+				BE5EC6B1E8FA7FF516C4F43A /* UI */,
+				098C13BAC98A000D4CEACF0C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		BE5EC6B1E8FA7FF516C4F43A /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				60B9F92830B114D05C2C4528 /* AcousticVeilApp.swift */,
+				15AE7DBCC73591BCEF9E78C2 /* AuraTheme.swift */,
+				895024EE3135FE259A5305E7 /* VeilDashboardView.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3D900C7870EB8A547D6E157D /* AcousticVeil */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 28C17759989B4779447A35E7 /* Build configuration list for PBXNativeTarget "AcousticVeil" */;
+			buildPhases = (
+				40B548864729BB982B4FB803 /* Sources */,
+				3F571F1F0EAD269DD176F4EC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AcousticVeil;
+			packageProductDependencies = (
+			);
+			productName = AcousticVeil;
+			productReference = 9B45F797442789AA00D87060 /* AcousticVeil.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0A5DEC586D5747F04D4FEC21 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					3D900C7870EB8A547D6E157D = {
+						DevelopmentTeam = Z6U62PS86A;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = FD3C14ADD1E4324612F56A87 /* Build configuration list for PBXProject "AcousticVeil" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 9A394A220DC76ABB104C93B4;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 098C13BAC98A000D4CEACF0C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3D900C7870EB8A547D6E157D /* AcousticVeil */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3F571F1F0EAD269DD176F4EC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8BC8688023A1ECB8E58A0016 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		40B548864729BB982B4FB803 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AF1592DC084204CB9BED4B40 /* AcousticVeilApp.swift in Sources */,
+				D8BBD61862CD4D6E7B7AB862 /* AttenuationPolicy.swift in Sources */,
+				A8E8A960364B739FC46C28F3 /* AudioVeilEngine.swift in Sources */,
+				A248CB37F9BFD9CCBECDA7B6 /* AuraTheme.swift in Sources */,
+				241A62A8BC43FC20A09A31D9 /* CrystalVaultStore.swift in Sources */,
+				16F2A6D6B15852ACDAD29828 /* SpeechGateCoordinator.swift in Sources */,
+				C961308F622020BB7E2B58BB /* VeilDashboardView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		330FEDE0E94F679CF3A0CD68 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = Z6U62PS86A;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		A4656B556847FD38F7E9712D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wonderland.AcousticVeil;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		D6BD977E1BDBE95E880DBF78 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wonderland.AcousticVeil;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		E6C4DC12CE3C5DDD2F221F22 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = Z6U62PS86A;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		28C17759989B4779447A35E7 /* Build configuration list for PBXNativeTarget "AcousticVeil" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A4656B556847FD38F7E9712D /* Debug */,
+				D6BD977E1BDBE95E880DBF78 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FD3C14ADD1E4324612F56A87 /* Build configuration list for PBXProject "AcousticVeil" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				330FEDE0E94F679CF3A0CD68 /* Debug */,
+				E6C4DC12CE3C5DDD2F221F22 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 0A5DEC586D5747F04D4FEC21 /* Project object */;
+}
