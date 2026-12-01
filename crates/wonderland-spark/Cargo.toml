@@ -1,0 +1,13 @@
+[package]
+name = "wonderland-spark"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "wonderland-spark"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+toml = "0.8"

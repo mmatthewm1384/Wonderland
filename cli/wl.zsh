@@ -1081,6 +1081,40 @@ Routes & Definitions:
 HELP_EOF
 }
 
+# >>> wonderland-spark-fn >>>
+wl_spark() {
+  local action="${1:-status}"
+  if (( $# > 0 )); then
+    shift
+  fi
+
+  local spark_name="${1:-debian-trixie-core}"
+  local spark_dir="/Users/wonderland/wonderland/sparks/${spark_name}"
+  local ws_bin="/Users/wonderland/Wonderland/target/release/wonderland-spark"
+  local crate_bin="/Users/wonderland/wonderland/crates/wonderland-spark/target/release/wonderland-spark"
+  local bin=""
+
+  if [[ -x "$ws_bin" ]]; then
+    bin="$ws_bin"
+  elif [[ -x "$crate_bin" ]]; then
+    bin="$crate_bin"
+  else
+    print -u2 "error: missing executable binary at $ws_bin or $crate_bin (build wonderland-spark first)"
+    return 1
+  fi
+
+  case "$action" in
+    validate|up|down|status|health)
+      "$bin" "$action" --spark-dir "$spark_dir"
+      ;;
+    *)
+      print -u2 "usage: wl spark <validate|up|down|status> [spark-name]"
+      return 2
+      ;;
+  esac
+}
+# <<< wonderland-spark-fn <<<
+
 wl() {
   local -a seek_flags=()
   local -a rest_args=()
@@ -1182,6 +1216,12 @@ wl() {
     apps)
       wapps "${rest_args[@]}"
       ;;
+    # >>> wonderland-spark-arm >>>
+    spark)
+      wl_spark "${rest_args[@]}"
+      return $?
+      ;;
+    # <<< wonderland-spark-arm <<<
     *)
       if (( ${#rest_args[@]} == 0 )) && _wl_lexicon_py slug "$subcmd" >/dev/null 2>&1; then
         _wl_lexicon_py slug "$subcmd"

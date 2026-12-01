@@ -1,0 +1,219 @@
+mod backend;
+mod config;
+
+use anyhow::{bail, ensure, Context, Result};
+use backend::vfkit::{spawn_gvproxy, spawn_vfkit, RuntimePaths};
+use config::SparkConfig;
+use std::env;
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::process::{Command, Stdio};
+use std::thread;
+use std::time::Duration;
+
+fn parse_args() -> Result<(String, PathBuf)> {
+    let mut args = env::args().skip(1);
+    let subcmd = args.next().unwrap_or_else(|| "status".to_string());
+    let mut spark_dir: Option<PathBuf> = None;
+
+    while let Some(arg) = args.next() {
+        match arg.as_str() {
+            "--spark-dir" => {
+                let val = args.next().context("--spark-dir requires a path")?;
+                spark_dir = Some(PathBuf::from(val));
+            }
+            other => bail!("unknown argument: {other}"),
+        }
+    }
+
+    let spark_dir = spark_dir.context("missing required --spark-dir <path>")?;
+    Ok((subcmd, spark_dir))
+}
+
+fn read_pid(pid_path: &Path) -> Option<u32> {
+    let raw = fs::read_to_string(pid_path).ok()?;
+    raw.trim().parse::<u32>().ok()
+}
+
+fn is_pid_alive(pid: u32) -> bool {
+    Command::new("kill")
+        .args(["-0", &pid.to_string()])
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status()
+        .map(|s| s.success())
+        .unwrap_or(false)
+}
+
+fn stop_pid_file(pid_path: &Path) {
+    if let Some(pid) = read_pid(pid_path) {
+        if is_pid_alive(pid) {
+            let _ = Command::new("kill")
+                .args(["-TERM", &pid.to_string()])
+                .stdout(Stdio::null())
+                .stderr(Stdio::null())
+                .status();
+        }
+    }
+    let _ = fs::remove_file(pid_path);
+}
+
+fn cleanup_sockets(paths: &RuntimePaths) {
+    for sock in [
+        &paths.gvproxy_sock,
+        &paths.vfkit_net_sock,
+        &paths.vsock_path,
+    ] {
+        let _ = fs::remove_file(sock);
+    }
+}
+
+fn cmd_validate(spark_dir: &Path) -> Result<()> {
+    let cfg_path = spark_dir.join("spark.toml");
+    let cfg = SparkConfig::load(&cfg_path)?;
+    println!(
+        "OK: validated {} (veil={}, node={}, cpus={}x{}MiB, distro={})",
+        cfg.spark.name,
+        cfg.spark.veil,
+        cfg.spark.node,
+        cfg.compute.vcpus,
+        cfg.compute.memory_mib,
+        cfg.image.distro
+    );
+    Ok(())
+}
+
+fn cmd_up(spark_dir: &Path) -> Result<()> {
+    let cfg = SparkConfig::load(&spark_dir.join("spark.toml"))?;
+    let paths = RuntimePaths::from_spark_dir(spark_dir);
+
+    ensure!(
+        cfg.network.gvproxy_bin.exists(),
+        "gvproxy binary not found at {}",
+        cfg.network.gvproxy_bin.display()
+    );
+    ensure!(
+        cfg.network.vfkit_bin.exists(),
+        "vfkit binary not found at {}",
+        cfg.network.vfkit_bin.display()
+    );
+
+    let _gv = spawn_gvproxy(&cfg, &paths)?;
+    let _vm = spawn_vfkit(&cfg, &paths)?;
+    println!(
+        "STARTED: spark={} run_dir={}",
+        cfg.spark.name,
+        paths.run_dir.display()
+    );
+    Ok(())
+}
+
+fn cmd_down(spark_dir: &Path) -> Result<()> {
+    let paths = RuntimePaths::from_spark_dir(spark_dir);
+    stop_pid_file(&paths.vfkit_pid);
+    stop_pid_file(&paths.gvproxy_pid);
+    cleanup_sockets(&paths);
+    println!("STOPPED: cleaned sockets and PIDs in {}", paths.run_dir.display());
+    Ok(())
+}
+
+fn cmd_status(spark_dir: &Path) -> Result<()> {
+    let paths = RuntimePaths::from_spark_dir(spark_dir);
+    let gv_state = match read_pid(&paths.gvproxy_pid) {
+        Some(pid) if is_pid_alive(pid) => format!("running(pid={pid})"),
+        Some(pid) => format!("stale(pid={pid})"),
+        None => "stopped".to_string(),
+    };
+    let vm_state = match read_pid(&paths.vfkit_pid) {
+        Some(pid) if is_pid_alive(pid) => format!("running(pid={pid})"),
+        Some(pid) => format!("stale(pid={pid})"),
+        None => "stopped".to_string(),
+    };
+    println!("spark_dir={}\ngvproxy={}\nvfkit={}", spark_dir.display(), gv_state, vm_state);
+    Ok(())
+}
+
+fn has_vfkit_socket(run_dir: &Path) -> bool {
+    let Ok(entries) = fs::read_dir(run_dir) else {
+        return false;
+    };
+    for entry in entries.flatten() {
+        let name = entry.file_name();
+        let name_str = name.to_string_lossy();
+        if name_str.starts_with("vfkit-") && name_str.ends_with(".sock") {
+            return true;
+        }
+    }
+    false
+}
+
+fn cmd_health(spark_dir: &Path) -> Result<()> {
+    let cfg = SparkConfig::load(&spark_dir.join("spark.toml"))?;
+    let paths = RuntimePaths::from_spark_dir(spark_dir);
+
+    let gv_alive = read_pid(&paths.gvproxy_pid).map(is_pid_alive).unwrap_or(false);
+    let vm_alive = read_pid(&paths.vfkit_pid).map(is_pid_alive).unwrap_or(false);
+    let mut gv_sock_ok = paths.gvproxy_sock.exists();
+    let mut net_sock_ok = paths.vfkit_net_sock.exists();
+    let mut vsock_ok = !cfg.vsock.enabled
+        || paths.vsock_path.exists()
+        || has_vfkit_socket(&paths.run_dir);
+
+    for _ in 0..50 {
+        gv_sock_ok = paths.gvproxy_sock.exists();
+        net_sock_ok = paths.vfkit_net_sock.exists();
+        vsock_ok = !cfg.vsock.enabled
+            || paths.vsock_path.exists()
+            || has_vfkit_socket(&paths.run_dir);
+        if gv_sock_ok && net_sock_ok && vsock_ok {
+            break;
+        }
+        thread::sleep(Duration::from_millis(100));
+    }
+
+    println!(
+        "health: spark={} engine={} cli={} gvproxy_alive={} vfkit_alive={} gvproxy_sock={} net_sock={} vsock_sock={}",
+        cfg.spark.name,
+        cfg.container_runtime.engine,
+        cfg.container_runtime.cli,
+        gv_alive,
+        vm_alive,
+        gv_sock_ok,
+        net_sock_ok,
+        vsock_ok
+    );
+
+    if !gv_alive || !vm_alive || !gv_sock_ok || !net_sock_ok || !vsock_ok {
+        bail!(
+            "spark '{}' unhealthy (gvproxy_alive={}, vfkit_alive={}, gvproxy_sock={}, net_sock={}, vsock_sock={})",
+            cfg.spark.name,
+            gv_alive,
+            vm_alive,
+            gv_sock_ok,
+            net_sock_ok,
+            vsock_ok
+        );
+    }
+
+    println!(
+        "guest_probe: run `{} --version && {} info` inside {} ({}) over vsock port {}",
+        cfg.container_runtime.cli,
+        cfg.container_runtime.cli,
+        cfg.spark.name,
+        cfg.image.distro,
+        cfg.vsock.agent_port
+    );
+    Ok(())
+}
+
+fn main() -> Result<()> {
+    let (subcmd, spark_dir) = parse_args()?;
+    match subcmd.as_str() {
+        "validate" => cmd_validate(&spark_dir),
+        "up" => cmd_up(&spark_dir),
+        "down" => cmd_down(&spark_dir),
+        "status" => cmd_status(&spark_dir),
+        "health" => cmd_health(&spark_dir),
+        other => bail!("unknown subcommand '{other}'; expected validate|up|down|status|health"),
+    }
+}
