@@ -1,0 +1,11 @@
+[package]
+name = "crystal-ledger"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+cas-store = { path = "../cas-store" }
+hex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true

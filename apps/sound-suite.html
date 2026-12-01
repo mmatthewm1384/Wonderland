@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sound Suite" />
+  <meta name="theme-color" content="#090d14" />
+  <link id="faviconLink" rel="icon" type="image/png" href="" />
+  <link id="appleTouchIconLink" rel="apple-touch-icon" href="" />
+  <link id="manifestLink" rel="manifest" href="" />
+  <title>~/Apps/sound-apps/ — Portland Liquid Glass Sound Suite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #060911;
+      --glass-surface: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --accent-sky: #38bdf8;
+      --accent-amber: #fbbf24;
+      --accent-emerald: #34d399;
+      --accent-indigo: #818cf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 18% 12%, #132038 0%, #080c15 52%, #04060b 100%);
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Ambient Studio Orbs */
+    .studio-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.32;
+      transition: all 1s ease;
+    }
+
+    /* iOS 26 Liquid Glass Material */
+    .liquid-glass {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.10) 0%,
+        rgba(255, 255, 255, 0.035) 55%,
+        rgba(255, 255, 255, 0.075) 100%
+      );
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow:
+        0 18px 42px -14px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .liquid-pill {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px) saturate(175%);
+      -webkit-backdrop-filter: blur(16px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #cbd5e1);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.3);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* View Transitions */
+    .app-panel {
+      display: none;
+      animation: panelFade 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .app-panel.active {
+      display: block;
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Chime Pad Ripple */
+    @keyframes padRipple {
+      0% { transform: scale(0.85); opacity: 0.85; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+    .chime-ripple {
+      animation: padRipple 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-5 md:p-6">
+
+  <!-- Ambient Background Glows -->
+  <div id="orbPrimary" class="studio-orb w-[460px] h-[460px] bg-sky-500/30 -top-20 left-1/4"></div>
+  <div id="orbSecondary" class="studio-orb w-[420px] h-[420px] bg-amber-400/20 bottom-0 right-1/5"></div>
+
+  <div class="relative z-10 max-w-5xl mx-auto space-y-4">
+
+    <!-- ===================================================================
+         TOP DIRECTORY & SERVER STATUS BAR
+    ==================================================================== -->
+    <header class="liquid-glass rounded-[28px] p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- Directory Path & Server Pill -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-sky-400/30 to-indigo-500/30 border border-white/25 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-sky-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+          </svg>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="dirPathDisplay" class="mono text-[13px] sm:text-[14px] font-semibold text-white tracking-tight">
+              ~/Apps/sound-apps/rain-loom/index.html
+            </span>
+            <span id="serverStatusPill" class="liquid-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium flex items-center gap-1.5 text-emerald-200">
+              <span id="serverStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span id="serverStatusText">http://localhost:8080</span>
+            </span>
+          </div>
+          <p class="text-[11px] text-white/60 mt-0.5">
+            Portland Liquid Glass Web Audio Suite · <span class="text-white/80">PDX 48°F · 6 mph E</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Master Audio Unlock, Master Volume & Standalone Exporter -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="liquid-pill px-3 py-1.5 rounded-2xl flex items-center gap-2">
+          <span class="text-[10.5px] uppercase tracking-wider text-white/60 font-semibold">Master</span>
+          <input id="masterVolSlider" type="range" min="0" max="100" value="80" class="studio-slider w-20 sm:w-24" oninput="setMasterVolume(this.value)" />
+          <span id="masterVolLabel" class="mono text-[11px] text-white/85 w-8 text-right">80%</span>
+        </div>
+
+        <button
+          id="audioEngineBtn"
+          onclick="toggleAudioEngine()"
+          class="px-3.5 py-2 rounded-2xl text-[12px] font-semibold transition cursor-pointer flex items-center gap-1.5 bg-gradient-to-r from-sky-300 to-amber-200 text-slate-950 shadow-lg hover:brightness-105 active:scale-[0.99]"
+        >
+          <span id="audioEngineDot" class="w-2 h-2 rounded-full bg-slate-900"></span>
+          <span id="audioEngineLabel">Start Audio Engine</span>
+        </button>
+
+        <button
+          onclick="openExportModal()"
+          class="liquid-pill px-3 py-2 rounded-2xl text-[11.5px] font-medium text-white/90 hover:bg-white/15 transition cursor-pointer flex items-center gap-1.5"
+          title="Download standalone index.html files for each of the 4 folders"
+        >
+          <svg class="w-3.5 h-3.5 text-amber-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Standalone HTMLs</span>
+        </button>
+
+        <button
+          id="appIconInstallBtn"
+          onclick="openIconInstallModal()"
+          class="liquid-pill px-3 py-2 rounded-2xl text-[11.5px] font-medium text-sky-100 hover:bg-white/15 transition cursor-pointer flex items-center gap-2"
+          title="Preview generated 192px/512px app icons & install instructions"
+        >
+          <img id="headerIconPreview" alt="Portland Sound Suite Icon" class="w-4 h-4 rounded-[4px] object-cover border border-white/25 hidden" />
+          <span>App Icon &amp; Install</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         DIRECTORY SWITCHER TABS (4 APPS IN ~/Apps/sound-apps/)
+    ==================================================================== -->
+    <nav id="suiteTabBar" class="liquid-glass rounded-[24px] p-1.5 grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+      <button
+        onclick="switchApp('rain-loom')"
+        data-app="rain-loom"
+        class="suite-tab active rounded-[18px] px-3 py-2.5 text-left transition cursor-pointer bg-white/15 border border-white/25"
+      >
+        <div class="flex items-center justify-between">
+          <span class="text-[12.5px] font-semibold text-white">1. Rain Loom</span>
+          <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+        </div>
+        <p class="mono text-[10px] text-sky-200/80 truncate mt-0.5">rain-loom/index.html</p>
+      </button>
+
+      <button
+        onclick="switchApp('vesper-chimes')"
+        data-app="vesper-chimes"
+        class="suite-tab rounded-[18px] px-3 py-2.5 text-left transition cursor-pointer hover:bg-white/10 border border-transparent"
+      >
+        <div class="flex items-center justify-between">
+          <span class="text-[12.5px] font-semibold text-white/85">2. Vesper Chimes</span>
+          <span class="w-2 h-2 rounded-full bg-amber-300/70"></span>
+        </div>
+        <p class="mono text-[10px] text-white/50 truncate mt-0.5">vesper-chimes/index.html</p>
+      </button>
+
+      <button
+        onclick="switchApp('field-recorder-pad')"
+        data-app="field-recorder-pad"
+        class="suite-tab rounded-[18px] px-3 py-2.5 text-left transition cursor-pointer hover:bg-white/10 border border-transparent"
+      >
+        <div class="flex items-center justify-between">
+          <span class="text-[12.5px] font-semibold text-white/85">3. Field Recorder</span>
+          <span class="w-2 h-2 rounded-full bg-emerald-400/70"></span>
+        </div>
+        <p class="mono text-[10px] text-white/50 truncate mt-0.5">field-recorder-pad/index.html</p>
+      </button>
+
+      <button
+        onclick="switchApp('frequency-tuner')"
+        data-app="frequency-tuner"
+        class="suite-tab rounded-[18px] px-3 py-2.5 text-left transition cursor-pointer hover:bg-white/10 border border-transparent"
+      >
+        <div class="flex items-center justify-between">
+          <span class="text-[12.5px] font-semibold text-white/85">4. Frequency Tuner</span>
+          <span class="w-2 h-2 rounded-full bg-indigo-400/70"></span>
+        </div>
+        <p class="mono text-[10px] text-white/50 truncate mt-0.5">frequency-tuner/index.html</p>
+      </button>
+    </nav>
+
+    <!-- ===================================================================
+         APP 1: RAIN LOOM (PORTLAND RAIN & AMBIENT SOUNDSCAPE SYNTHESIZER)
+    ==================================================================== -->
+    <section id="panel-rain-loom" class="app-panel active space-y-4">
+      <div class="liquid-glass rounded-[28px] p-5 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div>
+            <span class="text-[10.5px] uppercase tracking-[0.18em] text-sky-300 font-semibold">Procedural Atmosphere Synthesizer</span>
+            <h1 class="text-xl sm:text-2xl font-semibold text-white mt-0.5">Rain Loom · Willamette & Forest Park</h1>
+            <p class="text-[12px] text-white/65 mt-0.5">Real-time pink/brown noise sculpting, Douglas fir wind gusts, café glass resonance, and distant thunder.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              id="rainPowerBtn"
+              onclick="toggleRainLoom()"
+              class="px-4 py-2.5 rounded-2xl text-[12.5px] font-semibold bg-sky-400/25 hover:bg-sky-400/35 text-sky-100 border border-sky-300/40 transition cursor-pointer"
+            >
+              ▶ Start Rain Loom
+            </button>
+            <button
+              onclick="triggerThunderStrike()"
+              class="liquid-pill px-3.5 py-2.5 rounded-2xl text-[12px] font-medium text-amber-200 hover:bg-white/15 transition cursor-pointer"
+            >
+              ⚡ Distant Thunder
+            </button>
+          </div>
+        </div>
+
+        <!-- Preset Scene Chips -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] text-white/50 mr-1">Portland Presets:</span>
+          <button onclick="applyRainPreset('drizzle')" class="liquid-pill px-3 py-1.5 rounded-full text-[11.5px] text-white/85 hover:bg-white/15 cursor-pointer">Burnside Mist</button>
+          <button onclick="applyRainPreset('downpour')" class="liquid-pill px-3 py-1.5 rounded-full text-[11.5px] text-white/85 hover:bg-white/15 cursor-pointer">November Downpour</button>
+          <button onclick="applyRainPreset('cafe')" class="liquid-pill px-3 py-1.5 rounded-full text-[11.5px] text-white/85 hover:bg-white/15 cursor-pointer">Corner Café Window</button>
+          <button onclick="applyRainPreset('forest')" class="liquid-pill px-3 py-1.5 rounded-full text-[11.5px] text-white/85 hover:bg-white/15 cursor-pointer">Wildwood Fir Canopy</button>
+        </div>
+
+        <!-- 4 Procedural Channel Faders -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- Drizzle to Downpour Intensity -->
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[13px] font-semibold text-white">Rain Density & Filter Sweep</span>
+              <span id="rainDensityVal" class="mono text-[11.5px] text-sky-300">62%</span>
+            </div>
+            <input id="rainDensitySlider" type="range" min="0" max="100" value="62" class="studio-slider" oninput="updateRainParams()" />
+            <p class="text-[11px] text-white/55">Sweeps pink-noise lowpass & bandpass filters from fine mist to heavy roof patter.</p>
+          </div>
+
+          <!-- Wind Through Douglas Firs -->
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[13px] font-semibold text-white">Douglas Fir Canopy Wind</span>
+              <span id="rainWindVal" class="mono text-[11.5px] text-emerald-300">40%</span>
+            </div>
+            <input id="rainWindSlider" type="range" min="0" max="100" value="40" class="studio-slider" oninput="updateRainParams()" />
+            <p class="text-[11px] text-white/55">LFO-modulated resonant brown noise mimicking 6–18 mph east gorge gusts.</p>
+          </div>
+
+          <!-- Café Window Resonance -->
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[13px] font-semibold text-white">Café Glass & Room Warmth</span>
+              <span id="rainCafeVal" class="mono text-[11.5px] text-amber-200">48%</span>
+            </div>
+            <input id="rainCafeSlider" type="range" min="0" max="100" value="48" class="studio-slider" oninput="updateRainParams()" />
+            <p class="text-[11px] text-white/55">Comb-filtered interior warmth + subtle low-mid acoustic enclosure resonance.</p>
+          </div>
+
+          <!-- Auto Thunder Probability -->
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[13px] font-semibold text-white">Distant Willamette Thunder</span>
+              <span id="rainThunderVal" class="mono text-[11.5px] text-indigo-300">25%</span>
+            </div>
+            <input id="rainThunderSlider" type="range" min="0" max="100" value="25" class="studio-slider" oninput="updateRainParams()" />
+            <p class="text-[11px] text-white/55">Sub-120 Hz filtered rumble envelopes rolling across the valley periodically.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         APP 2: VESPER CHIMES (HARMONIC BELL & RESONANCE TONE GENERATOR)
+    ==================================================================== -->
+    <section id="panel-vesper-chimes" class="app-panel space-y-4">
+      <div class="liquid-glass rounded-[28px] p-5 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div>
+            <span class="text-[10.5px] uppercase tracking-[0.18em] text-amber-300 font-semibold">FM & Additive Bell Synthesis</span>
+            <h1 class="text-xl sm:text-2xl font-semibold text-white mt-0.5">Vesper Chimes · Harmonic Resonance</h1>
+            <p class="text-[12px] text-white/65 mt-0.5">Tap glass-metallic chime pads or engage Auto-Wind-Chime Drift in tunable sacred & Lydian scales.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              id="chimeDriftBtn"
+              onclick="toggleChimeDrift()"
+              class="px-4 py-2.5 rounded-2xl text-[12.5px] font-semibold bg-amber-400/20 hover:bg-amber-400/30 text-amber-100 border border-amber-300/40 transition cursor-pointer"
+            >
+              ✦ Auto-Wind Drift: Off
+            </button>
+          </div>
+        </div>
+
+        <!-- Scale Selector & Decay / Shimmer Controls -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 space-y-2">
+            <label class="text-[11px] uppercase tracking-wider text-white/60 font-semibold block">Tuning Scale</label>
+            <select
+              id="chimeScaleSelect"
+              onchange="renderChimePads(); persistSuiteState();"
+              class="w-full rounded-xl bg-slate-900/80 border border-white/20 px-3 py-2 text-[12.5px] text-white outline-none cursor-pointer"
+            >
+              <option value="lydian">F Lydian Shimmer (432 Hz)</option>
+              <option value="pentatonic">C Major Pentatonic (528 Hz)</option>
+              <option value="hirajoshi">Hirajoshi Evening Wind</option>
+              <option value="dorian">D Dorian Vesper Bell</option>
+            </select>
+          </div>
+
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 space-y-2">
+            <div class="flex justify-between text-[11.5px]">
+              <span class="text-white/75 font-medium">Bell Decay Tail</span>
+              <span id="chimeDecayVal" class="mono text-amber-200">3.8s</span>
+            </div>
+            <input id="chimeDecaySlider" type="range" min="10" max="80" value="38" class="studio-slider" oninput="updateChimeParams()" />
+          </div>
+
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 space-y-2">
+            <div class="flex justify-between text-[11.5px]">
+              <span class="text-white/75 font-medium">Harmonic Shimmer (FM)</span>
+              <span id="chimeShimmerVal" class="mono text-sky-300">55%</span>
+            </div>
+            <input id="chimeShimmerSlider" type="range" min="0" max="100" value="55" class="studio-slider" oninput="updateChimeParams()" />
+          </div>
+        </div>
+
+        <!-- 8 Interactive Chime Pads -->
+        <div id="chimePadsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         APP 3: FIELD RECORDER PAD (8 PORTLAND LOOPS + LIVE MIC LOOPER)
+    ==================================================================== -->
+    <section id="panel-field-recorder-pad" class="app-panel space-y-4">
+      <div class="liquid-glass rounded-[28px] p-5 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div>
+            <span class="text-[10.5px] uppercase tracking-[0.18em] text-emerald-300 font-semibold">8-Channel Portland Soundboard & Live Mic Loop</span>
+            <h1 class="text-xl sm:text-2xl font-semibold text-white mt-0.5">Field Recorder Pad · Eastside & MAX</h1>
+            <p class="text-[12px] text-white/65 mt-0.5">Layer procedural Portland field recordings with per-pad volume, solo/mute, tape warmth, and live mic capture.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              id="micRecordBtn"
+              onclick="toggleMicLoopRecording()"
+              class="px-3.5 py-2.5 rounded-2xl text-[12px] font-semibold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/35 transition cursor-pointer flex items-center gap-1.5"
+            >
+              <span id="micRecDot" class="w-2 h-2 rounded-full bg-rose-400"></span>
+              <span id="micRecLabel">Record Live Mic Loop</span>
+            </button>
+            <button
+              onclick="stopAllFieldPads()"
+              class="liquid-pill px-3 py-2.5 rounded-2xl text-[12px] font-medium text-white/80 hover:bg-white/15 transition cursor-pointer"
+            >
+              Stop All
+            </button>
+          </div>
+        </div>
+
+        <!-- Tape Warmth & Live Mic Loop Status Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 space-y-2">
+            <div class="flex justify-between text-[11.5px]">
+              <span class="text-white/80 font-medium">Master Tape Warmth (Saturation & Lowpass)</span>
+              <span id="tapeWarmthVal" class="mono text-amber-200">45%</span>
+            </div>
+            <input id="tapeWarmthSlider" type="range" min="0" max="100" value="45" class="studio-slider" oninput="updateTapeWarmth()" />
+          </div>
+
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11.5px] font-semibold text-white">Custom Mic / Room Loop Slot</p>
+              <p id="micLoopStatusText" class="text-[10.5px] text-white/55">No live loop captured yet (uses MediaRecorder or synthetic room fallback)</p>
+            </div>
+            <button
+              id="micLoopPlayBtn"
+              onclick="toggleCustomMicPlayback()"
+              disabled
+              class="px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-white/10 text-white/40 border border-white/10 cursor-not-allowed transition"
+            >
+              Play Loop
+            </button>
+          </div>
+        </div>
+
+        <!-- 8 Procedural Portland Field Pads Grid -->
+        <div id="fieldPadsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         APP 4: FREQUENCY TUNER (DRONE, INTERVALS & LIVE ANALYSER)
+    ==================================================================== -->
+    <section id="panel-frequency-tuner" class="app-panel space-y-4">
+      <div class="liquid-glass rounded-[28px] p-5 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div>
+            <span class="text-[10.5px] uppercase tracking-[0.18em] text-indigo-300 font-semibold">Precision Harmonic Drone & Spectrum Scope</span>
+            <h1 class="text-xl sm:text-2xl font-semibold text-white mt-0.5">Frequency Tuner · Room-Tone Explorer</h1>
+            <p class="text-[12px] text-white/65 mt-0.5">Pure sine/triangle harmonic drone with overtone ratios, subtle binaural offset, and live AnalyserNode scope.</p>
+          </div>
+          <button
+            id="dronePowerBtn"
+            onclick="toggleDroneOscillator()"
+            class="px-4 py-2.5 rounded-2xl text-[12.5px] font-semibold bg-indigo-400/25 hover:bg-indigo-400/35 text-indigo-100 border border-indigo-300/40 transition cursor-pointer shrink-0"
+          >
+            ▶ Engage Drone
+          </button>
+        </div>
+
+        <!-- Live Waveform & Spectrum Canvas -->
+        <div class="rounded-2xl bg-slate-950/75 border border-white/12 p-3 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-1.5 px-1">
+            <span class="mono text-[10px] uppercase tracking-wider text-indigo-300/85">Web Audio AnalyserNode · Waveform & Harmonic Spectrum</span>
+            <span id="tunerReadoutBadge" class="mono text-[11px] text-amber-200 font-semibold">432.0 Hz · Root + Fifth</span>
+          </div>
+          <canvas id="tunerScopeCanvas" class="w-full h-36 rounded-xl block"></canvas>
+        </div>
+
+        <!-- Root Hz Presets & Custom Slider -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[12.5px] font-semibold text-white">Root Frequency (Hz)</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="setDroneHz(432)" class="liquid-pill px-2.5 py-1 rounded-lg mono text-[11px] text-amber-200 hover:bg-white/15 cursor-pointer">432 Hz</button>
+                <button onclick="setDroneHz(440)" class="liquid-pill px-2.5 py-1 rounded-lg mono text-[11px] text-sky-200 hover:bg-white/15 cursor-pointer">440 Hz</button>
+                <button onclick="setDroneHz(528)" class="liquid-pill px-2.5 py-1 rounded-lg mono text-[11px] text-emerald-200 hover:bg-white/15 cursor-pointer">528 Hz</button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <input id="droneHzSlider" type="range" min="60" max="880" step="0.5" value="432" class="studio-slider flex-1" oninput="setDroneHz(this.value)" />
+              <input
+                id="droneHzNumber"
+                type="number"
+                min="40"
+                max="1200"
+                step="0.5"
+                value="432"
+                onchange="setDroneHz(this.value)"
+                class="w-20 rounded-xl bg-slate-900/90 border border-white/20 px-2.5 py-1.5 mono text-[12px] text-white text-right outline-none"
+              />
+            </div>
+
+            <!-- Binaural Beat Offset -->
+            <div class="pt-2 border-t border-white/10 space-y-1.5">
+              <div class="flex justify-between text-[11.5px]">
+                <span class="text-white/75">Binaural Stereo Offset (L/R)</span>
+                <span id="binauralVal" class="mono text-indigo-300">4.0 Hz (Theta)</span>
+              </div>
+              <input id="binauralSlider" type="range" min="0" max="18" step="0.5" value="4" class="studio-slider" oninput="updateDroneParams()" />
+            </div>
+          </div>
+
+          <!-- Harmonic Overtone Ratios -->
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-3">
+            <span class="text-[12.5px] font-semibold text-white block">Harmonic Overtone Ratios</span>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="rounded-xl bg-white/5 border border-white/10 p-2.5 flex items-center justify-between cursor-pointer hover:bg-white/10">
+                <span class="text-[12px] text-white">Unison (1:1)</span>
+                <input type="checkbox" id="ratioUnison" checked onchange="updateDroneParams()" class="accent-sky-400 w-4 h-4" />
+              </label>
+              <label class="rounded-xl bg-white/5 border border-white/10 p-2.5 flex items-center justify-between cursor-pointer hover:bg-white/10">
+                <span class="text-[12px] text-white">Sub-Octave (1:2)</span>
+                <input type="checkbox" id="ratioSub" checked onchange="updateDroneParams()" class="accent-sky-400 w-4 h-4" />
+              </label>
+              <label class="rounded-xl bg-white/5 border border-white/10 p-2.5 flex items-center justify-between cursor-pointer hover:bg-white/10">
+                <span class="text-[12px] text-white">Perfect Fifth (3:2)</span>
+                <input type="checkbox" id="ratioFifth" checked onchange="updateDroneParams()" class="accent-amber-300 w-4 h-4" />
+              </label>
+              <label class="rounded-xl bg-white/5 border border-white/10 p-2.5 flex items-center justify-between cursor-pointer hover:bg-white/10">
+                <span class="text-[12px] text-white">Major Third (5:4)</span>
+                <input type="checkbox" id="ratioThird" onchange="updateDroneParams()" class="accent-emerald-400 w-4 h-4" />
+              </label>
+            </div>
+            <p class="text-[11px] text-white/55">
+              Tip: Try <span class="mono text-white/80">136.1 Hz</span> (Om / Earth Year) or <span class="mono text-white/80">432 Hz</span> with Sub-Octave + Perfect Fifth for warm room resonance.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STANDALONE EXPORT MODAL (SAVE EACH APP TO ITS OWN FOLDER)
+    ==================================================================== -->
+    <div id="exportModalBackdrop" onclick="closeExportModal()" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div onclick="event.stopPropagation()" class="liquid-glass rounded-[30px] max-w-lg w-full p-5 space-y-4 border border-white/25">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="text-[10.5px] uppercase tracking-[0.18em] text-amber-300 font-semibold">~/Apps/sound-apps/ Deployment</p>
+            <h2 class="text-lg font-semibold text-white">Download Standalone HTML Files</h2>
+          </div>
+          <button onclick="closeExportModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white/80 cursor-pointer">✕</button>
+        </div>
+
+        <p class="text-[12px] text-white/75 leading-relaxed">
+          Each download below generates a self-contained <span class="mono text-white">index.html</span> pre-configured to boot directly into that instrument—ready to drop into its corresponding folder under <span class="mono text-sky-200">~/Apps/sound-apps/</span>.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button onclick="downloadStandaloneApp('rain-loom')" class="p-3 rounded-2xl bg-white/10 hover:bg-white/16 border border-white/15 text-left cursor-pointer transition">
+            <p class="text-[12.5px] font-semibold text-sky-200">↓ rain-loom/index.html</p>
+            <p class="text-[10.5px] text-white/60 mt-0.5">Save into ~/Apps/sound-apps/rain-loom/</p>
+          </button>
+
+          <button onclick="downloadStandaloneApp('vesper-chimes')" class="p-3 rounded-2xl bg-white/10 hover:bg-white/16 border border-white/15 text-left cursor-pointer transition">
+            <p class="text-[12.5px] font-semibold text-amber-200">↓ vesper-chimes/index.html</p>
+            <p class="text-[10.5px] text-white/60 mt-0.5">Save into ~/Apps/sound-apps/vesper-chimes/</p>
+          </button>
+
+          <button onclick="downloadStandaloneApp('field-recorder-pad')" class="p-3 rounded-2xl bg-white/10 hover:bg-white/16 border border-white/15 text-left cursor-pointer transition">
+            <p class="text-[12.5px] font-semibold text-emerald-200">↓ field-recorder-pad/index.html</p>
+            <p class="text-[10.5px] text-white/60 mt-0.5">Save into ~/Apps/sound-apps/field-recorder-pad/</p>
+          </button>
+
+          <button onclick="downloadStandaloneApp('frequency-tuner')" class="p-3 rounded-2xl bg-white/10 hover:bg-white/16 border border-white/15 text-left cursor-pointer transition">
+            <p class="text-[12.5px] font-semibold text-indigo-200">↓ frequency-tuner/index.html</p>
+            <p class="text-[10.5px] text-white/60 mt-0.5">Save into ~/Apps/sound-apps/frequency-tuner/</p>
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-black/35 border border-white/10 p-3 space-y-1">
+          <p class="text-[10px] uppercase tracking-wider text-white/50 font-semibold">Terminal Quick Launch</p>
+          <code class="mono text-[11px] text-emerald-300 block overflow-x-auto">
+            cd ~/Apps/sound-apps && python3 -m http.server 8080
+          </code>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         APP ICON & INSTALL PREVIEW MODAL (CHROME & IOS SAFARI)
+    ==================================================================== -->
+    <div id="iconInstallModalBackdrop" onclick="closeIconInstallModal()" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div onclick="event.stopPropagation()" class="liquid-glass rounded-[30px] max-w-lg w-full p-5 space-y-4 border border-white/25 max-h-[90dvh] overflow-y-auto">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="text-[10.5px] uppercase tracking-[0.18em] text-sky-300 font-semibold">Rasterized PNG + Web App Manifest</p>
+            <h2 class="text-lg font-semibold text-white">App Icon &amp; Standalone Install</h2>
+          </div>
+          <button onclick="closeIconInstallModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white/80 cursor-pointer">✕</button>
+        </div>
+
+        <!-- Live Offscreen Canvas PNG Previews (192x192 & 512x512) -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-slate-950/65 border border-white/12 p-3 flex flex-col items-center text-center gap-2">
+            <img id="previewIcon192" alt="192x192 PNG Icon" class="w-20 h-20 rounded-2xl border border-white/20 shadow-lg" />
+            <div>
+              <p class="mono text-[11px] font-semibold text-sky-200">192 × 192 PNG</p>
+              <p class="text-[10px] text-white/55">any &amp; maskable</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-slate-950/65 border border-white/12 p-3 flex flex-col items-center text-center gap-2">
+            <img id="previewIcon512" alt="512x512 PNG Icon" class="w-20 h-20 rounded-2xl border border-white/20 shadow-lg" />
+            <div>
+              <p class="mono text-[11px] font-semibold text-amber-200">512 × 512 PNG</p>
+              <p class="text-[10px] text-white/55">high-DPI &amp; splash</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Install Steps for Chrome & iOS Safari -->
+        <div class="space-y-2.5 text-[12px]">
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-1">
+            <p class="font-semibold text-sky-200">Chrome — "Install page as app"</p>
+            <p class="text-white/75 leading-relaxed">
+              Open Chrome’s <strong>⋮ menu → Cast, save, and share → Install page as app…</strong> (or click the install icon in the address bar). Chrome reads the generated <span class="mono text-white/90">manifest.webmanifest</span> blob with 192px &amp; 512px PNG icons and <span class="mono text-white/90">#090d14</span> standalone theme colors.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-1">
+            <p class="font-semibold text-amber-200">iOS Safari — "Add to Home Screen"</p>
+            <p class="text-white/75 leading-relaxed">
+              Tap <strong>Share → Add to Home Screen</strong> with <strong>Open as Web App</strong> toggled on to use the rasterized <span class="mono text-white/90">apple-touch-icon</span> and full-screen safe-area layout.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <span id="manifestBlobStatus" class="mono text-[10.5px] text-emerald-300">Manifest blob active (#090d14)</span>
+          <button
+            onclick="downloadPngIcon512()"
+            class="px-3.5 py-2 rounded-xl text-[11.5px] font-semibold bg-gradient-to-r from-sky-300 to-amber-200 text-slate-950 cursor-pointer hover:brightness-105 transition"
+          >
+            Download 512px PNG
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Toast -->
+    <div id="suiteToast" class="pointer-events-none opacity-0 translate-y-2 transition-all duration-300 fixed bottom-5 right-5 z-50 liquid-glass rounded-2xl px-4 py-2.5 flex items-center gap-2.5 shadow-2xl">
+      <span class="w-2 h-2 rounded-full bg-amber-300"></span>
+      <p id="suiteToastText" class="text-[12px] font-medium text-white"></p>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // CUSTOM ICON RASTERIZATION (192x192 & 512x512 PNG) & DYNAMIC WEB MANIFEST
+    // =========================================================================
+    let iconDataUrl192 = '';
+    let iconDataUrl512 = '';
+    let manifestBlobUrl = null;
+
+    function buildPortlandSoundIconSvgMarkup() {
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+          <defs>
+            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#111d33" />
+              <stop offset="55%" stop-color="#090d14" />
+              <stop offset="100%" stop-color="#05070c" />
+            </linearGradient>
+            <radialGradient id="skyAura" cx="30%" cy="28%" r="55%">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.48" />
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="amberAura" cx="74%" cy="68%" r="50%">
+              <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.38" />
+              <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="rainStroke" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.15" />
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.95" />
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" fill="url(#bgGrad)" />
+          <rect width="512" height="512" fill="url(#skyAura)" />
+          <rect width="512" height="512" fill="url(#amberAura)" />
+
+          <!-- Portland Rain Streaks -->
+          <line x1="112" y1="88" x2="96" y2="164" stroke="url(#rainStroke)" stroke-width="7" stroke-linecap="round" />
+          <line x1="156" y1="74" x2="140" y2="152" stroke="url(#rainStroke)" stroke-width="6" stroke-linecap="round" />
+          <line x1="202" y1="96" x2="186" y2="170" stroke="url(#rainStroke)" stroke-width="7" stroke-linecap="round" />
+          <line x1="322" y1="92" x2="306" y2="168" stroke="url(#rainStroke)" stroke-width="6" stroke-linecap="round" />
+          <line x1="368" y1="78" x2="352" y2="154" stroke="url(#rainStroke)" stroke-width="7" stroke-linecap="round" />
+          <line x1="412" y1="104" x2="396" y2="176" stroke="url(#rainStroke)" stroke-width="6" stroke-linecap="round" />
+
+          <!-- Harmonic Resonance Rings -->
+          <circle cx="256" cy="264" r="144" fill="none" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="5" />
+          <circle cx="256" cy="264" r="112" fill="none" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="6" />
+          <circle cx="256" cy="264" r="80" fill="#0f1b2e" fill-opacity="0.88" stroke="#f8fafc" stroke-opacity="0.65" stroke-width="5" />
+
+          <!-- Harmonic Waveform + Chime Core -->
+          <path d="M 196 264 Q 214 216, 232 264 T 268 264 T 304 264 T 318 264" fill="none" stroke="#fde68a" stroke-width="8" stroke-linecap="round" />
+          <circle cx="256" cy="264" r="11" fill="#38bdf8" />
+        </svg>
+      `.trim();
+    }
+
+    function rasterizeSvgToPngDataUrl(svgMarkup, size) {
+      return new Promise((resolve, reject) => {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            reject(new Error('2D canvas unavailable'));
+            return;
+          }
+
+          const img = new Image();
+          const svgBlob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+          const objectUrl = URL.createObjectURL(svgBlob);
+
+          img.onload = () => {
+            ctx.clearRect(0, 0, size, size);
+            ctx.drawImage(img, 0, 0, size, size);
+            URL.revokeObjectURL(objectUrl);
+            resolve(canvas.toDataURL('image/png'));
+          };
+
+          img.onerror = err => {
+            URL.revokeObjectURL(objectUrl);
+            reject(err);
+          };
+
+          img.src = objectUrl;
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    function injectDynamicWebManifest(png192, png512, svgMarkup) {
+      try {
+        const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
+        const icons = [];
+
+        if (png192) {
+          icons.push(
+            { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: png192, sizes: '192x192', type: 'image/png', purpose: 'maskable' }
+          );
+        }
+        if (png512) {
+          icons.push(
+            { src: png512, sizes: '512x512', type: 'image/png', purpose: 'any' },
+            { src: png512, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+          );
+        }
+        icons.push({ src: svgDataUrl, sizes: 'any', type: 'image/svg+xml', purpose: 'any' });
+
+        const manifest = {
+          name: 'Portland Sound Suite & Launcher',
+          short_name: 'Sound Suite',
+          description: 'Rain Loom, Vesper Chimes, Field Recorder Pad & Frequency Tuner in a dark Liquid Glass studio theme.',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#090d14',
+          theme_color: '#090d14',
+          icons
+        };
+
+        if (manifestBlobUrl) {
+          URL.revokeObjectURL(manifestBlobUrl);
+        }
+        const blob = new Blob([JSON.stringify(manifest, null, 2)], { type: 'application/manifest+json' });
+        manifestBlobUrl = URL.createObjectURL(blob);
+
+        const manifestLink = document.getElementById('manifestLink');
+        if (manifestLink) {
+          manifestLink.setAttribute('href', manifestBlobUrl);
+        }
+      } catch (err) {
+        // Ignore manifest blob errors in restricted contexts
+      }
+    }
+
+    async function initAppIconsAndManifest() {
+      const svgMarkup = buildPortlandSoundIconSvgMarkup();
+      try {
+        const [data192, data512] = await Promise.all([
+          rasterizeSvgToPngDataUrl(svgMarkup, 192),
+          rasterizeSvgToPngDataUrl(svgMarkup, 512)
+        ]);
+        iconDataUrl192 = data192;
+        iconDataUrl512 = data512;
+
+        const primaryIcon = iconDataUrl512 || iconDataUrl192;
+        const faviconEl = document.getElementById('faviconLink');
+        const appleIconEl = document.getElementById('appleTouchIconLink');
+        const headerImg = document.getElementById('headerIconPreview');
+        const prev192 = document.getElementById('previewIcon192');
+        const prev512 = document.getElementById('previewIcon512');
+
+        if (faviconEl && primaryIcon) faviconEl.href = primaryIcon;
+        if (appleIconEl && primaryIcon) appleIconEl.href = primaryIcon;
+        if (headerImg && primaryIcon) {
+          headerImg.src = primaryIcon;
+          headerImg.classList.remove('hidden');
+        }
+        if (prev192 && iconDataUrl192) prev192.src = iconDataUrl192;
+        if (prev512 && iconDataUrl512) prev512.src = iconDataUrl512;
+
+        injectDynamicWebManifest(iconDataUrl192, iconDataUrl512, svgMarkup);
+      } catch (err) {
+        // Fallback to SVG data URL if offscreen canvas rasterization fails
+        const svgUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
+        const faviconEl = document.getElementById('faviconLink');
+        const appleIconEl = document.getElementById('appleTouchIconLink');
+        if (faviconEl) faviconEl.href = svgUrl;
+        if (appleIconEl) appleIconEl.href = svgUrl;
+        injectDynamicWebManifest('', '', svgMarkup);
+      }
+    }
+
+    function openIconInstallModal() {
+      if (!iconDataUrl192 && !iconDataUrl512) {
+        initAppIconsAndManifest();
+      }
+      document.getElementById('iconInstallModalBackdrop').classList.remove('hidden');
+    }
+
+    function closeIconInstallModal() {
+      document.getElementById('iconInstallModalBackdrop').classList.add('hidden');
+    }
+
+    function downloadPngIcon512() {
+      const targetUrl = iconDataUrl512 || iconDataUrl192;
+      if (!targetUrl) return;
+      const a = document.createElement('a');
+      a.href = targetUrl;
+      a.download = 'portland-sound-suite-512x512.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showSuiteToast('Downloaded 512×512 PNG app icon.');
+    }
+
+    // =========================================================================
+    // STANDALONE HTML DOWNLOAD HELPER FOR ~/Apps/sound-apps/<folder>/index.html
+    // =========================================================================
+    function openExportModal() {
+      document.getElementById('exportModalBackdrop').classList.remove('hidden');
+    }
+
+    function closeExportModal() {
+      document.getElementById('exportModalBackdrop').classList.add('hidden');
+    }
+
+    function downloadStandaloneApp(appSlug) {
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const customized = fullHtml.replace(
+        'const STANDALONE_BOOT_APP = null;',
+        `const STANDALONE_BOOT_APP = '${appSlug}';`
+      );
+      const blob = new Blob([customized], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showSuiteToast(`Downloaded index.html for ~/Apps/sound-apps/${appSlug}/`);
+    }
+
+    // =========================================================================
+    // LOCALSTORAGE PERSISTENCE & TOAST
+    // =========================================================================
+    function persistSuiteState() {
+      try {
+        const state = {
+          currentApp,
+          masterVolume,
+          rain: {
+            density: document.getElementById('rainDensitySlider').value,
+            wind: document.getElementById('rainWindSlider').value,
+            cafe: document.getElementById('rainCafeSlider').value,
+            thunder: document.getElementById('rainThunderSlider').value
+          },
+          chimes: {
+            scale: document.getElementById('chimeScaleSelect').value,
+            decay: document.getElementById('chimeDecaySlider').value,
+            shimmer: document.getElementById('chimeShimmerSlider').value
+          },
+          fieldPads: fieldPadDefs.map(p => ({ id: p.id, vol: p.vol, muted: p.muted, solo: p.solo })),
+          tapeWarmth: document.getElementById('tapeWarmthSlider').value,
+          tuner: {
+            hz: document.getElementById('droneHzNumber').value,
+            binaural: document.getElementById('binauralSlider').value,
+            unison: document.getElementById('ratioUnison').checked,
+            sub: document.getElementById('ratioSub').checked,
+            fifth: document.getElementById('ratioFifth').checked,
+            third: document.getElementById('ratioThird').checked
+          }
+        };
+        localStorage.setItem(SUITE_STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loadSuiteState() {
+      try {
+        const raw = localStorage.getItem(SUITE_STORAGE_KEY);
+        if (!raw) return;
+        const s = JSON.parse(raw);
+
+        if (!STANDALONE_BOOT_APP && s.currentApp) currentApp = s.currentApp;
+        if (typeof s.masterVolume === 'number') {
+          masterVolume = s.masterVolume;
+          const pct = Math.round(masterVolume * 100);
+          document.getElementById('masterVolSlider').value = pct;
+          document.getElementById('masterVolLabel').textContent = `${pct}%`;
+        }
+        if (s.rain) {
+          document.getElementById('rainDensitySlider').value = s.rain.density;
+          document.getElementById('rainWindSlider').value = s.rain.wind;
+          document.getElementById('rainCafeSlider').value = s.rain.cafe;
+          document.getElementById('rainThunderSlider').value = s.rain.thunder;
+        }
+        if (s.chimes) {
+          document.getElementById('chimeScaleSelect').value = s.chimes.scale;
+          document.getElementById('chimeDecaySlider').value = s.chimes.decay;
+          document.getElementById('chimeShimmerSlider').value = s.chimes.shimmer;
+        }
+        if (Array.isArray(s.fieldPads)) {
+          s.fieldPads.forEach(saved => {
+            const match = fieldPadDefs.find(p => p.id === saved.id);
+            if (match) {
+              match.vol = saved.vol;
+              match.muted = saved.muted;
+              match.solo = saved.solo;
+            }
+          });
+        }
+        if (s.tapeWarmth) {
+          document.getElementById('tapeWarmthSlider').value = s.tapeWarmth;
+        }
+        if (s.tuner) {
+          document.getElementById('droneHzSlider').value = s.tuner.hz;
+          document.getElementById('droneHzNumber').value = s.tuner.hz;
+          document.getElementById('binauralSlider').value = s.tuner.binaural;
+          document.getElementById('ratioUnison').checked = s.tuner.unison;
+          document.getElementById('ratioSub').checked = s.tuner.sub;
+          document.getElementById('ratioFifth').checked = s.tuner.fifth;
+          document.getElementById('ratioThird').checked = s.tuner.third;
+        }
+      } catch (e) {}
+    }
+
+    let suiteToastTimer = null;
+    function showSuiteToast(msg) {
+      const toast = document.getElementById('suiteToast');
+      const text = document.getElementById('suiteToastText');
+      text.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(suiteToastTimer);
+      suiteToastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initAppIconsAndManifest();
+      loadSuiteState();
+      updateServerStatusPill();
+      updateRainParams();
+      renderChimePads();
+      updateChimeParams();
+      renderFieldPads();
+      updateTapeWarmth();
+      updateDroneParams();
+      switchApp(currentApp, true);
+    });
+  </script>
+</body>
+</html>

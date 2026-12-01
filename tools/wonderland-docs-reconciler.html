@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wonderland Docs Governance &amp; Digest Reconciler — AURA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --aura-obsidian: #05070A;
+      --aura-surface: #0B0F16;
+      --aura-surface-elevated: #111824;
+      --aura-focal: #B00040;
+      --aura-violet: #AA00FF;
+      --aura-cyan: #00F0FF;
+      --aura-emerald: #00FF66;
+      --aura-border: rgba(255, 255, 255, 0.11);
+      --aura-text: #F2F5FA;
+      --aura-muted: #9BA7BA;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--aura-obsidian);
+      color: var(--aura-text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(176, 0, 64, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(0, 240, 255, 0.09), transparent 34%),
+        radial-gradient(circle at 50% 100%, rgba(170, 0, 255, 0.08), transparent 40%);
+    }
+
+    code, pre, textarea, input, .font-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    .aura-panel {
+      background-color: var(--aura-surface);
+      border: 1px solid var(--aura-border);
+      border-radius: 12px;
+    }
+
+    .aura-panel-elevated {
+      background-color: var(--aura-surface-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+    }
+
+    .aura-btn {
+      border-radius: 8px;
+      transition: transform 140ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+      cursor: pointer;
+    }
+
+    .aura-btn:active {
+      transform: scale(0.985);
+    }
+
+    .aura-focal-btn {
+      background-color: var(--aura-focal);
+      border: 1px solid rgba(255, 72, 125, 0.55);
+      color: #FFFFFF;
+      box-shadow: 0 0 0 0 rgba(176, 0, 64, 0.45);
+    }
+
+    .aura-focal-btn:hover {
+      background-color: #C90049;
+      box-shadow: 0 0 18px rgba(176, 0, 64, 0.42);
+    }
+
+    /* Subtle scrollbar for code/log panes */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #05070A;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 240, 255, 0.35);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#B00040] selection:text-white">
+  <!-- Toast / Status Notification Banner (replaces alert()) -->
+  <div id="toast-banner" role="status" aria-live="polite"
+       class="fixed bottom-4 right-4 z-50 hidden max-w-md rounded-xl border border-[#00FF66]/50 bg-[#0B0F16]/95 px-4 py-3 text-sm text-[#F2F5FA] shadow-2xl backdrop-blur">
+    <div class="flex items-start gap-3">
+      <span id="toast-dot" class="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[#00FF66]"></span>
+      <div class="min-w-0 flex-1">
+        <p id="toast-message" class="break-words font-medium"></p>
+      </div>
+      <button type="button" id="toast-close" aria-label="Dismiss notification"
+              class="rounded-md px-1.5 py-0.5 text-xs text-[#9BA7BA] hover:bg-white/10 hover:text-white">
+        ESC
+      </button>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <!-- Top Header Bar -->
+    <header class="aura-panel mb-6 p-5 sm:p-6">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-2 rounded-full border border-[#B00040]/60 bg-[#B00040]/15 px-3 py-1 text-xs font-semibold tracking-wider text-[#FF5A8A] uppercase">
+              <span class="h-2 w-2 rounded-full bg-[#B00040]"></span>
+              AURA // Governance Inspector
+            </span>
+            <span class="rounded-full border border-[#00F0FF]/35 bg-[#00F0FF]/10 px-2.5 py-1 text-xs font-medium text-[#00F0FF]">
+              Daemonless On-Demand
+            </span>
+            <span class="rounded-full border border-[#AA00FF]/35 bg-[#AA00FF]/10 px-2.5 py-1 text-xs font-medium text-[#D18CFF]">
+              /Users/wonderland/Wonderland/docs
+            </span>
+          </div>
+          <h1 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            Wonderland Docs Governance &amp; Digest Reconciler
+          </h1>
+          <p class="max-w-3xl text-sm text-[#9BA7BA]">
+            Inspect live <span class="font-mono text-[#00F0FF]">check_docs_inventory.py</span> and
+            <span class="font-mono text-[#AA00FF]">check_style_drift.py</span> findings, generate frontmatter + SHA-256
+            reconciliation patches, and copy deterministic <span class="font-mono text-[#00FF66]">zsh</span> commands.
+          </p>
+        </div>
+
+        <!-- AURA Token Swatch Strip -->
+        <div class="flex flex-wrap items-center gap-2 rounded-xl border border-white/10 bg-[#05070A] p-3">
+          <div class="flex items-center gap-1.5 px-1.5" title="Obsidian Ground (#05070A)">
+            <span class="h-3.5 w-3.5 rounded-full border border-white/30 bg-[#05070A]"></span>
+            <span class="font-mono text-[11px] text-[#9BA7BA]">#05070A</span>
+          </div>
+          <div class="flex items-center gap-1.5 px-1.5" title="Focal Accent (#B00040)">
+            <span class="h-3.5 w-3.5 rounded-full bg-[#B00040]"></span>
+            <span class="font-mono text-[11px] text-[#FF5A8A]">#B00040</span>
+          </div>
+          <div class="flex items-center gap-1.5 px-1.5" title="Violet Accent (#AA00FF)">
+            <span class="h-3.5 w-3.5 rounded-full bg-[#AA00FF]"></span>
+            <span class="font-mono text-[11px] text-[#D18CFF]">#AA00FF</span>
+          </div>
+          <div class="flex items-center gap-1.5 px-1.5" title="Cyan Accent (#00F0FF)">
+            <span class="h-3.5 w-3.5 rounded-full bg-[#00F0FF]"></span>
+            <span class="font-mono text-[11px] text-[#00F0FF]">#00F0FF</span>
+          </div>
+          <div class="flex items-center gap-1.5 px-1.5" title="Emerald Accent (#00FF66)">
+            <span class="h-3.5 w-3.5 rounded-full bg-[#00FF66]"></span>
+            <span class="font-mono text-[11px] text-[#00FF66]">#00FF66</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary KPI Strip -->
+      <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div class="aura-panel-elevated p-3.5">
+          <div class="text-xs font-medium text-[#9BA7BA]">Docs Scanned</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span class="font-mono text-2xl font-bold text-[#00F0FF]">11</span>
+            <span class="rounded bg-[#00FF66]/15 px-1.5 py-0.5 font-mono text-[11px] text-[#00FF66]">STATUS: PASS</span>
+          </div>
+        </div>
+        <div class="aura-panel-elevated p-3.5">
+          <div class="text-xs font-medium text-[#9BA7BA]">Broken Refs / Empty</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span class="font-mono text-2xl font-bold text-[#00FF66]">0 / 0</span>
+            <span class="font-mono text-[11px] text-[#9BA7BA]">clean links</span>
+          </div>
+        </div>
+        <div class="aura-panel-elevated p-3.5">
+          <div class="text-xs font-medium text-[#9BA7BA]">Metadata Warns</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span class="font-mono text-2xl font-bold text-[#B00040]">1</span>
+            <span class="font-mono text-[11px] text-[#FF5A8A]">wonderland-lexicon</span>
+          </div>
+        </div>
+        <div class="aura-panel-elevated p-3.5">
+          <div class="text-xs font-medium text-[#9BA7BA]">Style Drift Items</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span class="font-mono text-2xl font-bold text-[#AA00FF]">9</span>
+            <span class="font-mono text-[11px] text-[#D18CFF]">3 docs affected</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Workspace -->
+    <main class="grid grid-cols-1 gap-6 xl:grid-cols-12">
+      <!-- Left Column (5 cols): Audit Findings & Target Selector -->
+      <section class="space-y-6 xl:col-span-5" aria-label="Audit Findings and Target Documents">
+        <!-- Raw Verification Output Card -->
+        <div class="aura-panel p-5">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-semibold text-white">Captured Check Output</h2>
+              <p class="text-xs text-[#9BA7BA]">check_docs_inventory.py &amp; check_style_drift.py</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="toggle-raw-btn"
+                      class="aura-btn border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-[#00F0FF] hover:border-[#00F0FF]/50 hover:bg-[#00F0FF]/10">
+                Hide Raw Log
+              </button>
+              <button type="button" id="copy-raw-btn"
+                      class="aura-btn border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white hover:border-white/30 hover:bg-white/10">
+                Copy Log
+              </button>
+            </div>
+          </div>
+
+          <pre id="raw-audit-output"
+               class="max-h-72 overflow-auto rounded-lg border border-white/10 bg-[#05070A] p-3.5 text-xs leading-relaxed text-[#D8E1EE]">STATUS: PASS
+Docs scanned (/Users/wonderland/Wonderland/docs): 11
+Empty docs: 0
+Broken doc references: 0
+Docs missing recommended metadata (title, status, authority): 1
+- META_WARN /Users/wonderland/Wonderland/docs/wonderland-lexicon.md: missing ['title', 'status', 'authority']
+Unreferenced docs (informational): 2
+- UNREFERENCED: /Users/wonderland/Wonderland/docs/INDEX.md
+- UNREFERENCED: /Users/wonderland/Wonderland/docs/wonderland-lexicon.md
+/Users/wonderland/Wonderland/docs/notes/evergreen-notes.md: invalid source_sha256 format '&lt;replace-with-actual-sha256-digest&gt;'
+/Users/wonderland/Wonderland/docs/notes/evergreen-notes.md: SHA-256 mismatch for '/Users/wonderland/Wonderland/docs/notes/evergreen-notes.md' (recorded=&lt;replace-with-actual-sha256-digest&gt;, actual=88a060493da0a29ef54528cf5c532039c6091cae383d35a03d0e156ed627f18a)
+/Users/wonderland/Wonderland/docs/standards/canonical-lexicon.md: invalid source_sha256 format '&lt;replace-with-actual-sha256-digest&gt;'
+/Users/wonderland/Wonderland/docs/standards/canonical-lexicon.md: SHA-256 mismatch for '/Users/wonderland/Wonderland/docs/standards/canonical-lexicon.md' (recorded=&lt;replace-with-actual-sha256-digest&gt;, actual=ceb15d3104c7c71868a14ab2d8ab4b6151b1daa94043bd99231049d046e4b29d)
+/Users/wonderland/Wonderland/docs/wonderland-lexicon.md: missing metadata key 'source'
+/Users/wonderland/Wonderland/docs/wonderland-lexicon.md: missing metadata key 'source_sha256'
+/Users/wonderland/Wonderland/docs/wonderland-lexicon.md: missing metadata key 'style'
+/Users/wonderland/Wonderland/docs/wonderland-lexicon.md: missing metadata key 'status'
+/Users/wonderland/Wonderland/docs/wonderland-lexicon.md: no epistemic tag ([KNOWN]|[INFERRED]|[PROPOSED]|[UNKNOWN]) found</pre>
+        </div>
+
+        <!-- Structured Findings Filter & Cards -->
+        <div class="aura-panel p-5">
+          <div class="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 class="text-base font-semibold text-white">Structured Findings</h2>
+              <p class="text-xs text-[#9BA7BA]">Filter inventory warnings, style drift, and informational notes</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter findings by severity">
+              <button type="button" data-filter="ALL"
+                      class="filter-btn aura-btn border border-[#00F0FF] bg-[#00F0FF]/15 px-2.5 py-1 text-xs font-semibold text-[#00F0FF]">
+                All (12)
+              </button>
+              <button type="button" data-filter="WARN"
+                      class="filter-btn aura-btn border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-medium text-[#FF5A8A] hover:border-[#B00040]">
+                Meta Warn (1)
+              </button>
+              <button type="button" data-filter="DRIFT"
+                      class="filter-btn aura-btn border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-medium text-[#D18CFF] hover:border-[#AA00FF]">
+                Drift (9)
+              </button>
+              <button type="button" data-filter="INFO"
+                      class="filter-btn aura-btn border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-medium text-[#9BA7BA] hover:border-white/30">
+                Unref (2)
+              </button>
+            </div>
+          </div>
+
+          <div id="findings-list" class="max-h-[420px] space-y-2.5 overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- Right Column (7 cols): Patch Generator & Zsh Verification Commands -->
+      <section class="space-y-6 xl:col-span-7" aria-label="Frontmatter Patch Generator and Zsh Commands">
+        <!-- Document Selector Tabs -->
+        <div class="aura-panel p-5">
+          <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 class="text-base font-semibold text-white">Frontmatter + SHA-256 Patch Generator</h2>
+              <p class="text-xs text-[#9BA7BA]">
+                Select a target file to configure metadata, inspect observed SHA-256, and generate replacement frontmatter
+              </p>
+            </div>
+            <button type="button" id="reset-doc-btn"
+                    class="aura-btn self-start border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-[#9BA7BA] hover:border-white/30 hover:text-white sm:self-auto">
+              Reset Doc Defaults
+            </button>
+          </div>
+
+          <!-- 3 Target File Tabs -->
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3" role="tablist" aria-label="Target governance documents">
+            <button type="button" role="tab" data-doc="evergreen" aria-selected="true"
+                    class="doc-tab aura-btn border border-[#B00040] bg-[#B00040]/20 p-3 text-left">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-bold text-white">evergreen-notes.md</span>
+                <span class="h-2 w-2 rounded-full bg-[#AA00FF]"></span>
+              </div>
+              <div class="mt-1 font-mono text-[11px] text-[#9BA7BA]">docs/notes/</div>
+              <div class="mt-1.5 text-[11px] text-[#D18CFF]">SHA mismatch (placeholder)</div>
+            </button>
+
+            <button type="button" role="tab" data-doc="lexicon-std" aria-selected="false"
+                    class="doc-tab aura-btn border border-white/15 bg-[#05070A] p-3 text-left hover:border-[#00F0FF]/50">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-bold text-white">canonical-lexicon.md</span>
+                <span class="h-2 w-2 rounded-full bg-[#00F0FF]"></span>
+              </div>
+              <div class="mt-1 font-mono text-[11px] text-[#9BA7BA]">docs/standards/</div>
+              <div class="mt-1.5 text-[11px] text-[#00F0FF]">SHA mismatch (placeholder)</div>
+            </button>
+
+            <button type="button" role="tab" data-doc="lexicon-root" aria-selected="false"
+                    class="doc-tab aura-btn border border-white/15 bg-[#05070A] p-3 text-left hover:border-[#FF5A8A]/60">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-bold text-white">wonderland-lexicon.md</span>
+                <span class="h-2 w-2 rounded-full bg-[#B00040]"></span>
+              </div>
+              <div class="mt-1 font-mono text-[11px] text-[#9BA7BA]">docs/</div>
+              <div class="mt-1.5 text-[11px] text-[#FF5A8A]">Missing keys + no ep-tag</div>
+            </button>
+          </div>
+
+          <!-- Metadata Fields Form -->
+          <div class="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            <div>
+              <label for="field-title" class="mb-1 block text-xs font-medium text-[#9BA7BA]">title</label>
+              <input id="field-title" type="text"
+                     class="w-full rounded-lg border border-white/15 bg-[#05070A] px-3 py-2 text-xs text-white focus:border-[#00F0FF] focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="field-status" class="mb-1 block text-xs font-medium text-[#9BA7BA]">status</label>
+              <select id="field-status"
+                      class="w-full rounded-lg border border-white/15 bg-[#05070A] px-3 py-2 text-xs text-white focus:border-[#00F0FF] focus:outline-none">
+                <option value="active">active</option>
+                <option value="draft">draft</option>
+                <option value="superseded">superseded</option>
+                <option value="certified">certified</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="field-authority" class="mb-1 block text-xs font-medium text-[#9BA7BA]">authority</label>
+              <input id="field-authority" type="text"
+                     class="w-full rounded-lg border border-white/15 bg-[#05070A] px-3 py-2 text-xs text-white focus:border-[#00F0FF] focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="field-style" class="mb-1 block text-xs font-medium text-[#9BA7BA]">style</label>
+              <input id="field-style" type="text"
+                     class="w-full rounded-lg border border-white/15 bg-[#05070A] px-3 py-2 text-xs text-white focus:border-[#00F0FF] focus:outline-none" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="field-source" class="mb-1 block text-xs font-medium text-[#9BA7BA]">source</label>
+              <input id="field-source" type="text"
+                     class="w-full rounded-lg border border-white/15 bg-[#05070A] px-3 py-2 text-xs text-white focus:border-[#00F0FF] focus:outline-none" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
+                <label for="field-sha256" class="text-xs font-medium text-[#9BA7BA]">source_sha256</label>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" id="use-observed-sha-btn"
+                          class="aura-btn rounded border border-[#00FF66]/40 bg-[#00FF66]/10 px-2 py-0.5 font-mono text-[11px] text-[#00FF66] hover:bg-[#00FF66]/20">
+                    Use Observed Actual SHA-256
+                  </button>
+                  <button type="button" id="use-shell-expr-btn"
+                          class="aura-btn rounded border border-[#00F0FF]/40 bg-[#00F0FF]/10 px-2 py-0.5 font-mono text-[11px] text-[#00F0FF] hover:bg-[#00F0FF]/20">
+                    Use $(shasum -a 256 ...) Expr
+                  </button>
+                </div>
+              </div>
+              <input id="field-sha256" type="text"
+                     class="w-full rounded-lg border border-white/15 bg-[#05070A] px-3 py-2 font-mono text-xs text-[#00FF66] focus:border-[#00FF66] focus:outline-none" />
+              <div id="sha-validation-hint" class="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px]"></div>
+            </div>
+
+            <div class="sm:col-span-2">
+              <div class="mb-1 flex items-center justify-between">
+                <label for="field-epistemic-line" class="text-xs font-medium text-[#9BA7BA]">
+                  Epistemic Tag Line ([KNOWN]|[INFERRED]|[PROPOSED]|[UNKNOWN])
+                </label>
+                <div class="flex gap-1">
+                  <button type="button" data-tag="[KNOWN]" class="tag-insert-btn rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-[#00FF66] hover:bg-white/20">[KNOWN]</button>
+                  <button type="button" data-tag="[INFERRED]" class="tag-insert-btn rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-[#00F0FF] hover:bg-white/20">[INFERRED]</button>
+                  <button type="button" data-tag="[PROPOSED]" class="tag-insert-btn rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-[#D18CFF] hover:bg-white/20">[PROPOSED]</button>
+                  <button type="button" data-tag="[UNKNOWN]" class="tag-insert-btn rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-[#FF5A8A] hover:bg-white/20">[UNKNOWN]</button>
+                </div>
+              </div>
+              <input id="field-epistemic-line" type="text"
+                     class="w-full rounded-lg border border-white/15 bg-[#05070A] px-3 py-2 text-xs text-white focus:border-[#AA00FF] focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- Generated Patch Preview -->
+          <div class="mt-5">
+            <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold tracking-wide text-[#00F0FF] uppercase">
+                Generated Frontmatter + Reconciliation Patch
+              </span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="copy-frontmatter-btn"
+                        class="aura-btn border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white hover:border-[#00F0FF]/50 hover:bg-[#00F0FF]/10">
+                  Copy Frontmatter Only
+                </button>
+                <button type="button" id="copy-all-three-btn"
+                        class="aura-btn aura-focal-btn px-3.5 py-1.5 text-xs font-semibold">
+                  Copy All 3 Doc Patches
+                </button>
+              </div>
+            </div>
+            <pre id="patch-preview"
+                 class="max-h-72 overflow-auto rounded-lg border border-[#00F0FF]/25 bg-[#05070A] p-4 text-xs leading-relaxed text-[#F2F5FA]"></pre>
+          </div>
+        </div>
+
+        <!-- Copyable Zsh Commands Card -->
+        <div class="aura-panel p-5">
+          <div class="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 class="text-base font-semibold text-white">Copyable Zsh SHA-256 &amp; Verification Commands</h2>
+              <p class="text-xs text-[#9BA7BA]">
+                Run on demand in <span class="font-mono text-white">/Users/wonderland/Wonderland</span> (no background daemons)
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Zsh workflow presets">
+              <button type="button" data-cmd="compute"
+                      class="cmd-tab aura-btn border border-[#00FF66] bg-[#00FF66]/15 px-3 py-1.5 text-xs font-semibold text-[#00FF66]">
+                1. Compute SHA-256
+              </button>
+              <button type="button" data-cmd="reconcile"
+                      class="cmd-tab aura-btn border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white hover:border-[#AA00FF]">
+                2. Apply &amp; Re-Hash
+              </button>
+              <button type="button" data-cmd="verify"
+                      class="cmd-tab aura-btn border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white hover:border-[#00F0FF]">
+                3. Re-Verify Checks
+              </button>
+            </div>
+          </div>
+
+          <div class="relative">
+            <pre id="zsh-command-box"
+                 class="max-h-64 overflow-auto rounded-lg border border-[#00FF66]/25 bg-[#05070A] p-4 pr-24 text-xs leading-relaxed text-[#00FF66]"></pre>
+            <button type="button" id="copy-zsh-btn"
+                    class="aura-btn absolute top-3 right-3 border border-[#00FF66]/50 bg-[#0B0F16] px-3 py-1.5 text-xs font-semibold text-[#00FF66] hover:bg-[#00FF66]/15">
+              Copy Zsh
+            </button>
+          </div>
+
+          <p class="mt-3 text-xs text-[#9BA7BA]">
+            <span class="font-semibold text-[#FF5A8A]">Note:</span> Updating <span class="font-mono text-white">source_sha256</span> inside a file changes that file's byte digest—so command set <span class="font-mono text-[#00FF66]">2. Apply &amp; Re-Hash</span> updates the digest and then computes the post-write <span class="font-mono text-white">shasum -a 256</span> if your checker validates the file's own final SHA-256.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Canonical dataset derived from the user's check_docs_inventory.py and check_style_drift.py output
+      const RAW_LOG_TEXT = [
+        "STATUS: PASS",
+        "Docs scanned (/Users/wonderland/Wonderland/docs): 11",
+        "Empty docs: 0",
+        "Broken doc references: 0",
+        "Docs missing recommended metadata (title, status, authority): 1",
+        "- META_WARN /Users/wonderland/Wonderland/docs/wonderland-lexicon.md: missing ['title', 'status', 'authority']",
+        "Unreferenced docs (informational): 2",
+        "- UNREFERENCED: /Users/wonderland/Wonderland/docs/INDEX.md",
+        "- UNREFERENCED: /Users/wonderland/Wonderland/docs/wonderland-lexicon.md",
+        "/Users/wonderland/Wonderland/docs/notes/evergreen-notes.md: invalid source_sha256 format '<replace-with-actual-sha256-digest>'",
+        "/Users/wonderland/Wonderland/docs/notes/evergreen-notes.md: SHA-256 mismatch for '/Users/wonderland/Wonderland/docs/notes/evergreen-notes.md' (recorded=<replace-with-actual-sha256-digest>, actual=88a060493da0a29ef54528cf5c532039c6091cae383d35a03d0e156ed627f18a)",
+        "/Users/wonderland/Wonderland/docs/standards/canonical-lexicon.md: invalid source_sha256 format '<replace-with-actual-sha256-digest>'",
+        "/Users/wonderland/Wonderland/docs/standards/canonical-lexicon.md: SHA-256 mismatch for '/Users/wonderland/Wonderland/docs/standards/canonical-lexicon.md' (recorded=<replace-with-actual-sha256-digest>, actual=ceb15d3104c7c71868a14ab2d8ab4b6151b1daa94043bd99231049d046e4b29d)",
+        "/Users/wonderland/Wonderland/docs/wonderland-lexicon.md: missing metadata key 'source'",
+        "/Users/wonderland/Wonderland/docs/wonderland-lexicon.md: missing metadata key 'source_sha256'",
+        "/Users/wonderland/Wonderland/docs/wonderland-lexicon.md: missing metadata key 'style'",
+        "/Users/wonderland/Wonderland/docs/wonderland-lexicon.md: missing metadata key 'status'",
+        "/Users/wonderland/Wonderland/docs/wonderland-lexicon.md: no epistemic tag ([KNOWN]|[INFERRED]|[PROPOSED]|[UNKNOWN]) found"
+      ].join("\n");
+
+      const FINDINGS = [
+        {
+          id: "meta-warn-lexicon",
+          category: "WARN",
+          badge: "META_WARN",
+          file: "docs/wonderland-lexicon.md",
+          docKey: "lexicon-root",
+          detail: "Missing recommended metadata keys: ['title', 'status', 'authority']."
+        },
+        {
+          id: "unref-index",
+          category: "INFO",
+          badge: "UNREFERENCED",
+          file: "docs/INDEX.md",
+          docKey: null,
+          detail: "Informational: not yet linked by another scanned doc in /Users/wonderland/Wonderland/docs."
+        },
+        {
+          id: "unref-lexicon",
+          category: "INFO",
+          badge: "UNREFERENCED",
+          file: "docs/wonderland-lexicon.md",
+          docKey: "lexicon-root",
+          detail: "Informational: unreferenced in docs graph; consider reconciling/linking with docs/standards/canonical-lexicon.md."
+        },
+        {
+          id: "drift-evergreen-fmt",
+          category: "DRIFT",
+          badge: "STYLE_DRIFT",
+          file: "docs/notes/evergreen-notes.md",
+          docKey: "evergreen",
+          detail: "Invalid source_sha256 format: '<replace-with-actual-sha256-digest>'."
+        },
+        {
+          id: "drift-evergreen-sha",
+          category: "DRIFT",
+          badge: "SHA_MISMATCH",
+          file: "docs/notes/evergreen-notes.md",
+          docKey: "evergreen",
+          detail: "Recorded '<replace-with-actual-sha256-digest>' vs actual 88a060493da0a29ef54528cf5c532039c6091cae383d35a03d0e156ed627f18a."
+        },
+        {
+          id: "drift-canon-fmt",
+          category: "DRIFT",
+          badge: "STYLE_DRIFT",
+          file: "docs/standards/canonical-lexicon.md",
+          docKey: "lexicon-std",
+          detail: "Invalid source_sha256 format: '<replace-with-actual-sha256-digest>'."
+        },
+        {
+          id: "drift-canon-sha",
+          category: "DRIFT",
+          badge: "SHA_MISMATCH",
+          file: "docs/standards/canonical-lexicon.md",
+          docKey: "lexicon-std",
+          detail: "Recorded '<replace-with-actual-sha256-digest>' vs actual ceb15d3104c7c71868a14ab2d8ab4b6151b1daa94043bd99231049d046e4b29d."
+        },
+        {
+          id: "drift-lexicon-missing-keys",
+          category: "DRIFT",
+          badge: "MISSING_KEYS",
+          file: "docs/wonderland-lexicon.md",
+          docKey: "lexicon-root",
+          detail: "Missing metadata keys: 'source', 'source_sha256', 'style', 'status'."
+        },
+        {
+          id: "drift-lexicon-epistemic",
+          category: "DRIFT",
+          badge: "NO_EPISTEMIC_TAG",
+          file: "docs/wonderland-lexicon.md",
+          docKey: "lexicon-root",
+          detail: "No epistemic tag ([KNOWN]|[INFERRED]|[PROPOSED]|[UNKNOWN]) found."
+        },
+        {
+          id: "drift-lexicon-title",
+          category: "DRIFT",
+          badge: "MISSING_KEY",
+          file: "docs/wonderland-lexicon.md",
+          docKey: "lexicon-root",
+          detail: "Missing metadata key 'title' (flagged by META_WARN)."
+        },
+        {
+          id: "drift-lexicon-auth",
+          category: "DRIFT",
+          badge: "MISSING_KEY",
+          file: "docs/wonderland-lexicon.md",
+          docKey: "lexicon-root",
+          detail: "Missing metadata key 'authority' (flagged by META_WARN)."
+        },
+        {
+          id: "drift-lexicon-reconcile",
+          category: "DRIFT",
+          badge: "AUTHORITY_CHECK",
+          file: "docs/wonderland-lexicon.md",
+          docKey: "lexicon-root",
+          detail: "Reconcile role alongside docs/standards/canonical-lexicon.md so authority stays unambiguous."
+        }
+      ];
+
+      const DEFAULT_DOCS = {
+        evergreen: {
+          key: "evergreen",
+          repoPath: "docs/notes/evergreen-notes.md",
+          absPath: "/Users/wonderland/Wonderland/docs/notes/evergreen-notes.md",
+          observedSha: "88a060493da0a29ef54528cf5c532039c6091cae383d35a03d0e156ed627f18a",
+          title: "Evergreen Notes",
+          status: "active",
+          authority: "notes",
+          source: "docs/notes/evergreen-notes.md",
+          source_sha256: "88a060493da0a29ef54528cf5c532039c6091cae383d35a03d0e156ed627f18a",
+          style: "aura-doc-v1",
+          epistemicLine: "- [KNOWN] Evergreen flow active on daemonless workspace /Users/wonderland/Wonderland."
+        },
+        "lexicon-std": {
+          key: "lexicon-std",
+          repoPath: "docs/standards/canonical-lexicon.md",
+          absPath: "/Users/wonderland/Wonderland/docs/standards/canonical-lexicon.md",
+          observedSha: "ceb15d3104c7c71868a14ab2d8ab4b6151b1daa94043bd99231049d046e4b29d",
+          title: "Wonderland Canonical Lexicon",
+          status: "active",
+          authority: "domain-standard",
+          source: "docs/standards/canonical-lexicon.md",
+          source_sha256: "ceb15d3104c7c71868a14ab2d8ab4b6151b1daa94043bd99231049d046e4b29d",
+          style: "aura-doc-v1",
+          epistemicLine: "- [KNOWN] Normative Wonderland definitions reside in docs/standards/canonical-lexicon.md."
+        },
+        "lexicon-root": {
+          key: "lexicon-root",
+          repoPath: "docs/wonderland-lexicon.md",
+          absPath: "/Users/wonderland/Wonderland/docs/wonderland-lexicon.md",
+          observedSha: "",
+          title: "Wonderland Lexicon (Reconciled Reference)",
+          status: "superseded",
+          authority: "domain-standard",
+          source: "docs/standards/canonical-lexicon.md",
+          source_sha256: "ceb15d3104c7c71868a14ab2d8ab4b6151b1daa94043bd99231049d046e4b29d",
+          style: "aura-doc-v1",
+          epistemicLine: "- [PROPOSED] Defer canonical definitions to docs/standards/canonical-lexicon.md to avoid drift."
+        }
+      };
+
+      // Deep clone helper for state
+      function cloneDefaults() {
+        return JSON.parse(JSON.stringify(DEFAULT_DOCS));
+      }
+
+      const state = {
+        activeDocKey: "evergreen",
+        activeFilter: "ALL",
+        activeCmdMode: "compute",
+        docs: cloneDefaults()
+      };
+
+      // DOM References
+      const rawLogEl = document.getElementById("raw-audit-output");
+      const toggleRawBtn = document.getElementById("toggle-raw-btn");
+      const copyRawBtn = document.getElementById("copy-raw-btn");
+      const findingsListEl = document.getElementById("findings-list");
+
+      const fieldTitle = document.getElementById("field-title");
+      const fieldStatus = document.getElementById("field-status");
+      const fieldAuthority = document.getElementById("field-authority");
+      const fieldStyle = document.getElementById("field-style");
+      const fieldSource = document.getElementById("field-source");
+      const fieldSha256 = document.getElementById("field-sha256");
+      const fieldEpistemic = document.getElementById("field-epistemic-line");
+      const shaHintEl = document.getElementById("sha-validation-hint");
+      const patchPreviewEl = document.getElementById("patch-preview");
+
+      const useObservedShaBtn = document.getElementById("use-observed-sha-btn");
+      const useShellExprBtn = document.getElementById("use-shell-expr-btn");
+      const copyFrontmatterBtn = document.getElementById("copy-frontmatter-btn");
+      const copyAllThreeBtn = document.getElementById("copy-all-three-btn");
+      const resetDocBtn = document.getElementById("reset-doc-btn");
+
+      const zshCommandBoxEl = document.getElementById("zsh-command-box");
+      const copyZshBtn = document.getElementById("copy-zsh-btn");
+
+      const toastBanner = document.getElementById("toast-banner");
+      const toastMessage = document.getElementById("toast-message");
+      const toastDot = document.getElementById("toast-dot");
+      const toastClose = document.getElementById("toast-close");
+
+      let toastTimer = null;
+
+      function showToast(message, accentHex) {
+        if (!toastBanner || !toastMessage) return;
+        toastMessage.textContent = message;
+        if (toastDot) {
+          toastDot.style.backgroundColor = accentHex || "#00FF66";
+        }
+        toastBanner.classList.remove("hidden");
+        if (toastTimer) {
+          clearTimeout(toastTimer);
+        }
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.add("hidden");
+        }, 3200);
+      }
+
+      // Clipboard helper with execCommand fallback for sandboxed/iframe contexts
+      function copyToClipboard(text, successMsg) {
+        if (!text) {
+          showToast("Nothing to copy.", "#B00040");
+          return;
+        }
+
+        const fallbackCopy = () => {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            const ok = document.execCommand("copy");
+            showToast(ok ? successMsg : "Copy failed; select text manually.", ok ? "#00FF66" : "#B00040");
+          } catch (err) {
+            showToast("Copy unavailable in this browser context.", "#B00040");
+          } finally {
+            document.body.removeChild(ta);
+          }
+        };
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(successMsg, "#00FF66"),
+            () => fallbackCopy()
+          );
+        } else {
+          fallbackCopy();
+        }
+      }
+
+      function isValidSha256Hex(val) {
+        return /^[a-f0-9]{64}$/i.test(String(val || "").trim());
+      }
+
+      function buildFrontmatter(doc) {
+        return [
+          "---",
+          `title: ${doc.title}`,
+          `status: ${doc.status}`,
+          `authority: ${doc.authority}`,
+          `source: ${doc.source}`,
+          `source_sha256: ${doc.source_sha256}`,
+          `style: ${doc.style}`,
+          "---"
+        ].join("\n");
+      }
+
+      function buildSinglePatchBlock(doc) {
+        const fm = buildFrontmatter(doc);
+        const epi = String(doc.epistemicLine || "").trim();
+        return [
+          `# Target: ${doc.repoPath}`,
+          fm,
+          epi ? `\n# Required epistemic tag line (ensure at least one appears in doc body):\n${epi}` : ""
+        ].join("\n");
+      }
+
+      function buildAllThreePatches() {
+        return ["evergreen", "lexicon-std", "lexicon-root"]
+          .map((k) => buildSinglePatchBlock(state.docs[k]))
+          .join("\n\n============================================================\n\n");
+      }
+
+      function renderFindings() {
+        if (!findingsListEl) return;
+        const filtered = FINDINGS.filter((item) =>
+          state.activeFilter === "ALL" ? true : item.category === state.activeFilter
+        );
+
+        findingsListEl.innerHTML = "";
+        if (filtered.length === 0) {
+          findingsListEl.innerHTML =
+            '<div class="rounded-lg border border-white/10 bg-[#05070A] p-4 text-xs text-[#9BA7BA]">No findings in this category.</div>';
+          return;
+        }
+
+        filtered.forEach((item) => {
+          const card = document.createElement("div");
+          card.className =
+            "rounded-lg border border-white/10 bg-[#05070A] p-3 transition hover:border-white/25";
+
+          let badgeStyle = "border-[#00F0FF]/40 bg-[#00F0FF]/10 text-[#00F0FF]";
+          if (item.category === "WARN") {
+            badgeStyle = "border-[#B00040]/60 bg-[#B00040]/20 text-[#FF5A8A]";
+          } else if (item.category === "DRIFT") {
+            badgeStyle = "border-[#AA00FF]/50 bg-[#AA00FF]/15 text-[#D18CFF]";
+          } else if (item.category === "INFO") {
+            badgeStyle = "border-white/15 bg-white/5 text-[#9BA7BA]";
+          }
+
+          const jumpBtnHtml = item.docKey
+            ? `<button type="button" data-jump-doc="${item.docKey}" class="aura-btn rounded border border-[#00F0FF]/30 bg-[#00F0FF]/10 px-2 py-0.5 font-mono text-[11px] text-[#00F0FF] hover:bg-[#00F0FF]/20">Load Patch</button>`
+            : "";
+
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="rounded border px-2 py-0.5 font-mono text-[10px] font-bold ${badgeStyle}">${item.badge}</span>
+                <span class="font-mono text-xs font-medium text-white">${item.file}</span>
+              </div>
+              ${jumpBtnHtml}
+            </div>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#9BA7BA]">${item.detail}</p>
+          `;
+          findingsListEl.appendChild(card);
+        });
+
+        // Attach jump-to-doc listeners
+        findingsListEl.querySelectorAll("[data-jump-doc]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const targetKey = btn.getAttribute("data-jump-doc");
+            if (targetKey && state.docs[targetKey]) {
+              selectDoc(targetKey);
+              showToast(`Loaded ${state.docs[targetKey].repoPath} in Patch Generator`, "#00F0FF");
+            }
+          });
+        });
+      }
+
+      function updateShaHint(doc) {
+        if (!shaHintEl) return;
+        const val = String(doc.source_sha256 || "").trim();
+        const validHex = isValidSha256Hex(val);
+        const matchesObserved =
+          Boolean(doc.observedSha) && val.toLowerCase() === doc.observedSha.toLowerCase();
+
+        if (validHex && matchesObserved) {
+          shaHintEl.innerHTML =
+            '<span class="font-mono text-[#00FF66]">Valid 64-char SHA-256 (matches observed actual digest)</span>' +
+            '<span class="text-[#9BA7BA]">Re-hash after saving file if checker hashes whole file</span>';
+        } else if (validHex) {
+          shaHintEl.innerHTML =
+            '<span class="font-mono text-[#00F0FF]">Valid 64-char hex digest format</span>' +
+            '<span class="text-[#9BA7BA]">Verify against target/source file digest</span>';
+        } else if (val.startsWith("$(")) {
+          shaHintEl.innerHTML =
+            '<span class="font-mono text-[#D18CFF]">Shell command substitution expression</span>' +
+            '<span class="text-[#9BA7BA]">Use Zsh command below to substitute literal hex</span>';
+        } else {
+          shaHintEl.innerHTML =
+            '<span class="font-mono text-[#FF5A8A]">Placeholder or non-64-hex value (triggers SHA/format drift)</span>' +
+            '<span class="text-[#9BA7BA]">Click "Use Observed Actual SHA-256" or compute via zsh</span>';
+        }
+      }
+
+      function renderPatchAndForm() {
+        const doc = state.docs[state.activeDocKey];
+        if (!doc) return;
+
+        fieldTitle.value = doc.title;
+        fieldStatus.value = doc.status;
+        fieldAuthority.value = doc.authority;
+        fieldStyle.value = doc.style;
+        fieldSource.value = doc.source;
+        fieldSha256.value = doc.source_sha256;
+        fieldEpistemic.value = doc.epistemicLine;
+
+        updateShaHint(doc);
+        patchPreviewEl.textContent = buildSinglePatchBlock(doc);
+
+        // Update active tab visual state
+        document.querySelectorAll(".doc-tab").forEach((tab) => {
+          const isSelected = tab.getAttribute("data-doc") === state.activeDocKey;
+          tab.setAttribute("aria-selected", isSelected ? "true" : "false");
+          if (isSelected) {
+            tab.className =
+              "doc-tab aura-btn border border-[#B00040] bg-[#B00040]/20 p-3 text-left";
+          } else {
+            tab.className =
+              "doc-tab aura-btn border border-white/15 bg-[#05070A] p-3 text-left hover:border-[#00F0FF]/50";
+          }
+        });
+      }
+
+      function selectDoc(docKey) {
+        if (!state.docs[docKey]) return;
+        state.activeDocKey = docKey;
+        renderPatchAndForm();
+      }
+
+      function buildZshCommand(mode) {
+        const ev = state.docs.evergreen;
+        const cs = state.docs["lexicon-std"];
+        const lr = state.docs["lexicon-root"];
+
+        if (mode === "compute") {
+          return [
+            "cd /Users/wonderland/Wonderland && \\",
+            "shasum -a 256 \\",
+            "  docs/notes/evergreen-notes.md \\",
+            "  docs/standards/canonical-lexicon.md \\",
+            "  docs/wonderland-lexicon.md"
+          ].join("\n");
+        }
+
+        if (mode === "reconcile") {
+          const evSha = isValidSha256Hex(ev.source_sha256) ? ev.source_sha256 : ev.observedSha;
+          const csSha = isValidSha256Hex(cs.source_sha256) ? cs.source_sha256 : cs.observedSha;
+          const lrSha = isValidSha256Hex(lr.source_sha256) ? lr.source_sha256 : cs.observedSha;
+
+          return [
+            "cd /Users/wonderland/Wonderland && \\",
+            "python3 - <<'PY'",
+            "from pathlib import Path",
+            "import hashlib",
+            "",
+            "def upsert_frontmatter(path_str: str, meta: dict[str, str], epistemic_line: str | None = None) -> str:",
+            "    p = Path(path_str)",
+            "    raw = p.read_text(encoding='utf-8')",
+            "    lines = raw.splitlines()",
+            "    if len(lines) >= 3 and lines[0].strip() == '---':",
+            "        try:",
+            "            end_idx = lines[1:].index('---') + 1",
+            "            body = '\\n'.join(lines[end_idx + 1:])",
+            "        except ValueError:",
+            "            body = raw",
+            "    else:",
+            "        body = raw",
+            "    fm = '---\\n' + '\\n'.join(f'{k}: {v}' for k, v in meta.items()) + '\\n---'",
+            "    body_clean = body.lstrip('\\r\\n')",
+            "    if epistemic_line and epistemic_line not in body_clean:",
+            "        body_clean = epistemic_line + '\\n\\n' + body_clean",
+            "    updated = fm + '\\n\\n' + body_clean + ('\\n' if body_clean and not body_clean.endswith('\\n') else '')",
+            "    p.write_text(updated, encoding='utf-8')",
+            "    return hashlib.sha256(updated.encode('utf-8')).hexdigest()",
+            "",
+            "ev_meta = {",
+            `    'title': ${JSON.stringify(ev.title)},`,
+            `    'status': ${JSON.stringify(ev.status)},`,
+            `    'authority': ${JSON.stringify(ev.authority)},`,
+            `    'source': ${JSON.stringify(ev.source)},`,
+            `    'source_sha256': ${JSON.stringify(evSha)},`,
+            `    'style': ${JSON.stringify(ev.style)},`,
+            "}",
+            "cs_meta = {",
+            `    'title': ${JSON.stringify(cs.title)},`,
+            `    'status': ${JSON.stringify(cs.status)},`,
+            `    'authority': ${JSON.stringify(cs.authority)},`,
+            `    'source': ${JSON.stringify(cs.source)},`,
+            `    'source_sha256': ${JSON.stringify(csSha)},`,
+            `    'style': ${JSON.stringify(cs.style)},`,
+            "}",
+            "lr_meta = {",
+            `    'title': ${JSON.stringify(lr.title)},`,
+            `    'status': ${JSON.stringify(lr.status)},`,
+            `    'authority': ${JSON.stringify(lr.authority)},`,
+            `    'source': ${JSON.stringify(lr.source)},`,
+            `    'source_sha256': ${JSON.stringify(lrSha)},`,
+            `    'style': ${JSON.stringify(lr.style)},`,
+            "}",
+            "",
+            "for path_str, meta, epi in [",
+            `    ('docs/notes/evergreen-notes.md', ev_meta, ${JSON.stringify(ev.epistemicLine)}),`,
+            `    ('docs/standards/canonical-lexicon.md', cs_meta, ${JSON.stringify(cs.epistemicLine)}),`,
+            `    ('docs/wonderland-lexicon.md', lr_meta, ${JSON.stringify(lr.epistemicLine)}),`,
+            "]:",
+            "    digest = upsert_frontmatter(path_str, meta, epi)",
+            "    print(f'{path_str}: wrote + sha256={digest}')",
+            "PY"
+          ].join("\n");
+        }
+
+        // Default: "verify"
+        return [
+          "cd /Users/wonderland/Wonderland && \\",
+          "shasum -a 256 \\",
+          "  docs/notes/evergreen-notes.md \\",
+          "  docs/standards/canonical-lexicon.md \\",
+          "  docs/wonderland-lexicon.md && \\",
+          "python3 scripts/check_docs_inventory.py && \\",
+          "python3 scripts/check_style_drift.py"
+        ].join("\n");
+      }
+
+      function renderZshCommand() {
+        if (!zshCommandBoxEl) return;
+        zshCommandBoxEl.textContent = buildZshCommand(state.activeCmdMode);
+
+        document.querySelectorAll(".cmd-tab").forEach((btn) => {
+          const active = btn.getAttribute("data-cmd") === state.activeCmdMode;
+          if (active) {
+            btn.className =
+              "cmd-tab aura-btn border border-[#00FF66] bg-[#00FF66]/15 px-3 py-1.5 text-xs font-semibold text-[#00FF66]";
+          } else {
+            btn.className =
+              "cmd-tab aura-btn border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white hover:border-[#00F0FF]";
+          }
+        });
+      }
+
+      // Bind form input edits to state
+      function bindFormListeners() {
+        const syncField = (el, prop) => {
+          if (!el) return;
+          const handler = () => {
+            state.docs[state.activeDocKey][prop] = el.value;
+            patchPreviewEl.textContent = buildSinglePatchBlock(state.docs[state.activeDocKey]);
+            if (prop === "source_sha256") {
+              updateShaHint(state.docs[state.activeDocKey]);
+            }
+            if (state.activeCmdMode === "reconcile") {
+              renderZshCommand();
+            }
+          };
+          el.addEventListener("input", handler);
+          el.addEventListener("change", handler);
+        };
+
+        syncField(fieldTitle, "title");
+        syncField(fieldStatus, "status");
+        syncField(fieldAuthority, "authority");
+        syncField(fieldStyle, "style");
+        syncField(fieldSource, "source");
+        syncField(fieldSha256, "source_sha256");
+        syncField(fieldEpistemic, "epistemicLine");
+
+        if (useObservedShaBtn) {
+          useObservedShaBtn.addEventListener("click", () => {
+            const doc = state.docs[state.activeDocKey];
+            if (doc.observedSha) {
+              doc.source_sha256 = doc.observedSha;
+              renderPatchAndForm();
+              renderZshCommand();
+              showToast(`Applied observed SHA-256 for ${doc.repoPath}`, "#00FF66");
+            } else {
+              showToast(
+                "No observed SHA in log for wonderland-lexicon.md yet; run step 1 zsh command or use canonical-lexicon SHA.",
+                "#AA00FF"
+              );
+            }
+          });
+        }
+
+        if (useShellExprBtn) {
+          useShellExprBtn.addEventListener("click", () => {
+            const doc = state.docs[state.activeDocKey];
+            doc.source_sha256 = `$(shasum -a 256 ${doc.repoPath} | awk '{print $1}')`;
+            renderPatchAndForm();
+            renderZshCommand();
+            showToast("Inserted shell $(shasum -a 256 ...) expression", "#00F0FF");
+          });
+        }
+
+        if (resetDocBtn) {
+          resetDocBtn.addEventListener("click", () => {
+            state.docs[state.activeDocKey] = JSON.parse(JSON.stringify(DEFAULT_DOCS[state.activeDocKey]));
+            renderPatchAndForm();
+            renderZshCommand();
+            showToast(`Reset ${state.docs[state.activeDocKey].repoPath} to defaults`, "#00F0FF");
+          });
+        }
+
+        document.querySelectorAll(".tag-insert-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tag = btn.getAttribute("data-tag") || "[KNOWN]";
+            const doc = state.docs[state.activeDocKey];
+            const current = String(doc.epistemicLine || "").trim();
+            if (!current) {
+              doc.epistemicLine = `- ${tag} Statement under governance review.`;
+            } else if (!current.includes(tag)) {
+              doc.epistemicLine = `${current} ${tag}`;
+            }
+            renderPatchAndForm();
+            renderZshCommand();
+            showToast(`Included ${tag} tag`, "#D18CFF");
+          });
+        });
+
+        if (copyFrontmatterBtn) {
+          copyFrontmatterBtn.addEventListener("click", () => {
+            const fm = buildFrontmatter(state.docs[state.activeDocKey]);
+            copyToClipboard(fm, `Copied frontmatter for ${state.docs[state.activeDocKey].repoPath}`);
+          });
+        }
+
+        if (copyAllThreeBtn) {
+          copyAllThreeBtn.addEventListener("click", () => {
+            copyToClipboard(buildAllThreePatches(), "Copied frontmatter + patches for all 3 docs");
+          });
+        }
+      }
+
+      function bindToolbarListeners() {
+        if (toggleRawBtn && rawLogEl) {
+          toggleRawBtn.addEventListener("click", () => {
+            const hidden = rawLogEl.classList.toggle("hidden");
+            toggleRawBtn.textContent = hidden ? "Show Raw Log" : "Hide Raw Log";
+          });
+        }
+
+        if (copyRawBtn) {
+          copyRawBtn.addEventListener("click", () => {
+            copyToClipboard(RAW_LOG_TEXT, "Copied raw check output");
+          });
+        }
+
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.activeFilter = btn.getAttribute("data-filter") || "ALL";
+            document.querySelectorAll(".filter-btn").forEach((b) => {
+              const active = b.getAttribute("data-filter") === state.activeFilter;
+              b.classList.toggle("border-[#00F0FF]", active);
+              b.classList.toggle("bg-[#00F0FF]/15", active);
+              b.classList.toggle("font-semibold", active);
+            });
+            renderFindings();
+          });
+        });
+
+        document.querySelectorAll(".doc-tab").forEach((tab) => {
+          tab.addEventListener("click", () => {
+            const k = tab.getAttribute("data-doc");
+            if (k) selectDoc(k);
+          });
+        });
+
+        document.querySelectorAll(".cmd-tab").forEach((tab) => {
+          tab.addEventListener("click", () => {
+            const m = tab.getAttribute("data-cmd");
+            if (m) {
+              state.activeCmdMode = m;
+              renderZshCommand();
+            }
+          });
+        });
+
+        if (copyZshBtn) {
+          copyZshBtn.addEventListener("click", () => {
+            copyToClipboard(buildZshCommand(state.activeCmdMode), "Copied zsh command to clipboard");
+          });
+        }
+
+        if (toastClose && toastBanner) {
+          toastClose.addEventListener("click", () => toastBanner.classList.add("hidden"));
+        }
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && toastBanner && !toastBanner.classList.contains("hidden")) {
+            toastBanner.classList.add("hidden");
+          }
+        });
+      }
+
+      // Initial render
+      renderFindings();
+      renderPatchAndForm();
+      renderZshCommand();
+      bindFormListeners();
+      bindToolbarListeners();
+    })();
+  </script>
+</body>
+</html>

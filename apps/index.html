@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Wonderland Apps" />
+  <meta name="theme-color" content="#05070A" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <title>Wonderland Apps</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      padding: calc(env(safe-area-inset-top) + 28px) 20px calc(env(safe-area-inset-bottom) + 28px);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      background: radial-gradient(circle at top, #141926, #05070A 72%);
+      color: #f4f7fb;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      max-width: 460px;
+      margin-inline: auto;
+    }
+    header { margin-bottom: 4px; }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #B00040;
+      margin-bottom: 6px;
+    }
+    h1 { font-size: 26px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.02em; }
+    p { margin: 0; color: #94a3b8; font-size: 14px; }
+    a.card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      padding: 20px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    a.card:hover { border-color: rgba(176, 0, 64, 0.55); }
+    a.card:active { transform: scale(0.98); }
+    .title { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+    .sub { font-size: 13px; color: #9fb0c7; line-height: 1.4; }
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+    .status-pill[data-state="online"] .status-dot,
+    .status-pill[data-state="ready"] .status-dot {
+      background: #00FF66;
+    }
+    .status-pill[data-state="offline"] .status-dot {
+      background: #B00040;
+    }
+    .status-pill[data-state="syncing"] .status-dot {
+      background: #00F0FF;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Wonderland Workspace</div>
+    <h1>Standalone Apps</h1>
+    <p>/Users/wonderland/Wonderland/apps</p>
+    <div class="status-strip" aria-live="polite">
+      <span id="netStatusPill" class="status-pill" data-state="syncing">
+        <span class="status-dot"></span>
+        <span id="netStatusText">NET: CHECKING</span>
+      </span>
+      <span id="swCachePill" class="status-pill" data-state="syncing">
+        <span class="status-dot"></span>
+        <span id="swCacheText">SW CACHE: CHECKING</span>
+      </span>
+    </div>
+  </header>
+  <a class="card" href="./providence.html">
+    <div class="title">Providence</div>
+    <div class="sub">Stillness, Stream, Nudge Engine, Burnside Scene, The Loom &amp; Wonder Log</div>
+  </a>
+  <a class="card" href="./sound-suite.html">
+    <div class="title">Portland Sound Suite</div>
+    <div class="sub">Rain Loom, Vesper Chimes, Field Recorder Pad &amp; Frequency Tuner</div>
+  </a>
+  <a class="card" href="./Synapse/web/synapse-app.html">
+    <div class="title">Synapse</div>
+    <div class="sub">Media Player, VLC Subtitle &amp; Audio Delay Controls, Speech Notes &amp; SHA-256 Ledger</div>
+  </a>
+  <a class="card" href="./governance-digest.html">
+    <div class="title">Wonderland Governance Digest</div>
+    <div class="sub">Docs &amp; Governance Digest Reconciler</div>
+  </a>
+  <script>
+    (() => {
+      const CACHE_NAME = "wonderland-apps-v1";
+      const REQUIRED_ROUTES = [
+        "./index.html",
+        "./providence.html",
+        "./sound-suite.html",
+        "./governance-digest.html",
+        "./Synapse/web/synapse-app.html"
+      ];
+      const netPill = document.getElementById("netStatusPill");
+      const netText = document.getElementById("netStatusText");
+      const swPill = document.getElementById("swCachePill");
+      const swText = document.getElementById("swCacheText");
+
+      function renderNetworkStatus() {
+        const isOnline = navigator.onLine !== false;
+        netPill.dataset.state = isOnline ? "online" : "offline";
+        netText.textContent = isOnline ? "NET: ONLINE" : "NET: OFFLINE";
+      }
+
+      async function refreshCacheStatus() {
+        const canUseSw = "serviceWorker" in navigator &&
+          (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1");
+        if (!canUseSw || !("caches" in window)) {
+          swPill.dataset.state = "offline";
+          swText.textContent = "SW CACHE: UNAVAILABLE";
+          return;
+        }
+        try {
+          const cache = await caches.open(CACHE_NAME);
+          const keys = await cache.keys();
+          const cachedPaths = new Set(keys.map((req) => new URL(req.url).pathname));
+          const allCached = REQUIRED_ROUTES.every((route) => {
+            const resolvedPath = new URL(route, location.href).pathname;
+            return cachedPaths.has(resolvedPath);
+          });
+          if (allCached) {
+            swPill.dataset.state = "ready";
+            swText.textContent = "SW CACHE: READY";
+          } else {
+            swPill.dataset.state = "syncing";
+            swText.textContent = `SW CACHE: ${keys.length} ITEMS`;
+          }
+        } catch (_) {
+          swPill.dataset.state = "offline";
+          swText.textContent = "SW CACHE: ERROR";
+        }
+      }
+
+      renderNetworkStatus();
+      refreshCacheStatus();
+      window.addEventListener("online", renderNetworkStatus);
+      window.addEventListener("offline", renderNetworkStatus);
+
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+        window.addEventListener("load", async () => {
+          try {
+            await navigator.serviceWorker.register("./sw.js");
+            await navigator.serviceWorker.ready;
+          } catch (_) {}
+          await refreshCacheStatus();
+        });
+        navigator.serviceWorker.addEventListener("controllerchange", refreshCacheStatus);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+[package]
+name = "prism-core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+cas-store = { path = "../cas-store" }
+crystal-ledger = { path = "../crystal-ledger" }
+serde.workspace = true

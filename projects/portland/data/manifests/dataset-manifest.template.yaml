@@ -1,0 +1,42 @@
+dataset:
+  local_record_id: "DS-TBD"
+  title: "TBD"
+  publisher: "TBD"
+  custodian: "TBD"
+  source_uri: "TBD"
+  persistent_identifier: null
+  license: "UNKNOWN — verify before use"
+  access_conditions: "UNKNOWN"
+  publication_date: null
+  acquisition_date: null
+  effective_period:
+    start: null
+    end: null
+  geography:
+    description: "TBD"
+    boundary_id: null
+  spatial:
+    geometry_type: null
+    crs: null
+    horizontal_datum: null
+    vertical_datum: null
+    units: null
+    resolution: null
+    scale_limitations: null
+  schema_version: null
+  processing:
+    lineage: []
+    software: []
+    parameters: {}
+  quality:
+    accuracy: "UNKNOWN"
+    uncertainty: "UNKNOWN"
+    omissions: []
+    fitness_for_purpose: "Not assessed"
+  governance:
+    sensitivity: "Unclassified — review required"
+    privacy_review: "Not performed"
+    redistribution: "Not assessed"
+  checksum:
+    algorithm: "sha256"
+    value: null

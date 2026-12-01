@@ -52,3 +52,6 @@ notes/
 infra/ios-profiles/certs/
 infra/ios-profiles/src/
 infra/ios-profiles/dist/
+.tmp.driveupload/
+_staging/
+*.bak.*
