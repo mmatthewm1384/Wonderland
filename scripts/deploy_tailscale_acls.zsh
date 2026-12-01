@@ -5,7 +5,7 @@ set -euo pipefail
 # TaylorZone Tailscale ACL API Deployment Controller
 # ====================================================================
 
-POLICY_FILE="${1:-/Users/Wonderland/wonderland/.config/tailscale/policy.hujson}"
+POLICY_FILE="${1:-/Users/wonderland/Wonderland/.config/tailscale/policy.hujson}"
 # Tailnet name (e.g., example.com, user.github, or '-' for default tailnet of API key owner)
 TAILNET="${TAILNET:--}"
 TAILSCALE_API_KEY="${TAILSCALE_API_KEY:-}"

@@ -10,7 +10,7 @@ import json
 import sys
 from pathlib import Path
 
-WORKSPACE_ROOT = Path("/Users/Wonderland/wonderland")
+WORKSPACE_ROOT = Path("/Users/wonderland/Wonderland")
 LEDGER_PATH = WORKSPACE_ROOT / ".wonderland/crystals/personal-zone/evidence-ledger.jsonl"
 
 def compute_hash(record_str: str, prev_hash: str) -> str:

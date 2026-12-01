@@ -6,7 +6,7 @@
 
 set -euo pipefail
 
-WORKSPACE_ROOT="/Users/Wonderland/wonderland"
+WORKSPACE_ROOT="/Users/wonderland/Wonderland"
 cd "$WORKSPACE_ROOT"
 
 echo "[INFO] === Step 1: Running Unauthorized Discovery & Intrusion Monitor ==="

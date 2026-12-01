@@ -4,7 +4,7 @@ authority: Reference
 status: active
 style: aura-visual-doc-v1
 source: docs/visual/out/cli-lookup-reference.svg
-source_sha256: 711d1ee507e0ca32372a9873023b1612c47971e0e4f67010c6b6a6a060314d90
+source_sha256: 19de6467c2800a22bd859839235f55f6a85ef660cc8c8c9db40bbbbb42953550
 ---
 
 # Wonderland Local CLI Lookup & Operations Reference
@@ -19,7 +19,7 @@ source_sha256: 711d1ee507e0ca32372a9873023b1612c47971e0e4f67010c6b6a6a060314d90
 - **Seek by feeling, wonder, or plain-language word:** `wl <word or phrase>` (wraps `wseek`)
 - **Tab-completion (`compdef`):** Press `Tab` after `wl`, `wseek`, or `wdoc` to complete subcommands, all 27 `PILLAR_LEXICON` slugs with descriptions, and `.md` writings in `$WONDERLAND_DOCS_DIR`.
 
-## Left Limb: Wonder, Senses & Living Writings (`/Users/Wonderland/wonderland/docs/`)
+## Left Limb: Wonder, Senses & Living Writings (`/Users/wonderland/Wonderland/docs/`)
 - **Concepts:** search, find, discover, recall, lexicon, pillars, senses, command, docs, markdown, read, edit, index, attune, grep
 - **Display all Seven Pillars and living forms:** `wl pillars` (lists all 27 entries from `_wl_lexicon_py`)
 - **Interactive Spark & Pillar picker:** `wl cmd` (wraps `wcmd`, alias `wc`)
@@ -54,4 +54,4 @@ source_sha256: 711d1ee507e0ca32372a9873023b1612c47971e0e4f67010c6b6a6a060314d90
 
 ## Governance & Registry Bindings
 - [KNOWN] Bound to canonical AURA SVG visual artifact `docs/visual/out/cli-lookup-reference.svg`.
-- **`wl registry [--md]`**: Print `/Users/Wonderland/wonderland/images/manifest-ledger.json` (or `docs/artifacts-registry.md` with `--md`) to inspect active image baselines, retired manifests, and verified release metrics [KNOWN].
+- **`wl registry [--md]`**: Print `/Users/wonderland/Wonderland/images/manifest-ledger.json` (or `docs/artifacts-registry.md` with `--md`) to inspect active image baselines, retired manifests, and verified release metrics [KNOWN].

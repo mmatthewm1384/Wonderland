@@ -11,7 +11,7 @@ import sys
 import textwrap
 from pathlib import Path
 
-WORKSPACE_ROOT = Path("/Users/Wonderland/wonderland").resolve()
+WORKSPACE_ROOT = Path("/Users/wonderland/Wonderland").resolve()
 DEFAULT_DOCS_ROOT = WORKSPACE_ROOT / "docs"
 DEFAULT_OUT_DIR = DEFAULT_DOCS_ROOT / "visual" / "out"
 

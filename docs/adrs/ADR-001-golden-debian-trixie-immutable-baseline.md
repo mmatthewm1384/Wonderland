@@ -4,7 +4,7 @@ authority: Reference
 status: Accepted
 style: aura-visual-doc-v1
 source: docs/visual/out/ADR-001-golden-debian-trixie-immutable-baseline.svg
-source_sha256: 814a6f5a14cabaf34891b54f5fa4193a7d9997afe7ea5f8d90c85598da8dae0f
+source_sha256: 50fb402a0d32afd1b39f00805846e05a6ac900e2b103899cda2f58420a805787
 ---
 
 * **Concepts:** adr, decision, debian, trixie, immutable, baseline, rootfs, image, golden, vm, micro-vm, linux, arm64
@@ -12,13 +12,13 @@ source_sha256: 814a6f5a14cabaf34891b54f5fa4193a7d9997afe7ea5f8d90c85598da8dae0f
 ## 1. Context, Scope, and Authority
 
 - **Context:** Wonderland runs ARM64 Linux micro-VMs and container/harness workloads across Apple M4 macOS (`vfkit`, `nerdctl`, Colima `orbit`) and requires a single, verified Debian starting point (`wonderland/golden-debian:0.1.0`, `trixie`, `linux/arm64`) that is guaranteed to be true and never mutated in place during testing or execution.
-- **Scope:** Governs `/Users/Wonderland/wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.img` (`1.0G` raw `ext4` image, SHA-256 `4fe3b56eb5df40f8f433217d3f2491193aa1d4d954c542edbea2b231e67b0e58`) and its companion artifacts (`golden-debian-trixie-0.1.0.tar`, `golden-debian-trixie-0.1.0.manifest.json`, and `golden-debian-trixie-0.1.0-custom-files.manifest.json`). Other Linux distributions, alternative Debian suites, or custom builds remain out of scope unless explicitly requested.
+- **Scope:** Governs `/Users/wonderland/Wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.img` (`1.0G` raw `ext4` image, SHA-256 `4fe3b56eb5df40f8f433217d3f2491193aa1d4d954c542edbea2b231e67b0e58`) and its companion artifacts (`golden-debian-trixie-0.1.0.tar`, `golden-debian-trixie-0.1.0.manifest.json`, and `golden-debian-trixie-0.1.0-custom-files.manifest.json`). Other Linux distributions, alternative Debian suites, or custom builds remain out of scope unless explicitly requested.
 - **Authority Tier:** Architecture Decision Record (ADR), subordinate to the Wonderland Constitution, Wonderland Operating Standard, Domain Standards, and Policies, and governing downstream Technical Specifications, Operational Runbooks, Evidence Records, and Implementation Guides.
 
 ## 2. Normative Decision
 
-- **MUST Treat as Immutable Golden Starting Point:** `/Users/Wonderland/wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.img` MUST serve as the canonical immutable golden starting point for Debian workloads unless a different Debian build or alternative Linux distribution is explicitly specified.
-- **MUST Keep Source Read-Only:** Consumers MUST NOT modify or mount `/Users/Wonderland/wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.img` writable in place. Any mutable boot, container, or harness run MUST branch from a disposable copy (such as an APFS Copy-on-Write clone via `cp -c`) or isolated staging overlay.
+- **MUST Treat as Immutable Golden Starting Point:** `/Users/wonderland/Wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.img` MUST serve as the canonical immutable golden starting point for Debian workloads unless a different Debian build or alternative Linux distribution is explicitly specified.
+- **MUST Keep Source Read-Only:** Consumers MUST NOT modify or mount `/Users/wonderland/Wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.img` writable in place. Any mutable boot, container, or harness run MUST branch from a disposable copy (such as an APFS Copy-on-Write clone via `cp -c`) or isolated staging overlay.
 - **MUST Verify Digest Prior to Branching:** Consumers MUST verify `golden-debian-trixie-0.1.0.img.sha256` before using the image as a source baseline.
 - **MUST Separate Byte Integrity from Runtime Proof:** Matching SHA-256 digests and manifests MUST be recorded as artifact integrity proof, distinct from end-to-end `vfkit` boot, guest execution exit status, and zero-residue teardown verification.
 
@@ -34,7 +34,7 @@ source_sha256: 814a6f5a14cabaf34891b54f5fa4193a7d9997afe7ea5f8d90c85598da8dae0f
 
 - **Consequences:** All default Debian workflows gain a reproducible, auditable starting point without accidental drift of the golden image. Teams must explicitly declare overrides when testing alternative Linux builds or suites.
 - **Alternatives Considered and Rejected:** Mutating `golden-debian-trixie-0.1.0.img` directly in place or rebuilding a fresh rootfs from scratch for every test run was rejected because direct mutation risks corrupting the baseline and ad-hoc rebuilds introduce avoidable drift and resource overhead.
-- **Recovery / Rollback:** If a test clone or temporary staging artifact becomes corrupted, delete the temporary clone (such as `/tmp/golden-debian-trixie-test.img`) and re-verify `shasum -a 256 -c golden-debian-trixie-0.1.0.img.sha256` from `/Users/Wonderland/wonderland/images/debian-golden/out`.
+- **Recovery / Rollback:** If a test clone or temporary staging artifact becomes corrupted, delete the temporary clone (such as `/tmp/golden-debian-trixie-test.img`) and re-verify `shasum -a 256 -c golden-debian-trixie-0.1.0.img.sha256` from `/Users/wonderland/Wonderland/images/debian-golden/out`.
 
 
 - [KNOWN] Bound to canonical AURA SVG visual artifact `docs/visual/out/ADR-001-golden-debian-trixie-immutable-baseline.svg`.

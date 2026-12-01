@@ -156,12 +156,12 @@ def main() -> None:
     parser.add_argument(
         "--registry",
         type=Path,
-        default=Path("/Users/Wonderland/wonderland/registry/gemini-skills-v1.json"),
+        default=Path("/Users/wonderland/Wonderland/registry/gemini-skills-v1.json"),
     )
     parser.add_argument(
         "--target-root",
         type=Path,
-        default=Path("/Users/Wonderland/wonderland"),
+        default=Path("/Users/wonderland/Wonderland"),
     )
     parser.add_argument(
         "--ids",

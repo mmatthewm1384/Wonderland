@@ -1,7 +1,7 @@
 #!/usr/bin/env zsh
 set -euo pipefail
 
-ROOT="/Users/Wonderland/wonderland"
+ROOT="/Users/wonderland/Wonderland"
 GOLDEN_IMG="$ROOT/images/debian-golden/out/golden-debian-trixie-0.1.0.img"
 GOLDEN_SHA_FILE="$ROOT/images/debian-golden/out/golden-debian-trixie-0.1.0.img.sha256"
 

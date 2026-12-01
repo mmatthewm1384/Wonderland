@@ -12,7 +12,7 @@ if [[ -z "${SPARK_ID}" ]]; then
     exit 1
 fi
 
-WORKSPACE_ROOT="${WORKSPACE_ROOT:-/Users/Wonderland/wonderland}"
+WORKSPACE_ROOT="${WORKSPACE_ROOT:-/Users/wonderland/Wonderland}"
 IMAGE_ARCHIVE="${WORKSPACE_ROOT}/artifacts/images/wonderland-slim-trixie.tar.gz"
 SPARKS_BASE="/var/lib/wonderland/sparks"
 SPARK_DIR="${SPARKS_BASE}/${SPARK_ID}"

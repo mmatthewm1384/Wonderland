@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-WORKSPACE_ROOT = Path("/Users/Wonderland/wonderland")
+WORKSPACE_ROOT = Path("/Users/wonderland/Wonderland")
 DEFAULT_CANDIDATES_REL = Path("config/wonderland/environments/candidates")
 ENVIRONMENT_KINDS = {"physical", "virtual", "simulated", "imagined", "abstract", "hybrid", "computational"}
 PERSISTENCE_MODES = {"ephemeral", "session", "persistent", "recoverable", "unknown"}

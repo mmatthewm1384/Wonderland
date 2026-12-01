@@ -8,7 +8,7 @@ if [ -z "$CRYSTAL_ID" ]; then
     exit 1
 fi
 
-BASE_DIR="${CRYSTALS_BASE:-/Users/Wonderland/wonderland/crystals}"
+BASE_DIR="${CRYSTALS_BASE:-/Users/wonderland/Wonderland/crystals}"
 
 # Resolve target crystal directory
 if [ -f "$BASE_DIR/manifest.json" ]; then

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract the 23 bound skill .zip archives into /Users/Wonderland/wonderland with SHA-256 checks."""
+"""Extract the 23 bound skill .zip archives into /Users/wonderland/Wonderland with SHA-256 checks."""
 
 from __future__ import annotations
 
@@ -150,12 +150,12 @@ def extract_bound_zips(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Verify and extract the 23 bound skill .zip archives into /Users/Wonderland/wonderland."
+        description="Verify and extract the 23 bound skill .zip archives into /Users/wonderland/Wonderland."
     )
     parser.add_argument(
         "--registry",
         type=Path,
-        default=Path("/Users/Wonderland/wonderland/registry/gemini-skills-v1.json"),
+        default=Path("/Users/wonderland/Wonderland/registry/gemini-skills-v1.json"),
     )
     parser.add_argument(
         "--zip-dir",
@@ -165,7 +165,7 @@ def main() -> None:
     parser.add_argument(
         "--target-root",
         type=Path,
-        default=Path("/Users/Wonderland/wonderland"),
+        default=Path("/Users/wonderland/Wonderland"),
     )
     parser.add_argument(
         "--dry-run",

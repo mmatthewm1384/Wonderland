@@ -4,7 +4,7 @@ from wonderland.validation.checks import CheckResult, HostValidator
 
 
 class ValidationSuite:
-    def __init__(self, workspace_root: Path | str = "/Users/Wonderland/wonderland") -> None:
+    def __init__(self, workspace_root: Path | str = "/Users/wonderland/Wonderland") -> None:
         self.workspace_root = Path(workspace_root)
         self.results: list[CheckResult] = []
 

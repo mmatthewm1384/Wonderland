@@ -4,7 +4,7 @@
 # ==============================================================================
 set -euo pipefail
 
-WORKSPACE_ROOT="/Users/Wonderland/wonderland"
+WORKSPACE_ROOT="/Users/wonderland/Wonderland"
 INPUT_TAR="${WORKSPACE_ROOT}/artifacts/images/wonderland-slim-trixie.tar.gz"
 WORK_DIR="${WORKSPACE_ROOT}/build/rootfs_extract"
 OUTPUT_TAR="${WORKSPACE_ROOT}/artifacts/images/wonderland-spark-${1:-default}.tar.gz"

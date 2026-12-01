@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the 23 extracted SKILL.md files under /Users/Wonderland/wonderland."""
+"""Validate the 23 extracted SKILL.md files under /Users/wonderland/Wonderland."""
 
 from __future__ import annotations
 
@@ -185,17 +185,17 @@ def validate_extracted_skills(registry_path: Path, target_root: Path) -> dict[st
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Validate the 23 extracted SKILL.md files under /Users/Wonderland/wonderland."
+        description="Validate the 23 extracted SKILL.md files under /Users/wonderland/Wonderland."
     )
     parser.add_argument(
         "--registry",
         type=Path,
-        default=Path("/Users/Wonderland/wonderland/registry/gemini-skills-v1.json"),
+        default=Path("/Users/wonderland/Wonderland/registry/gemini-skills-v1.json"),
     )
     parser.add_argument(
         "--target-root",
         type=Path,
-        default=Path("/Users/Wonderland/wonderland"),
+        default=Path("/Users/wonderland/Wonderland"),
     )
     parser.add_argument(
         "--out",

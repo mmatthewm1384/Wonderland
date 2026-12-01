@@ -6,11 +6,11 @@
       "id": "golden-debian-trixie-0.1.0",
       "status": "active",
       "kernel": "6.12.118+deb13-arm64",
-      "rootfs_path": "/Users/Wonderland/wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.img",
-      "rootfs_sha256_file": "/Users/Wonderland/wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.img.sha256",
-      "tar_path": "/Users/Wonderland/wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.tar",
-      "tar_sha256_file": "/Users/Wonderland/wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.sha256",
-      "custom_manifest": "/Users/Wonderland/wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0-custom-files.manifest.json"
+      "rootfs_path": "/Users/wonderland/Wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.img",
+      "rootfs_sha256_file": "/Users/wonderland/Wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.img.sha256",
+      "tar_path": "/Users/wonderland/Wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.tar",
+      "tar_sha256_file": "/Users/wonderland/Wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.sha256",
+      "custom_manifest": "/Users/wonderland/Wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0-custom-files.manifest.json"
     }
   ],
   "retired_candidates": [
@@ -19,7 +19,7 @@
       "os": "debian-bookworm",
       "status": "retired-rootfs-purged",
       "superseded_by": "golden-debian-trixie-0.1.0",
-      "archived_manifest_dir": "/Users/Wonderland/wonderland/images/spark-debian/build/archived-manifests/vm-candidate-20261116-01",
+      "archived_manifest_dir": "/Users/wonderland/Wonderland/images/spark-debian/build/archived-manifests/vm-candidate-20261116-01",
       "retained_files": [
         "build-manifest.txt",
         "checksums.sha256"
@@ -31,10 +31,10 @@
       "project": "the-daemonless-machine",
       "tag": "v1.0.1",
       "commit": "5704e5e",
-      "repo_root": "/Users/Wonderland/wonderland/vaults/daemonless-machine",
-      "policy_contract": "/Users/Wonderland/wonderland/vaults/daemonless-machine/reference-harness/policies/default-contract.json",
+      "repo_root": "/Users/wonderland/Wonderland/vaults/daemonless-machine",
+      "policy_contract": "/Users/wonderland/Wonderland/vaults/daemonless-machine/reference-harness/policies/default-contract.json",
       "max_execution_ms": 850,
-      "benchmark_summary": "/Users/Wonderland/wonderland/vaults/daemonless-machine/reference-harness/artifacts/compiled/latency-benchmark.json",
+      "benchmark_summary": "/Users/wonderland/Wonderland/vaults/daemonless-machine/reference-harness/artifacts/compiled/latency-benchmark.json",
       "metrics_ms": {
         "min": 514,
         "p50": 555,

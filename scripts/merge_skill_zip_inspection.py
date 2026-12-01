@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Merge /tmp/skill-zip-inspection.json into /Users/Wonderland/wonderland/registry/gemini-skills-v1.json."""
+"""Merge /tmp/skill-zip-inspection.json into /Users/wonderland/Wonderland/registry/gemini-skills-v1.json."""
 
 from __future__ import annotations
 
@@ -132,7 +132,7 @@ def merge_inspection(
             }
             skill["archive_sha256"] = bound["archive_sha256"]
             skill["transfer_status"] = "TRANSFERRED"
-            # Keep repo_persistence as MISSING until extracted/written under /Users/Wonderland/wonderland
+            # Keep repo_persistence as MISSING until extracted/written under /Users/wonderland/Wonderland
             skill.setdefault("repo_persistence", "MISSING")
             if "provenance_class" in res:
                 skill["provenance_class"] = res["provenance_class"]
@@ -172,7 +172,7 @@ def main() -> None:
     parser.add_argument(
         "--registry",
         type=Path,
-        default=Path("/Users/Wonderland/wonderland/registry/gemini-skills-v1.json"),
+        default=Path("/Users/wonderland/Wonderland/registry/gemini-skills-v1.json"),
     )
     parser.add_argument(
         "--inspection",
