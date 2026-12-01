@@ -1,0 +1,359 @@
+{
+  "skill_count": 59,
+  "skills": [
+    {
+      "index": 1,
+      "name": "obsidian-book-maker",
+      "path": "obsidian-book-maker/SKILL.md",
+      "sha256": "2e8e5f095cf6156475802ccb393294a5b1c6812192ac1a662f99d242f36b02f6"
+    },
+    {
+      "index": 2,
+      "name": "aura-vibration-sound-control",
+      "path": "aura-vibration-sound-control/SKILL.md",
+      "sha256": "8064dd978b20d011633109a10426fcef169f0fdcbc1cb0d6aa0c3e8b9943deb9"
+    },
+    {
+      "index": 3,
+      "name": "wonderland-macbook-air-m4-wallpaper-5k",
+      "path": "wonderland-macbook-air-m4-wallpaper-5k/SKILL.md",
+      "sha256": "98be672a62e8829cffdf5629829760f6e7aba17a8e49a2ba033bd28c485eeb94"
+    },
+    {
+      "index": 4,
+      "name": "wonderland-iphone-wallpaper-sets",
+      "path": "wonderland-iphone-wallpaper-sets/SKILL.md",
+      "sha256": "9627cd56dc152993822e36668c6d1369ca757a8dca7f8064c8acb354e1324440"
+    },
+    {
+      "index": 5,
+      "name": "wonderland-trust-attestation",
+      "path": "wonderland-trust-attestation/SKILL.md",
+      "sha256": "12814655da9c91ed3db5be9187da1984586383d93a3fcd6b8edad2c7b4bef7b5"
+    },
+    {
+      "index": 6,
+      "name": "wonderland-capability-grants",
+      "path": "wonderland-capability-grants/SKILL.md",
+      "sha256": "5bb39bdb3c40984e55f2e94b0152351be792c043b29112ad36c1e9ba4a73bcc6"
+    },
+    {
+      "index": 7,
+      "name": "wonderland-workspace-sync",
+      "path": "wonderland-workspace-sync/SKILL.md",
+      "sha256": "27bcdd13cd38c0106cdf452ec1934aab5c0686940fb00e9412e031ebcd8b426e"
+    },
+    {
+      "index": 8,
+      "name": "wonderland-workflow-automation",
+      "path": "wonderland-workflow-automation/SKILL.md",
+      "sha256": "846c9c0290f8fbb18ada0e20dff16784414e2bc7c90d1a7c1d77fb80d0b317c6"
+    },
+    {
+      "index": 9,
+      "name": "wonderland-telemetry-observability",
+      "path": "wonderland-telemetry-observability/SKILL.md",
+      "sha256": "8435ab09fd5f7aca9253ce16a6a4c8daabe34a5d108604d120703e8ea08606ef"
+    },
+    {
+      "index": 10,
+      "name": "wonderland-taxonomy-tagging",
+      "path": "wonderland-taxonomy-tagging/SKILL.md",
+      "sha256": "7cc2f2d185f56df4e942529492b46ed6a9675d52feac4e0d740192453ccb895a"
+    },
+    {
+      "index": 11,
+      "name": "wonderland-storage-volumes",
+      "path": "wonderland-storage-volumes/SKILL.md",
+      "sha256": "1c92c48d780f4cc3c5db9207b09be2cd073c16a9b5bacc1e8b17a7c86d5b184e"
+    },
+    {
+      "index": 12,
+      "name": "wonderland-secret-hygiene",
+      "path": "wonderland-secret-hygiene/SKILL.md",
+      "sha256": "de2364353fcc2a51813f0c80f48b5bf175694bcc2e6756db7dc8cbd9795e0f6e"
+    },
+    {
+      "index": 13,
+      "name": "wonderland-schema-migration",
+      "path": "wonderland-schema-migration/SKILL.md",
+      "sha256": "a655fb09fd9d5885f2f9ca5d3f22bc25fbd86e887466e8865bd2a470cdca2777"
+    },
+    {
+      "index": 14,
+      "name": "wonderland-sandbox-escape",
+      "path": "wonderland-sandbox-escape/SKILL.md",
+      "sha256": "198357d8a1d4014cede922107f65204a4f34d265c3c8c83116da0b7e9c5099b2"
+    },
+    {
+      "index": 15,
+      "name": "wonderland-resource-quotas",
+      "path": "wonderland-resource-quotas/SKILL.md",
+      "sha256": "3319c14a9a39efb2b12257c1b2c58e61103a14e26c75283fafe4d68a4262b38e"
+    },
+    {
+      "index": 16,
+      "name": "wonderland-query-retrieval",
+      "path": "wonderland-query-retrieval/SKILL.md",
+      "sha256": "77201493a40520b9d88507619ff6ee66f763826a97d3ce971d5439d6e4ec1e46"
+    },
+    {
+      "index": 17,
+      "name": "wonderland-prompt-evaluation",
+      "path": "wonderland-prompt-evaluation/SKILL.md",
+      "sha256": "c838722105ba27d47ae9b37f0b13cf1b8bc6dc1a5f5f5aa95e57c9ea511d8045"
+    },
+    {
+      "index": 18,
+      "name": "wonderland-network-profiles",
+      "path": "wonderland-network-profiles/SKILL.md",
+      "sha256": "af0257049919da0d61d82502ff2cfebbe087609f44996652873985f9728b93ff"
+    },
+    {
+      "index": 19,
+      "name": "wonderland-localization-formatting",
+      "path": "wonderland-localization-formatting/SKILL.md",
+      "sha256": "5c4bbc5605ad9b4537bee85369f781bacf6bca29d7eb17e0a2342daba66c6d4f"
+    },
+    {
+      "index": 20,
+      "name": "wonderland-git-dotfiles",
+      "path": "wonderland-git-dotfiles/SKILL.md",
+      "sha256": "da90e834defc02acaf05b8570de6f7d495f7901a0789c49ad23000e50b98137a"
+    },
+    {
+      "index": 21,
+      "name": "wonderland-file-formats",
+      "path": "wonderland-file-formats/SKILL.md",
+      "sha256": "34b90e11e60d524c7f78fed5f838377afbbd0b1a7cca78ba13a53d913db9a976"
+    },
+    {
+      "index": 22,
+      "name": "wonderland-event-bus",
+      "path": "wonderland-event-bus/SKILL.md",
+      "sha256": "1d08595f3d13d40a56c2b3e1e14948ca6ea21725e6a1f61b0f4a4bd2c44730ee"
+    },
+    {
+      "index": 23,
+      "name": "wonderland-docs-architecture",
+      "path": "wonderland-docs-architecture/SKILL.md",
+      "sha256": "838c98ae02e8e730968ac1507aeb610c49f30fb86f3cb75a455227745e5de7e8"
+    },
+    {
+      "index": 24,
+      "name": "wonderland-context-compaction",
+      "path": "wonderland-context-compaction/SKILL.md",
+      "sha256": "e92f50f6b77385d6fe3df0283a12fe3d4ddb9998d4cd42062dc8d7f04812711b"
+    },
+    {
+      "index": 25,
+      "name": "wonderland-compliance-audit",
+      "path": "wonderland-compliance-audit/SKILL.md",
+      "sha256": "d73a44f31d79972391af4faccde2fb70347d4266c96f508ff8f96a4602552678"
+    },
+    {
+      "index": 26,
+      "name": "wonderland-cli-ergonomics",
+      "path": "wonderland-cli-ergonomics/SKILL.md",
+      "sha256": "31798b3100679f8e1ab48b272e691eb4c8af9c0c8c0994f28b3f971279d63da2"
+    },
+    {
+      "index": 27,
+      "name": "wonderland-benchmark-profiling",
+      "path": "wonderland-benchmark-profiling/SKILL.md",
+      "sha256": "e5bf5b2dd9393b095a7e405d453bc2a56735f884c23f390c46d8b175ff41f9e5"
+    },
+    {
+      "index": 28,
+      "name": "wonderland-artifact-signing",
+      "path": "wonderland-artifact-signing/SKILL.md",
+      "sha256": "c977f0435ea349428f1a12dcf739054c0dbb4378dd81917b32f20249a732747e"
+    },
+    {
+      "index": 29,
+      "name": "wonderland-api-contracts",
+      "path": "wonderland-api-contracts/SKILL.md",
+      "sha256": "b52e198641c7a51d2c7c49bb157035a3a87f36bd85a38f19afbb3407e1e9748f"
+    },
+    {
+      "index": 30,
+      "name": "wonderland-testing-traceability",
+      "path": "wonderland-testing-traceability/SKILL.md",
+      "sha256": "af1f6b11959549c68d1c3bc7ca4c9414eb28e2f5134160e5d8180d9e3cb60154"
+    },
+    {
+      "index": 31,
+      "name": "wonderland-authoring-workflow",
+      "path": "wonderland-authoring-workflow/SKILL.md",
+      "sha256": "224629df85fb5ce7f511f879262affa32c132394d88e60b679b3400a696b33d0"
+    },
+    {
+      "index": 32,
+      "name": "wonderland-veil-isolation",
+      "path": "wonderland-veil-isolation/SKILL.md",
+      "sha256": "8078af34a4225077038a744d3b6b640c8430967fda7a2cfb5b7a3bd6bf847432"
+    },
+    {
+      "index": 33,
+      "name": "wonderland-mesh-topology",
+      "path": "wonderland-mesh-topology/SKILL.md",
+      "sha256": "bb49117f9caf03e5c5d8ad9f4a47eb01b45d18594e3d1f45231092d88800d99c"
+    },
+    {
+      "index": 34,
+      "name": "wonderland-interface-contracts",
+      "path": "wonderland-interface-contracts/SKILL.md",
+      "sha256": "db89c574c7e350815549da117c10aee89f610ea106320c4db388159c7c3167e7"
+    },
+    {
+      "index": 35,
+      "name": "wonderland-incident-recovery",
+      "path": "wonderland-incident-recovery/SKILL.md",
+      "sha256": "a5a2bd73c52b2b93b2a436f66bcd5f853436c1ea17fd17d21da8285ca63c5a85"
+    },
+    {
+      "index": 36,
+      "name": "wonderland-forge-pipelines",
+      "path": "wonderland-forge-pipelines/SKILL.md",
+      "sha256": "81ed295efe024d75733cd262293a2c103767ac19ff5b796363c149bec8945c99"
+    },
+    {
+      "index": 37,
+      "name": "wonderland-evidence-provenance",
+      "path": "wonderland-evidence-provenance/SKILL.md",
+      "sha256": "0eeb05e54f6272ef0c206a4ff5bc984efdb7854c2630dab5ac813569e1e37694"
+    },
+    {
+      "index": 38,
+      "name": "wonderland-atlas-spatial",
+      "path": "wonderland-atlas-spatial/SKILL.md",
+      "sha256": "bb05f23a48297d3e3b736ed29551300d1334b77014fda409af45da66f5398c4d"
+    },
+    {
+      "index": 39,
+      "name": "wonderland-runtime-operations",
+      "path": "wonderland-runtime-operations/SKILL.md",
+      "sha256": "ab0672895d7585cefe3eb6e5566d669e52ae8d87c4fd05d0cedba706527d1cc0"
+    },
+    {
+      "index": 40,
+      "name": "wonderland-data-integrity",
+      "path": "wonderland-data-integrity/SKILL.md",
+      "sha256": "28a9a8a9b9a82f2b93a63fb773ad7759d447145e58e815c82a4a02f6704ac89c"
+    },
+    {
+      "index": 41,
+      "name": "wonderland-change-safety",
+      "path": "wonderland-change-safety/SKILL.md",
+      "sha256": "431227de2f0ce1efdd5e84ca94528e4c65db6a9223c0d8098726e02870886cf6"
+    },
+    {
+      "index": 42,
+      "name": "wonderland-adr-gate",
+      "path": "wonderland-adr-gate/SKILL.md",
+      "sha256": "218defd723cf1281af80e3a0d3c85664de6d2dd7667d11ae9f964abcb21c23c1"
+    },
+    {
+      "index": 43,
+      "name": "wonderland-runtime-craft",
+      "path": "wonderland-runtime-craft/SKILL.md",
+      "sha256": "7ad16de15ed4f8b369d3f94b47f1d40d4d6e5c3ad75f8168defde7cda7aabaec"
+    },
+    {
+      "index": 44,
+      "name": "wonderland-core-architecture",
+      "path": "wonderland-core-architecture/SKILL.md",
+      "sha256": "bb36abb1cf7ef0913f3981f63183749c693a46827889aa9334569c8dfe255fcb"
+    },
+    {
+      "index": 45,
+      "name": "wonderland-skill-standard",
+      "path": "wonderland-skill-standard/SKILL.md",
+      "sha256": "09e9f1b82d424bda9229ae762a6ebd2d780da5f1c53b240d0f8a0f0149ba2435"
+    },
+    {
+      "index": 46,
+      "name": "wonderland-zsh-runbook",
+      "path": "wonderland-zsh-runbook/SKILL.md",
+      "sha256": "026ad86c7c5dcf39726d13edba7ee43a72ea310fb6b6c1400b38a2a66e7d1bdc"
+    },
+    {
+      "index": 47,
+      "name": "wonderland-python-craft",
+      "path": "wonderland-python-craft/SKILL.md",
+      "sha256": "715e1de1549a4233f664c3d341367cc054b6aa640460365adb9ee2213a6f26ed"
+    },
+    {
+      "index": 48,
+      "name": "wonderland-swift-craft",
+      "path": "wonderland-swift-craft/SKILL.md",
+      "sha256": "a1fef510a627e6f14a8ccfc34ca74832cb3cfad53e64f62a181c911d1dd5dcae"
+    },
+    {
+      "index": 49,
+      "name": "wonderland-rust-craft",
+      "path": "wonderland-rust-craft/SKILL.md",
+      "sha256": "a4dd99e521407589d712ddb0b0f3681a4f3848b05fccb8c5c6a4762d16c9fabe"
+    },
+    {
+      "index": 50,
+      "name": "wonderland-ui-tokens",
+      "path": "wonderland-ui-tokens/SKILL.md",
+      "sha256": "b16cd26de285d6147b04ce29809b4023dfd4a61bb2e92f33404e2a811e593bcb"
+    },
+    {
+      "index": 51,
+      "name": "wonderland-forge-prism",
+      "path": "wonderland-forge-prism/SKILL.md",
+      "sha256": "25ba74e449ce2f743b69c26ca9ad172dc6e3a6ea1250e7eccb44f5ac510176e6"
+    },
+    {
+      "index": 52,
+      "name": "wonderland-crystal-schema",
+      "path": "wonderland-crystal-schema/SKILL.md",
+      "sha256": "ca4cebd3c2d466d6707d1badb56a89b5033eaeb5dc64eff4c7b5d9b3471825dd"
+    },
+    {
+      "index": 53,
+      "name": "wonderland-skill-packager",
+      "path": "wonderland-skill-packager/SKILL.md",
+      "sha256": "bcc3b3ba31f952e4d4cf151235fd37fb08a03d8a3969af3e6f23cbe93406c2e1"
+    },
+    {
+      "index": 54,
+      "name": "wonderland-governance-gate",
+      "path": "wonderland-governance-gate/SKILL.md",
+      "sha256": "825876c6a77f3e238e7ddd1408a5b9fdfa2053db3f1dc0ec26d311d60af51079"
+    },
+    {
+      "index": 55,
+      "name": "wonderland-golden-image-lifecycle",
+      "path": "wonderland-golden-image-lifecycle/SKILL.md",
+      "sha256": "bc3e8f15d92b78279288d1ed56d2d298b84191efe4bd20da2d608d9d783f8856"
+    },
+    {
+      "index": 56,
+      "name": "wonderland-style-drift-audit",
+      "path": "wonderland-style-drift-audit/SKILL.md",
+      "sha256": "04a534d39168e6071734cb2001db93c2acb412e7ba5780f9cadaa88b5d58fa69"
+    },
+    {
+      "index": 57,
+      "name": "wonderland-zone-manifest-governance",
+      "path": "wonderland-zone-manifest-governance/SKILL.md",
+      "sha256": "a54ac729debed277de7f28d1b5554f53f9916f8b878b1cfd0de5d573a73d4539"
+    },
+    {
+      "index": 58,
+      "name": "artifact-lifecycle-release-control",
+      "path": "artifact-lifecycle-release-control/SKILL.md",
+      "sha256": "116e936f8b82d5486dbce0cf776404d3b655a65d6512bcc9d4cc31c3cd121b41"
+    },
+    {
+      "index": 59,
+      "name": "wonderland-dependency-compatibility-evolution",
+      "path": "wonderland-dependency-compatibility-evolution/SKILL.md",
+      "sha256": "b0f7cff75fc941cdb7240ac05a413794339fb00ab982567768ae4a34c3a46943"
+    }
+  ]
+}

@@ -22,7 +22,7 @@ Sovereign local-first engineering platform and distributed memory system. Built 
 
 ## Repository Structure
 
-/Users/Wonderland/wonderland/
+/Users/wonderland/Wonderland/
 ├── bin/
 │   └── wonderland           # Daemonless control plane CLI wrapper
 ├── scripts/                 # System automation, telemetry, and execution hooks

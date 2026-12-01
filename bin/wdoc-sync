@@ -1,7 +1,7 @@
 #!/usr/bin/env zsh
 set -euo pipefail
 
-DOCS_DIR="${WONDERLAND_DOCS_DIR:-/Users/Wonderland/wonderland/docs}"
+DOCS_DIR="${WONDERLAND_DOCS_DIR:-/Users/Wonderland/Wonderland/docs}"
 TARGET_DIR="${WONDERLAND_SYNC_DOCS_DIR:-}"
 SYNCTHING_FOLDER_ID="${WONDERLAND_ST_FOLDER_ID:-}"
 SYNCTHING_URL="${WONDERLAND_ST_URL:-https://127.0.0.1:8384}"
