@@ -10,7 +10,7 @@ import re
 import sys
 from pathlib import Path
 
-WORKSPACE_ROOT = Path("/Users/Wonderland/wonderland").resolve()
+WORKSPACE_ROOT = Path("/Users/wonderland/Wonderland").resolve()
 DEFAULT_DOCS_ROOT = WORKSPACE_ROOT / "docs"
 
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)#\s]+)(?:#[^)]*)?\)")
@@ -85,13 +85,13 @@ def main() -> int:
         "--docs-root",
         type=Path,
         default=DEFAULT_DOCS_ROOT,
-        help="Documentation directory to inventory (default: /Users/Wonderland/wonderland/docs)",
+        help="Documentation directory to inventory (default: /Users/wonderland/Wonderland/docs)",
     )
     parser.add_argument(
         "--workspace-root",
         type=Path,
         default=WORKSPACE_ROOT,
-        help="Workspace root directory (default: /Users/Wonderland/wonderland)",
+        help="Workspace root directory (default: /Users/wonderland/Wonderland)",
     )
     parser.add_argument(
         "--expected-list",

@@ -1,18 +1,26 @@
 ---
-title: Wonderland Canonical Lexicon & Naming Standard
-authority: Reference
-status: Active
-style: aura-visual-doc-v1
+title: Wonderland Canonical Lexicon
+authority: domain-standard
+status: active
+style: aura-doc-v1
 source: docs/visual/out/canonical-lexicon.svg
-source_sha256: c54519808f4ba77e3d30dbe62c5e3e83e3edb0bf4f93214703eb9a0042f90eaf
+source_sha256: 49affe3c1f13ba4aafa04f387d1ef8733cf6621eefa5d8777ad7c728052adf0a
 ---
+
+# Required epistemic tag line (ensure at least one appears in doc body):
+- [KNOWN] Normative Wonderland definitions reside in docs/standards/canonical-lexicon.md.
+
+# Wonderland Lexicon
+
+* **[KNOWN]** Canonical terminology and definitions for Wonderland live in `docs/standards/canonical-lexicon.md`.
+* **[PROPOSED]** Use `docs/standards/canonical-lexicon.md` as the single normative reference and keep this file as a pointer to prevent terminology drift.
 
 - **Concepts:** standard, lexicon, naming, vocabulary, golden, clone, fork, ephemeral-disk, ram-disk, candidate, enrolled, authorized, superseded, archived, purged
 
 ## 1. Purpose, Scope, and Authority
 
 - **Purpose:** Establish a single, immutable vocabulary across all Wonderland code, schemas, manifests, and documentation to eliminate naming drift.
-- **Scope:** Applies to `/Users/Wonderland/wonderland`, encrypted vaults, external storage tiers, Spark micro-VMs, and all governed documentation.
+- **Scope:** Applies to `/Users/wonderland/Wonderland`, encrypted vaults, external storage tiers, Spark micro-VMs, and all governed documentation.
 - **Authority Tier:** Domain Standard (enforced across schemas, scripts, and operational runbooks).
 
 ## 2. Artifact & Execution Volume Vocabulary
@@ -37,3 +45,4 @@ source_sha256: c54519808f4ba77e3d30dbe62c5e3e83e3edb0bf4f93214703eb9a0042f90eaf
 
 
 - [KNOWN] Bound to canonical AURA SVG visual artifact `docs/visual/out/canonical-lexicon.svg`.
+- **[KNOWN]** Reconciled pointer reference: [Wonderland Lexicon](../wonderland-lexicon.md).

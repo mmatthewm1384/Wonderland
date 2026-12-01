@@ -163,7 +163,7 @@ def build_manifest(workspace_root: Path) -> dict:
 
 
 def main() -> None:
-    root = Path("/Users/Wonderland/wonderland")
+    root = Path("/Users/wonderland/Wonderland")
     out_path = root / "registry" / "gemini-skills-v1.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     manifest = build_manifest(root)

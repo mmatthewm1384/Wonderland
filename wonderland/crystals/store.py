@@ -6,7 +6,7 @@ from wonderland.crystals.node import CrystalNode
 
 class CrystalStore:
     def __init__(
-        self, storage_dir: Path | str = "/Users/Wonderland/wonderland/data/crystals"
+        self, storage_dir: Path | str = "/Users/wonderland/Wonderland/data/crystals"
     ) -> None:
         self.storage_dir = Path(storage_dir)
         self.storage_dir.mkdir(parents=True, exist_ok=True)

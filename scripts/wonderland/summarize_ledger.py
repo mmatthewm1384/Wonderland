@@ -11,7 +11,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-WORKSPACE_ROOT = Path("/Users/Wonderland/wonderland")
+WORKSPACE_ROOT = Path("/Users/wonderland/Wonderland")
 LEDGER_PATH = WORKSPACE_ROOT / ".wonderland/crystals/personal-zone/evidence-ledger.jsonl"
 REPORT_OUTPUT_PATH = WORKSPACE_ROOT / "reports/security-audit-summary.md"
 

@@ -25,7 +25,7 @@ class ControlDaemonService:
 
     def __init__(
         self,
-        workspace_root: Path = Path("/Users/Wonderland/wonderland"),
+        workspace_root: Path = Path("/Users/wonderland/Wonderland"),
         executor: Any = None,
         audit_store: Any = None,
     ):

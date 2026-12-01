@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy reference template files from deferred/rejected zips into /Users/Wonderland/wonderland/templates."""
+"""Copy reference template files from deferred/rejected zips into /Users/wonderland/Wonderland/templates."""
 
 from __future__ import annotations
 
@@ -100,7 +100,7 @@ def copy_templates(zip_dir: Path, templates_dir: Path, flat: bool) -> dict[str, 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Copy reference template files into /Users/Wonderland/wonderland/templates."
+        description="Copy reference template files into /Users/wonderland/Wonderland/templates."
     )
     parser.add_argument(
         "--zip-dir",
@@ -111,8 +111,8 @@ def main() -> None:
     parser.add_argument(
         "--templates-dir",
         type=Path,
-        default=Path("/Users/Wonderland/wonderland/templates"),
-        help="Target templates directory (default: /Users/Wonderland/wonderland/templates).",
+        default=Path("/Users/wonderland/Wonderland/templates"),
+        help="Target templates directory (default: /Users/wonderland/Wonderland/templates).",
     )
     parser.add_argument(
         "--flat",

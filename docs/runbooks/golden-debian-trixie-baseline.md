@@ -4,7 +4,7 @@ authority: Reference
 status: Active
 style: aura-visual-doc-v1
 source: docs/visual/out/golden-debian-trixie-baseline.svg
-source_sha256: 3d81f2c4690dc093adf9f6537ca55df12af4c844cef57fb65a8a4dff5096913a
+source_sha256: 1dd2b69fe8d0abe3e5250bd1a3292371d39a0b869ba21ecf4afb19f57490cbda
 ---
 
 * **Concepts:** runbook, debian, trixie, golden, baseline, build, rootfs, vfkit, vm, micro-vm, image, recovery
@@ -12,13 +12,13 @@ source_sha256: 3d81f2c4690dc093adf9f6537ca55df12af4c844cef57fb65a8a4dff5096913a
 ## 1. Purpose, Scope, and Authority
 
 - **Purpose:** Define how Wonderland consumes `golden-debian-trixie-0.1.0.img` as an immutable golden starting point for Debian workloads.
-- **Scope:** Applies to `wonderland/golden-debian:0.1.0` (`trixie`, `linux/arm64`) under `/Users/Wonderland/wonderland/images/debian-golden/out/` and ephemeral APFS CoW clones or harness runs branching from it. Alternative Linux builds or custom suites are out of scope unless explicitly requested.
+- **Scope:** Applies to `wonderland/golden-debian:0.1.0` (`trixie`, `linux/arm64`) under `/Users/wonderland/Wonderland/images/debian-golden/out/` and ephemeral APFS CoW clones or harness runs branching from it. Alternative Linux builds or custom suites are out of scope unless explicitly requested.
 - **Authority Tier:** Operational Runbook (governed by Wonderland Constitution, Operating Standard, Domain Standards, Policies, ADRs, and Technical Specifications).
 
 ## 2. Normative Requirements
 
 - **MUST Verify Digest Before Branching:** Operators MUST verify `golden-debian-trixie-0.1.0.img.sha256` (`4fe3b56eb5df40f8f433217d3f2491193aa1d4d954c542edbea2b231e67b0e58`) before branching any test or runtime copy.
-- **MUST NOT Mutate Golden Source:** Operators MUST NOT write directly to `/Users/Wonderland/wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.img`; all mutable boot or container tests MUST use a Copy-on-Write clone (`cp -c`) or isolated staging artifact.
+- **MUST NOT Mutate Golden Source:** Operators MUST NOT write directly to `/Users/wonderland/Wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.img`; all mutable boot or container tests MUST use a Copy-on-Write clone (`cp -c`) or isolated staging artifact.
 - **SHOULD Separate Byte Integrity from Runtime Proof:** Operators SHOULD record SHA-256 verification and runtime execution/teardown outcomes separately.
 
 ## 3. Epistemic Status & Evidence
@@ -31,8 +31,8 @@ source_sha256: 3d81f2c4690dc093adf9f6537ca55df12af4c844cef57fb65a8a4dff5096913a
 ## 4. Non-Normative Rationale, Examples, and Recovery
 
 - **Rationale:** Keeping one verified base image as a read-only starting point prevents configuration drift across experiments and micro-VM runs.
-- **Example Clone Command:** `cp -c /Users/Wonderland/wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.img /tmp/golden-debian-trixie-test.img`
-- **Recovery / Rollback:** Remove temporary test clones (such as `/tmp/golden-debian-trixie-test.img`) and re-verify `shasum -a 256 -c golden-debian-trixie-0.1.0.img.sha256` from `/Users/Wonderland/wonderland/images/debian-golden/out`.
+- **Example Clone Command:** `cp -c /Users/wonderland/Wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.img /tmp/golden-debian-trixie-test.img`
+- **Recovery / Rollback:** Remove temporary test clones (such as `/tmp/golden-debian-trixie-test.img`) and re-verify `shasum -a 256 -c golden-debian-trixie-0.1.0.img.sha256` from `/Users/wonderland/Wonderland/images/debian-golden/out`.
 
 
 - [KNOWN] Bound to canonical AURA SVG visual artifact `docs/visual/out/golden-debian-trixie-baseline.svg`.

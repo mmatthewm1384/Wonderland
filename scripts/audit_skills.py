@@ -151,7 +151,7 @@ def main() -> int:
     parser.add_argument(
         "--skills-dir",
         type=Path,
-        default=Path("/Users/Wonderland/wonderland/skills"),
+        default=Path("/Users/wonderland/Wonderland/skills"),
         help="Path to the skills directory",
     )
     parser.add_argument(
@@ -168,7 +168,7 @@ def main() -> int:
     parser.add_argument(
         "--dist-dir",
         type=Path,
-        default=Path("/Users/Wonderland/wonderland/.build/skills-dist"),
+        default=Path("/Users/wonderland/Wonderland/.build/skills-dist"),
         help="Output directory for deterministic ZIPs and checksums",
     )
     parser.add_argument(
@@ -223,7 +223,7 @@ def main() -> int:
             r_findings = r["findings"]  # type: ignore[index]
             if r_findings:
                 print(
-                    f"- {r['skill']} (lines={r['lines']}, aux={r['aux_count']}, refs={r['referenced_count']}):"
+                    f"- {r['skill']} (lines={r.get('lines', -1)}, aux={r.get('aux_count', 0)}, refs={r.get('referenced_count', 0)}):"
                 )
                 for f in r_findings:
                     print(f"    [{f['level']}] {f['code']}: {f['msg']}")

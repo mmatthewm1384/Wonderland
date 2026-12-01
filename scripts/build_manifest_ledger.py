@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild /Users/Wonderland/wonderland/images/manifest-ledger.json on demand from local manifests and release receipts."""
+"""Rebuild /Users/wonderland/Wonderland/images/manifest-ledger.json on demand from local manifests and release receipts."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path("/Users/Wonderland/wonderland")
+ROOT = Path("/Users/wonderland/Wonderland")
 LEDGER_PATH = ROOT / "images" / "manifest-ledger.json"
 
 

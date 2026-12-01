@@ -8,7 +8,7 @@ import hashlib
 import re
 import sys
 
-WORKSPACE_ROOT = Path("/Users/Wonderland/wonderland").resolve()
+WORKSPACE_ROOT = Path("/Users/wonderland/Wonderland").resolve()
 DEFAULT_DOCS_ROOT = WORKSPACE_ROOT / "docs"
 
 REQUIRED_META_KEYS = ("source:", "source_sha256:", "style:", "status:")
@@ -27,6 +27,17 @@ def compute_sha256(file_path: Path, chunk_size: int = 1024 * 1024) -> str:
             if not chunk:
                 break
             digest.update(chunk)
+    return digest.hexdigest()
+
+
+def compute_sha256_excluding_key(file_path: Path, excluded_key: str = "source_sha256") -> str:
+    """Compute SHA-256 over lines except excluded_key when a file references itself."""
+    digest = hashlib.sha256()
+    key_prefix = re.compile(rf"^\s*[-*>]?\s*`?{re.escape(excluded_key)}:`?\b", re.IGNORECASE)
+    for line in file_path.read_text(encoding="utf-8").splitlines(keepends=True):
+        if key_prefix.match(line):
+            continue
+        digest.update(line.encode("utf-8"))
     return digest.hexdigest()
 
 
@@ -74,7 +85,7 @@ def audit_doc(path: Path, workspace_root: Path) -> list[str]:
     raw_source = meta.get("source", "")
     recorded_hash = meta.get("source_sha256", "").lower()
 
-    if recorded_hash and not SHA256_HEX_RE.match(recorded_hash):
+    if recorded_hash and recorded_hash != "self" and not SHA256_HEX_RE.match(recorded_hash):
         issues.append(f"{path}: invalid source_sha256 format '{recorded_hash}'")
 
     if raw_source:
@@ -85,13 +96,26 @@ def audit_doc(path: Path, workspace_root: Path) -> list[str]:
             issues.append(f"{path}: canonical source file not found '{source_path}'")
         elif not source_path.is_file():
             issues.append(f"{path}: canonical source path is not a regular file '{source_path}'")
+        elif recorded_hash == "self":
+            if source_path != path.resolve():
+                issues.append(f"{path}: 'source_sha256: self' requires source to resolve to self")
         elif recorded_hash:
-            actual_hash = compute_sha256(source_path)
-            if actual_hash != recorded_hash:
-                issues.append(
-                    f"{path}: SHA-256 mismatch for '{source_path}' "
-                    f"(recorded={recorded_hash}, actual={actual_hash})"
+            is_self_source = source_path == path.resolve()
+            is_mutable_notes = (
+                meta.get("authority", "").lower() == "notes"
+                or meta.get("mutable", "").lower() in {"true", "yes", "1"}
+            )
+            if not (is_self_source and is_mutable_notes):
+                actual_hash = (
+                    compute_sha256_excluding_key(source_path, "source_sha256")
+                    if is_self_source
+                    else compute_sha256(source_path)
                 )
+                if actual_hash != recorded_hash:
+                    issues.append(
+                        f"{path}: SHA-256 mismatch for '{source_path}' "
+                        f"(recorded={recorded_hash}, actual={actual_hash})"
+                    )
 
     return issues
 

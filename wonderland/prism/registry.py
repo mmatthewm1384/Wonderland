@@ -7,7 +7,7 @@ from wonderland.prism.lifecycle import ArtifactState
 
 class PrismRegistry:
     def __init__(
-        self, registry_dir: Path | str = "/Users/Wonderland/wonderland/data/prism"
+        self, registry_dir: Path | str = "/Users/wonderland/Wonderland/data/prism"
     ) -> None:
         self.registry_dir = Path(registry_dir)
         self.registry_dir.mkdir(parents=True, exist_ok=True)

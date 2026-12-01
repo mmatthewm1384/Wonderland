@@ -6,7 +6,7 @@ import re
 import sys
 
 # Corrected workspace root for Wonderland
-WORKSPACE_ROOT = os.environ.get("WORKSPACE_ROOT", "/Users/Wonderland/wonderland")
+WORKSPACE_ROOT = os.environ.get("WORKSPACE_ROOT", "/Users/wonderland/Wonderland")
 GOLDEN_DIR = os.path.join(WORKSPACE_ROOT, "tests", "golden")
 SERIAL_LOG = "/tmp/vfkit_serial.log"
 

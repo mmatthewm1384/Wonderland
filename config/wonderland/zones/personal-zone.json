@@ -41,7 +41,7 @@
           "id": "filesystem-workspace",
           "kind": "filesystem",
           "enabled": true,
-          "configurationRef": "/Users/Wonderland/wonderland"
+          "configurationRef": "/Users/wonderland/Wonderland"
         }
       ]
     },

@@ -7,21 +7,21 @@ GOLDEN_DEBIAN_SHA256 = "4fe3b56eb5df40f8f433217d3f2491193aa1d4d954c542edbea2b231
 
 @dataclass
 class SparkConfig:
-    workspace_root: Path = Path("/Users/Wonderland/wonderland")
+    workspace_root: Path = Path("/Users/wonderland/Wonderland")
     spark_id: str = "spark-trixie-01"
     cpus: int = 2
     memory_mb: int = 2048
     golden_rootfs_path: Path = field(
         default_factory=lambda: Path(
-            "/Users/Wonderland/wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.img"
+            "/Users/wonderland/Wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.img"
         )
     )
     golden_rootfs_sha256: str = GOLDEN_DEBIAN_SHA256
     kernel_path: Path = field(
-        default_factory=lambda: Path("/Users/Wonderland/wonderland/assets/Image")
+        default_factory=lambda: Path("/Users/wonderland/Wonderland/assets/Image")
     )
     initrd_path: Path = field(
-        default_factory=lambda: Path("/Users/Wonderland/wonderland/assets/initramfs-virt.img")
+        default_factory=lambda: Path("/Users/wonderland/Wonderland/assets/initramfs-virt.img")
     )
     disk_path: Path | None = None
     socket_path: Path = Path("/tmp/gvproxy.sock")

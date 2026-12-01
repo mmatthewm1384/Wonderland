@@ -7,7 +7,7 @@ import sys
 import hashlib
 from pathlib import Path
 
-WORKSPACE_ROOT = Path("/Users/Wonderland/wonderland")
+WORKSPACE_ROOT = Path("/Users/wonderland/Wonderland")
 if str(WORKSPACE_ROOT) not in sys.path:
     sys.path.insert(0, str(WORKSPACE_ROOT))
 

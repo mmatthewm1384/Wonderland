@@ -26,7 +26,7 @@
       "archive_sha256": "40482cb7d118deeaaf603adf6bdc1723b972f22900f47834d1c270a47f769a66",
       "validation_status": "EXECUTED",
       "extracted_artifacts": {
-        "target_root": "/Users/Wonderland/wonderland",
+        "target_root": "/Users/wonderland/Wonderland",
         "archive_name": "wonderland-architecture.zip",
         "archive_sha256_verified": "40482cb7d118deeaaf603adf6bdc1723b972f22900f47834d1c270a47f769a66",
         "files": {
@@ -39,7 +39,7 @@
         "status": "PASS",
         "files": [
           {
-            "path": "/Users/Wonderland/wonderland/wonderland-architecture/SKILL.md",
+            "path": "/Users/wonderland/Wonderland/wonderland-architecture/SKILL.md",
             "status": "PASS",
             "frontmatter_name": "wonderland-architecture",
             "headings_count": 15,
@@ -90,7 +90,7 @@
       "archive_sha256": "62d9cf591d2b18e83ba1c45caed906c1dd8f51b9bd3d47944a73ce9aea8bb552",
       "validation_status": "EXECUTED",
       "extracted_artifacts": {
-        "target_root": "/Users/Wonderland/wonderland",
+        "target_root": "/Users/wonderland/Wonderland",
         "archive_name": "wonderland-governance.zip",
         "archive_sha256_verified": "62d9cf591d2b18e83ba1c45caed906c1dd8f51b9bd3d47944a73ce9aea8bb552",
         "files": {
@@ -103,7 +103,7 @@
         "status": "PASS",
         "files": [
           {
-            "path": "/Users/Wonderland/wonderland/wonderland-governance/SKILL.md",
+            "path": "/Users/wonderland/Wonderland/wonderland-governance/SKILL.md",
             "status": "PASS",
             "frontmatter_name": "wonderland-governance",
             "headings_count": 6,
@@ -154,7 +154,7 @@
       "archive_sha256": "b874ddfb6a27bc4080f81cd0d038e26db400bd830520ce439d6154ed1c443b72",
       "validation_status": "EXECUTED",
       "extracted_artifacts": {
-        "target_root": "/Users/Wonderland/wonderland",
+        "target_root": "/Users/wonderland/Wonderland",
         "archive_name": "wonderland-documentation.zip",
         "archive_sha256_verified": "b874ddfb6a27bc4080f81cd0d038e26db400bd830520ce439d6154ed1c443b72",
         "files": {
@@ -167,7 +167,7 @@
         "status": "PASS",
         "files": [
           {
-            "path": "/Users/Wonderland/wonderland/wonderland-documentation/SKILL.md",
+            "path": "/Users/wonderland/Wonderland/wonderland-documentation/SKILL.md",
             "status": "PASS",
             "frontmatter_name": "wonderland-documentation",
             "headings_count": 6,
@@ -218,7 +218,7 @@
       "archive_sha256": "fd555c204bcea953301a282ec5eac3dc14af835085b3aafe4c19e2a26f8f9018",
       "validation_status": "EXECUTED",
       "extracted_artifacts": {
-        "target_root": "/Users/Wonderland/wonderland",
+        "target_root": "/Users/wonderland/Wonderland",
         "archive_name": "wonderland-evidence.zip",
         "archive_sha256_verified": "fd555c204bcea953301a282ec5eac3dc14af835085b3aafe4c19e2a26f8f9018",
         "files": {
@@ -231,7 +231,7 @@
         "status": "PASS",
         "files": [
           {
-            "path": "/Users/Wonderland/wonderland/wonderland-evidence/SKILL.md",
+            "path": "/Users/wonderland/Wonderland/wonderland-evidence/SKILL.md",
             "status": "PASS",
             "frontmatter_name": "wonderland-evidence",
             "headings_count": 7,
@@ -286,7 +286,7 @@
       "archive_sha256": "0d8dd05616eae85390a0929a043b2a79a5f3a5c05391fbc386d76712f20e1e72",
       "validation_status": "EXECUTED",
       "extracted_artifacts": {
-        "target_root": "/Users/Wonderland/wonderland",
+        "target_root": "/Users/wonderland/Wonderland",
         "archive_name": "wonderland-skill-authoring.zip",
         "archive_sha256_verified": "0d8dd05616eae85390a0929a043b2a79a5f3a5c05391fbc386d76712f20e1e72",
         "files": {
@@ -299,7 +299,7 @@
         "status": "PASS",
         "files": [
           {
-            "path": "/Users/Wonderland/wonderland/wonderland-skill-authoring/SKILL.md",
+            "path": "/Users/wonderland/Wonderland/wonderland-skill-authoring/SKILL.md",
             "status": "PASS",
             "frontmatter_name": "wonderland-skill-authoring",
             "headings_count": 6,
@@ -345,7 +345,7 @@
       "archive_sha256": "64700b9668053f736a4cd487fa4c6149e8766335760eebbc8ccb23e674168473",
       "validation_status": "EXECUTED",
       "extracted_artifacts": {
-        "target_root": "/Users/Wonderland/wonderland",
+        "target_root": "/Users/wonderland/Wonderland",
         "archive_name": "wonderland-systems-engineering.zip",
         "archive_sha256_verified": "64700b9668053f736a4cd487fa4c6149e8766335760eebbc8ccb23e674168473",
         "files": {
@@ -359,7 +359,7 @@
         "status": "PASS",
         "files": [
           {
-            "path": "/Users/Wonderland/wonderland/wonderland-systems-engineering/SKILL.md",
+            "path": "/Users/wonderland/Wonderland/wonderland-systems-engineering/SKILL.md",
             "status": "PASS",
             "frontmatter_name": "wonderland-systems-engineering",
             "headings_count": 12,
@@ -410,7 +410,7 @@
       "archive_sha256": "944ba27f1828a9b43b5f1422562350140ee566ec97bbe1beb89e269250ed52f5",
       "validation_status": "EXECUTED",
       "extracted_artifacts": {
-        "target_root": "/Users/Wonderland/wonderland",
+        "target_root": "/Users/wonderland/Wonderland",
         "archive_name": "wonderland-runtime-infrastructure.zip",
         "archive_sha256_verified": "944ba27f1828a9b43b5f1422562350140ee566ec97bbe1beb89e269250ed52f5",
         "files": {
@@ -424,7 +424,7 @@
         "status": "PASS",
         "files": [
           {
-            "path": "/Users/Wonderland/wonderland/wonderland-runtime-infrastructure/SKILL.md",
+            "path": "/Users/wonderland/Wonderland/wonderland-runtime-infrastructure/SKILL.md",
             "status": "PASS",
             "frontmatter_name": "wonderland-runtime-infrastructure",
             "headings_count": 12,
@@ -479,7 +479,7 @@
       "archive_sha256": "2a23b43947e3382045b42c083baa9f32b91e262ad61089a04540991d08c5ae60",
       "validation_status": "EXECUTED",
       "extracted_artifacts": {
-        "target_root": "/Users/Wonderland/wonderland",
+        "target_root": "/Users/wonderland/Wonderland",
         "archive_name": "wonderland-memory-integrity.zip",
         "archive_sha256_verified": "2a23b43947e3382045b42c083baa9f32b91e262ad61089a04540991d08c5ae60",
         "files": {
@@ -493,7 +493,7 @@
         "status": "PASS",
         "files": [
           {
-            "path": "/Users/Wonderland/wonderland/wonderland-memory-integrity/SKILL.md",
+            "path": "/Users/wonderland/Wonderland/wonderland-memory-integrity/SKILL.md",
             "status": "PASS",
             "frontmatter_name": "wonderland-memory-integrity",
             "headings_count": 12,
@@ -544,7 +544,7 @@
       "archive_sha256": "a85f4a7375482f4a0e6a0f13ac91972358fb2a7168672b8042db2c58198f171c",
       "validation_status": "EXECUTED",
       "extracted_artifacts": {
-        "target_root": "/Users/Wonderland/wonderland",
+        "target_root": "/Users/wonderland/Wonderland",
         "archive_name": "wonderland-verification-testing.zip",
         "archive_sha256_verified": "a85f4a7375482f4a0e6a0f13ac91972358fb2a7168672b8042db2c58198f171c",
         "files": {
@@ -558,7 +558,7 @@
         "status": "PASS",
         "files": [
           {
-            "path": "/Users/Wonderland/wonderland/wonderland-verification-testing/SKILL.md",
+            "path": "/Users/wonderland/Wonderland/wonderland-verification-testing/SKILL.md",
             "status": "PASS",
             "frontmatter_name": "wonderland-verification-testing",
             "headings_count": 12,
@@ -609,7 +609,7 @@
       "archive_sha256": "610cf4fd5d03960ac315f844dfa435b624e2829c04f041fb679e2ac24738120f",
       "validation_status": "EXECUTED",
       "extracted_artifacts": {
-        "target_root": "/Users/Wonderland/wonderland",
+        "target_root": "/Users/wonderland/Wonderland",
         "archive_name": "wonderland-operations-recovery.zip",
         "archive_sha256_verified": "610cf4fd5d03960ac315f844dfa435b624e2829c04f041fb679e2ac24738120f",
         "files": {
@@ -623,7 +623,7 @@
         "status": "PASS",
         "files": [
           {
-            "path": "/Users/Wonderland/wonderland/wonderland-operations-recovery/SKILL.md",
+            "path": "/Users/wonderland/Wonderland/wonderland-operations-recovery/SKILL.md",
             "status": "PASS",
             "frontmatter_name": "wonderland-operations-recovery",
             "headings_count": 12,
@@ -753,7 +753,7 @@
       "archive_sha256": "882757ccda96f3a16c0bf22d96f585141c7a48b273b746991970bfa86566de90",
       "validation_status": "EXECUTED",
       "extracted_artifacts": {
-        "target_root": "/Users/Wonderland/wonderland",
+        "target_root": "/Users/wonderland/Wonderland",
         "archive_name": "wonderland-security.zip",
         "archive_sha256_verified": "882757ccda96f3a16c0bf22d96f585141c7a48b273b746991970bfa86566de90",
         "files": {
@@ -769,7 +769,7 @@
         "status": "PASS",
         "files": [
           {
-            "path": "/Users/Wonderland/wonderland/wonderland-security/SKILL.md",
+            "path": "/Users/wonderland/Wonderland/wonderland-security/SKILL.md",
             "status": "PASS",
             "frontmatter_name": "wonderland-security",
             "headings_count": 11,
@@ -852,7 +852,7 @@
       "archive_sha256": "d21e6a79a4aa924c1b71ae1c1e516faf21a8ab8b8a7b634527fcf5914d96b0df",
       "validation_status": "EXECUTED",
       "extracted_artifacts": {
-        "target_root": "/Users/Wonderland/wonderland",
+        "target_root": "/Users/wonderland/Wonderland",
         "archive_name": "wonderland-observability.zip",
         "archive_sha256_verified": "d21e6a79a4aa924c1b71ae1c1e516faf21a8ab8b8a7b634527fcf5914d96b0df",
         "files": {
@@ -868,7 +868,7 @@
         "status": "PASS",
         "files": [
           {
-            "path": "/Users/Wonderland/wonderland/wonderland-observability/SKILL.md",
+            "path": "/Users/wonderland/Wonderland/wonderland-observability/SKILL.md",
             "status": "PASS",
             "frontmatter_name": "wonderland-observability",
             "headings_count": 14,
@@ -914,7 +914,7 @@
       "archive_sha256": "ff8adf602eb6e2b8f79dca506e79df80cc4d8171ce017c18a1019fab4fd322f8",
       "validation_status": "EXECUTED",
       "extracted_artifacts": {
-        "target_root": "/Users/Wonderland/wonderland",
+        "target_root": "/Users/wonderland/Wonderland",
         "archive_name": "wonderland-data-integrity.zip",
         "archive_sha256_verified": "ff8adf602eb6e2b8f79dca506e79df80cc4d8171ce017c18a1019fab4fd322f8",
         "files": {
@@ -930,7 +930,7 @@
         "status": "PASS",
         "files": [
           {
-            "path": "/Users/Wonderland/wonderland/wonderland-data-integrity/SKILL.md",
+            "path": "/Users/wonderland/Wonderland/wonderland-data-integrity/SKILL.md",
             "status": "PASS",
             "frontmatter_name": "wonderland-data-integrity",
             "headings_count": 14,
@@ -981,7 +981,7 @@
       "archive_sha256": "e9c08e876bc44272b94e4f31968271e59e00339c4d8b8f488eece0089753960c",
       "validation_status": "EXECUTED",
       "extracted_artifacts": {
-        "target_root": "/Users/Wonderland/wonderland",
+        "target_root": "/Users/wonderland/Wonderland",
         "archive_name": "wonderland-change-management.zip",
         "archive_sha256_verified": "e9c08e876bc44272b94e4f31968271e59e00339c4d8b8f488eece0089753960c",
         "files": {
@@ -997,7 +997,7 @@
         "status": "PASS",
         "files": [
           {
-            "path": "/Users/Wonderland/wonderland/wonderland-change-management/SKILL.md",
+            "path": "/Users/wonderland/Wonderland/wonderland-change-management/SKILL.md",
             "status": "PASS",
             "frontmatter_name": "wonderland-change-management",
             "headings_count": 14,
@@ -1048,7 +1048,7 @@
       "archive_sha256": "3b2723313bad9e8c9e9a180948277b4d94321235fe631563e2e68a636cc3222f",
       "validation_status": "EXECUTED",
       "extracted_artifacts": {
-        "target_root": "/Users/Wonderland/wonderland",
+        "target_root": "/Users/wonderland/Wonderland",
         "archive_name": "wonderland-resource-governance.zip",
         "archive_sha256_verified": "3b2723313bad9e8c9e9a180948277b4d94321235fe631563e2e68a636cc3222f",
         "files": {
@@ -1064,7 +1064,7 @@
         "status": "PASS",
         "files": [
           {
-            "path": "/Users/Wonderland/wonderland/wonderland-resource-governance/SKILL.md",
+            "path": "/Users/wonderland/Wonderland/wonderland-resource-governance/SKILL.md",
             "status": "PASS",
             "frontmatter_name": "wonderland-resource-governance",
             "headings_count": 14,
@@ -1110,7 +1110,7 @@
       "archive_sha256": "f8eb865742afb9125671d5435fc552c7e0e80535d31d87a6f36630cfb66341b5",
       "validation_status": "EXECUTED",
       "extracted_artifacts": {
-        "target_root": "/Users/Wonderland/wonderland",
+        "target_root": "/Users/wonderland/Wonderland",
         "archive_name": "wonderland-interface-design.zip",
         "archive_sha256_verified": "f8eb865742afb9125671d5435fc552c7e0e80535d31d87a6f36630cfb66341b5",
         "files": {
@@ -1126,7 +1126,7 @@
         "status": "PASS",
         "files": [
           {
-            "path": "/Users/Wonderland/wonderland/wonderland-interface-design/SKILL.md",
+            "path": "/Users/wonderland/Wonderland/wonderland-interface-design/SKILL.md",
             "status": "PASS",
             "frontmatter_name": "wonderland-interface-design",
             "headings_count": 14,
@@ -1172,7 +1172,7 @@
       "archive_sha256": "4ab87929f3a92e2c7bac98490b24d4bf080132442d2f896243f1c38056945ea2",
       "validation_status": "EXECUTED",
       "extracted_artifacts": {
-        "target_root": "/Users/Wonderland/wonderland",
+        "target_root": "/Users/wonderland/Wonderland",
         "archive_name": "wonderland-identity-trust.zip",
         "archive_sha256_verified": "4ab87929f3a92e2c7bac98490b24d4bf080132442d2f896243f1c38056945ea2",
         "files": {
@@ -1188,7 +1188,7 @@
         "status": "PASS",
         "files": [
           {
-            "path": "/Users/Wonderland/wonderland/wonderland-identity-trust/SKILL.md",
+            "path": "/Users/wonderland/Wonderland/wonderland-identity-trust/SKILL.md",
             "status": "PASS",
             "frontmatter_name": "wonderland-identity-trust",
             "headings_count": 16,
@@ -1234,7 +1234,7 @@
       "archive_sha256": "ac471a74697750342e0ec08a68dbe20ac56431ca00f3b5acf62aff1e30e29541",
       "validation_status": "EXECUTED",
       "extracted_artifacts": {
-        "target_root": "/Users/Wonderland/wonderland",
+        "target_root": "/Users/wonderland/Wonderland",
         "archive_name": "wonderland-topology-federation.zip",
         "archive_sha256_verified": "ac471a74697750342e0ec08a68dbe20ac56431ca00f3b5acf62aff1e30e29541",
         "files": {
@@ -1250,7 +1250,7 @@
         "status": "PASS",
         "files": [
           {
-            "path": "/Users/Wonderland/wonderland/wonderland-topology-federation/SKILL.md",
+            "path": "/Users/wonderland/Wonderland/wonderland-topology-federation/SKILL.md",
             "status": "PASS",
             "frontmatter_name": "wonderland-topology-federation",
             "headings_count": 16,
@@ -1296,7 +1296,7 @@
       "archive_sha256": "5c3eb01ae99e65916e6e2ccddf49facd2e0a40f5c2d1a43d64d101142224e847",
       "validation_status": "EXECUTED",
       "extracted_artifacts": {
-        "target_root": "/Users/Wonderland/wonderland",
+        "target_root": "/Users/wonderland/Wonderland",
         "archive_name": "wonderland-policy-authorization.zip",
         "archive_sha256_verified": "5c3eb01ae99e65916e6e2ccddf49facd2e0a40f5c2d1a43d64d101142224e847",
         "files": {
@@ -1312,7 +1312,7 @@
         "status": "PASS",
         "files": [
           {
-            "path": "/Users/Wonderland/wonderland/wonderland-policy-authorization/SKILL.md",
+            "path": "/Users/wonderland/Wonderland/wonderland-policy-authorization/SKILL.md",
             "status": "PASS",
             "frontmatter_name": "wonderland-policy-authorization",
             "headings_count": 16,
@@ -1363,7 +1363,7 @@
       "archive_sha256": "1a4e95f9ccc89585d0158be710aead470ef6ca5da9a6cb9bb3027c3b890fa09b",
       "validation_status": "EXECUTED",
       "extracted_artifacts": {
-        "target_root": "/Users/Wonderland/wonderland",
+        "target_root": "/Users/wonderland/Wonderland",
         "archive_name": "artifact-lifecycle-release-control.zip",
         "archive_sha256_verified": "1a4e95f9ccc89585d0158be710aead470ef6ca5da9a6cb9bb3027c3b890fa09b",
         "files": {
@@ -1379,7 +1379,7 @@
         "status": "PASS",
         "files": [
           {
-            "path": "/Users/Wonderland/wonderland/artifact-lifecycle-release-control/SKILL.md",
+            "path": "/Users/wonderland/Wonderland/artifact-lifecycle-release-control/SKILL.md",
             "status": "PASS",
             "frontmatter_name": "artifact-lifecycle-release-control",
             "headings_count": 16,
@@ -1430,7 +1430,7 @@
       "archive_sha256": "7bead4d6ee94246fde1dffdb764435fa5e104886e56200c3d38155e700c3fe5e",
       "validation_status": "EXECUTED",
       "extracted_artifacts": {
-        "target_root": "/Users/Wonderland/wonderland",
+        "target_root": "/Users/wonderland/Wonderland",
         "archive_name": "wonderland-dependency-compatibility-evolution.zip",
         "archive_sha256_verified": "7bead4d6ee94246fde1dffdb764435fa5e104886e56200c3d38155e700c3fe5e",
         "files": {
@@ -1446,7 +1446,7 @@
         "status": "PASS",
         "files": [
           {
-            "path": "/Users/Wonderland/wonderland/wonderland-dependency-compatibility-evolution/SKILL.md",
+            "path": "/Users/wonderland/Wonderland/wonderland-dependency-compatibility-evolution/SKILL.md",
             "status": "PASS",
             "frontmatter_name": "wonderland-dependency-compatibility-evolution",
             "headings_count": 16,
@@ -1909,7 +1909,7 @@
       "archive_sha256": "23c8ee3b3eb3eb0f6627e440d802dd8a7492cd3585c3b66f264dfd1b7bfa53d2",
       "validation_status": "EXECUTED",
       "extracted_artifacts": {
-        "target_root": "/Users/Wonderland/wonderland",
+        "target_root": "/Users/wonderland/Wonderland",
         "archive_name": "wonderland-integration.zip",
         "archive_sha256_verified": "23c8ee3b3eb3eb0f6627e440d802dd8a7492cd3585c3b66f264dfd1b7bfa53d2",
         "files": {
@@ -1925,7 +1925,7 @@
         "status": "PASS",
         "files": [
           {
-            "path": "/Users/Wonderland/wonderland/wonderland-integration/SKILL.md",
+            "path": "/Users/wonderland/Wonderland/wonderland-integration/SKILL.md",
             "status": "PASS",
             "frontmatter_name": "wonderland-integration",
             "headings_count": 11,
@@ -1971,7 +1971,7 @@
       "archive_sha256": "bc72a85e4805fc3975dd809c04d956008fcad988709295f16deae02fa3bc5fd9",
       "validation_status": "EXECUTED",
       "extracted_artifacts": {
-        "target_root": "/Users/Wonderland/wonderland",
+        "target_root": "/Users/wonderland/Wonderland",
         "archive_name": "wonderland-automation.zip",
         "archive_sha256_verified": "bc72a85e4805fc3975dd809c04d956008fcad988709295f16deae02fa3bc5fd9",
         "files": {
@@ -1987,7 +1987,7 @@
         "status": "PASS",
         "files": [
           {
-            "path": "/Users/Wonderland/wonderland/wonderland-automation/SKILL.md",
+            "path": "/Users/wonderland/Wonderland/wonderland-automation/SKILL.md",
             "status": "PASS",
             "frontmatter_name": "wonderland-automation",
             "headings_count": 11,
@@ -2181,7 +2181,7 @@
   },
   "extraction_meta": {
     "zip_dir": "/tmp/wonderland-25-zips",
-    "target_root": "/Users/Wonderland/wonderland",
+    "target_root": "/Users/wonderland/Wonderland",
     "dry_run": false,
     "bound_skills_seen": 23,
     "archives_extracted": 23,

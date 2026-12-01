@@ -22,7 +22,7 @@ class CheckResult:
 class HostValidator:
     """Validates host macOS/Zsh/Python environment and prerequisites."""
 
-    def __init__(self, workspace_root: Path = Path("/Users/Wonderland/wonderland")):
+    def __init__(self, workspace_root: Path = Path("/Users/wonderland/Wonderland")):
         self.workspace_root = workspace_root
 
     @staticmethod
@@ -64,7 +64,7 @@ def validate_host_environment(workspace_root=None) -> bool:
     Validate that the host macOS/Zsh/Python environment meets Wonderland requirements.
     """
 
-    target_ws = Path(workspace_root) if workspace_root else Path("/Users/Wonderland/wonderland")
+    target_ws = Path(workspace_root) if workspace_root else Path("/Users/wonderland/Wonderland")
     cwd = Path.cwd()
 
     has_workspace = target_ws.exists() and target_ws.is_dir()

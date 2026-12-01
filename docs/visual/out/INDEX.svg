@@ -4,7 +4,7 @@
 <rect x="24" y="24" width="1152" height="627" fill="url(#aura-grid)" stroke="#B00040" stroke-width="2"/>
 <path d="M 24 38 L 24 24 L 38 24 M 1162 24 L 1176 24 L 1176 38 M 24 637 L 24 651 L 38 651 M 1162 651 L 1176 651 L 1176 637" fill="none" stroke="#00F0FF" stroke-width="2.5"/>
 <rect x="24" y="24" width="1152" height="56" fill="#0D1117"/>
-<text x="44" y="58" fill="#00F0FF" font-family="SF Mono, Menlo, monospace" font-size="17">REFERENCE // Wonderland Documentation Index</text>
+<text x="44" y="58" fill="#00F0FF" font-family="SF Mono, Menlo, monospace" font-size="17">REFERENCE // Wonderland Operational Docs Index</text>
 <text x="1156" y="58" text-anchor="end" fill="#00FF66" font-family="SF Mono, Menlo, monospace" font-size="15">STATUS: DRAFT</text>
 <rect x="44" y="104" width="340" height="468" fill="#0A0E14" fill-opacity="0.94" stroke="#AA00FF" stroke-width="1.5"/>
 <text x="64" y="136" fill="#AA00FF" font-family="SF Mono, Menlo, monospace" font-size="15">METADATA &amp; OUTLINE</text>
@@ -18,8 +18,7 @@
 <rect x="408" y="104" width="748" height="468" fill="#0A0E14" fill-opacity="0.94" stroke="#00F0FF" stroke-width="1.5"/>
 <text x="428" y="136" fill="#00F0FF" font-family="SF Mono, Menlo, monospace" font-size="15">EPISTEMIC &amp; NORMATIVE CLAIMS</text>
 <line x1="428" y1="148" x2="1136" y2="148" stroke="#1A2230" stroke-width="1"/>
-<rect x="428" y="170" width="84" height="20" rx="3" fill="#00FF66" fill-opacity="0.16" stroke="#00FF66" stroke-width="1"/><text x="470" y="184" text-anchor="middle" fill="#00FF66" font-family="SF Mono, Menlo, monospace" font-size="11">[KNOWN]</text><text x="524" y="184" fill="#E6EDF3" font-family="SF Mono, Menlo, monospace" font-size="13">Documentation index for Wonderland visual and technical</text><text x="442" y="202" fill="#E6EDF3" font-family="SF Mono, Menlo, monospace" font-size="13">artifacts.</text>
-<rect x="428" y="226" width="84" height="20" rx="3" fill="#00FF66" fill-opacity="0.16" stroke="#00FF66" stroke-width="1"/><text x="470" y="240" text-anchor="middle" fill="#00FF66" font-family="SF Mono, Menlo, monospace" font-size="11">[KNOWN]</text><text x="524" y="240" fill="#E6EDF3" font-family="SF Mono, Menlo, monospace" font-size="13">[docs/artifacts-registry.md](artifacts-registry.md) —</text><text x="442" y="258" fill="#E6EDF3" font-family="SF Mono, Menlo, monospace" font-size="13">Canonical Artifacts &amp; Release Registry (golden-debian-…</text>
+<text x="428" y="184" fill="#8B949E" font-family="SF Mono, Menlo, monospace" font-size="13">(no claims extracted)</text>
 <rect x="24" y="595" width="1152" height="56" fill="#0D1117"/>
 <text x="44" y="629" fill="#00F0FF" font-family="SF Mono, Menlo, monospace" font-size="13">SOURCE: docs/visual/out/INDEX.svg</text>
 <text x="600" y="629" text-anchor="middle" fill="#8B949E" font-family="SF Mono, Menlo, monospace" font-size="12">AURA-v1 // 1200x675</text>
