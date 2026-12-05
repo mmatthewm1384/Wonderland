@@ -1,3 +1,5 @@
-[TIMESTAMP] Linux version 6.x.x-mock (wonderland) #1 SMP PREEMPT
-[TIMESTAMP] systemd[1]: Reached target Multi-User System.
-[TIMESTAMP] Spark ephemeral guest initialized successfully.
+time="[TIMESTAMP]" level=info msg="Adding virtio-fs device"
+time="[TIMESTAMP]" level=info msg="Adding virtio-vsock device"
+time="[TIMESTAMP]" level=info msg="virtual machine is running"
+time="[TIMESTAMP]" level=info msg="Exposing vsock port 1024 on /Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock (listening)"
+time="[TIMESTAMP]" level=info msg="waiting for VM to stop"
