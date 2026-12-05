@@ -69,3 +69,7 @@ outputs/
 apps/SchumannDrift/build/
 DerivedData/
 *.xcuserstate
+
+# Ephemeral staging and inbox directories
+.stage/
+Inbox/
