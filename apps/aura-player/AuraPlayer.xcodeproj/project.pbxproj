@@ -1,0 +1,476 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2DE9B8847DB227C1FB7D9F6D /* BinauralCrossfeedDSP.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F277891A602208FCE06A1CF /* BinauralCrossfeedDSP.swift */; };
+		3AB5266628FAF6EC107A6861 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CDEF047AF006B1CD41F978F7 /* Assets.xcassets */; };
+		44E720B6D43189FDF2622DA6 /* AuraDSPAndSoundboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68117DCBE4A3CF0FBFD1644C /* AuraDSPAndSoundboard.swift */; };
+		6910A1DDAF06708A8A36CDA4 /* BinauralCrossfeedDSPTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B704232C5471E6311A49285F /* BinauralCrossfeedDSPTests.swift */; };
+		86BF130442EF91830394DFF7 /* AudioLibraryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6396BA4A36E8F9E796A08FA /* AudioLibraryModels.swift */; };
+		CBD0E5A4D9DDC7724A403210 /* AuraSoundboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB4EA95985BB21567DDB2724 /* AuraSoundboardView.swift */; };
+		CF58074B4AD0BB40091EAABE /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100DE8B56BCBEFCFD6AB6E76 /* ContentView.swift */; };
+		E71479E10DEE430B0C3211F9 /* AuraPlayerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2212FD4CDD7E5E61629C678F /* AuraPlayerApp.swift */; };
+		EDCE4CE775C723CBBFE6775F /* AudioVaultManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B8D3C68F9B7423F2B26D42E /* AudioVaultManager.swift */; };
+		F142308EA0AC1457CF252CE6 /* AuraAudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8635FCC676F614544636EDEB /* AuraAudioEngine.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F846491C5D739E43C3844A41 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 05998845B1657E1C7055D64A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DFD402E175EC1FD29204C5DA;
+			remoteInfo = AuraPlayer;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		100DE8B56BCBEFCFD6AB6E76 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		1F277891A602208FCE06A1CF /* BinauralCrossfeedDSP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinauralCrossfeedDSP.swift; sourceTree = "<group>"; };
+		2212FD4CDD7E5E61629C678F /* AuraPlayerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuraPlayerApp.swift; sourceTree = "<group>"; };
+		2B8D3C68F9B7423F2B26D42E /* AudioVaultManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioVaultManager.swift; sourceTree = "<group>"; };
+		47045B960B2209A262DCCCD0 /* AuraPlayer.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = AuraPlayer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		68117DCBE4A3CF0FBFD1644C /* AuraDSPAndSoundboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuraDSPAndSoundboard.swift; sourceTree = "<group>"; };
+		8635FCC676F614544636EDEB /* AuraAudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuraAudioEngine.swift; sourceTree = "<group>"; };
+		A39A403A81F2195F49D5A160 /* AuraPlayerTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = AuraPlayerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A6396BA4A36E8F9E796A08FA /* AudioLibraryModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioLibraryModels.swift; sourceTree = "<group>"; };
+		B704232C5471E6311A49285F /* BinauralCrossfeedDSPTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinauralCrossfeedDSPTests.swift; sourceTree = "<group>"; };
+		CDEF047AF006B1CD41F978F7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		EB4EA95985BB21567DDB2724 /* AuraSoundboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuraSoundboardView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		318BE359A89F5E80E49AC307 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A6396BA4A36E8F9E796A08FA /* AudioLibraryModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		38249FA9AF612C37FFFA5149 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				2212FD4CDD7E5E61629C678F /* AuraPlayerApp.swift */,
+				96C28283E333DE3ED5E6D2B3 /* Audio */,
+				318BE359A89F5E80E49AC307 /* Models */,
+				A9D04586A16B4029208E2D6B /* Storage */,
+				7CFAB9AD3A304A2C2AC972E7 /* UI */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		646009FB92D5DCD00FC8E0C1 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				B704232C5471E6311A49285F /* BinauralCrossfeedDSPTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		7CFAB9AD3A304A2C2AC972E7 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				EB4EA95985BB21567DDB2724 /* AuraSoundboardView.swift */,
+				100DE8B56BCBEFCFD6AB6E76 /* ContentView.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		96C28283E333DE3ED5E6D2B3 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				8635FCC676F614544636EDEB /* AuraAudioEngine.swift */,
+				68117DCBE4A3CF0FBFD1644C /* AuraDSPAndSoundboard.swift */,
+				1F277891A602208FCE06A1CF /* BinauralCrossfeedDSP.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		A9D04586A16B4029208E2D6B /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				2B8D3C68F9B7423F2B26D42E /* AudioVaultManager.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		DB86322BA4C178D026AA8248 = {
+			isa = PBXGroup;
+			children = (
+				CDEF047AF006B1CD41F978F7 /* Assets.xcassets */,
+				38249FA9AF612C37FFFA5149 /* Sources */,
+				646009FB92D5DCD00FC8E0C1 /* Tests */,
+				FA617CA8F1A9D6683F807D5F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FA617CA8F1A9D6683F807D5F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				47045B960B2209A262DCCCD0 /* AuraPlayer.app */,
+				A39A403A81F2195F49D5A160 /* AuraPlayerTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D6D5DD4F76647919D4174206 /* AuraPlayerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 828EDAFBB8647C3F29060BE2 /* Build configuration list for PBXNativeTarget "AuraPlayerTests" */;
+			buildPhases = (
+				5C9DFB226517085A303B85D0 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				346DA530349A95672D1B25AB /* PBXTargetDependency */,
+			);
+			name = AuraPlayerTests;
+			packageProductDependencies = (
+			);
+			productName = AuraPlayerTests;
+			productReference = A39A403A81F2195F49D5A160 /* AuraPlayerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		DFD402E175EC1FD29204C5DA /* AuraPlayer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B1A4BC918911294910EBE21D /* Build configuration list for PBXNativeTarget "AuraPlayer" */;
+			buildPhases = (
+				C7E3386FCC32DBC51973212A /* Sources */,
+				FEE7E5BCDF14FA8DA78C514D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AuraPlayer;
+			packageProductDependencies = (
+			);
+			productName = AuraPlayer;
+			productReference = 47045B960B2209A262DCCCD0 /* AuraPlayer.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		05998845B1657E1C7055D64A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					D6D5DD4F76647919D4174206 = {
+						DevelopmentTeam = Z6U62PS86A;
+						ProvisioningStyle = Automatic;
+					};
+					DFD402E175EC1FD29204C5DA = {
+						DevelopmentTeam = Z6U62PS86A;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = D5CC789C152AF272D1B7DA17 /* Build configuration list for PBXProject "AuraPlayer" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = DB86322BA4C178D026AA8248;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = FA617CA8F1A9D6683F807D5F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DFD402E175EC1FD29204C5DA /* AuraPlayer */,
+				D6D5DD4F76647919D4174206 /* AuraPlayerTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		FEE7E5BCDF14FA8DA78C514D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3AB5266628FAF6EC107A6861 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5C9DFB226517085A303B85D0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6910A1DDAF06708A8A36CDA4 /* BinauralCrossfeedDSPTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C7E3386FCC32DBC51973212A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				86BF130442EF91830394DFF7 /* AudioLibraryModels.swift in Sources */,
+				EDCE4CE775C723CBBFE6775F /* AudioVaultManager.swift in Sources */,
+				F142308EA0AC1457CF252CE6 /* AuraAudioEngine.swift in Sources */,
+				44E720B6D43189FDF2622DA6 /* AuraDSPAndSoundboard.swift in Sources */,
+				E71479E10DEE430B0C3211F9 /* AuraPlayerApp.swift in Sources */,
+				CBD0E5A4D9DDC7724A403210 /* AuraSoundboardView.swift in Sources */,
+				2DE9B8847DB227C1FB7D9F6D /* BinauralCrossfeedDSP.swift in Sources */,
+				CF58074B4AD0BB40091EAABE /* ContentView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		346DA530349A95672D1B25AB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DFD402E175EC1FD29204C5DA /* AuraPlayer */;
+			targetProxy = F846491C5D739E43C3844A41 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		3451EF616D320A5E1EBFF12E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = Z6U62PS86A;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wonderland.AuraPlayer;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		776AF9E68FE9F6D11CC1986C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = Z6U62PS86A;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wonderland.AuraPlayerTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AuraPlayer.app/AuraPlayer";
+			};
+			name = Release;
+		};
+		C91FF315773AC91B6A22E83C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		D73477230F7B85724BC014B3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = Z6U62PS86A;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wonderland.AuraPlayerTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AuraPlayer.app/AuraPlayer";
+			};
+			name = Debug;
+		};
+		D8FA9134268127DD94E59449 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = Z6U62PS86A;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wonderland.AuraPlayer;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		FBA4136ABA26514871ED157E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		828EDAFBB8647C3F29060BE2 /* Build configuration list for PBXNativeTarget "AuraPlayerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D73477230F7B85724BC014B3 /* Debug */,
+				776AF9E68FE9F6D11CC1986C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B1A4BC918911294910EBE21D /* Build configuration list for PBXNativeTarget "AuraPlayer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3451EF616D320A5E1EBFF12E /* Debug */,
+				D8FA9134268127DD94E59449 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D5CC789C152AF272D1B7DA17 /* Build configuration list for PBXProject "AuraPlayer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C91FF315773AC91B6A22E83C /* Debug */,
+				FBA4136ABA26514871ED157E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 05998845B1657E1C7055D64A /* Project object */;
+}

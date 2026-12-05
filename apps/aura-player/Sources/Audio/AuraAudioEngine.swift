@@ -1,0 +1,138 @@
+import Foundation
+import AVFoundation
+import Combine
+
+@MainActor
+public final class AuraAudioEngine: ObservableObject {
+    public let engine = AVAudioEngine()
+    public let playerNode = AVAudioPlayerNode()
+    public let dspController: AuraDSPController
+
+    @Published public var isPlaying = false
+
+    public var activeRecordingPadID: Int? {
+        dspController.recordingPadID
+    }
+
+    public var playbackRate: Float {
+        get { dspController.playbackRate }
+        set {
+            objectWillChange.send()
+            dspController.playbackRate = newValue
+        }
+    }
+
+    public var pitchShiftCents: Float {
+        get { dspController.pitchCents }
+        set {
+            objectWillChange.send()
+            dspController.pitchCents = newValue
+        }
+    }
+
+    public init(vaultDirectory: URL? = nil) {
+        let resolvedVault = vaultDirectory ?? Self.defaultVaultDirectory()
+        self.dspController = AuraDSPController(vaultDirectory: resolvedVault)
+        configureEngine()
+    }
+
+    private static func defaultVaultDirectory() -> URL {
+        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let vault = docs.appendingPathComponent("AuraVault", isDirectory: true)
+        try? FileManager.default.createDirectory(at: vault, withIntermediateDirectories: true)
+        return vault
+    }
+
+    private func configureEngine() {
+        engine.attach(playerNode)
+        let outputFormat = engine.mainMixerNode.outputFormat(forBus: 0)
+        do {
+            try engine.connectNode(playerNode, to: engine.mainMixerNode, format: outputFormat)
+        } catch {
+            print("AuraAudioEngine connectNode failed: \(error.localizedDescription)")
+        }
+        if outputFormat.sampleRate > 0, outputFormat.channelCount > 0 {
+            dspController.attach(to: engine, format: outputFormat)
+        }
+    }
+
+    public func startIfNeeded() throws {
+        if !engine.isRunning {
+            try engine.start()
+        }
+    }
+
+    public func play(fileURL: URL) throws {
+        try startIfNeeded()
+        let file = try AVAudioFile(forReading: fileURL)
+        let nodeFormat = playerNode.outputFormat(forBus: 0)
+        guard playerNode.engine === engine, nodeFormat.sampleRate > 0, nodeFormat.channelCount > 0 else {
+            return
+        }
+        playerNode.stop()
+        playerNode.scheduleFile(file, at: nil) { [weak self] in
+            Task { @MainActor in
+                self?.isPlaying = false
+            }
+        }
+        try playerNode.playAudio(at: nil)
+        isPlaying = true
+    }
+
+    public func pause() {
+        playerNode.pause()
+        isPlaying = false
+    }
+
+    public func resume() throws {
+        try startIfNeeded()
+        try playerNode.playAudio(at: nil)
+        isPlaying = true
+    }
+
+    public func stop() {
+        playerNode.stop()
+        isPlaying = false
+    }
+
+    public func triggerPad(id: Int) {
+        if !engine.isRunning {
+            try? startIfNeeded()
+        }
+        dspController.triggerPadSafe(id, engine: engine)
+    }
+
+    public func toggleMicrophoneRecording(for padID: Int) {
+        do {
+            if dspController.recordingPadID == padID {
+                dspController.stopRecordingPad(engine: engine)
+            } else {
+                try dspController.startRecordingPad(padID, engine: engine)
+            }
+        } catch {
+            print("AuraAudioEngine recording toggle failed for pad \(padID): \(error.localizedDescription)")
+        }
+    }
+
+    public func vaultAudioFiles() -> [URL] {
+        dspController.vaultAudioFiles()
+    }
+
+    public var activePresetID: String {
+        dspController.activePresetID
+    }
+
+    public func applyPreset(_ preset: EQPreset) {
+        objectWillChange.send()
+        dspController.applyPreset(preset)
+    }
+
+    public func clearPad(id: Int) {
+        objectWillChange.send()
+        let mixerFormat = engine.mainMixerNode.outputFormat(forBus: 0)
+        let format = (mixerFormat.sampleRate > 0 && mixerFormat.channelCount > 0)
+            ? mixerFormat
+            : (AVAudioFormat(standardFormatWithSampleRate: 44100, channels: 2)!)
+        dspController.clearPad(id, format: format)
+    }
+}
