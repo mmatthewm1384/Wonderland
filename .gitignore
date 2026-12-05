@@ -64,3 +64,8 @@ nospeaker/
 sparks/*/disk/
 sparks/*/run/
 outputs/
+
+# Xcode / iOS build intermediates (SchumannDrift)
+apps/SchumannDrift/build/
+DerivedData/
+*.xcuserstate

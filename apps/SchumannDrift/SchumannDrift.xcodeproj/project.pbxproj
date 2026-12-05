@@ -1,0 +1,508 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		05DD8B6A00595258A371F04B /* SchumannAudioEngine.swift.bak.20261205-132838 in Resources */ = {isa = PBXBuildFile; fileRef = A2CD59696AFE67959ABA8127 /* SchumannAudioEngine.swift.bak.20261205-132838 */; };
+		08C4371BA2729BEF57C4EA7A /* MixerAndTrajectoryCards.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58377DACC5A35382DFDF4D0C /* MixerAndTrajectoryCards.swift */; };
+		3B13F8085491403FB1C86C68 /* AuraPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 966060B62F7486652DEE476F /* AuraPalette.swift */; };
+		46F95872A65F3A27673945E6 /* SchumannDriftView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2389CFAEE1281ECF9EC2A3BA /* SchumannDriftView.swift */; };
+		4D067D5188B29FC60358FFBC /* TelemetryCards.swift in Sources */ = {isa = PBXBuildFile; fileRef = 742EBCCC1BED595B9A32D0B8 /* TelemetryCards.swift */; };
+		878C8482561A91621E2FF525 /* GlossarySectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16D375193E8E2644CB0F833B /* GlossarySectionView.swift */; };
+		8D0DE17BC37AE93D284AB9BB /* SchumannDriftTests.swift.bak.20261205-132838 in Resources */ = {isa = PBXBuildFile; fileRef = E0AD2B04865AF049CA21F429 /* SchumannDriftTests.swift.bak.20261205-132838 */; };
+		924CAB50D6FA0C8ECAA74262 /* SchumannDriftApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F276542A178875A4B1404B7 /* SchumannDriftApp.swift */; };
+		A0846304444A8B9BABCADF98 /* SchumannDriftTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DBA19D14D18EA3F08586658 /* SchumannDriftTests.swift */; };
+		BC2BCEBC6323F3B71B6C5A9C /* SchumannModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 686096198EB1915D33B6D6DB /* SchumannModels.swift */; };
+		C74308160F95CCE597C178A1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9BF7958829AE231F910D33FE /* Assets.xcassets */; };
+		DD9036C1D8D4F518BA6FA597 /* VisualizerCanvases.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F3D32B9D486B7C03994179E /* VisualizerCanvases.swift */; };
+		E67AE5974CCED239EF3925E8 /* SchumannAudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EE55269827C12460D11CF2A /* SchumannAudioEngine.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1BC745DDDFF4AAA1DDA54D74 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1FBEF2BF4C0EA8EDF25D3F83 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FD08CE17A266EB8FC76FD782;
+			remoteInfo = SchumannDrift;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0F276542A178875A4B1404B7 /* SchumannDriftApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchumannDriftApp.swift; sourceTree = "<group>"; };
+		12125A1F0C933FCC4F4E8524 /* SchumannDriftTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SchumannDriftTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		16D375193E8E2644CB0F833B /* GlossarySectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlossarySectionView.swift; sourceTree = "<group>"; };
+		2389CFAEE1281ECF9EC2A3BA /* SchumannDriftView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchumannDriftView.swift; sourceTree = "<group>"; };
+		4DBA19D14D18EA3F08586658 /* SchumannDriftTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchumannDriftTests.swift; sourceTree = "<group>"; };
+		58377DACC5A35382DFDF4D0C /* MixerAndTrajectoryCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MixerAndTrajectoryCards.swift; sourceTree = "<group>"; };
+		686096198EB1915D33B6D6DB /* SchumannModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchumannModels.swift; sourceTree = "<group>"; };
+		742EBCCC1BED595B9A32D0B8 /* TelemetryCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryCards.swift; sourceTree = "<group>"; };
+		7C24481AED4F70C312EA76F2 /* SchumannDrift.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SchumannDrift.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8EE55269827C12460D11CF2A /* SchumannAudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchumannAudioEngine.swift; sourceTree = "<group>"; };
+		8F3D32B9D486B7C03994179E /* VisualizerCanvases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisualizerCanvases.swift; sourceTree = "<group>"; };
+		966060B62F7486652DEE476F /* AuraPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuraPalette.swift; sourceTree = "<group>"; };
+		9BF7958829AE231F910D33FE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A2CD59696AFE67959ABA8127 /* SchumannAudioEngine.swift.bak.20261205-132838 */ = {isa = PBXFileReference; path = "SchumannAudioEngine.swift.bak.20261205-132838"; sourceTree = "<group>"; };
+		E0AD2B04865AF049CA21F429 /* SchumannDriftTests.swift.bak.20261205-132838 */ = {isa = PBXFileReference; path = "SchumannDriftTests.swift.bak.20261205-132838"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		11F8BBF561EB6261BD963E71 /* SchumannDriftTests */ = {
+			isa = PBXGroup;
+			children = (
+				4DBA19D14D18EA3F08586658 /* SchumannDriftTests.swift */,
+				E0AD2B04865AF049CA21F429 /* SchumannDriftTests.swift.bak.20261205-132838 */,
+			);
+			path = SchumannDriftTests;
+			sourceTree = "<group>";
+		};
+		3F378380DC284AD20575F57F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7C24481AED4F70C312EA76F2 /* SchumannDrift.app */,
+				12125A1F0C933FCC4F4E8524 /* SchumannDriftTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A599ED24B421D4A6A9945992 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				16D375193E8E2644CB0F833B /* GlossarySectionView.swift */,
+				58377DACC5A35382DFDF4D0C /* MixerAndTrajectoryCards.swift */,
+				2389CFAEE1281ECF9EC2A3BA /* SchumannDriftView.swift */,
+				742EBCCC1BED595B9A32D0B8 /* TelemetryCards.swift */,
+				8F3D32B9D486B7C03994179E /* VisualizerCanvases.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A7F26E184A7CE5A78CED9DEC /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				BE5BCB2C888B6FA0165FBB14 /* App */,
+				CBA7516FC15EE9008C483475 /* DSP */,
+				A599ED24B421D4A6A9945992 /* Views */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		BE5BCB2C888B6FA0165FBB14 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				966060B62F7486652DEE476F /* AuraPalette.swift */,
+				0F276542A178875A4B1404B7 /* SchumannDriftApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		CBA7516FC15EE9008C483475 /* DSP */ = {
+			isa = PBXGroup;
+			children = (
+				8EE55269827C12460D11CF2A /* SchumannAudioEngine.swift */,
+				A2CD59696AFE67959ABA8127 /* SchumannAudioEngine.swift.bak.20261205-132838 */,
+				686096198EB1915D33B6D6DB /* SchumannModels.swift */,
+			);
+			path = DSP;
+			sourceTree = "<group>";
+		};
+		CFD84ACBF001F14E2A907C7E /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				11F8BBF561EB6261BD963E71 /* SchumannDriftTests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		D857D4F35BA26132492BBB47 = {
+			isa = PBXGroup;
+			children = (
+				A7F26E184A7CE5A78CED9DEC /* Sources */,
+				CFD84ACBF001F14E2A907C7E /* Tests */,
+				9BF7958829AE231F910D33FE /* Assets.xcassets */,
+				3F378380DC284AD20575F57F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3CE6C03EC48CA3328AAFAB86 /* SchumannDriftTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 38E61870B90A5F7C57B7FFDC /* Build configuration list for PBXNativeTarget "SchumannDriftTests" */;
+			buildPhases = (
+				2315E21B4AA4B0E217E16D7A /* Sources */,
+				AC79F3124DF58113A66F059D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9B4D812CBDCEB8A6D3626D8A /* PBXTargetDependency */,
+			);
+			name = SchumannDriftTests;
+			packageProductDependencies = (
+			);
+			productName = SchumannDriftTests;
+			productReference = 12125A1F0C933FCC4F4E8524 /* SchumannDriftTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		FD08CE17A266EB8FC76FD782 /* SchumannDrift */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 176EF381A3F00629B6F86132 /* Build configuration list for PBXNativeTarget "SchumannDrift" */;
+			buildPhases = (
+				4F6610A7A356D80DB9A5A01A /* Sources */,
+				C298314ADAA4E14B9354A128 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SchumannDrift;
+			packageProductDependencies = (
+			);
+			productName = SchumannDrift;
+			productReference = 7C24481AED4F70C312EA76F2 /* SchumannDrift.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1FBEF2BF4C0EA8EDF25D3F83 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 89CBE1F356D64FA4D6DA930D /* Build configuration list for PBXProject "SchumannDrift" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = D857D4F35BA26132492BBB47;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3F378380DC284AD20575F57F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FD08CE17A266EB8FC76FD782 /* SchumannDrift */,
+				3CE6C03EC48CA3328AAFAB86 /* SchumannDriftTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AC79F3124DF58113A66F059D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8D0DE17BC37AE93D284AB9BB /* SchumannDriftTests.swift.bak.20261205-132838 in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C298314ADAA4E14B9354A128 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C74308160F95CCE597C178A1 /* Assets.xcassets in Resources */,
+				05DD8B6A00595258A371F04B /* SchumannAudioEngine.swift.bak.20261205-132838 in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2315E21B4AA4B0E217E16D7A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A0846304444A8B9BABCADF98 /* SchumannDriftTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4F6610A7A356D80DB9A5A01A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3B13F8085491403FB1C86C68 /* AuraPalette.swift in Sources */,
+				878C8482561A91621E2FF525 /* GlossarySectionView.swift in Sources */,
+				08C4371BA2729BEF57C4EA7A /* MixerAndTrajectoryCards.swift in Sources */,
+				E67AE5974CCED239EF3925E8 /* SchumannAudioEngine.swift in Sources */,
+				924CAB50D6FA0C8ECAA74262 /* SchumannDriftApp.swift in Sources */,
+				46F95872A65F3A27673945E6 /* SchumannDriftView.swift in Sources */,
+				BC2BCEBC6323F3B71B6C5A9C /* SchumannModels.swift in Sources */,
+				4D067D5188B29FC60358FFBC /* TelemetryCards.swift in Sources */,
+				DD9036C1D8D4F518BA6FA597 /* VisualizerCanvases.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9B4D812CBDCEB8A6D3626D8A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FD08CE17A266EB8FC76FD782 /* SchumannDrift */;
+			targetProxy = 1BC745DDDFF4AAA1DDA54D74 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		869B137B58B75014EA221BF1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = SchumannDrift;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		90C899CD2CCA785746EF9C21 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_IDENTITY = "";
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Schumann Drift";
+				INFOPLIST_KEY_UIBackgroundModes = audio;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarHidden = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wonderland.SchumannDrift;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		994029914B0C4DCFAF85A39C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_IDENTITY = "";
+				CODE_SIGNING_REQUIRED = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wonderland.SchumannDriftTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SchumannDrift.app/SchumannDrift";
+			};
+			name = Release;
+		};
+		D58D2EC23932890AC8ACC167 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = SchumannDrift;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		DA1679AA79E4984F1CFCF366 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_IDENTITY = "";
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Schumann Drift";
+				INFOPLIST_KEY_UIBackgroundModes = audio;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarHidden = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wonderland.SchumannDrift;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		FE9C7CB0CA3411102733900A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_IDENTITY = "";
+				CODE_SIGNING_REQUIRED = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wonderland.SchumannDriftTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SchumannDrift.app/SchumannDrift";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		176EF381A3F00629B6F86132 /* Build configuration list for PBXNativeTarget "SchumannDrift" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA1679AA79E4984F1CFCF366 /* Debug */,
+				90C899CD2CCA785746EF9C21 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		38E61870B90A5F7C57B7FFDC /* Build configuration list for PBXNativeTarget "SchumannDriftTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FE9C7CB0CA3411102733900A /* Debug */,
+				994029914B0C4DCFAF85A39C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		89CBE1F356D64FA4D6DA930D /* Build configuration list for PBXProject "SchumannDrift" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				869B137B58B75014EA221BF1 /* Debug */,
+				D58D2EC23932890AC8ACC167 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1FBEF2BF4C0EA8EDF25D3F83 /* Project object */;
+}

@@ -2,7 +2,7 @@
 
 # Wonderland CLI (`wl`) — Word-Driven Recall, Evergreen Command Tree, `wnote` (`fzf`) & Apps Suite
 
-WONDERLAND_ROOT="${WONDERLAND_ROOT:-$HOME/wonderland}"
+WONDERLAND_ROOT="${WONDERLAND_ROOT:-/Users/wonderland/Wonderland}"
 WONDERLAND_DOCS_DIR="${WONDERLAND_DOCS_DIR:-$WONDERLAND_ROOT/docs}"
 WONDERLAND_APPS_DIR="${WONDERLAND_APPS_DIR:-$WONDERLAND_ROOT/apps}"
 WNOTE_CLI_DIR="${WNOTE_CLI_DIR:-$WONDERLAND_ROOT/cli/wnote_cli}"
@@ -114,7 +114,7 @@ _wdoc_rebuild_index() {
 
 # --- Craft & Cadence / Vault & Sync Limb ---
 wmount() {
-  local bundle="/Users/wonderland/Wonderland/Library/EncryptedVaults/WonderlandShared.sparsebundle"
+  local bundle="${WONDERLAND_ROOT}/Library/EncryptedVaults/WonderlandShared.sparsebundle"
   local mnt="/Volumes/WonderlandShared"
   if [[ -d "$mnt" ]]; then
     print "Already mounted: $mnt"
@@ -138,7 +138,7 @@ wdoc-sync() {
 
 wbackup-ext() {
   local ext_vol="${WONDERLAND_EXT_BACKUP_VOL:-/Volumes/T7}"
-  local docs_dir="${WONDERLAND_DOCS_DIR:-/Users/wonderland/Wonderland/docs}"
+  local docs_dir="${WONDERLAND_DOCS_DIR:-${WONDERLAND_ROOT}/docs}"
   local dest="$ext_vol/WonderlandBackups/docs"
 
   if [[ "$1" == "-h" || "$1" == "--help" ]]; then
@@ -205,7 +205,7 @@ wsync-all() {
 }
 
 wgolden() {
-  local root="${WONDERLAND_ROOT:-/Users/wonderland/Wonderland}"
+  local root="${WONDERLAND_ROOT}"
   local golden_dir="$root/tests/golden"
   local py_bin="$root/.venv/bin/pytest"
   [[ -x "$py_bin" ]] || py_bin="pytest"
@@ -218,12 +218,12 @@ wgolden() {
       ;;
     check|diff|test)
       local missing=0
-      if [[ ! -f "/tmp/vfkit_serial.log" ]]; then
-        print "MISSING input: /tmp/vfkit_serial.log (run VM serial capture first)"
+      if [[ ! -f "$root/sparks/debian-trixie-core/run/console.log" ]]; then
+        print "MISSING input: $root/sparks/debian-trixie-core/run/console.log (run VM serial capture first)"
         missing=1
       fi
-      if [[ ! -f "$root/assets/rootfs.img" ]]; then
-        print "MISSING input: $root/assets/rootfs.img (build or mount rootfs image first)"
+      if [[ ! -f "$root/sparks/debian-trixie-core/disk/rootfs-trixie-arm64.raw" ]]; then
+        print "MISSING input: $root/sparks/debian-trixie-core/disk/rootfs-trixie-arm64.raw (build or mount rootfs image first)"
         missing=1
       fi
       if (( missing )); then
@@ -234,15 +234,15 @@ wgolden() {
       ;;
     update)
       local updated=0
-      if [[ -f "/tmp/vfkit_serial.log" ]]; then
+      if [[ -f "$root/sparks/debian-trixie-core/run/console.log" ]]; then
         python3 "$root/tests/test_golden.py" --update && updated=1
       else
-        print "SKIP serial golden update: /tmp/vfkit_serial.log not found"
+        print "SKIP serial golden update: $root/sparks/debian-trixie-core/run/console.log not found"
       fi
-      if [[ -f "$root/assets/rootfs.img" ]]; then
+      if [[ -f "$root/sparks/debian-trixie-core/disk/rootfs-trixie-arm64.raw" ]]; then
         python3 "$root/tests/test_manifest.py" --update && updated=1
       else
-        print "SKIP manifest golden update: $root/assets/rootfs.img not found"
+        print "SKIP manifest golden update: $root/sparks/debian-trixie-core/disk/rootfs-trixie-arm64.raw not found"
       fi
       return $(( updated ? 0 : 2 ))
       ;;
@@ -254,7 +254,7 @@ wgolden() {
 }
 
 wpodman() {
-  local root="${WONDERLAND_ROOT:-/Users/wonderland/Wonderland}"
+  local root="${WONDERLAND_ROOT}"
   local machine_name="wonderland-podman-0-1-0"
   local default_ctx="$root/wonderland/forge/images/wonderland-slim"
 
@@ -880,7 +880,7 @@ for root_dir in (docs_dir, apps_dir):
 
 if mode == "list":
     for slug, entry in RECALL_LEXICON.items():
-        print(f"{slug}\t{entry['command']}\t{entry['summary']}")
+        print(f"{slug}	{entry['command']}	{entry['summary']}")
     sys.exit(0)
 
 if mode == "slug":
@@ -904,7 +904,7 @@ for base, data in corpus.items():
 
 scored.sort(key=lambda x: (-x[0], x[1]))
 for score, base, bridge, kind, cmd, detail in scored[:8]:
-    print(f"{score}\t{base}\t{bridge}\t{kind}\t{cmd}\t{detail}")
+    print(f"{score}	{base}	{bridge}	{kind}	{cmd}	{detail}")
 PY_EOF
 }
 
@@ -926,15 +926,15 @@ wcmd() {
     local picked
     picked=$(
       print -r -- "$entries" \
-        | awk -F'\t' '{printf "%-18s | %-34s | %s\t%s\n", $1, $2, $3, $4}' \
-        | fzf --delimiter=$'\t' --with-nth=1 --prompt="Wonderland Definitions & Routes > " --height=55% --reverse --wrap
+        | awk -F"	" "{printf \"%-18s | %-34s | %s	%s\n\", \$1, \$2, \$3, \$4}" \
+        | fzf --delimiter=$"	" --with-nth=1 --prompt="Wonderland Definitions & Routes > " --height=55% --reverse --wrap
     )
     local rc=$?
     [[ -z "$picked" ]] && return $(( rc == 130 ? 130 : 1 ))
 
     local sel_slug sel_cmd
-    sel_slug=$(print -r -- "$picked" | awk -F'|' '{gsub(/^[[:space:]]+|[[:space:]]+$/, "", $1); print $1}')
-    sel_cmd=$(print -r -- "$picked" | awk -F'|' '{gsub(/^[[:space:]]+|[[:space:]]+$/, "", $2); print $2}')
+    sel_slug=$(print -r -- "$picked" | awk -F"|" "{gsub(/^[[:space:]]+|[[:space:]]+\$/, \"\", \$1); print \$1}")
+    sel_cmd=$(print -r -- "$picked" | awk -F"|" "{gsub(/^[[:space:]]+|[[:space:]]+\$/, \"\", \$2); print \$2}")
     [[ -z "$sel_cmd" ]] && { print -u2 "error: missing command for slug '${sel_slug}'"; return 1; }
 
     if (( dry_run )); then
@@ -944,13 +944,12 @@ wcmd() {
     _wl_lexicon_py slug "$sel_slug"
   else
     if (( dry_run )); then
-      print -r -- "$entries" | awk -F'\t' '{printf "[dry-run] %s (%s) — %s\n", $2, $1, $3}'
+      print -r -- "$entries" | awk -F"	" "{printf \"[dry-run] %s (%s) — %s\n\", \$2, \$1, \$3}"
       return 0
     fi
-    print -r -- "$entries" | awk -F'\t' '{printf "  %-18s (%s)\n      %s\n", $1, $2, $3}'
+    print -r -- "$entries" | awk -F"	" "{printf \"  %-18s (%s)\n      %s\n\", \$1, \$2, \$3}"
   fi
 }
-
 wseek() {
   local plain_mode="auto"
   local dry_run_mode="auto"
@@ -1078,6 +1077,7 @@ Routes & Definitions:
   wl doc [file] | edit <file> | index | find <kw>
   wl welcome | weave | preserve | rest | flow | golden | podman | registry
   wl apps [list|status [port]|open <target> [port]|serve [port]|smoke [port]|build|test|clean-bak]
+  wl restore | hidden | copy | stage
 HELP_EOF
 }
 
@@ -1089,9 +1089,9 @@ wl_spark() {
   fi
 
   local spark_name="${1:-debian-trixie-core}"
-  local spark_dir="/Users/wonderland/wonderland/sparks/${spark_name}"
-  local ws_bin="/Users/wonderland/Wonderland/target/release/wonderland-spark"
-  local crate_bin="/Users/wonderland/wonderland/crates/wonderland-spark/target/release/wonderland-spark"
+  local spark_dir="${WONDERLAND_ROOT}/sparks/${spark_name}"
+  local ws_bin="${WONDERLAND_ROOT}/target/release/wonderland-spark"
+  local crate_bin="${WONDERLAND_ROOT}/crates/wonderland-spark/target/release/wonderland-spark"
   local bin=""
 
   if [[ -x "$ws_bin" ]]; then
@@ -1164,7 +1164,44 @@ wl() {
       wseek "${seek_flags[@]}" "${rest_args[@]}"
       ;;
     note)
-      wnote "${rest_args[@]}"
+      if (( $+functions[wnote] )); then
+        wnote "${rest_args[@]}"
+      else
+        print -u2 "wl: wnote module not loaded"
+        return 1
+      fi
+      ;;
+    restore)
+      if (( $+functions[wrestore] )); then
+        wrestore "${rest_args[@]}"
+      else
+        print -u2 "wl: wrestore module not loaded (cli/wbackup.zsh)"
+        return 1
+      fi
+      ;;
+    hidden)
+      if (( $+functions[whidden] )); then
+        whidden "${rest_args[@]}"
+      else
+        print -u2 "wl: whidden module not loaded (cli/whidden.zsh)"
+        return 1
+      fi
+      ;;
+    copy)
+      if (( $+functions[wcopy] )); then
+        wcopy "${rest_args[@]}"
+      else
+        print -u2 "wl: wcopy module not loaded (cli/wcopy.zsh)"
+        return 1
+      fi
+      ;;
+    stage)
+      if (( $+functions[wstage] )); then
+        wstage "${rest_args[@]}"
+      else
+        print -u2 "wl: wstage module not loaded (cli/wstage.zsh)"
+        return 1
+      fi
       ;;
     doc)
       wdoc "${rest_args[@]}"
@@ -1200,9 +1237,9 @@ wl() {
       wpodman "${rest_args[@]}"
       ;;
     registry|artifacts|ledger)
-      local ledger="/Users/wonderland/Wonderland/images/manifest-ledger.json"
+      local ledger="${WONDERLAND_ROOT}/images/manifest-ledger.json"
       if [[ "${rest_args[1]:-}" == "--md" ]]; then
-        cat /Users/wonderland/Wonderland/docs/artifacts-registry.md
+        cat "${WONDERLAND_ROOT}/docs/artifacts-registry.md"
       elif [[ -f "$ledger" ]]; then
         python3 -m json.tool "$ledger"
       else
@@ -1222,6 +1259,10 @@ wl() {
       return $?
       ;;
     # <<< wonderland-spark-arm <<<
+    push-schumanndrift-stage)
+      wl_push_schumanndrift_stage "${seek_flags[@]}" "${rest_args[@]}"
+      return $?
+      ;;
     *)
       if (( ${#rest_args[@]} == 0 )) && _wl_lexicon_py slug "$subcmd" >/dev/null 2>&1; then
         _wl_lexicon_py slug "$subcmd"
@@ -1231,4 +1272,86 @@ wl() {
       fi
       ;;
   esac
+}
+wl_launch_schumanndrift() {
+  local requested_id="${1:-00008140-000204620243801C}"
+  local bundle_id="${2:-com.wonderland.SchumannDrift}"
+  local json_file
+  json_file="$(mktemp "${TMPDIR:-/tmp}/wl_devicectl.XXXXXX.json")" || return 1
+
+  if ! command -v xcrun >/dev/null 2>&1; then
+    print -u2 "wl_launch_schumanndrift: xcrun not found in PATH"
+    rm -f -- "$json_file"
+    return 127
+  fi
+
+  if ! xcrun devicectl list devices --json-output "$json_file" >/dev/null 2>&1; then
+    print -u2 "wl_launch_schumanndrift: failed to query devicectl devices"
+    rm -f -- "$json_file"
+    return 1
+  fi
+
+  local py_lookup
+  py_lookup=$'import json, sys\npath, target = sys.argv[1], sys.argv[2].lower()\nwith open(path, "r", encoding="utf-8") as fh:\n    data = json.load(fh)\nfor dev in data.get("result", {}).get("devices", []):\n    hw = dev.get("hardwareProperties", {})\n    conn = dev.get("connectionProperties", {})\n    props = dev.get("deviceProperties", {})\n    cands = [str(dev.get("identifier") or ""), str(hw.get("udid") or ""), str(hw.get("uniqueIdentifier") or "")]\n    if target in [c.lower() for c in cands if c]:\n        tid = str(dev.get("identifier") or hw.get("udid") or sys.argv[2])\n        name = str(props.get("name") or tid)\n        tunnel = str(conn.get("tunnelState") or dev.get("visibilityClass") or "unknown")\n        locked = props.get("screenLocked")\n        print(f"{tid}\t{name}\tstate={tunnel}\tlocked={locked}")\n        sys.exit(0)\nsys.exit(2)'
+
+  local device_info
+  device_info="$(python3 -c "$py_lookup" "$json_file" "$requested_id")"
+  local lookup_rc=$?
+  rm -f -- "$json_file"
+
+  if (( lookup_rc != 0 )); then
+    print -u2 "wl_launch_schumanndrift: device ${requested_id} not found"
+    xcrun devicectl list devices || true
+    return 1
+  fi
+
+  local resolved_id="${device_info%%$'\t'*}"
+  print "Matched device: $device_info"
+
+  if [[ "$device_info" == *"locked=True"* ]]; then
+    print -u2 "wl_launch_schumanndrift: device ${resolved_id} is locked; unlock screen and retry"
+    return 2
+  fi
+
+  local launch_out
+  launch_out="$(xcrun devicectl device process launch --device "$resolved_id" "$bundle_id" 2>&1)"
+  local launch_rc=$?
+  print -- "$launch_out"
+
+  if (( launch_rc != 0 )); then
+    if [[ "$launch_out" == *"Locked"* || "$launch_out" == *"10002"* ]]; then
+      print -u2 "wl_launch_schumanndrift: launch blocked because iPhone is locked"
+      return 2
+    fi
+    return "$launch_rc"
+  fi
+}
+wl_push_schumanndrift_stage() {
+  local -a rclone_args
+  rclone_args=(
+    /Users/wonderland/Wonderland/.stage
+    "gdrive:Wonderland/05 - Staging & Scratch (Ephemeral)/schumanndrift"
+    --filter "- *.bak.*"
+    --filter "- __pycache__/**"
+    --filter "+ /materialize_schumanndrift.py"
+    --filter "+ /schumanndrift/**"
+    --filter "- **"
+    --fast-list
+    --transfers 4
+    --checkers 8
+  )
+
+  local arg
+  for arg in "$@"; do
+    if [[ "$arg" == "--dry-run" ]]; then
+      rclone_args+=(--dry-run)
+    fi
+  done
+
+  if ! command -v rclone >/dev/null 2>&1; then
+    print -u2 "wl_push_schumanndrift_stage: rclone not found in PATH"
+    return 127
+  fi
+
+  rclone copy "${rclone_args[@]}"
 }
