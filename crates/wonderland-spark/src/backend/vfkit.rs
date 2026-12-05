@@ -101,7 +101,7 @@ pub fn spawn_vfkit(cfg: &SparkConfig, paths: &RuntimePaths) -> Result<Child> {
 
     if cfg.vsock.enabled {
         cmd.arg("--device").arg(format!(
-            "virtio-vsock,port={},socketURL={},listen",
+            "virtio-vsock,port={},socketURL={}",
             cfg.vsock.agent_port,
             paths.vsock_path.display()
         ));

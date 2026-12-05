@@ -66,6 +66,18 @@ fn cleanup_sockets(paths: &RuntimePaths) {
     ] {
         let _ = fs::remove_file(sock);
     }
+    if let Ok(entries) = fs::read_dir(&paths.run_dir) {
+        for entry in entries.flatten() {
+            let name = entry.file_name();
+            let name_str = name.to_string_lossy();
+            if name_str.starts_with("vfkit-")
+                && name_str.ends_with(".sock")
+                && name_str != "vfkit-net.sock"
+            {
+                let _ = fs::remove_file(entry.path());
+            }
+        }
+    }
 }
 
 fn cmd_validate(spark_dir: &Path) -> Result<()> {
@@ -140,12 +152,17 @@ fn has_vfkit_socket(run_dir: &Path) -> bool {
     for entry in entries.flatten() {
         let name = entry.file_name();
         let name_str = name.to_string_lossy();
-        if name_str.starts_with("vfkit-") && name_str.ends_with(".sock") {
+        if name_str.starts_with("vfkit-")
+            && name_str.ends_with(".sock")
+            && name_str != "vfkit-net.sock"
+        {
             return true;
         }
     }
     false
 }
+
+// In cmd_health (lines 158 and 165):
 
 fn cmd_health(spark_dir: &Path) -> Result<()> {
     let cfg = SparkConfig::load(&spark_dir.join("spark.toml"))?;
@@ -155,16 +172,12 @@ fn cmd_health(spark_dir: &Path) -> Result<()> {
     let vm_alive = read_pid(&paths.vfkit_pid).map(is_pid_alive).unwrap_or(false);
     let mut gv_sock_ok = paths.gvproxy_sock.exists();
     let mut net_sock_ok = paths.vfkit_net_sock.exists();
-    let mut vsock_ok = !cfg.vsock.enabled
-        || paths.vsock_path.exists()
-        || has_vfkit_socket(&paths.run_dir);
+    let mut vsock_ok = !cfg.vsock.enabled || (paths.vsock_path.exists() || has_vfkit_socket(&paths.run_dir));
 
     for _ in 0..50 {
         gv_sock_ok = paths.gvproxy_sock.exists();
         net_sock_ok = paths.vfkit_net_sock.exists();
-        vsock_ok = !cfg.vsock.enabled
-            || paths.vsock_path.exists()
-            || has_vfkit_socket(&paths.run_dir);
+        vsock_ok = !cfg.vsock.enabled || (paths.vsock_path.exists() || has_vfkit_socket(&paths.run_dir));
         if gv_sock_ok && net_sock_ok && vsock_ok {
             break;
         }

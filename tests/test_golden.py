@@ -1,4 +1,4 @@
-#!/usr/init/env python3
+#!/usr/bin/env python3
 import argparse
 import difflib
 import os
@@ -8,11 +8,13 @@ import sys
 # Corrected workspace root for Wonderland
 WORKSPACE_ROOT = os.environ.get("WORKSPACE_ROOT", "/Users/wonderland/Wonderland")
 GOLDEN_DIR = os.path.join(WORKSPACE_ROOT, "tests", "golden")
-SERIAL_LOG = "/tmp/vfkit_serial.log"
+SERIAL_LOG = os.path.join(WORKSPACE_ROOT, "sparks", "debian-trixie-core", "run", "console.log")
 
 
 def normalize_output(text):
     text = re.sub(r"\[\s*\d+\.\d+\]", "[TIMESTAMP]", text)
+    text = re.sub(r"\d{4}/\d{2}/\d{2} \d{2}:\d{2}:\d{2}", "[TIMESTAMP]", text)
+    text = re.sub(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})", "[TIMESTAMP]", text)
     text = re.sub(
         r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
         "UUID-MASKED",

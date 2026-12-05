@@ -12,7 +12,7 @@ distro = "debian:trixie-slim"
 arch = "arm64"
 kernel_path = "/Users/wonderland/Wonderland/runtime/kernels/vmlinuz"
 initrd_path = "/Users/wonderland/Wonderland/runtime/kernels/initrd.img"
-rootfs_path = "/Users/wonderland/wonderland/sparks/debian-trixie-core/disk/rootfs-trixie-arm64.raw"
+rootfs_path = "/Users/wonderland/Wonderland/sparks/debian-trixie-core/disk/rootfs-trixie-arm64.raw"
 cmdline = "console=hvc0 root=/dev/vda rw"
 
 [network]

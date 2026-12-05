@@ -8,7 +8,7 @@ import sys
 WORKSPACE_ROOT = os.environ.get("WORKSPACE_ROOT", "/Users/wonderland/Wonderland")
 GOLDEN_DIR = os.path.join(WORKSPACE_ROOT, "tests", "golden")
 MANIFEST_GOLDEN = os.path.join(GOLDEN_DIR, "rootfs_manifest.golden")
-ROOTFS_IMG = os.path.join(WORKSPACE_ROOT, "assets", "rootfs.img")
+ROOTFS_IMG = os.environ.get("ROOTFS_IMG", os.path.join(WORKSPACE_ROOT, "sparks", "debian-trixie-core", "disk", "rootfs-trixie-arm64.raw"))
 
 
 def get_installed_packages():
