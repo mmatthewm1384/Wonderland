@@ -2,7 +2,36 @@ import Foundation
 import AVFoundation
 import Combine
 
+// >>> wonderland-soundboard-preset-bank-type >>>
+public enum SoundboardPresetBank: String, CaseIterable, Identifiable, Sendable {
+    case sirensNovelty = "Sirens & Novelty"
+    case songBeatTempo = "Beat & Tempo Inject"
+    case subSpatialTexture = "Sub & Spatial"
+    case chokeStutter = "200 BPM Choke"
+    case blankRecord = "Blank Record Bank"
+
+    nonisolated public var id: String { rawValue }
+
+    public var subtitle: String {
+        switch self {
+        case .sirensNovelty:
+            return "Longer swept sirens, warble alarms, laser drops, and novelty FX (1.2s-2.2s)"
+        case .songBeatTempo:
+            return "Short rhythmic groove hits and tempo-cue accents to drive or slow a beat in your head"
+        case .subSpatialTexture:
+            return "Deep sub-bass pulses and stereo/ITD spatial beds for headphones"
+        case .chokeStutter:
+            return "Crisp fast-cut hits with choke groups so overlapping pads stop cleanly"
+        case .blankRecord:
+            return "All blank slots—tap Record on any pad to capture your own sound"
+        }
+    }
+}
+// <<< wonderland-soundboard-preset-bank-type <<<
+
 @MainActor
+
+
 public final class AuraAudioEngine: ObservableObject {
     public let engine = AVAudioEngine()
     public let playerNode = AVAudioPlayerNode()
@@ -71,8 +100,9 @@ public final class AuraAudioEngine: ObservableObject {
         }
         playerNode.stop()
         playerNode.scheduleFile(file, at: nil) { [weak self] in
+            let target = self
             Task { @MainActor in
-                self?.isPlaying = false
+                target?.isPlaying = false
             }
         }
         try playerNode.playAudio(at: nil)
@@ -101,6 +131,19 @@ public final class AuraAudioEngine: ObservableObject {
         }
         dspController.triggerPadSafe(id, engine: engine)
     }
+
+    // >>> wonderland-soundboard-bank-engine >>>
+public var activeSoundboardBank: SoundboardPresetBank {
+    dspController.activePadBank
+}
+
+public func selectPadBank(_ bank: SoundboardPresetBank) {
+    if !engine.isRunning {
+        try? startIfNeeded()
+    }
+    dspController.selectPadBank(bank, engine: engine)
+}
+// <<< wonderland-soundboard-bank-engine <<<
 
     public func toggleMicrophoneRecording(for padID: Int) {
         do {
