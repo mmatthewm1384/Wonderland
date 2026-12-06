@@ -23,6 +23,10 @@ public struct AuraSoundboardView: View {
         self.engine = engine
     }
 
+    // >>> wonderland-soundboard-bank-picker-state >>>
+    @State private var selectedBank: SoundboardPresetBank = .sirensNovelty
+    // <<< wonderland-soundboard-bank-picker-state <<<
+
     public var body: some View {
         let setSelection = Binding<Int>(
             get: { selectedSetIndex },
@@ -58,6 +62,30 @@ public struct AuraSoundboardView: View {
 
     private func headerSelectorSection(setSelection: Binding<Int>) -> some View {
         VStack(spacing: 12) {
+        // >>> wonderland-soundboard-bank-picker-ui >>>
+            VStack(alignment: .leading, spacing: 6) {
+                Picker("Sound Bank", selection: $selectedBank) {
+                    ForEach(SoundboardPresetBank.allCases) { bank in
+                        Text(bank.rawValue).tag(bank)
+                    }
+                }
+                .pickerStyle(.menu)
+                .tint(.auraCyan)
+                .onChange(of: selectedBank) { _, newBank in
+                    engine.selectPadBank(newBank)
+                }
+                Text(selectedBank.subtitle)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .padding(10)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 10))
+            .overlay(
+                RoundedRectangle(cornerRadius: 10)
+                    .stroke(Color.auraCrimson.opacity(0.65), lineWidth: 1)
+            )
+            // <<< wonderland-soundboard-bank-picker-ui <<<
             HStack {
                 Text("AURA")
                     .font(.system(size: 20, weight: .black, design: .monospaced))
@@ -127,49 +155,102 @@ public struct AuraSoundboardView: View {
     }
 
     private func padTileView(realID: Int, accentColor: Color) -> some View {
-        let isRecording = engine.activeRecordingPadID == realID
-        let isPlaying = engine.dspController.playingPadIDs.contains(realID)
-        let padTitle = realID < engine.dspController.pads.count ? engine.dspController.pads[realID].title : "PAD \(realID + 1)"
+    let isRecording = engine.activeRecordingPadID == realID
+    let isPlaying = engine.dspController.playingPadIDs.contains(realID)
+    let isBlankBank = selectedBank == .blankRecord
+    let hasRecordedBuffer = engine.dspController.hasPadBuffer(for: realID)
+    let slotCode = realID < 8 ? "A\(realID + 1)" : "B\(realID - 7)"
+    let padTitle = isBlankBank
+        ? (hasRecordedBuffer ? "\(slotCode) CLIP" : "\(slotCode) BLANK")
+        : engine.dspController.padDisplayTitle(for: realID, bank: selectedBank)
 
-        return VStack(spacing: 8) {
-            Text(padTitle)
-                .font(.system(size: 10, weight: .bold, design: .monospaced))
-                .lineLimit(1)
-                .foregroundColor(isPlaying ? .black : .white)
+    return VStack(spacing: 8) {
+        Text(padTitle)
+            .font(.system(size: 10, weight: .bold, design: .monospaced))
+            .lineLimit(1)
+            .foregroundColor(isPlaying ? .black : (isBlankBank && !hasRecordedBuffer ? .gray : .white))
 
-            HStack(spacing: 4) {
+        if isBlankBank {
+            VStack(spacing: 6) {
                 Button {
-                    engine.triggerPad(id: realID)
+                    engine.dspController.recordOrStopBlankPad(realID, engine: engine.engine)
                 } label: {
-                    Image(systemName: "play.fill")
-                        .font(.system(size: 12))
-                        .padding(8)
-                        .background(isPlaying ? Color.black : accentColor.opacity(0.3))
-                        .clipShape(Circle())
-                        .foregroundColor(isPlaying ? Color.auraNeonGreen : accentColor)
+                    HStack(spacing: 4) {
+                        Image(systemName: isRecording ? "stop.fill" : "mic.fill")
+                            .font(.system(size: 10, weight: .bold))
+                        Text(isRecording ? "STOP" : "REC")
+                            .font(.system(size: 9, weight: .bold, design: .monospaced))
+                    }
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(
+                        Capsule()
+                            .fill(isRecording ? Color.auraCrimson : Color.auraPurple.opacity(0.28))
+                    )
+                    .overlay(
+                        Capsule()
+                            .stroke(isRecording ? Color.white.opacity(0.6) : Color.auraPurple.opacity(0.7), lineWidth: 1)
+                    )
+                    .foregroundColor(.white)
                 }
 
-                Button {
-                    engine.toggleMicrophoneRecording(for: realID)
-                } label: {
-                    Image(systemName: isRecording ? "stop.circle.fill" : "mic.fill")
-                        .font(.system(size: 12))
-                        .padding(8)
-                        .background(isRecording ? Color.auraCrimson : Color.white.opacity(0.1))
-                        .clipShape(Circle())
-                        .foregroundColor(isRecording ? .white : .gray)
+                if hasRecordedBuffer {
+                    Button {
+                        engine.triggerPad(id: realID)
+                    } label: {
+                        HStack(spacing: 4) {
+                            Image(systemName: "play.fill")
+                                .font(.system(size: 10, weight: .bold))
+                            Text("PLAY")
+                                .font(.system(size: 9, weight: .bold, design: .monospaced))
+                        }
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(
+                            Capsule()
+                                .fill(isPlaying ? Color.auraNeonGreen : Color.auraCyan.opacity(0.22))
+                        )
+                        .foregroundColor(isPlaying ? .black : .auraCyan)
+                    }
                 }
             }
+        } else {
+            Button {
+                engine.triggerPad(id: realID)
+            } label: {
+                HStack(spacing: 5) {
+                    Image(systemName: "play.fill")
+                        .font(.system(size: 12, weight: .bold))
+                    Text("TRIG")
+                        .font(.system(size: 9, weight: .bold, design: .monospaced))
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .background(
+                    Capsule()
+                        .fill(isPlaying ? Color.auraNeonGreen : accentColor.opacity(0.22))
+                )
+                .overlay(
+                    Capsule()
+                        .stroke(isPlaying ? Color.auraNeonGreen : accentColor.opacity(0.65), lineWidth: 1)
+                )
+                .foregroundColor(isPlaying ? .black : accentColor)
+            }
+            .frame(maxWidth: .infinity, alignment: .center)
         }
-        .frame(height: 115)
-        .frame(maxWidth: .infinity)
-        .background(isPlaying ? accentColor : Color.white.opacity(0.03))
-        .clipShape(RoundedRectangle(cornerRadius: 10))
-        .overlay(
-            RoundedRectangle(cornerRadius: 10)
-                .stroke(isRecording ? Color.auraCrimson : accentColor.opacity(0.4), lineWidth: isRecording ? 2 : 1)
-        )
     }
+    .frame(height: 118)
+    .frame(maxWidth: .infinity)
+    .background(isPlaying ? accentColor.opacity(0.85) : Color.white.opacity(0.03))
+    .clipShape(RoundedRectangle(cornerRadius: 10))
+    .overlay(
+        RoundedRectangle(cornerRadius: 10)
+            .stroke(
+                isRecording ? Color.auraCrimson : (isBlankBank ? Color.auraPurple.opacity(0.55) : accentColor.opacity(0.4)),
+                lineWidth: isRecording ? 2 : 1
+            )
+    )
+}
 
     private var dspConsoleSection: some View {
         let rateBinding = Binding<Float>(

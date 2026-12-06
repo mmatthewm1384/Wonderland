@@ -1,3 +1,4 @@
+import AVFoundation
 import Foundation
 
 final class BinauralCrossfeedDSP: @unchecked Sendable {
@@ -77,10 +78,45 @@ final class BinauralCrossfeedDSP: @unchecked Sendable {
             lpL += a * (delL - lpL)
             lpR += a * (delR - lpR)
 
-            left[i] = gDry * inL + gXf * lpR
-            right[i] = gDry * inR + gXf * lpL
+            let outL = gDry * inL + gXf * lpR
+            let outR = gDry * inR + gXf * lpL
+            if monoOutputEnforced {
+                let mono = 0.5 * (outL + outR)
+                left[i] = mono
+                right[i] = mono
+            } else {
+                left[i] = outL
+                right[i] = outR
+            }
 
             writeIdx = (writeIdx + 1) % bufLen
         }
     }
+
+    // >>> wonderland-enforced-mono-output >>>
+public var monoOutputEnforced: Bool = true
+
+@inline(__always)
+public func enforceMonoSample(left: Float, right: Float, channelCount: Int) -> Float {
+    guard monoOutputEnforced else { return left }
+    if channelCount <= 1 { return left }
+    return 0.5 * (left + right)
+}
+
+public func enforceMonoBuffer(_ buffer: AVAudioPCMBuffer) {
+    guard monoOutputEnforced,
+          let chData = buffer.floatChannelData,
+          buffer.frameLength > 0 else { return }
+    let frames = Int(buffer.frameLength)
+    let chCount = Int(buffer.format.channelCount)
+    guard chCount >= 2 else { return }
+    let lPtr = chData[0]
+    let rPtr = chData[1]
+    for i in 0..<frames {
+        let mono = 0.5 * (lPtr[i] + rPtr[i])
+        lPtr[i] = mono
+        rPtr[i] = mono
+    }
+}
+// <<< wonderland-enforced-mono-output <<<
 }
