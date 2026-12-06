@@ -73,3 +73,10 @@ DerivedData/
 # Ephemeral staging and inbox directories
 .stage/
 Inbox/
+logs/
+silent-silicon-build/
+silent-silicon-archive-v2-v3/
+silent-silicon-md/.auth-probe/
+silent-silicon-md/build/
+silent-silicon-md/exports/
+*.bak
