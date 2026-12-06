@@ -35,7 +35,7 @@
 		2212FD4CDD7E5E61629C678F /* AuraPlayerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuraPlayerApp.swift; sourceTree = "<group>"; };
 		2B8D3C68F9B7423F2B26D42E /* AudioVaultManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioVaultManager.swift; sourceTree = "<group>"; };
 		47045B960B2209A262DCCCD0 /* AuraPlayer.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = AuraPlayer.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		68117DCBE4A3CF0FBFD1644C /* AuraDSPAndSoundboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AuraDSPAndSoundboard.swift"; sourceTree = "<group>"; };
+		68117DCBE4A3CF0FBFD1644C /* AuraDSPAndSoundboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuraDSPAndSoundboard.swift; sourceTree = "<group>"; };
 		8635FCC676F614544636EDEB /* AuraAudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuraAudioEngine.swift; sourceTree = "<group>"; };
 		A39A403A81F2195F49D5A160 /* AuraPlayerTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = AuraPlayerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A6396BA4A36E8F9E796A08FA /* AudioLibraryModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioLibraryModels.swift; sourceTree = "<group>"; };
