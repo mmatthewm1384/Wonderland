@@ -1355,3 +1355,8 @@ wl_push_schumanndrift_stage() {
 
   rclone copy "${rclone_args[@]}"
 }
+
+# Load Aura audio pipeline submodule
+if [[ -f "/Users/wonderland/Wonderland/cli/aura-dl.zsh" ]]; then
+  source "/Users/wonderland/Wonderland/cli/aura-dl.zsh"
+fi

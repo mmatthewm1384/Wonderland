@@ -6,11 +6,16 @@ import SwiftData
 enum AudioVaultError: Error, LocalizedError {
     case securityScopeDenied
     case unreadableAudioFile
+    case sidecarHashMismatch(expected: String, actual: String)
 
     var errorDescription: String? {
         switch self {
-        case .securityScopeDenied: return "Could not access selected file permission."
-        case .unreadableAudioFile: return "Audio file format or header is unreadable."
+        case .securityScopeDenied:
+            return "Could not access selected file permission."
+        case .unreadableAudioFile:
+            return "Audio file format or header is unreadable."
+        case let .sidecarHashMismatch(expected, actual):
+            return "Sidecar output_sha256 mismatch (expected \(expected.prefix(12))..., got \(actual.prefix(12))...)."
         }
     }
 }
@@ -32,10 +37,59 @@ final class AudioVaultManager {
         vaultDirectory.appendingPathComponent(track.relativePath)
     }
 
+    func resolveSidecarURL(for track: AudioTrack) -> URL? {
+        guard let rel = track.sidecarRelativePath else { return nil }
+        let url = vaultDirectory.appendingPathComponent(rel)
+        return fileManager.fileExists(atPath: url.path) ? url : nil
+    }
+
     func importFiles(urls: [URL], context: ModelContext) async throws -> [AudioTrack] {
+        var expandedURLs: [URL] = []
+
+        for url in urls {
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer {
+                if scoped { url.stopAccessingSecurityScopedResource() }
+            }
+
+            var isDirectory: ObjCBool = false
+            if fileManager.fileExists(atPath: url.path, isDirectory: &isDirectory), isDirectory.boolValue {
+                if let children = try? fileManager.contentsOfDirectory(
+                    at: url,
+                    includingPropertiesForKeys: nil,
+                    options: [.skipsHiddenFiles]
+                ) {
+                    expandedURLs.append(contentsOf: children)
+                }
+            } else {
+                expandedURLs.append(url)
+            }
+        }
+
+        let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
+
+        var sidecarsByStem: [String: AuraSidecarV15] = [:]
+        var rawSidecarDataByStem: [String: Data] = [:]
+
+        for url in expandedURLs where url.pathExtension.lowercased() == "json" {
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer {
+                if scoped { url.stopAccessingSecurityScopedResource() }
+            }
+            if let data = try? Data(contentsOf: url, options: .mappedIfSafe),
+               let parsed = try? decoder.decode(AuraSidecarV15.self, from: data),
+               parsed.schemaVersion.hasPrefix("1.5.") {
+                let stem = url.deletingPathExtension().lastPathComponent
+                sidecarsByStem[stem] = parsed
+                rawSidecarDataByStem[stem] = data
+            }
+        }
+
+        let audioURLs = expandedURLs.filter { $0.pathExtension.lowercased() != "json" }
         var imported: [AudioTrack] = []
 
-        for sourceURL in urls {
+        for sourceURL in audioURLs {
             let scoped = sourceURL.startAccessingSecurityScopedResource()
             defer {
                 if scoped { sourceURL.stopAccessingSecurityScopedResource() }
@@ -45,6 +99,25 @@ final class AudioVaultManager {
             let digest = SHA256.hash(data: data)
             let hex = digest.map { String(format: "%02x", $0) }.joined()
 
+            let stem = sourceURL.deletingPathExtension().lastPathComponent
+            let adjacentJSON = sourceURL.deletingPathExtension().appendingPathExtension("json")
+            let loadedAdjacent: AuraSidecarV15? = {
+                guard fileManager.fileExists(atPath: adjacentJSON.path),
+                      let raw = try? Data(contentsOf: adjacentJSON, options: .mappedIfSafe),
+                      let parsed = try? decoder.decode(AuraSidecarV15.self, from: raw),
+                      parsed.schemaVersion.hasPrefix("1.5.") else {
+                    return nil
+                }
+                return parsed
+            }()
+            let sidecar = sidecarsByStem[stem] ?? loadedAdjacent
+
+            if let expectedHash = sidecar?.outputSha256?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(),
+               !expectedHash.isEmpty,
+               expectedHash != hex.lowercased() {
+                throw AudioVaultError.sidecarHashMismatch(expected: expectedHash, actual: hex)
+            }
+
             let ext = sourceURL.pathExtension.isEmpty ? "m4a" : sourceURL.pathExtension.lowercased()
             let fileName = "\(hex).\(ext)"
             let destURL = vaultDirectory.appendingPathComponent(fileName)
@@ -53,22 +126,84 @@ final class AudioVaultManager {
                 try data.write(to: destURL, options: .atomic)
             }
 
+            var storedSidecarName: String?
+            if let sidecar {
+                let jsonName = "\(hex).json"
+                let jsonDestURL = vaultDirectory.appendingPathComponent(jsonName)
+                if let pickedData = rawSidecarDataByStem[stem] {
+                    try? pickedData.write(to: jsonDestURL, options: .atomic)
+                    storedSidecarName = jsonName
+                } else {
+                    let adjacentURL = sourceURL.deletingPathExtension().appendingPathExtension("json")
+                    let adjScoped = adjacentURL.startAccessingSecurityScopedResource()
+                    defer {
+                        if adjScoped { adjacentURL.stopAccessingSecurityScopedResource() }
+                    }
+                    if let adjData = try? Data(contentsOf: adjacentURL, options: .mappedIfSafe) {
+                        try? adjData.write(to: jsonDestURL, options: .atomic)
+                        storedSidecarName = jsonName
+                    } else if let encoded = try? JSONEncoder().encode(sidecar) {
+                        try? encoded.write(to: jsonDestURL, options: .atomic)
+                        storedSidecarName = jsonName
+                    }
+                }
+            }
+
             let descriptor = FetchDescriptor<AudioTrack>(predicate: #Predicate { $0.sha256 == hex })
             if let existing = try context.fetch(descriptor).first {
+                if existing.sidecarRelativePath == nil, let storedSidecarName {
+                    existing.sidecarRelativePath = storedSidecarName
+                }
+                if existing.tier == "manual", let sidecarTier = sidecar?.tier, !sidecarTier.isEmpty {
+                    existing.tier = sidecarTier
+                }
+                if existing.peakDbfs == nil, let peak = sidecar?.stream?.peakDbfs {
+                    existing.peakDbfs = peak
+                }
+                if existing.inputILufs == nil, let inputI = sidecar?.measured?.inputILufs {
+                    existing.inputILufs = inputI
+                }
+                if existing.computedGainDb == nil, let gainDb = sidecar?.gain?.computedGainDb {
+                    existing.computedGainDb = gainDb
+                }
+                if existing.bitrate == nil, let br = sidecar?.stream?.bitrate {
+                    existing.bitrate = br
+                }
                 imported.append(existing)
                 continue
             }
 
-            let metadata = await extractMetadata(from: destURL, fallbackTitle: sourceURL.deletingPathExtension().lastPathComponent)
+            let fallbackTitle = sourceURL.deletingPathExtension().lastPathComponent
+            let extracted = await extractMetadata(from: destURL, fallbackTitle: fallbackTitle)
+
+            let sidecarTitle = sidecar?.metadata?.title?.trimmingCharacters(in: .whitespacesAndNewlines)
+            let sidecarArtist = sidecar?.metadata?.artist?.trimmingCharacters(in: .whitespacesAndNewlines)
+            let sidecarAlbum = sidecar?.metadata?.album?.trimmingCharacters(in: .whitespacesAndNewlines)
+
+            var autoTags: [String] = []
+            if let tier = sidecar?.tier, !tier.isEmpty {
+                autoTags.append(tier)
+            }
+            if sidecar?.dsp?.auraRuntimeOutputMode == "mono_enforced" {
+                autoTags.append("mono_enforced")
+            }
+
             let track = AudioTrack(
                 sha256: hex,
                 relativePath: fileName,
-                title: metadata.title,
-                artist: metadata.artist,
-                album: metadata.album,
-                durationSeconds: metadata.duration,
-                sampleRate: metadata.sampleRate,
-                channelCount: metadata.channels
+                sidecarRelativePath: storedSidecarName,
+                title: (sidecarTitle?.isEmpty == false ? sidecarTitle! : extracted.title),
+                artist: (sidecarArtist?.isEmpty == false ? sidecarArtist! : extracted.artist),
+                album: (sidecarAlbum?.isEmpty == false ? sidecarAlbum! : extracted.album),
+                durationSeconds: sidecar?.stream?.durationSec ?? extracted.duration,
+                sampleRate: sidecar?.stream?.sampleRateHz ?? extracted.sampleRate,
+                channelCount: sidecar?.stream?.channels ?? extracted.channels,
+                tier: sidecar?.tier ?? "manual",
+                bitrate: sidecar?.stream?.bitrate,
+                peakDbfs: sidecar?.stream?.peakDbfs,
+                inputILufs: sidecar?.measured?.inputILufs,
+                computedGainDb: sidecar?.gain?.computedGainDb,
+                tags: autoTags
             )
             context.insert(track)
             imported.append(track)
