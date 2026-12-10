@@ -86,3 +86,12 @@ silent-silicon-md/exports/
 
 # Local dossier workspace & manifest snapshots
 nadia-claire-v/
+
+# Xcode local user data & ephemeral build/state artifacts
+*.xcuserdatad/
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM/
