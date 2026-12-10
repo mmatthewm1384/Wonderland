@@ -18,7 +18,7 @@ struct CatalogPromptMetadata: Equatable, Sendable {
     let version: Int
 }
 
-enum RatingStance: String, Equatable, Sendable {
+enum RatingStance: String, Codable, Equatable, Sendable {
     case yesReady
     case curiousDiscuss
     case noHardLimit
