@@ -206,6 +206,13 @@ public final class AuraDSPController {
         let dstURL = vaultDirectory.appendingPathComponent(fileName)
         try? FileManager.default.removeItem(at: dstURL)
 
+        guard inputFormat.sampleRate > 0, inputFormat.channelCount > 0 else {
+            throw NSError(
+                domain: "AuraPlayer.Audio",
+                code: -10868,
+                userInfo: [NSLocalizedDescriptionKey: "Invalid recording inputFormat"]
+            )
+        }
         let file = try AVAudioFile(forWriting: dstURL, settings: inputFormat.settings)
         activeRecordingFile = file
         recordingPadID = id
@@ -217,27 +224,9 @@ public final class AuraDSPController {
             guard frames > 0,
                   let pcmBuffer = AVAudioPCMBuffer(pcmFormat: fmt, frameCapacity: AVAudioFrameCount(frames)) else { return }
             pcmBuffer.frameLength = AVAudioFrameCount(frames)
-            let dstList = UnsafeMutableAudioBufferListPointer(pcmBuffer.mutableAudioBufferList)
-            var copied = false
-            let framesToCopy = Int(pcmBuffer.frameLength)
-            let bytesPerFrame = Int(pcmBuffer.format.streamDescription.pointee.mBytesPerFrame)
-            if framesToCopy > 0, bytesPerFrame > 0 {
-                let totalBytes = framesToCopy * bytesPerFrame
-                for buf in dstList {
-                    if let dstData = buf.mData {
-                        let copyBytes = min(totalBytes, Int(buf.mDataByteSize))
-                        if copyBytes > 0 {
-                            memset(dstData, 0, copyBytes)
-                            copied = true
-                        }
-                    }
-                }
-            }
-            if copied {
-                try? recordingFile.write(from: pcmBuffer)
-            }
             try? recordingFile.write(from: pcmBuffer)
         }
+
         input.removeTap(onBus: 0)
         try? input.installAudioTap(onBus: 0, bufferSize: 4096, format: inputFormat, tapProvider: tapProvider)
         if !engine.isRunning {
@@ -534,7 +523,12 @@ private func makeToneBuffer(
         }
         engine.attach(player)
     }
-    engine.connect(player, to: engine.mainMixerNode, format: safeFmt)
+    do {
+        try engine.connectNode(player, to: engine.mainMixerNode, fromBus: 0, toBus: 0, format: safeFmt)
+    } catch {
+        padLogger.error("connectNode failed [line537]: \(error.localizedDescription, privacy: .public)")
+        return false
+    }
     engine.prepare()
     guard player.engine === engine else {
         return false
@@ -848,7 +842,11 @@ private func scheduleTapFlashClear(for id: Int) {
         let connectFmt = fmt.sampleRate > 0 && fmt.channelCount > 0
             ? fmt
             : (AVAudioFormat(standardFormatWithSampleRate: 44100, channels: 2)!)
-        engine.connect(p, to: engine.mainMixerNode, format: connectFmt)
+        do {
+            try engine.connectNode(p, to: engine.mainMixerNode, fromBus: 0, toBus: 0, format: connectFmt)
+        } catch {
+            padLogger.error("connectNode failed [line851]: \(error.localizedDescription, privacy: .public)")
+        }
         padPlayers.append(p)
     }
     for idx in 0..<16 {
@@ -860,7 +858,11 @@ private func scheduleTapFlashClear(for id: Int) {
             let connectFmt = fmt.sampleRate > 0 && fmt.channelCount > 0
                 ? fmt
                 : (AVAudioFormat(standardFormatWithSampleRate: 44100, channels: 2)!)
-            engine.connect(p, to: engine.mainMixerNode, format: connectFmt)
+            do {
+                try engine.connectNode(p, to: engine.mainMixerNode, fromBus: 0, toBus: 0, format: connectFmt)
+            } catch {
+                padLogger.error("connectNode failed [line863]: \(error.localizedDescription, privacy: .public)")
+            }
         }
     }
 }
@@ -899,7 +901,11 @@ public func recordOrStopBlankPad(_ id: Int, engine: AVAudioEngine) {
                 currentEngine.detach(player)
             }
             engine.attach(player)
-            engine.connect(player, to: engine.mainMixerNode, format: format)
+            do {
+                try engine.connectNode(player, to: engine.mainMixerNode, fromBus: 0, toBus: 0, format: format)
+            } catch {
+                padLogger.error("connectNode failed [line902]: \(error.localizedDescription, privacy: .public)")
+            }
             logPadDiag("connected player id=\(i) -> mainMixerNode sr=\(format.sampleRate) ch=\(format.channelCount)")
                 engine.prepare()
         }
@@ -962,7 +968,11 @@ public func recordOrStopBlankPad(_ id: Int, engine: AVAudioEngine) {
     if outConns.isEmpty {
         let mixerFormat = engine.mainMixerNode.inputFormat(forBus: 0)
         let connectFormat = mixerFormat.sampleRate > 0 && mixerFormat.channelCount > 0 ? mixerFormat : rawBuffer.format
-        engine.connect(player, to: engine.mainMixerNode, format: connectFormat)
+        do {
+            try engine.connectNode(player, to: engine.mainMixerNode, fromBus: 0, toBus: 0, format: connectFormat)
+        } catch {
+            padLogger.error("connectNode failed [line965]: \(error.localizedDescription, privacy: .public)")
+        }
         logPadDiag("connected player id=\(id) -> mainMixerNode sr=\(connectFormat.sampleRate) ch=\(connectFormat.channelCount)")
     }
 
@@ -1024,7 +1034,7 @@ public func recordOrStopBlankPad(_ id: Int, engine: AVAudioEngine) {
     if player.engine !== engine {
         engine.attach(player)
     }
-    engine.connect(player, to: engine.mainMixerNode, format: safe15)
+    try engine.connectNode(player, to: engine.mainMixerNode, fromBus: 0, toBus: 0, format: safe15)
     engine.prepare()
     if !engine.isRunning {
         try? engine.start()
@@ -1039,3 +1049,29 @@ try player.playAudio()
 }
 }
 // <<< wonderland-soundboard-safe-trigger <<<
+
+// >>> wonderland-arcade-rise-normalizer >>>
+private func auraNormalizeBuffer(_ buffer: AVAudioPCMBuffer, targetPeak: Float = 0.75) {
+guard let channelData = buffer.floatChannelData else { return }
+let frames = Int(buffer.frameLength)
+let channels = Int(buffer.format.channelCount)
+guard frames > 0, channels > 0 else { return }
+
+var maxPeak: Float = 0
+for ch in 0..<channels {
+    let ptr = channelData[ch]
+    for i in 0..<frames {
+        let v = abs(ptr[i])
+        if v > maxPeak { maxPeak = v }
+    }
+}
+guard maxPeak > 1e-6 else { return }
+let scale = targetPeak / maxPeak
+for ch in 0..<channels {
+    let ptr = channelData[ch]
+    for i in 0..<frames {
+        ptr[i] = max(-0.98, min(0.98, ptr[i] * scale))
+    }
+}
+}
+// <<< wonderland-arcade-rise-normalizer <<<

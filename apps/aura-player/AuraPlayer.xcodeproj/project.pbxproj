@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		63B6955A5028407129BF83C6 /* AuraSidecarV15Validator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77089486F53B6A6314A52264 /* AuraSidecarV15Validator.swift */; };
 		AC6583F101A14CA49E7EAC0E /* AuraSidecarV15.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2724624AEB184107B16DCE02 /* AuraSidecarV15.swift */; };
 		2DE9B8847DB227C1FB7D9F6D /* BinauralCrossfeedDSP.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F277891A602208FCE06A1CF /* BinauralCrossfeedDSP.swift */; };
 		3AB5266628FAF6EC107A6861 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CDEF047AF006B1CD41F978F7 /* Assets.xcassets */; };
@@ -31,6 +32,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		77089486F53B6A6314A52264 /* AuraSidecarV15Validator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/Audio/AuraSidecarV15Validator.swift; sourceTree = "<group>"; };
 		2724624AEB184107B16DCE02 /* AuraSidecarV15.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/Models/AuraSidecarV15.swift; sourceTree = "<group>"; };
 		100DE8B56BCBEFCFD6AB6E76 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		1F277891A602208FCE06A1CF /* BinauralCrossfeedDSP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinauralCrossfeedDSP.swift; sourceTree = "<group>"; };
@@ -224,6 +226,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				63B6955A5028407129BF83C6 /* AuraSidecarV15Validator.swift in Sources */,
 				AC6583F101A14CA49E7EAC0E /* AuraSidecarV15.swift in Sources */,
 				86BF130442EF91830394DFF7 /* AudioLibraryModels.swift in Sources */,
 				EDCE4CE775C723CBBFE6775F /* AudioVaultManager.swift in Sources */,

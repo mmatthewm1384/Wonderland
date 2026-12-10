@@ -48,6 +48,7 @@ public struct AuraSidecarV15: Codable, Sendable {
     public let sourceFile: String?
     public let sourceSha256: String?
     public let outputFile: String?
+    public let sha256: String?
     public let outputSha256: String?
     public let stream: StreamInfo?
     public let dsp: DSPInfo?
@@ -68,6 +69,7 @@ public struct AuraSidecarV15: Codable, Sendable {
             return nil
         }
         let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
         decoder.keyDecodingStrategy = .convertFromSnakeCase
         guard let parsed = try? decoder.decode(AuraSidecarV15.self, from: data),
               parsed.schemaVersion.hasPrefix("1.5.") else {
