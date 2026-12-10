@@ -1,7 +1,52 @@
 import AVFoundation
 import CryptoKit
 import Foundation
+
 import SwiftData
+
+// >>> AURA_VAULT_TITLE_FALLBACK_V15_BEGIN
+extension AudioVaultManager {
+    /// Resolves a display title when index or metadata titles are nil or whitespace.
+    static func resolvedTrackTitle(
+        indexTitle: String?,
+        metadataTitle: String? = nil,
+        fileURL: URL
+    ) -> String {
+        for candidate in [indexTitle, metadataTitle] {
+            if let trimmed = candidate?.trimmingCharacters(in: .whitespacesAndNewlines),
+               !trimmed.isEmpty {
+                return trimmed
+            }
+        }
+
+        let stem = fileURL.deletingPathExtension().lastPathComponent
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        return stem.isEmpty ? fileURL.lastPathComponent : stem
+    }
+
+    /// Validates a v1.5.* sidecar adjacent to `audioURL` (or at `sidecarURL`) using `AuraSidecarV15Validator`.
+    func validateSidecarV15(
+        audioURL: URL,
+        sidecarURL: URL? = nil,
+        fileManager: FileManager = .default
+    ) throws {
+        let resolvedSidecarURL = sidecarURL
+            ?? audioURL.deletingPathExtension().appendingPathExtension("json")
+
+        guard fileManager.fileExists(atPath: resolvedSidecarURL.path) else {
+            return
+        }
+
+        guard fileManager.fileExists(atPath: audioURL.path) else {
+            throw AudioVaultError.unreadableAudioFile
+        }
+
+        let validator = AuraSidecarV15Validator()
+        _ = try validator.validate(audioURL: audioURL, sidecarURL: resolvedSidecarURL)
+    }
+}
+// <<< AURA_VAULT_TITLE_FALLBACK_V15_END
+
 
 enum AudioVaultError: Error, LocalizedError {
     case securityScopeDenied
@@ -197,7 +242,13 @@ final class AudioVaultManager {
                 sha256: hex,
                 relativePath: fileName,
                 sidecarRelativePath: storedSidecarName,
-                title: (sidecarTitle?.isEmpty == false ? sidecarTitle! : extracted.title),
+// >>> AURA_VAULT_TITLE_WIRE_V15_BEGIN
+                title: AudioVaultManager.resolvedTrackTitle(
+                    indexTitle: nil,
+                    metadataTitle: (sidecarTitle?.isEmpty == false ? sidecarTitle : extracted.title),
+                    fileURL: sourceURL
+                ),
+// <<< AURA_VAULT_TITLE_WIRE_V15_END
                 artist: (sidecarArtist?.isEmpty == false ? sidecarArtist! : extracted.artist),
                 album: (sidecarAlbum?.isEmpty == false ? sidecarAlbum! : extracted.album),
                 durationSeconds: sidecar?.stream?.durationSec ?? extracted.duration,
