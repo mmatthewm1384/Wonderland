@@ -18,16 +18,17 @@ private final class StubBiometricUnlocker: BiometricUnlocking, @unchecked Sendab
 
 @MainActor
 final class BoundaryAppCoordinatorBiometricLockTests: XCTestCase {
-    nonisolated(unsafe) private var tempDir: URL!
-    nonisolated(unsafe) private var keychainBackend: InMemoryKeychainBackend!
-    nonisolated(unsafe) private var keychainManager: BoundaryKeychainManager!
-    nonisolated(unsafe) private var dbURL: URL!
+    private nonisolated(unsafe) var tempDir: URL!
+    private nonisolated(unsafe) var keychainBackend: InMemoryKeychainBackend!
+    private nonisolated(unsafe) var keychainManager: BoundaryKeychainManager!
+    private nonisolated(unsafe) var dbURL: URL!
 
     override func setUpWithError() throws {
         try super.setUpWithError()
         let dir = FileManager.default.temporaryDirectory
             .appendingPathComponent("wl_biometric_lock_\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+
         let backend = InMemoryKeychainBackend()
         let manager = BoundaryKeychainManager(backend: backend)
 
@@ -42,8 +43,9 @@ final class BoundaryAppCoordinatorBiometricLockTests: XCTestCase {
         keychainBackend = nil
         if let dir = tempDir {
             try? FileManager.default.removeItem(at: dir)
-            tempDir = nil
         }
+        tempDir = nil
+        dbURL = nil
         try super.tearDownWithError()
     }
 
