@@ -7,13 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		63B6955A5028407129BF83C6 /* AuraSidecarV15Validator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77089486F53B6A6314A52264 /* AuraSidecarV15Validator.swift */; };
-		AC6583F101A14CA49E7EAC0E /* AuraSidecarV15.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2724624AEB184107B16DCE02 /* AuraSidecarV15.swift */; };
+		355F54B468D6452C83E644B4 /* AuraSidecarV15ValidatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB471E3386B04FB8B2EEEE4C /* AuraSidecarV15ValidatorTests.swift */; };
 		2DE9B8847DB227C1FB7D9F6D /* BinauralCrossfeedDSP.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F277891A602208FCE06A1CF /* BinauralCrossfeedDSP.swift */; };
 		3AB5266628FAF6EC107A6861 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CDEF047AF006B1CD41F978F7 /* Assets.xcassets */; };
 		44E720B6D43189FDF2622DA6 /* AuraDSPAndSoundboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68117DCBE4A3CF0FBFD1644C /* AuraDSPAndSoundboard.swift */; };
+		63B6955A5028407129BF83C6 /* Sources/Audio/AuraSidecarV15Validator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77089486F53B6A6314A52264 /* Sources/Audio/AuraSidecarV15Validator.swift */; };
 		6910A1DDAF06708A8A36CDA4 /* BinauralCrossfeedDSPTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B704232C5471E6311A49285F /* BinauralCrossfeedDSPTests.swift */; };
 		86BF130442EF91830394DFF7 /* AudioLibraryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6396BA4A36E8F9E796A08FA /* AudioLibraryModels.swift */; };
+		AC6583F101A14CA49E7EAC0E /* Sources/Models/AuraSidecarV15.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2724624AEB184107B16DCE02 /* Sources/Models/AuraSidecarV15.swift */; };
+		AFFB82DD30CB466A003569B4 /* Sources/Models/AuraSidecarV15.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2724624AEB184107B16DCE02 /* Sources/Models/AuraSidecarV15.swift */; };
 		CBD0E5A4D9DDC7724A403210 /* AuraSoundboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB4EA95985BB21567DDB2724 /* AuraSoundboardView.swift */; };
 		CF58074B4AD0BB40091EAABE /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100DE8B56BCBEFCFD6AB6E76 /* ContentView.swift */; };
 		E71479E10DEE430B0C3211F9 /* AuraPlayerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2212FD4CDD7E5E61629C678F /* AuraPlayerApp.swift */; };
@@ -32,16 +34,17 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		77089486F53B6A6314A52264 /* AuraSidecarV15Validator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/Audio/AuraSidecarV15Validator.swift; sourceTree = "<group>"; };
-		2724624AEB184107B16DCE02 /* AuraSidecarV15.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/Models/AuraSidecarV15.swift; sourceTree = "<group>"; };
+		BB471E3386B04FB8B2EEEE4C /* AuraSidecarV15ValidatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Tests/AuraPlayerTests/AuraSidecarV15ValidatorTests.swift"; sourceTree = "<group>"; };
 		100DE8B56BCBEFCFD6AB6E76 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		1F277891A602208FCE06A1CF /* BinauralCrossfeedDSP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinauralCrossfeedDSP.swift; sourceTree = "<group>"; };
 		2212FD4CDD7E5E61629C678F /* AuraPlayerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuraPlayerApp.swift; sourceTree = "<group>"; };
+		2724624AEB184107B16DCE02 /* Sources/Models/AuraSidecarV15.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/Models/AuraSidecarV15.swift; sourceTree = "<group>"; };
 		2B8D3C68F9B7423F2B26D42E /* AudioVaultManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioVaultManager.swift; sourceTree = "<group>"; };
-		47045B960B2209A262DCCCD0 /* AuraPlayer.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = AuraPlayer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		47045B960B2209A262DCCCD0 /* AuraPlayer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AuraPlayer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		68117DCBE4A3CF0FBFD1644C /* AuraDSPAndSoundboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuraDSPAndSoundboard.swift; sourceTree = "<group>"; };
+		77089486F53B6A6314A52264 /* Sources/Audio/AuraSidecarV15Validator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/Audio/AuraSidecarV15Validator.swift; sourceTree = "<group>"; };
 		8635FCC676F614544636EDEB /* AuraAudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuraAudioEngine.swift; sourceTree = "<group>"; };
-		A39A403A81F2195F49D5A160 /* AuraPlayerTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = AuraPlayerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A39A403A81F2195F49D5A160 /* AuraPlayerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AuraPlayerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A6396BA4A36E8F9E796A08FA /* AudioLibraryModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioLibraryModels.swift; sourceTree = "<group>"; };
 		B704232C5471E6311A49285F /* BinauralCrossfeedDSPTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinauralCrossfeedDSPTests.swift; sourceTree = "<group>"; };
 		CDEF047AF006B1CD41F978F7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -104,6 +107,15 @@
 			path = Storage;
 			sourceTree = "<group>";
 		};
+		AFFB82DE30CB466A003569B4 /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				77089486F53B6A6314A52264 /* Sources/Audio/AuraSidecarV15Validator.swift */,
+				2724624AEB184107B16DCE02 /* Sources/Models/AuraSidecarV15.swift */,
+			);
+			name = "Recovered References";
+			sourceTree = "<group>";
+		};
 		DB86322BA4C178D026AA8248 = {
 			isa = PBXGroup;
 			children = (
@@ -111,6 +123,7 @@
 				38249FA9AF612C37FFFA5149 /* Sources */,
 				646009FB92D5DCD00FC8E0C1 /* Tests */,
 				FA617CA8F1A9D6683F807D5F /* Products */,
+				AFFB82DE30CB466A003569B4 /* Recovered References */,
 			);
 			sourceTree = "<group>";
 		};
@@ -169,7 +182,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 2700;
+				LastUpgradeCheck = 2720;
 				TargetAttributes = {
 					D6D5DD4F76647919D4174206 = {
 						DevelopmentTeam = Z6U62PS86A;
@@ -218,7 +231,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				6910A1DDAF06708A8A36CDA4 /* BinauralCrossfeedDSPTests.swift in Sources */,
-				AC6583F101A14CA49E7EAC0E /* AuraSidecarV15.swift in Sources */,
+				AFFB82DD30CB466A003569B4 /* Sources/Models/AuraSidecarV15.swift in Sources */,
+				355F54B468D6452C83E644B4 /* AuraSidecarV15ValidatorTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -226,8 +240,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				63B6955A5028407129BF83C6 /* AuraSidecarV15Validator.swift in Sources */,
-				AC6583F101A14CA49E7EAC0E /* AuraSidecarV15.swift in Sources */,
+				63B6955A5028407129BF83C6 /* Sources/Audio/AuraSidecarV15Validator.swift in Sources */,
+				AC6583F101A14CA49E7EAC0E /* Sources/Models/AuraSidecarV15.swift in Sources */,
 				86BF130442EF91830394DFF7 /* AudioLibraryModels.swift in Sources */,
 				EDCE4CE775C723CBBFE6775F /* AudioVaultManager.swift in Sources */,
 				F142308EA0AC1457CF252CE6 /* AuraAudioEngine.swift in Sources */,
@@ -256,8 +270,8 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = Z6U62PS86A;
 				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Aura Player";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -273,7 +287,6 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = Z6U62PS86A;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -291,6 +304,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -322,6 +336,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = Z6U62PS86A;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -345,6 +360,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_STRICT_CONCURRENCY = complete;
@@ -357,7 +373,6 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = Z6U62PS86A;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -377,8 +392,8 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = Z6U62PS86A;
 				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Aura Player";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -393,6 +408,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -424,6 +440,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = Z6U62PS86A;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -440,6 +457,7 @@
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_STRICT_CONCURRENCY = complete;

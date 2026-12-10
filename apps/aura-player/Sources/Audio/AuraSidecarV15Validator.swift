@@ -80,9 +80,10 @@ final class AuraSidecarV15Validator {
             throw AuraSidecarValidationError.unsupportedSchemaVersion(sidecar.schemaVersion)
         }
 
-        let expectedHash = [(sidecar.sha256 ?? sidecar.outputSha256 ?? sidecar.sourceSha256), sidecar.sha256]
-            .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }
-            .first(where: { !$0.isEmpty }) ?? ""
+        let candidates: [String?] = [sidecar.outputSha256, sidecar.sha256]
+                let expectedHash = candidates
+                    .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }
+                    .first(where: { !$0.isEmpty }) ?? ""
         guard !expectedHash.isEmpty else {
             throw AuraSidecarValidationError.emptyChecksum
         }
