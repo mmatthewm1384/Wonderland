@@ -3,38 +3,6 @@ import Foundation
 import CryptoKit
 import AVFoundation
 
-struct AuraSidecarV15: Decodable {
-    let schemaVersion: String
-    let outputFile: String
-    let outputPath: String?
-    let sha256: String
-    let channels: Int
-    let sampleRateHz: Int
-    let bitrate: String
-    let targetLufs: Double
-    let targetDbtp: Double
-    let auraMonoEnforced: Bool
-    let id: String?
-    let title: String?
-    let sourceUrl: String?
-
-    enum CodingKeys: String, CodingKey {
-        case schemaVersion = "schema_version"
-        case outputFile = "output_file"
-        case outputPath = "output_path"
-        case sha256
-        case channels
-        case sampleRateHz = "sample_rate_hz"
-        case bitrate
-        case targetLufs = "target_lufs"
-        case targetDbtp = "target_dbtp"
-        case auraMonoEnforced = "aura_mono_enforced"
-        case id
-        case title
-        case sourceUrl = "source_url"
-    }
-}
-
 enum AuraSidecarValidationError: Error, LocalizedError {
     case missingAudioFile(URL)
     case missingSidecarFile(URL)
@@ -104,13 +72,17 @@ final class AuraSidecarV15Validator {
         }
 
         let sidecarData = try Data(contentsOf: sidecarURL)
-        let sidecar = try JSONDecoder().decode(AuraSidecarV15.self, from: sidecarData)
+        let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
+        let sidecar = try decoder.decode(AuraSidecarV15.self, from: sidecarData)
 
-        guard sidecar.schemaVersion == "1.5.0" else {
+        guard sidecar.schemaVersion.hasPrefix("1.5.") else {
             throw AuraSidecarValidationError.unsupportedSchemaVersion(sidecar.schemaVersion)
         }
 
-        let expectedHash = sidecar.sha256.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        let expectedHash = [(sidecar.sha256 ?? sidecar.outputSha256 ?? sidecar.sourceSha256), sidecar.sha256]
+            .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }
+            .first(where: { !$0.isEmpty }) ?? ""
         guard !expectedHash.isEmpty else {
             throw AuraSidecarValidationError.emptyChecksum
         }
@@ -121,15 +93,18 @@ final class AuraSidecarV15Validator {
         }
 
         let monoFormat: AVAudioFormat?
-        if sidecar.auraMonoEnforced {
+        let enforceMono = (sidecar.dsp?.auraRuntimeOutputMode ?? "mono_enforced")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .lowercased() == "mono_enforced"
+        if enforceMono {
             guard let fmt = AVAudioFormat(
                 commonFormat: .pcmFormatFloat32,
-                sampleRate: Double(sidecar.sampleRateHz),
+                sampleRate: sidecar.stream?.sampleRateHz ?? 44100.0,
                 channels: 1,
                 interleaved: false
             ) else {
                 throw AuraSidecarValidationError.invalidAudioFormat(
-                    "Unable to construct 1-channel Float32 format at \(sidecar.sampleRateHz) Hz"
+                    "Unable to construct 1-channel Float32 format at \(sidecar.stream?.sampleRateHz ?? 44100.0) Hz"
                 )
             }
             monoFormat = fmt
@@ -154,7 +129,7 @@ final class AuraSidecarV15Validator {
         guard buffer.frameLength > 0 else {
             throw AuraSidecarValidationError.emptyBuffer
         }
-        guard track.sidecar.auraMonoEnforced, let targetFormat = track.monoFormat else {
+        guard track.monoFormat != nil, let targetFormat = track.monoFormat else {
             return buffer
         }
         if buffer.format.channelCount == 1 && buffer.format.sampleRate == targetFormat.sampleRate {

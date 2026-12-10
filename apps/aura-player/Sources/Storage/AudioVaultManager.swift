@@ -101,6 +101,7 @@ final class AudioVaultManager {
 
             let stem = sourceURL.deletingPathExtension().lastPathComponent
             let adjacentJSON = sourceURL.deletingPathExtension().appendingPathExtension("json")
+            var loadedAdjacentData: Data?
             let loadedAdjacent: AuraSidecarV15? = {
                 guard fileManager.fileExists(atPath: adjacentJSON.path),
                       let raw = try? Data(contentsOf: adjacentJSON, options: .mappedIfSafe),
@@ -108,12 +109,15 @@ final class AudioVaultManager {
                       parsed.schemaVersion.hasPrefix("1.5.") else {
                     return nil
                 }
+                loadedAdjacentData = raw
                 return parsed
             }()
             let sidecar = sidecarsByStem[stem] ?? loadedAdjacent
 
-            if let expectedHash = sidecar?.outputSha256?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(),
-               !expectedHash.isEmpty,
+            let resolvedSidecarHash = [sidecar?.outputSha256, sidecar?.sha256]
+                .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }
+                .first(where: { !$0.isEmpty })
+            if let expectedHash = resolvedSidecarHash,
                expectedHash != hex.lowercased() {
                 throw AudioVaultError.sidecarHashMismatch(expected: expectedHash, actual: hex)
             }
@@ -125,12 +129,13 @@ final class AudioVaultManager {
             if !fileManager.fileExists(atPath: destURL.path) {
                 try data.write(to: destURL, options: .atomic)
             }
+            try validateSidecarIfPresent(for: destURL)
 
             var storedSidecarName: String?
             if let sidecar {
                 let jsonName = "\(hex).json"
                 let jsonDestURL = vaultDirectory.appendingPathComponent(jsonName)
-                if let pickedData = rawSidecarDataByStem[stem] {
+                if let pickedData = rawSidecarDataByStem[stem] ?? loadedAdjacentData {
                     try? pickedData.write(to: jsonDestURL, options: .atomic)
                     storedSidecarName = jsonName
                 } else {
@@ -249,3 +254,14 @@ final class AudioVaultManager {
         return (title, artist, album, durationSeconds, sampleRate, channels)
     }
 }
+
+// --- AURA_SIDECAR_V15_WIRING_START ---
+private extension AudioVaultManager {
+    func validateSidecarIfPresent(for audioURL: URL) throws {
+        let sidecarURL = audioURL.deletingPathExtension().appendingPathExtension("json")
+        guard FileManager.default.fileExists(atPath: sidecarURL.path) else { return }
+        let validator = AuraSidecarV15Validator()
+        _ = try validator.validate(audioURL: audioURL, sidecarURL: sidecarURL)
+    }
+}
+// --- AURA_SIDECAR_V15_WIRING_END ---

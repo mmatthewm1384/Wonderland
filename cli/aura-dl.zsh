@@ -1,68 +1,123 @@
 #!/usr/bin/env zsh
 
-aura_dl() {
+aura-dl() {
   emulate -L zsh
   setopt pipefail
 
   local no_prompt=0 high_ready=0 force_dl=0 url=""
+
   while (( $# > 0 )); do
     case "$1" in
-      --no-prompt) no_prompt=1 ;;
-      --high-ready) high_ready=1 ;;
-      --force) force_dl=1 ;;
-      -*) print -u 2 -- "aura_dl: unknown flag: $1"; return 2 ;;
-      *) url="$1" ;;
+      --no-prompt)
+        no_prompt=1
+        ;;
+      --high-ready)
+        high_ready=1
+        ;;
+      --force)
+        force_dl=1
+        ;;
+      --)
+        shift
+        (( $# > 0 )) && url="$1"
+        break
+        ;;
+      -*)
+        print -u2 -- "aura-dl: unknown option: $1"
+        return 2
+        ;;
+      *)
+        if [[ -z "$url" ]]; then
+          url="$1"
+        fi
+        ;;
     esac
     shift
   done
 
   if [[ -z "$url" ]]; then
-    print -u 2 -- "Usage: aura_dl [--no-prompt] [--high-ready] [--force] <youtube-url>"
+    print -u2 -- "usage: aura-dl [--no-prompt] [--high-ready] [--force] <youtube-url-or-11ch-id>"
     return 2
   fi
 
-  local low_dir="${HOME}/Music/AuraLowReady"
-  local high_dir="${HOME}/Music/AuraReady"
-  local work_dir="/tmp/aura-dl-work"
-  local archive_file="${low_dir}/.aura-dl-archive.txt"
-  local cookies_file="${HOME}/.config/yt-dlp/cookies.txt"
+  if [[ "$url" =~ '^[A-Za-z0-9_-]{11}$' ]]; then
+    url="https://www.youtube.com/watch?v=${url}"
+  fi
 
-  mkdir -p "$low_dir" "$work_dir"
-  rm -f "${work_dir}"/*(N)
-  (( high_ready )) && mkdir -p "$high_dir"
+  local candidate_id="" upper_url="${url:u}"
+  case "$upper_url" in
+    *'REAL_11CH_ID'*|*'FRESH_11CH_ID'*|*'BARE_11CH_ID'*|*'NEW_11CH_ID'*|*'VIDEO_ID'*|*'YOUR_ID_HERE'*|*'<%'*|*'%>'*|*'<'*|*'>'*| *'%3C'* | *'%3E'* )
+      print -u2 -- "aura-dl: rejected placeholder or bracketed URL/ID: $url"
+      return 2
+      ;;
+  esac
 
-  local -a dl_base=(
-    yt-dlp --ignore-config --no-progress
+  if [[ "$url" =~ '[?&]v=([^&#]+)' ]]; then
+    candidate_id="${match[1]}"
+  elif [[ "$url" =~ 'youtu\.be/([^?&#/]+)' ]]; then
+    candidate_id="${match[1]}"
+  elif [[ "$url" =~ '/(shorts|live|embed)/([^?&#/]+)' ]]; then
+    candidate_id="${match[2]}"
+  fi
+
+  if [[ ! "$candidate_id" =~ '^[A-Za-z0-9_-]{11}$' ]]; then
+    print -u2 -- "aura-dl: invalid or non-11-character YouTube ID '${candidate_id:-<none>}' from URL: $url"
+    return 2
+  fi
+
+  local inbox_dir="$HOME/Music/AuraInbox"
+  local low_ready_dir="$HOME/Music/AuraLowReady"
+  local high_ready_dir="$HOME/Music/AuraReady"
+  local archive_file="$HOME/.config/yt-dlp/aura-archive.txt"
+  local cookies_file="$HOME/.config/yt-dlp/cookies.txt"
+  local index_file="$low_ready_dir/aura-index.jsonl"
+  local stamp
+  stamp="$(date +%Y%m%d_%H%M%S)_$$"
+  local work_dir="$inbox_dir/work_${stamp}"
+
+  mkdir -p "$work_dir" "$low_ready_dir" "$(dirname "$archive_file")"
+  touch "$archive_file" "$index_file"
+  (( high_ready )) && mkdir -p "$high_ready_dir"
+
+  local -a base_args=(
+    --ignore-config
+    --no-playlist
     --sleep-requests 1
-    -f "ba[format_id!*=drc][abr<=96]/b[height<=240]"
-    -o "${work_dir}/%(id)s.%(ext)s"
+    -f "bestaudio[ext=m4a][abr<=96]/bestaudio[abr<=96]/bestaudio[ext=m4a]/bestaudio"
+    -o "$work_dir/%(id)s.%(ext)s"
   )
-  (( ! force_dl )) && dl_base+=(--download-archive "$archive_file")
+  (( ! force_dl )) && base_args+=(--download-archive "$archive_file")
 
-  if ! "${dl_base[@]}" "$url"; then
+  if ! yt-dlp "${base_args[@]}" "$url"; then
     if [[ -f "$cookies_file" ]]; then
-      "${dl_base[@]}" --cookies "$cookies_file" "$url" || return 1
+      yt-dlp "${base_args[@]}" --cookies "$cookies_file" "$url" || {
+        rm -rf "$work_dir"
+        return 1
+      }
     else
-      print -u 2 -- "aura_dl: cookieless fetch failed and ${cookies_file} not found"
+      if (( no_prompt == 0 )); then
+        print -u2 -- "aura-dl: yt-dlp failed and $cookies_file not found."
+      fi
+      rm -rf "$work_dir"
       return 1
     fi
   fi
 
-  local -a raw_files
-  raw_files=("${work_dir}"/*(N.om))
-  if (( ${#raw_files[@]} == 0 )); then
-    print -u 2 -- "aura_dl: no downloaded media found in ${work_dir} (URL may already be in archive; pass --force to retry)"
+  local raw_audio
+  raw_audio=("$work_dir"/*(N.om[1]))
+  if [[ -z "$raw_audio" || ! -f "$raw_audio" ]]; then
+    print -u2 -- "aura-dl: no downloaded audio file produced in $work_dir"
+    rm -rf "$work_dir"
     return 1
   fi
 
-  local src="${raw_files[1]}"
-  local base_name="${src:t:r}"
-  local out_low="${low_dir}/${base_name}.m4a"
-  local sidecar="${low_dir}/${base_name}.json"
+  local track_id="${raw_audio:t:r}"
+  local out_m4a="$low_ready_dir/${track_id}.m4a"
+  local out_json="$low_ready_dir/${track_id}.json"
+  local tmp_m4a="$work_dir/${track_id}_norm.m4a"
 
-  local probe_dur
-  probe_dur="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$src" 2>/dev/null || print -r -- "0")"
-  local fade_out_start
+  local probe_dur fade_out_start
+  probe_dur="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$raw_audio" 2>/dev/null || print -r -- "0")"
   fade_out_start="$(
     python3 -c '
 import sys
@@ -76,7 +131,7 @@ print(f"{max(0.0, dur - 0.015):.3f}")
   local pass1_json
   pass1_json="$(
     ffmpeg -hide_banner -nostats -y \
-      -i "$src" \
+      -i "$raw_audio" \
       -af "${af_trim},loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json" \
       -f null - 2>&1 | awk '
         /^\{/ { capture=1 }
@@ -86,7 +141,8 @@ print(f"{max(0.0, dur - 0.015):.3f}")
   )"
 
   if [[ -z "$pass1_json" ]]; then
-    print -u 2 -- "aura_dl: loudnorm pass 1 returned no JSON telemetry"
+    print -u2 -- "aura-dl: loudnorm pass 1 returned no JSON telemetry"
+    rm -rf "$work_dir"
     return 1
   fi
 
@@ -110,58 +166,131 @@ for var, key in (
 
   local af_pass2="${af_trim},loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=${ln_i}:measured_TP=${ln_tp}:measured_LRA=${ln_lra}:measured_thresh=${ln_thresh}:linear=true"
 
-  ffmpeg -hide_banner -y \
-    -i "$src" \
+  ffmpeg -hide_banner -loglevel error -y \
+    -i "$raw_audio" \
     -af "$af_pass2" \
-    -ar 44100 -ac 2 -c:a aac -b:a 64k \
-    "$out_low" || return 1
+    -c:a aac -b:a 64k -ar 44100 -ac 2 \
+    "$tmp_m4a"
 
-  python3 -c '
-import hashlib, json, pathlib, sys
-out_path, sidecar_path, target_lufs, target_dbtp, mono_enforced = sys.argv[1:]
-p = pathlib.Path(out_path)
-digest = hashlib.sha256(p.read_bytes()).hexdigest()
-payload = {
-    "schema_version": "1.5.0",
-    "output_file": p.name,
-    "output_path": str(p),
-    "sha256": digest,
-    "channels": 2,
-    "sample_rate_hz": 44100,
-    "bitrate": "64k",
-    "target_lufs": float(target_lufs),
-    "target_dbtp": float(target_dbtp),
-    "aura_mono_enforced": mono_enforced == "true"
-}
-with open(sidecar_path, "w", encoding="utf-8") as fh:
-    json.dump(payload, fh, indent=2)
-    fh.write("\n")
-' "$out_low" "$sidecar" "-16" "-1.5" "true"
+  mv -f "$tmp_m4a" "$out_m4a"
 
+  local hq_out_path_json="null"
   if (( high_ready )); then
-    mkdir -p "$high_dir"
-    ffmpeg -hide_banner -y \
-      -i "$src" \
+    local out_hq="$high_ready_dir/${track_id}.m4a"
+    ffmpeg -hide_banner -loglevel error -y \
+      -i "$raw_audio" \
       -af "$af_pass2" \
-      -ar 48000 -ac 2 -c:a aac -b:a 192k \
-      "${high_dir}/${base_name}.m4a" || return 1
-  elif (( ! no_prompt )); then
-    print -n -r -- "Also write 48kHz/192k stereo to ~/Music/AuraReady? [y/N] "
-    local reply
-    read -r reply
-    if [[ "$reply" == [yY]* ]]; then
-      mkdir -p "$high_dir"
-      ffmpeg -hide_banner -y \
-        -i "$src" \
-        -af "$af_pass2" \
-        -ar 48000 -ac 2 -c:a aac -b:a 192k \
-        "${high_dir}/${base_name}.m4a" || return 1
-    fi
+      -c:a aac -b:a 192k -ar 48000 -ac 2 \
+      "$out_hq"
+    hq_out_path_json="$(jq -rn --arg p "$out_hq" '$p')"
   fi
 
-  rm -f "${work_dir}"/*(N)
-  print -r -- "Wrote: $out_low"
-  print -r -- "Wrote: $sidecar"
+  local sha256_hex indexed_at
+  sha256_hex="$(shasum -a 256 "$out_m4a" | awk '{print $1}')"
+  indexed_at="$(date -u +%Y-%m-%dT%H:%M:%S.000000+00:00)"
+
+  jq -n \
+    --arg schema_version "1.5.0" \
+    --arg output_file "${track_id}.m4a" \
+    --arg output_path "$out_m4a" \
+    --arg sha256 "$sha256_hex" \
+    --arg bitrate "64k" \
+    --argjson channels 2 \
+    --argjson sample_rate_hz 44100 \
+    --argjson target_lufs "-16.0" \
+    --argjson target_dbtp "-1.5" \
+    --argjson aura_mono_enforced true \
+    '{
+      schema_version: $schema_version,
+      output_file: $output_file,
+      output_path: $output_path,
+      sha256: $sha256,
+      channels: $channels,
+      sample_rate_hz: $sample_rate_hz,
+      bitrate: $bitrate,
+      target_lufs: $target_lufs,
+      target_dbtp: $target_dbtp,
+      aura_mono_enforced: $aura_mono_enforced
+    }' > "$out_json"
+
+  jq -cn \
+    --arg indexed_at "$indexed_at" \
+    --arg schema_version "1.5.0" \
+    --arg id "$track_id" \
+    --arg output_file "${track_id}.m4a" \
+    --arg output_path "$out_m4a" \
+    --argjson hq_output_path "$hq_out_path_json" \
+    --arg sidecar_path "$out_json" \
+    --arg sha256 "$sha256_hex" \
+    --arg bitrate "64k" \
+    --argjson channels 2 \
+    --argjson sample_rate_hz 44100 \
+    --argjson target_lufs "-16.0" \
+    --argjson target_dbtp "-1.5" \
+    --argjson aura_mono_enforced true \
+    --arg source_url "$url" \
+    '{
+      indexed_at: $indexed_at,
+      schema_version: $schema_version,
+      id: $id,
+      title: null,
+      output_file: $output_file,
+      output_path: $output_path,
+      hq_output_path: $hq_output_path,
+      sidecar_path: $sidecar_path,
+      sha256: $sha256,
+      channels: $channels,
+      sample_rate_hz: $sample_rate_hz,
+      bitrate: $bitrate,
+      target_lufs: $target_lufs,
+      target_dbtp: $target_dbtp,
+      aura_mono_enforced: $aura_mono_enforced,
+      source_url: $source_url
+    }' >> "$index_file"
+
+  if ! jq empty "$out_json" 2>/dev/null; then
+    print -u2 -- "aura-dl: sidecar JSON failed jq parse check: $out_json"
+    rm -f -- "$out_json"
+    rm -rf "$work_dir"
+    return 1
+  fi
+
+  local sidecar_sha actual_sha
+  sidecar_sha="$(jq -er '.sha256 // empty' "$out_json" 2>/dev/null || true)"
+  actual_sha="$(shasum -a 256 "$out_m4a" | awk '{print $1}')"
+
+  if [[ -z "$sidecar_sha" || "$sidecar_sha" != "$actual_sha" ]]; then
+    print -u2 -- "aura-dl: sidecar sha256 mismatch for $out_m4a (sidecar=${sidecar_sha:-<empty>} actual=${actual_sha})"
+    rm -f -- "$out_json"
+    rm -rf "$work_dir"
+    return 1
+  fi
+
+  if [[ ! -s "$index_file" ]]; then
+    print -u2 -- "aura-dl: index file missing or empty: $index_file"
+    rm -rf "$work_dir"
+    return 1
+  fi
+
+  local last_index_line index_sha index_id
+  last_index_line="$(tail -n 1 "$index_file")"
+  if ! printf '%s\n' "$last_index_line" | jq empty 2>/dev/null; then
+    print -u2 -- "aura-dl: last aura-index.jsonl entry failed jq parse check: $index_file"
+    rm -rf "$work_dir"
+    return 1
+  fi
+
+  index_id="$(printf '%s\n' "$last_index_line" | jq -er '.id // empty' 2>/dev/null || true)"
+  index_sha="$(printf '%s\n' "$last_index_line" | jq -er '.sha256 // empty' 2>/dev/null || true)"
+
+  if [[ "$index_id" != "$track_id" || -z "$index_sha" || "$index_sha" != "$actual_sha" ]]; then
+    print -u2 -- "aura-dl: last index entry mismatch for $track_id (id=${index_id:-<empty>} sha=${index_sha:-<empty>} actual=${actual_sha})"
+    rm -rf "$work_dir"
+    return 1
+  fi
+
+  rm -rf "$work_dir"
+  print -r -- "READY: $out_m4a ($actual_sha)"
 }
 
 aura-stage-ios() {
@@ -171,35 +300,23 @@ aura-stage-ios() {
   local low_dir="${AURA_LOW_DIR:-$HOME/Music/AuraLowReady}"
   local stage_dir="${AURA_IOS_STAGE_DIR:-$HOME/Music/AuraStageIOS}"
   local index_file="${AURA_INDEX_FILE:-$low_dir/aura-index.jsonl}"
-  local -i dry_run=0
-  local -i clean_first=0
-  local arg
+  local -i dry_run=0 clean_first=0
 
   while (( $# > 0 )); do
-    arg="$1"
-    case "$arg" in
-      --dry-run)
-        dry_run=1
-        ;;
-      --clean)
-        clean_first=1
-        ;;
+    case "$1" in
+      --dry-run) dry_run=1 ;;
+      --clean) clean_first=1 ;;
       -h|--help)
         print -r -- "Usage: aura-stage-ios [--dry-run] [--clean]"
         return 0
         ;;
       *)
-        print -u2 -- "[aura-stage-ios] Unknown option: $arg"
+        print -u2 -- "[aura-stage-ios] Unknown option: $1"
         return 2
         ;;
     esac
     shift
   done
-
-  if ! command -v python3 >/dev/null 2>&1; then
-    print -u2 -- "[aura-stage-ios] Error: python3 is required."
-    return 127
-  fi
 
   if [[ ! -d "$low_dir" ]]; then
     print -u2 -- "[aura-stage-ios] Error: source directory not found: $low_dir"
@@ -233,7 +350,6 @@ for m4a_path in m4a_files:
         print(f"[aura-stage-ios] Skip {stem}: missing sidecar {sidecar_path}", file=sys.stderr)
         skipped_count += 1
         continue
-
     try:
         with open(sidecar_path, "r", encoding="utf-8") as f:
             sc = json.load(f)
@@ -241,29 +357,22 @@ for m4a_path in m4a_files:
         print(f"[aura-stage-ios] Skip {stem}: invalid JSON ({exc})", file=sys.stderr)
         skipped_count += 1
         continue
-
-    got_ver = sc.get("schema_version")
-    if got_ver != "1.5.0":
-        print(f"[aura-stage-ios] Skip {stem}: expected schema_version 1.5.0, got {got_ver!r}", file=sys.stderr)
+    if sc.get("schema_version") != "1.5.0":
+        print(f"[aura-stage-ios] Skip {stem}: expected schema_version 1.5.0, got {sc.get('schema_version')!r}", file=sys.stderr)
         skipped_count += 1
         continue
-
     expected_sha = (sc.get("sha256") or "").strip().lower()
     with open(m4a_path, "rb") as af:
         actual_sha = hashlib.file_digest(af, "sha256").hexdigest().lower()
-
     if not expected_sha or actual_sha != expected_sha:
         print(f"[aura-stage-ios] Skip {stem}: SHA-256 mismatch", file=sys.stderr)
         skipped_count += 1
         continue
-
-    dst_m4a = os.path.join(stage_dir, os.path.basename(m4a_path))
-    dst_json = os.path.join(stage_dir, os.path.basename(sidecar_path))
     if dry_run:
         print(f"[aura-stage-ios] DRY-RUN stage: {m4a_path} + {sidecar_path} -> {stage_dir}")
     else:
-        shutil.copy2(m4a_path, dst_m4a)
-        shutil.copy2(sidecar_path, dst_json)
+        shutil.copy2(m4a_path, os.path.join(stage_dir, os.path.basename(m4a_path)))
+        shutil.copy2(sidecar_path, os.path.join(stage_dir, os.path.basename(sidecar_path)))
         print(f"[aura-stage-ios] Staged {stem} (.m4a + .json) -> {stage_dir}")
     staged_count += 1
 
