@@ -18,27 +18,31 @@ private final class StubBiometricUnlocker: BiometricUnlocking, @unchecked Sendab
 
 @MainActor
 final class BoundaryAppCoordinatorIdleLockTests: XCTestCase {
-    private var tempDir: URL!
-    private var keychainBackend: InMemoryKeychainBackend!
-    private var keychainManager: BoundaryKeychainManager!
-    private var dbURL: URL!
+    nonisolated(unsafe) private var tempDir: URL!
+    nonisolated(unsafe) private var keychainBackend: InMemoryKeychainBackend!
+    nonisolated(unsafe) private var keychainManager: BoundaryKeychainManager!
+    nonisolated(unsafe) private var dbURL: URL!
 
     override func setUpWithError() throws {
         try super.setUpWithError()
-        tempDir = FileManager.default.temporaryDirectory
+        let dir = FileManager.default.temporaryDirectory
             .appendingPathComponent("wl_idle_lock_\(UUID().uuidString)", isDirectory: true)
-        try FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let backend = InMemoryKeychainBackend()
+        let manager = BoundaryKeychainManager(backend: backend)
 
-        keychainBackend = InMemoryKeychainBackend()
-        keychainManager = BoundaryKeychainManager(backend: keychainBackend)
-        dbURL = tempDir.appendingPathComponent("idle_lock.sqlite")
+        tempDir = dir
+        keychainBackend = backend
+        keychainManager = manager
+        dbURL = dir.appendingPathComponent("idle_lock.sqlite")
     }
 
     override func tearDownWithError() throws {
         keychainManager = nil
         keychainBackend = nil
-        if let tempDir {
-            try? FileManager.default.removeItem(at: tempDir)
+        if let dir = tempDir {
+            try? FileManager.default.removeItem(at: dir)
+            tempDir = nil
         }
         try super.tearDownWithError()
     }
