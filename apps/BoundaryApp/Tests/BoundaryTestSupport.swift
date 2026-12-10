@@ -24,7 +24,7 @@ enum RatingStance: String, Equatable, Sendable {
     case noHardLimit
 }
 
-struct StoredLocalRating: Equatable, Sendable {
+struct StoredLocalRating: Codable, Equatable, Sendable {
     let itemID: String
     let catalogVersion: Int
     let stance: RatingStance
@@ -63,16 +63,21 @@ final class BoundaryKeychainManager: @unchecked Sendable {
     }
 }
 
-private struct StoreBackingState {
+private struct PersistedStoreSnapshot: Codable, Sendable {
     var ratings: [String: StoredLocalRating] = [:]
     var mutualMatchesByPair: [String: [String]] = [:]
 }
 
 final class SQLCipherBoundaryStore: @unchecked Sendable {
+    private static let sharedSnapshots = OSAllocatedUnfairLock<[String: PersistedStoreSnapshot]>(
+        initialState: [:]
+    )
+
     private let databaseURL: URL
+    private let snapshotKey: String
+    private let snapshotURL: URL
     private let keychain: BoundaryKeychainManager
     private let keyAccount: String
-    private let stateLock = OSAllocatedUnfairLock<StoreBackingState>(initialState: StoreBackingState())
 
     init(
         databaseURL: URL,
@@ -80,13 +85,48 @@ final class SQLCipherBoundaryStore: @unchecked Sendable {
         keyAccount: String
     ) throws {
         self.databaseURL = databaseURL
+        self.snapshotKey = databaseURL.standardizedFileURL.path
+        self.snapshotURL = databaseURL.appendingPathExtension("fixture.json")
         self.keychain = keychain
         self.keyAccount = keyAccount
+
+        let diskSnapshot: PersistedStoreSnapshot? = {
+            guard FileManager.default.fileExists(atPath: snapshotURL.path),
+                  let data = try? Data(contentsOf: snapshotURL) else {
+                return nil
+            }
+            let decoder = JSONDecoder()
+            decoder.dateDecodingStrategy = .iso8601
+            return try? decoder.decode(PersistedStoreSnapshot.self, from: data)
+        }()
+
+        Self.sharedSnapshots.withLock { map in
+            if let diskSnapshot {
+                map[self.snapshotKey] = diskSnapshot
+            } else if map[self.snapshotKey] == nil {
+                map[self.snapshotKey] = PersistedStoreSnapshot()
+            }
+        }
+
+        if !FileManager.default.fileExists(atPath: databaseURL.path) {
+            try? Data("boundary-store:\(keyAccount)\n".utf8).write(to: databaseURL, options: .atomic)
+        }
+    }
+
+    private func persistDiskLocked(_ snapshot: PersistedStoreSnapshot) {
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        if let encoded = try? encoder.encode(snapshot) {
+            try? encoded.write(to: snapshotURL, options: .atomic)
+        }
     }
 
     func upsertLocalRating(_ rating: StoredLocalRating) throws {
-        stateLock.withLock { state in
-            state.ratings[rating.itemID] = rating
+        Self.sharedSnapshots.withLock { map in
+            var snap = map[self.snapshotKey] ?? PersistedStoreSnapshot()
+            snap.ratings[rating.itemID] = rating
+            map[self.snapshotKey] = snap
+            self.persistDiskLocked(snap)
         }
     }
 
@@ -99,15 +139,18 @@ final class SQLCipherBoundaryStore: @unchecked Sendable {
     ) throws -> [String] {
         _ = (catalogVersion, timestamp)
         let sorted = confirmedMutualItemIDs.sorted()
-        stateLock.withLock { state in
-            state.mutualMatchesByPair[pairID] = sorted
+        Self.sharedSnapshots.withLock { map in
+            var snap = map[self.snapshotKey] ?? PersistedStoreSnapshot()
+            snap.mutualMatchesByPair[pairID] = sorted
+            map[self.snapshotKey] = snap
+            self.persistDiskLocked(snap)
         }
         return sorted
     }
 
     func matches(for pairID: String) -> [String] {
-        stateLock.withLock { state in
-            state.mutualMatchesByPair[pairID] ?? []
+        Self.sharedSnapshots.withLock { map in
+            map[self.snapshotKey]?.mutualMatchesByPair[pairID] ?? []
         }
     }
 
