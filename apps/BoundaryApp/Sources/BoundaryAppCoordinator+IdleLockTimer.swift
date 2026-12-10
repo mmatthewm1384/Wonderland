@@ -22,6 +22,7 @@ extension BoundaryAppCoordinator {
                 self.lockImmediatelyToStandby(reason: "Locked automatically after inactivity.")
             }
         }
+
         setIdleTimerWorkItem(workItem)
         DispatchQueue.main.asyncAfter(deadline: .now() + timeout, execute: workItem)
     }
@@ -35,7 +36,13 @@ extension BoundaryAppCoordinator {
 
     /// Cancels any scheduled idle inactivity lock without altering current lock state.
     func cancelIdleLockTimer() {
-        _ = takeIdleTimerWorkItem()
+        cancelCurrentIdleTimerWorkItem()
+    }
+
+    /// Cancels any pending timer and removes this coordinator's timer box from the registry.
+    /// Call from `stopAll()` and/or coordinator deallocation cleanup.
+    func releaseIdleLockTimerResources() {
+        removeIdleTimerBoxForSelf()
     }
 }
 
@@ -49,9 +56,10 @@ final class IdleLockTimerBox: @unchecked Sendable {
 
     func replace(with nextItem: DispatchWorkItem?) {
         lock.lock()
-        workItem?.cancel()
+        let previous = workItem
         workItem = nextItem
         lock.unlock()
+        previous?.cancel()
     }
 
     func cancelAndClear() {
@@ -83,9 +91,19 @@ private extension BoundaryAppCoordinator {
         boxForSelf().replace(with: item)
     }
 
-    private func takeIdleTimerWorkItem() -> DispatchWorkItem? {
-        let box = boxForSelf()
-        box.cancelAndClear()
-        return nil
+    private func cancelCurrentIdleTimerWorkItem() {
+        let key = ObjectIdentifier(self)
+        Self.idleTimerMapLock.lock()
+        let existingBox = Self.idleTimerBoxes[key]
+        Self.idleTimerMapLock.unlock()
+        existingBox?.cancelAndClear()
+    }
+
+    private func removeIdleTimerBoxForSelf() {
+        let key = ObjectIdentifier(self)
+        Self.idleTimerMapLock.lock()
+        let existingBox = Self.idleTimerBoxes.removeValue(forKey: key)
+        Self.idleTimerMapLock.unlock()
+        existingBox?.cancelAndClear()
     }
 }
