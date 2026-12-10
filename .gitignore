@@ -95,3 +95,4 @@ nadia-claire-v/
 *.ipa
 *.dSYM.zip
 *.dSYM/
+/apps/BoundaryApp/.build/
