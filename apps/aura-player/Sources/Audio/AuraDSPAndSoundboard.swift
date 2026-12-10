@@ -219,12 +219,26 @@ public final class AuraDSPController {
 
         let recordingFile = file
         let tapProvider: @Sendable (AVReadOnlyAudioPCMBuffer, AVAudioTime) -> Void = { readOnlyBuffer, _ in
-            let frames = readOnlyBuffer.frameLength
-            let fmt = readOnlyBuffer.format
-            guard frames > 0,
-                  let pcmBuffer = AVAudioPCMBuffer(pcmFormat: fmt, frameCapacity: AVAudioFrameCount(frames)) else { return }
-            pcmBuffer.frameLength = AVAudioFrameCount(frames)
-            try? recordingFile.write(from: pcmBuffer)
+          let rawFrames = Int(readOnlyBuffer.frameLength)
+          let fmt = readOnlyBuffer.format
+          guard rawFrames > 0, fmt.sampleRate > 0, fmt.channelCount > 0 else { return }
+          let tmpURL = FileManager.default.temporaryDirectory
+            .appendingPathComponent("aura_tap_\(UUID().uuidString).caf")
+          defer { try? FileManager.default.removeItem(at: tmpURL) }
+          do {
+            let writer = try AVAudioFile(forWriting: tmpURL, settings: fmt.settings)
+            try writer.write(from: readOnlyBuffer)
+            let reader = try AVAudioFile(forReading: tmpURL)
+            let count = AVAudioFrameCount(reader.length)
+            guard count > 0,
+                  let pcmBuffer = AVAudioPCMBuffer(pcmFormat: reader.processingFormat, frameCapacity: count) else { return }
+            try reader.read(into: pcmBuffer)
+            if pcmBuffer.frameLength > 0 {
+              try? recordingFile.write(from: pcmBuffer)
+            }
+          } catch {
+            return
+          }
         }
 
         input.removeTap(onBus: 0)

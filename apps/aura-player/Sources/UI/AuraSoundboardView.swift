@@ -190,53 +190,53 @@ public struct AuraSoundboardView: View {
         }
     }
 
-    @ViewBuilder
-    private func blankRecordPlayButton(
-        realID: Int,
-        hasRecordedBuffer: Bool,
-        isPlaying: Bool,
-        alignmentLabel: String
-    ) -> some View {
-        Button {
-            engine.triggerPad(id: realID)
-        } label: {
-            VStack(spacing: 2) {
-                Image(systemName: isPlaying ? "stop.fill" : "play.fill")
-                    .font(.system(size: 11, weight: .semibold))
-                Text("PLAY")
-                    .font(.system(size: 8, weight: .bold, design: .monospaced))
-                    .tracking(0.8)
-            }
-            .frame(width: 42, height: 42)
-            .background(
-                Circle()
-                    .fill(
-                        hasRecordedBuffer
-                            ? (isPlaying ? Color.auraNeonGreen : Color.auraCyan.opacity(0.18))
-                            : Color.white.opacity(0.05)
-                    )
-            )
-            .overlay(
-                Circle()
-                    .strokeBorder(
-                        hasRecordedBuffer
-                            ? (isPlaying ? Color.auraNeonGreen : Color.auraCyan.opacity(0.85))
-                            : Color.white.opacity(0.16),
-                        lineWidth: 1.25
-                    )
-            )
-            .foregroundStyle(
-                hasRecordedBuffer
-                    ? (isPlaying ? Color.auraVoid : Color.auraCyan)
-                    : Color.white.opacity(0.36)
-            )
-            .contentShape(Circle())
-        }
-        .buttonStyle(.plain)
-        .frame(maxWidth: .infinity, alignment: .center)
-        .disabled(!hasRecordedBuffer)
-        .accessibilityLabel("Play blank pad \(realID) \(alignmentLabel)")
+  @ViewBuilder
+  private func blankRecordPlayButton(
+    realID: Int,
+    hasRecordedBuffer: Bool,
+    isPlaying: Bool,
+    alignmentLabel: String
+  ) -> some View {
+    Button {
+      engine.triggerPad(id: realID)
+    } label: {
+      VStack(spacing: 3) {
+        Image(systemName: isPlaying ? "stop.fill" : "play.fill")
+          .font(.system(size: 11, weight: .semibold))
+        Text("PLAY")
+          .font(.system(size: 8, weight: .bold, design: .monospaced))
+          .tracking(0.8)
+      }
+      .frame(width: 42, height: 42)
+      .background(
+        Circle()
+          .fill(
+            hasRecordedBuffer
+              ? (isPlaying ? Color.auraNeonGreen : Color.auraCyan.opacity(0.16))
+              : Color.white.opacity(0.04)
+          )
+      )
+      .overlay(
+        Circle()
+          .strokeBorder(
+            hasRecordedBuffer
+              ? (isPlaying ? Color.auraNeonGreen : Color.auraCyan.opacity(0.85))
+              : Color.white.opacity(0.14),
+            lineWidth: 1.25
+          )
+      )
+      .foregroundStyle(
+        hasRecordedBuffer
+          ? (isPlaying ? Color.auraVoid : Color.auraCyan)
+          : Color.white.opacity(0.32)
+      )
+      .contentShape(Circle())
     }
+    .buttonStyle(.plain)
+    .frame(maxWidth: .infinity, alignment: .center)
+    .disabled(!hasRecordedBuffer)
+    .accessibilityLabel("Play blank pad \(realID) \(alignmentLabel)")
+  }
 
     private func padTileView(realID: Int, accentColor: Color) -> some View {
         let isRecording = engine.activeRecordingPadID == realID
@@ -255,43 +255,46 @@ public struct AuraSoundboardView: View {
                 .minimumScaleFactor(0.75)
                 .foregroundColor(isPlaying ? .black : (isBlankBank && !hasRecordedBuffer ? .gray : .white))
 
-            if isBlankBank {
-                VStack(spacing: 6) {
-                    blankRecordPlayButton(
-                        realID: realID,
-                        hasRecordedBuffer: hasRecordedBuffer,
-                        isPlaying: isPlaying,
-                        alignmentLabel: "top"
-                    )
-                    Button {
-                        engine.dspController.recordOrStopBlankPad(realID, engine: engine.engine)
-                    } label: {
-                        VStack(spacing: 2) {
-                            Image(systemName: isRecording ? "stop.fill" : "mic.fill")
-                                .font(.system(size: 11, weight: .semibold))
-                            Text(isRecording ? "STOP" : "REC")
-                                .font(.system(size: 8, weight: .bold, design: .monospaced))
-                                .tracking(0.8)
-                        }
-                        .frame(width: 42, height: 42)
-                        .background(
-                            Circle()
-                                .fill(isRecording ? Color.auraCrimson : Color.auraPurple.opacity(0.2))
-                        )
-                        .overlay(
-                            Circle()
-                                .strokeBorder(
-                                    isRecording ? Color.white.opacity(0.9) : Color.auraPurple.opacity(0.85),
-                                    lineWidth: 1.25
-                                )
-                        )
-                        .foregroundStyle(Color.white)
-                        .contentShape(Circle())
-                    }
-                    .buttonStyle(.plain)
-                    .frame(maxWidth: .infinity, alignment: .center)
-                }
-            } else {
+      if isBlankBank {
+        Spacer(minLength: 2)
+        VStack(spacing: 10) {
+          blankRecordPlayButton(
+            realID: realID,
+            hasRecordedBuffer: hasRecordedBuffer,
+            isPlaying: isPlaying,
+            alignmentLabel: "top"
+          )
+          Button {
+            engine.dspController.recordOrStopBlankPad(realID, engine: engine.engine)
+          } label: {
+            VStack(spacing: 3) {
+              Image(systemName: isRecording ? "stop.fill" : "mic.fill")
+                .font(.system(size: 11, weight: .semibold))
+              Text(isRecording ? "STOP" : "REC")
+                .font(.system(size: 8, weight: .bold, design: .monospaced))
+                .tracking(0.8)
+            }
+            .frame(width: 42, height: 42)
+            .background(
+              Circle()
+                .fill(isRecording ? Color.auraCrimson : Color.auraPurple.opacity(0.18))
+            )
+            .overlay(
+              Circle()
+                .strokeBorder(
+                  isRecording ? Color.white.opacity(0.85) : Color.auraPurple.opacity(0.85),
+                  lineWidth: 1.25
+                )
+            )
+            .foregroundStyle(Color.white)
+            .contentShape(Circle())
+          }
+          .buttonStyle(.plain)
+          .frame(maxWidth: .infinity, alignment: .center)
+        }
+        Spacer(minLength: 2)
+        }
+        else {
                 let circleIdleColor = accentColor == Color.auraCyan ? Color.auraPurple : Color.auraNeonGreen
                 Button {
                     engine.triggerPad(id: realID)
