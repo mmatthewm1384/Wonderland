@@ -83,3 +83,6 @@ silent-silicon-md/exports/
 
 # Google Drive desktop pointer stubs
 *.gdoc
+
+# Local dossier workspace & manifest snapshots
+nadia-claire-v/
