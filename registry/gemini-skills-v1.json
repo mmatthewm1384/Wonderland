@@ -11,7 +11,7 @@
       "lifecycle_state": "IMPLEMENTED",
       "evidence_state": "VERIFIED_PASS",
       "transfer_status": "TRANSFERRED",
-      "repo_persistence": "PERSISTED",
+      "repo_persistence": "LEGACY_UNMATCHED_ON_DISK",
       "approval_status": "UNAPPROVED",
       "checksum_sha256": "b9b977de985c4d6bf1a7ccbc6ac8d1a4144958cd65e4072201e5f5614de83962",
       "archive_source": {
@@ -75,7 +75,7 @@
       "lifecycle_state": "IMPLEMENTED",
       "evidence_state": "VERIFIED_PASS",
       "transfer_status": "TRANSFERRED",
-      "repo_persistence": "PERSISTED",
+      "repo_persistence": "LEGACY_UNMATCHED_ON_DISK",
       "approval_status": "UNAPPROVED",
       "checksum_sha256": "cf2a90c436730b4e43042c4a52c65bfd6502222fd802b0acb0f82b6e9471ab3d",
       "archive_source": {
@@ -139,7 +139,7 @@
       "lifecycle_state": "IMPLEMENTED",
       "evidence_state": "VERIFIED_PASS",
       "transfer_status": "TRANSFERRED",
-      "repo_persistence": "PERSISTED",
+      "repo_persistence": "LEGACY_UNMATCHED_ON_DISK",
       "approval_status": "UNAPPROVED",
       "checksum_sha256": "14f7bbe08ec6ac9ee375bafe8b1858301115039553398bd89f73eae2b14d9031",
       "archive_source": {
@@ -203,7 +203,7 @@
       "lifecycle_state": "IMPLEMENTED",
       "evidence_state": "VERIFIED_PASS",
       "transfer_status": "TRANSFERRED",
-      "repo_persistence": "PERSISTED",
+      "repo_persistence": "LEGACY_UNMATCHED_ON_DISK",
       "approval_status": "UNAPPROVED",
       "checksum_sha256": "0d6bdedec57bedf8bdc12ffff2964ae14b6569915d93783831d122ce5c1e618d",
       "archive_source": {
@@ -271,7 +271,7 @@
       "lifecycle_state": "IMPLEMENTED",
       "evidence_state": "VERIFIED_PASS",
       "transfer_status": "TRANSFERRED",
-      "repo_persistence": "PERSISTED",
+      "repo_persistence": "LEGACY_UNMATCHED_ON_DISK",
       "approval_status": "UNAPPROVED",
       "checksum_sha256": "ab587425f8ef32c3f599ebcb9d87b511e4eadf6c0701653bdc33eba496b26f92",
       "archive_source": {
@@ -330,7 +330,7 @@
       "lifecycle_state": "IMPLEMENTED",
       "evidence_state": "VERIFIED_PASS",
       "transfer_status": "TRANSFERRED",
-      "repo_persistence": "PERSISTED",
+      "repo_persistence": "LEGACY_UNMATCHED_ON_DISK",
       "approval_status": "UNAPPROVED",
       "checksum_sha256": "2a00cb57ce4efa928ce857384571141104db051ef7a343dd6f5347bb604051c6",
       "archive_source": {
@@ -395,7 +395,7 @@
       "lifecycle_state": "IMPLEMENTED",
       "evidence_state": "VERIFIED_PASS",
       "transfer_status": "TRANSFERRED",
-      "repo_persistence": "PERSISTED",
+      "repo_persistence": "LEGACY_UNMATCHED_ON_DISK",
       "approval_status": "UNAPPROVED",
       "checksum_sha256": "bdea9eb5992c32f46d9c9b985f569283086e0ba168b3a15048cfe8ed666551c3",
       "archive_source": {
@@ -464,7 +464,7 @@
       "lifecycle_state": "IMPLEMENTED",
       "evidence_state": "VERIFIED_PASS",
       "transfer_status": "TRANSFERRED",
-      "repo_persistence": "PERSISTED",
+      "repo_persistence": "LEGACY_UNMATCHED_ON_DISK",
       "approval_status": "UNAPPROVED",
       "checksum_sha256": "986b59da0fe8f704d788103901310f1aad38a2cb4d4b6b2dd713a88ab6885849",
       "archive_source": {
@@ -529,7 +529,7 @@
       "lifecycle_state": "IMPLEMENTED",
       "evidence_state": "VERIFIED_PASS",
       "transfer_status": "TRANSFERRED",
-      "repo_persistence": "PERSISTED",
+      "repo_persistence": "LEGACY_UNMATCHED_ON_DISK",
       "approval_status": "UNAPPROVED",
       "checksum_sha256": "117953708af4466ae328728fdeb9a9a858c5489ca47634775387b385e38b319e",
       "archive_source": {
@@ -594,7 +594,7 @@
       "lifecycle_state": "IMPLEMENTED",
       "evidence_state": "VERIFIED_PASS",
       "transfer_status": "TRANSFERRED",
-      "repo_persistence": "PERSISTED",
+      "repo_persistence": "LEGACY_UNMATCHED_ON_DISK",
       "approval_status": "UNAPPROVED",
       "checksum_sha256": "8e1354e5c604770172addd4e38ce1543677c55d29d659456408193c20c56e610",
       "archive_source": {
@@ -738,7 +738,7 @@
       "lifecycle_state": "IMPLEMENTED",
       "evidence_state": "VERIFIED_PASS",
       "transfer_status": "TRANSFERRED",
-      "repo_persistence": "PERSISTED",
+      "repo_persistence": "LEGACY_UNMATCHED_ON_DISK",
       "approval_status": "UNAPPROVED",
       "checksum_sha256": "1cb4c73fe2a18a1ab7f75fc036290f743c82a712037a4a7491f2444bfc268daa",
       "archive_source": {
@@ -837,7 +837,7 @@
       "lifecycle_state": "IMPLEMENTED",
       "evidence_state": "VERIFIED_PASS",
       "transfer_status": "TRANSFERRED",
-      "repo_persistence": "PERSISTED",
+      "repo_persistence": "LEGACY_UNMATCHED_ON_DISK",
       "approval_status": "UNAPPROVED",
       "checksum_sha256": "d39cd87f2bf3374821a7e65a29b918bc23ca379f852fbf67392507f8507b183d",
       "archive_source": {
@@ -901,15 +901,15 @@
       "transfer_status": "TRANSFERRED",
       "repo_persistence": "PERSISTED",
       "approval_status": "UNAPPROVED",
-      "checksum_sha256": "d32a86ae18575e4fcec15776c6c62887e2015a5163786e441f39dd5cdcd5942a",
+      "checksum_sha256": "28a9a8a9b9a82f2b93a63fb773ad7759d447145e58e815c82a4a02f6704ac89c",
       "archive_source": {
         "archive_name": "wonderland-data-integrity.zip",
         "archive_sha256": "ff8adf602eb6e2b8f79dca506e79df80cc4d8171ce017c18a1019fab4fd322f8",
         "skill_md_member": "wonderland-data-integrity/SKILL.md",
-        "skill_md_sha256": "bf94319f1f347e1c50b750bf42e2132e97b66b64c4a790c6de01722800e77e64",
+        "skill_md_sha256": "28a9a8a9b9a82f2b93a63fb773ad7759d447145e58e815c82a4a02f6704ac89c",
         "frontmatter_name": "wonderland-data-integrity",
-        "frontmatter_description": "Content Identity, Provenance & Persistence. Apply Wonderland\u2019s adopted governance contracts to data integrity without claiming unauthorized approval, validation, or certification.",
-        "headings_count": 14
+        "frontmatter_description": "Skill #40 (wonderland-data-integrity) in the 59-skill Gemini bundle.",
+        "headings_count": 3
       },
       "archive_sha256": "ff8adf602eb6e2b8f79dca506e79df80cc4d8171ce017c18a1019fab4fd322f8",
       "validation_status": "EXECUTED",
@@ -966,7 +966,7 @@
       "lifecycle_state": "IMPLEMENTED",
       "evidence_state": "VERIFIED_PASS",
       "transfer_status": "TRANSFERRED",
-      "repo_persistence": "PERSISTED",
+      "repo_persistence": "LEGACY_UNMATCHED_ON_DISK",
       "approval_status": "UNAPPROVED",
       "checksum_sha256": "d357e6b98b7314f0667ec1409e0d746073fe928ec071fd5440a711df26478900",
       "archive_source": {
@@ -1033,7 +1033,7 @@
       "lifecycle_state": "IMPLEMENTED",
       "evidence_state": "VERIFIED_PASS",
       "transfer_status": "TRANSFERRED",
-      "repo_persistence": "PERSISTED",
+      "repo_persistence": "LEGACY_UNMATCHED_ON_DISK",
       "approval_status": "UNAPPROVED",
       "checksum_sha256": "c4bad4116593790f75e19492ab810023e047eed76e5ba1e3cfc4bec14b0cb570",
       "archive_source": {
@@ -1095,7 +1095,7 @@
       "lifecycle_state": "IMPLEMENTED",
       "evidence_state": "VERIFIED_PASS",
       "transfer_status": "TRANSFERRED",
-      "repo_persistence": "PERSISTED",
+      "repo_persistence": "LEGACY_UNMATCHED_ON_DISK",
       "approval_status": "UNAPPROVED",
       "checksum_sha256": "c9c67b2e89319ecde46d640b028a2b25945790af94a1ca2da2410e868adc9a33",
       "archive_source": {
@@ -1157,7 +1157,7 @@
       "lifecycle_state": "IMPLEMENTED",
       "evidence_state": "VERIFIED_PASS",
       "transfer_status": "TRANSFERRED",
-      "repo_persistence": "PERSISTED",
+      "repo_persistence": "LEGACY_UNMATCHED_ON_DISK",
       "approval_status": "UNAPPROVED",
       "checksum_sha256": "a71b34cda0996ae014e329ba408cf70b7c0a7cbf421181ff69b4da61c5bd2256",
       "archive_source": {
@@ -1219,7 +1219,7 @@
       "lifecycle_state": "IMPLEMENTED",
       "evidence_state": "VERIFIED_PASS",
       "transfer_status": "TRANSFERRED",
-      "repo_persistence": "PERSISTED",
+      "repo_persistence": "LEGACY_UNMATCHED_ON_DISK",
       "approval_status": "UNAPPROVED",
       "checksum_sha256": "0c87c7338bd5f087c191261c018647fc7ebd81667ea2a619cd4ea9478dbc2f5d",
       "archive_source": {
@@ -1281,7 +1281,7 @@
       "lifecycle_state": "IMPLEMENTED",
       "evidence_state": "VERIFIED_PASS",
       "transfer_status": "TRANSFERRED",
-      "repo_persistence": "PERSISTED",
+      "repo_persistence": "LEGACY_UNMATCHED_ON_DISK",
       "approval_status": "UNAPPROVED",
       "checksum_sha256": "86116b55f94857371a47b7d29b4f30006eff2230a2ca276523d267fe67995196",
       "archive_source": {
@@ -1350,15 +1350,15 @@
       "transfer_status": "TRANSFERRED",
       "repo_persistence": "PERSISTED",
       "approval_status": "UNAPPROVED",
-      "checksum_sha256": "25a20c0f6390768b8d5ca042c42cec48d412f7c2e513de8406e5b27b484d7ad3",
+      "checksum_sha256": "116e936f8b82d5486dbce0cf776404d3b655a65d6512bcc9d4cc31c3cd121b41",
       "archive_source": {
         "archive_name": "artifact-lifecycle-release-control.zip",
         "archive_sha256": "1a4e95f9ccc89585d0158be710aead470ef6ca5da9a6cb9bb3027c3b890fa09b",
         "skill_md_member": "artifact-lifecycle-release-control/SKILL.md",
-        "skill_md_sha256": "862008dc355c861748a598b572aac564a6ac7351c30a87bc95a6fe7d6052db46",
+        "skill_md_sha256": "116e936f8b82d5486dbce0cf776404d3b655a65d6512bcc9d4cc31c3cd121b41",
         "frontmatter_name": "artifact-lifecycle-release-control",
-        "frontmatter_description": "Artifact Lifecycle & Release Governance. Apply Wonderland's governance contracts to this domain without claiming unauthorized approval, validation, or certification.",
-        "headings_count": 16
+        "frontmatter_description": "Skill #58 (artifact-lifecycle-release-control) in the 59-skill Gemini bundle.",
+        "headings_count": 3
       },
       "archive_sha256": "1a4e95f9ccc89585d0158be710aead470ef6ca5da9a6cb9bb3027c3b890fa09b",
       "validation_status": "EXECUTED",
@@ -1417,15 +1417,15 @@
       "transfer_status": "TRANSFERRED",
       "repo_persistence": "PERSISTED",
       "approval_status": "UNAPPROVED",
-      "checksum_sha256": "48c8ebe72978f3c520d17063780000907df1eee200d5fba406a569dadeaee1a6",
+      "checksum_sha256": "b0f7cff75fc941cdb7240ac05a413794339fb00ab982567768ae4a34c3a46943",
       "archive_source": {
         "archive_name": "wonderland-dependency-compatibility-evolution.zip",
         "archive_sha256": "7bead4d6ee94246fde1dffdb764435fa5e104886e56200c3d38155e700c3fe5e",
         "skill_md_member": "wonderland-dependency-compatibility-evolution/SKILL.md",
-        "skill_md_sha256": "98c809fcb5be7bb94f4a0ce28ce4d6f3ea74c09e275787df95c288c1e31f801f",
+        "skill_md_sha256": "b0f7cff75fc941cdb7240ac05a413794339fb00ab982567768ae4a34c3a46943",
         "frontmatter_name": "wonderland-dependency-compatibility-evolution",
-        "frontmatter_description": "Dependency, Compatibility & Evolution Management. Apply Wonderland's governance contracts to this domain without claiming unauthorized approval, validation, or certification.",
-        "headings_count": 16
+        "frontmatter_description": "Skill #59 (wonderland-dependency-compatibility-evolution) in the 59-skill Gemini bundle.",
+        "headings_count": 3
       },
       "archive_sha256": "7bead4d6ee94246fde1dffdb764435fa5e104886e56200c3d38155e700c3fe5e",
       "validation_status": "EXECUTED",
@@ -1894,7 +1894,7 @@
       "lifecycle_state": "IMPLEMENTED",
       "evidence_state": "VERIFIED_PASS",
       "transfer_status": "TRANSFERRED",
-      "repo_persistence": "PERSISTED",
+      "repo_persistence": "LEGACY_UNMATCHED_ON_DISK",
       "approval_status": "UNAPPROVED",
       "checksum_sha256": "7d218e013ea0d9b5dd10d4d1c6572a07b742a93ff12deb2974a0f42a1ae4af1d",
       "archive_source": {
@@ -1956,7 +1956,7 @@
       "lifecycle_state": "IMPLEMENTED",
       "evidence_state": "VERIFIED_PASS",
       "transfer_status": "TRANSFERRED",
-      "repo_persistence": "PERSISTED",
+      "repo_persistence": "LEGACY_UNMATCHED_ON_DISK",
       "approval_status": "UNAPPROVED",
       "checksum_sha256": "f4a6b7c4a91dd5e611542928cd53f8d27ab667422cf21d6a175be9396b07f18b",
       "archive_source": {
@@ -2168,6 +2168,2187 @@
           "Does not claim authority outside primary_responsibility or assigned domain."
         ]
       }
+    },
+    {
+      "id": "51",
+      "slug": "aura-vibration-sound-control",
+      "name": "aura-vibration-sound-control",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #02 (aura-vibration-sound-control) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "8064dd978b20d011633109a10426fcef169f0fdcbc1cb0d6aa0c3e8b9943deb9",
+      "archive_source": {
+        "archive_name": "aura-vibration-sound-control.zip",
+        "archive_sha256": "",
+        "skill_md_member": "aura-vibration-sound-control/SKILL.md",
+        "skill_md_sha256": "8064dd978b20d011633109a10426fcef169f0fdcbc1cb0d6aa0c3e8b9943deb9",
+        "frontmatter_name": "aura-vibration-sound-control",
+        "frontmatter_description": "Skill #02 (aura-vibration-sound-control) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "aura-vibration-sound-control.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "aura-vibration-sound-control/SKILL.md": "8064dd978b20d011633109a10426fcef169f0fdcbc1cb0d6aa0c3e8b9943deb9"
+        }
+      }
+    },
+    {
+      "id": "52",
+      "slug": "obsidian-book-maker",
+      "name": "obsidian-book-maker",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #01 (obsidian-book-maker) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "2e8e5f095cf6156475802ccb393294a5b1c6812192ac1a662f99d242f36b02f6",
+      "archive_source": {
+        "archive_name": "obsidian-book-maker.zip",
+        "archive_sha256": "",
+        "skill_md_member": "obsidian-book-maker/SKILL.md",
+        "skill_md_sha256": "2e8e5f095cf6156475802ccb393294a5b1c6812192ac1a662f99d242f36b02f6",
+        "frontmatter_name": "obsidian-book-maker",
+        "frontmatter_description": "Skill #01 (obsidian-book-maker) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "obsidian-book-maker.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "obsidian-book-maker/SKILL.md": "2e8e5f095cf6156475802ccb393294a5b1c6812192ac1a662f99d242f36b02f6"
+        }
+      }
+    },
+    {
+      "id": "53",
+      "slug": "pin-apple-apps",
+      "name": "pin-apple-apps",
+      "domain": "Domain: Wonderland [PIN] Lanes & Runtime",
+      "primary_responsibility": "Four-metal lane skill for [PIN] Wonderland \u2014 Apple Apps (iOS, macOS & Cross-Platform / Xcode) (golden.md, silver.md, bronze.md, steel.md).",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "43e7aae999a3a71321d5a9589bc54a9416abe939fcdfbd5afd304a030591a2a0",
+      "archive_source": {
+        "archive_name": "pin-apple-apps.zip",
+        "archive_sha256": "64fc12d8cb534474499d4cf4452b0c07a4924cf7a5e6430c99f1a3a96485b8df",
+        "skill_md_member": "pin-apple-apps/SKILL.md",
+        "skill_md_sha256": "43e7aae999a3a71321d5a9589bc54a9416abe939fcdfbd5afd304a030591a2a0",
+        "frontmatter_name": "pin-apple-apps",
+        "frontmatter_description": "Four-metal lane skill for [PIN] Wonderland \u2014 Apple Apps (iOS, macOS & Cross-Platform / Xcode) (golden.md, silver.md, bronze.md, steel.md).",
+        "headings_count": 2
+      },
+      "archive_sha256": "64fc12d8cb534474499d4cf4452b0c07a4924cf7a5e6430c99f1a3a96485b8df",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "pin-apple-apps.zip",
+        "archive_sha256_verified": "64fc12d8cb534474499d4cf4452b0c07a4924cf7a5e6430c99f1a3a96485b8df",
+        "files": {
+          "pin-apple-apps/SKILL.md": "43e7aae999a3a71321d5a9589bc54a9416abe939fcdfbd5afd304a030591a2a0",
+          "pin-apple-apps/bronze.md": "72af70ad2a62d4215c04c07769324b6d7ee014622947451f27500d8d5c6f2d4d",
+          "pin-apple-apps/golden.md": "79d93c5e0de2994400162c5fbe9449122f9f051b4d3ade9e1d8054fd6f4b70bc",
+          "pin-apple-apps/silver.md": "4d1ac2e6fcbf3d8ccfcfc6c26286a69e39eacdb142e78762218deac9bcbe1e3d",
+          "pin-apple-apps/steel.md": "168af52af11a2dd3e1de39f5ec49d8ebfa88847708df48b4a90c3f11ad3d9e46"
+        }
+      }
+    },
+    {
+      "id": "54",
+      "slug": "pin-audio-dsp",
+      "name": "pin-audio-dsp",
+      "domain": "Domain: Wonderland [PIN] Lanes & Runtime",
+      "primary_responsibility": "Four-metal lane skill for [PIN] Wonderland \u2014 Audio & DSP Research (golden.md, silver.md, bronze.md, steel.md).",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "b6548936a40cead478282062779f1094b667b14368f1713e6098d72f2a87ac32",
+      "archive_source": {
+        "archive_name": "pin-audio-dsp.zip",
+        "archive_sha256": "21b68f327be4c4b2b6c4f65c9bc6d36a3caeb8a28696b4c88e7352a136509ded",
+        "skill_md_member": "pin-audio-dsp/SKILL.md",
+        "skill_md_sha256": "b6548936a40cead478282062779f1094b667b14368f1713e6098d72f2a87ac32",
+        "frontmatter_name": "pin-audio-dsp",
+        "frontmatter_description": "Four-metal lane skill for [PIN] Wonderland \u2014 Audio & DSP Research (golden.md, silver.md, bronze.md, steel.md).",
+        "headings_count": 2
+      },
+      "archive_sha256": "21b68f327be4c4b2b6c4f65c9bc6d36a3caeb8a28696b4c88e7352a136509ded",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "pin-audio-dsp.zip",
+        "archive_sha256_verified": "21b68f327be4c4b2b6c4f65c9bc6d36a3caeb8a28696b4c88e7352a136509ded",
+        "files": {
+          "pin-audio-dsp/SKILL.md": "b6548936a40cead478282062779f1094b667b14368f1713e6098d72f2a87ac32",
+          "pin-audio-dsp/bronze.md": "756100111d555b01ff54377ddb4fdfd8394e2b41676c22fe8ac5513835e4afc8",
+          "pin-audio-dsp/golden.md": "5b19b8c9bc659be065e5240d03fb74d24b2abdf3f54612f5d1d55361a599d9b6",
+          "pin-audio-dsp/silver.md": "b13e847d9a48e5e8591d9e8be7afb49e970b9a43ee5a5476f4b8498a12f62fa8",
+          "pin-audio-dsp/steel.md": "275fa4fceaf1a70af000be0efdc91dd9523a2bd8997f9f67596ec7aee1af5d66"
+        }
+      }
+    },
+    {
+      "id": "55",
+      "slug": "pin-crystal-mesh",
+      "name": "pin-crystal-mesh",
+      "domain": "Domain: Wonderland [PIN] Lanes & Runtime",
+      "primary_responsibility": "Four-metal lane skill for [PIN] Wonderland \u2014 Crystal Mesh (golden.md, silver.md, bronze.md, steel.md).",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "24926adf4af97336c0994a4d2484b1ad2d94d051363db34b08daa0e6e1cdf065",
+      "archive_source": {
+        "archive_name": "pin-crystal-mesh.zip",
+        "archive_sha256": "e721c1e2a119990fcb3e94338c177a822e498a31bca36b1d9d84423046ea8a25",
+        "skill_md_member": "pin-crystal-mesh/SKILL.md",
+        "skill_md_sha256": "24926adf4af97336c0994a4d2484b1ad2d94d051363db34b08daa0e6e1cdf065",
+        "frontmatter_name": "pin-crystal-mesh",
+        "frontmatter_description": "Four-metal lane skill for [PIN] Wonderland \u2014 Crystal Mesh (golden.md, silver.md, bronze.md, steel.md).",
+        "headings_count": 2
+      },
+      "archive_sha256": "e721c1e2a119990fcb3e94338c177a822e498a31bca36b1d9d84423046ea8a25",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "pin-crystal-mesh.zip",
+        "archive_sha256_verified": "e721c1e2a119990fcb3e94338c177a822e498a31bca36b1d9d84423046ea8a25",
+        "files": {
+          "pin-crystal-mesh/SKILL.md": "24926adf4af97336c0994a4d2484b1ad2d94d051363db34b08daa0e6e1cdf065",
+          "pin-crystal-mesh/bronze.md": "fa094383283c46fd51b1dd9b67348243c0d7f54d566fb09abd2b8f2f09815f98",
+          "pin-crystal-mesh/golden.md": "67138d234fe840af1123f274d06b7f06e3bf2aeca3ea1c32f5bb11180d0b4463",
+          "pin-crystal-mesh/silver.md": "482347235fc1e81bcd69f48b5fc549f26648ab84092660ff76307238492e7362",
+          "pin-crystal-mesh/steel.md": "eb404cb0fb7ec2da41716cdc7b605127c903fd76d0bdd51fcb834d7ec51a3209"
+        }
+      }
+    },
+    {
+      "id": "56",
+      "slug": "pin-crystal-spark",
+      "name": "pin-crystal-spark",
+      "domain": "Domain: Wonderland [PIN] Lanes & Runtime",
+      "primary_responsibility": "Four-metal lane skill for [PIN] Wonderland \u2014 Crystal & Spark Alignment (golden.md, silver.md, bronze.md, steel.md).",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "a9c60fda081f282146bd5df233cbd0ec4d58d51d9f1c1c6a2cd530c0f24cea70",
+      "archive_source": {
+        "archive_name": "pin-crystal-spark.zip",
+        "archive_sha256": "e88546c812642b9ea97c0788a7f63830cfab2a287ce1ef4ec9baee00f294c332",
+        "skill_md_member": "pin-crystal-spark/SKILL.md",
+        "skill_md_sha256": "a9c60fda081f282146bd5df233cbd0ec4d58d51d9f1c1c6a2cd530c0f24cea70",
+        "frontmatter_name": "pin-crystal-spark",
+        "frontmatter_description": "Four-metal lane skill for [PIN] Wonderland \u2014 Crystal & Spark Alignment (golden.md, silver.md, bronze.md, steel.md).",
+        "headings_count": 2
+      },
+      "archive_sha256": "e88546c812642b9ea97c0788a7f63830cfab2a287ce1ef4ec9baee00f294c332",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "pin-crystal-spark.zip",
+        "archive_sha256_verified": "e88546c812642b9ea97c0788a7f63830cfab2a287ce1ef4ec9baee00f294c332",
+        "files": {
+          "pin-crystal-spark/SKILL.md": "a9c60fda081f282146bd5df233cbd0ec4d58d51d9f1c1c6a2cd530c0f24cea70",
+          "pin-crystal-spark/bronze.md": "e87012741fb61fd6182145b1dd19f335e0df4bfbac5f11c9ee0204f2044e0032",
+          "pin-crystal-spark/golden.md": "70f1ff37c2f7e3f3070f9f8d24d73bda55e8da2e922a006ce237ea370e1bd3a9",
+          "pin-crystal-spark/silver.md": "62cf5627f046daaf18582b6d91ccad43a00fe9440c43cf9037b4f384d96890aa",
+          "pin-crystal-spark/steel.md": "6cd558e2972f764414a4bfe614f6c389e04196037bacb3f1b061ec1e49255fab"
+        }
+      }
+    },
+    {
+      "id": "57",
+      "slug": "pin-forge-prism",
+      "name": "pin-forge-prism",
+      "domain": "Domain: Wonderland [PIN] Lanes & Runtime",
+      "primary_responsibility": "Four-metal lane skill for [PIN] Wonderland \u2014 FORGE & PRISM (golden.md, silver.md, bronze.md, steel.md).",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "1939414525d7d26e17830a29cf7a49e7d27920f2c83b525831c1191bf03ba795",
+      "archive_source": {
+        "archive_name": "pin-forge-prism.zip",
+        "archive_sha256": "9e813ee77691d9184c037a647f1b339749139d743988f29e5b80c9cf14e9583c",
+        "skill_md_member": "pin-forge-prism/SKILL.md",
+        "skill_md_sha256": "1939414525d7d26e17830a29cf7a49e7d27920f2c83b525831c1191bf03ba795",
+        "frontmatter_name": "pin-forge-prism",
+        "frontmatter_description": "Four-metal lane skill for [PIN] Wonderland \u2014 FORGE & PRISM (golden.md, silver.md, bronze.md, steel.md).",
+        "headings_count": 2
+      },
+      "archive_sha256": "9e813ee77691d9184c037a647f1b339749139d743988f29e5b80c9cf14e9583c",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "pin-forge-prism.zip",
+        "archive_sha256_verified": "9e813ee77691d9184c037a647f1b339749139d743988f29e5b80c9cf14e9583c",
+        "files": {
+          "pin-forge-prism/SKILL.md": "1939414525d7d26e17830a29cf7a49e7d27920f2c83b525831c1191bf03ba795",
+          "pin-forge-prism/bronze.md": "18ae2c118bc51d8d19a8b043b460d723c1e74534cc7cb68c8e4455e87e7a3946",
+          "pin-forge-prism/golden.md": "a21820d36603bdff20b0d60b0935ccad7f7e8eb3d2523f8bc1b73005fc2f9e59",
+          "pin-forge-prism/silver.md": "97f7466a621dbeacdbec596c55dfe635f373036e1bd693639e4f65aa509c2821",
+          "pin-forge-prism/steel.md": "f9de104c06ecedb96fa9f86260ac30c49fa0cce4217b0cfce9f06b97bc49dda7"
+        }
+      }
+    },
+    {
+      "id": "58",
+      "slug": "pin-golden-runtime",
+      "name": "pin-golden-runtime",
+      "domain": "Domain: Wonderland [PIN] Lanes & Runtime",
+      "primary_responsibility": "Four-metal lane skill for [PIN] Wonderland \u2014 Golden & Runtime (golden.md, silver.md, bronze.md, steel.md).",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "6f964815614b7d3f1c346864d6142427093743c6bed2470c485610232901722d",
+      "archive_source": {
+        "archive_name": "pin-golden-runtime.zip",
+        "archive_sha256": "42fbeaddeececba66e6a0d171bb3664cfa8eb31089568b8a3f3ab6e528c3cf18",
+        "skill_md_member": "pin-golden-runtime/SKILL.md",
+        "skill_md_sha256": "6f964815614b7d3f1c346864d6142427093743c6bed2470c485610232901722d",
+        "frontmatter_name": "pin-golden-runtime",
+        "frontmatter_description": "Four-metal lane skill for [PIN] Wonderland \u2014 Golden & Runtime (golden.md, silver.md, bronze.md, steel.md).",
+        "headings_count": 2
+      },
+      "archive_sha256": "42fbeaddeececba66e6a0d171bb3664cfa8eb31089568b8a3f3ab6e528c3cf18",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "pin-golden-runtime.zip",
+        "archive_sha256_verified": "42fbeaddeececba66e6a0d171bb3664cfa8eb31089568b8a3f3ab6e528c3cf18",
+        "files": {
+          "pin-golden-runtime/SKILL.md": "6f964815614b7d3f1c346864d6142427093743c6bed2470c485610232901722d",
+          "pin-golden-runtime/bronze.md": "61aaaca2ab69af672a5a5d2df17a5fbe82227e342014e6d147534b94143da8c6",
+          "pin-golden-runtime/golden.md": "8f1a10a74e29681512ee0bdddaa6b9431a2b4db41f1465582e83b7a9d321195b",
+          "pin-golden-runtime/silver.md": "b8bea3abf482ba300b951a117e8f19f95975fc1036abab44591aeea4136e077e",
+          "pin-golden-runtime/steel.md": "5cc3fe4411aeb42faf37acc5d1e10789e7ae63ada2e0394ee2e38eb866177d04"
+        }
+      }
+    },
+    {
+      "id": "59",
+      "slug": "pin-lexicon",
+      "name": "pin-lexicon",
+      "domain": "Domain: Wonderland [PIN] Lanes & Runtime",
+      "primary_responsibility": "All Wonderland [PIN] lexicon terms, #xxxxx token conventions, and inline #good marking rules for [PIN] chat skills. Use when working with #lexicon, #words, #good, or [PIN] vocabulary.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "83d972d5e48963cccd407ee1a3a19178a3973ab2ddad737fe3468ad81215d439",
+      "archive_source": {
+        "archive_name": "pin-lexicon.zip",
+        "archive_sha256": "40e4bb67b5256e89ba1def1d344413a9453225193fd4f793c0392c5853ab3ba8",
+        "skill_md_member": "pin-lexicon/SKILL.md",
+        "skill_md_sha256": "83d972d5e48963cccd407ee1a3a19178a3973ab2ddad737fe3468ad81215d439",
+        "frontmatter_name": "pin-lexicon",
+        "frontmatter_description": "All Wonderland [PIN] lexicon terms, #xxxxx token conventions, and inline #good marking rules for [PIN] chat skills. Use when working with #lexicon, #words, #good, or [PIN] vocabulary.",
+        "headings_count": 4
+      },
+      "archive_sha256": "40e4bb67b5256e89ba1def1d344413a9453225193fd4f793c0392c5853ab3ba8",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "pin-lexicon.zip",
+        "archive_sha256_verified": "40e4bb67b5256e89ba1def1d344413a9453225193fd4f793c0392c5853ab3ba8",
+        "files": {
+          "pin-lexicon/SKILL.md": "83d972d5e48963cccd407ee1a3a19178a3973ab2ddad737fe3468ad81215d439",
+          "pin-lexicon/bronze.md": "1262d4fd7ee85d4e0aa91b7a772c695d4b60eb296d30b964cfefed82cefbd4b6",
+          "pin-lexicon/golden.md": "e7f0aa00fb0162323e2522d06d25feeb5cba59a9f1b112226f1bed548f84c5a0",
+          "pin-lexicon/silver.md": "2b7fde4d1c0cddb2a59cd2684235b9225a124176e23bd4ed98b02e16f15496e1",
+          "pin-lexicon/steel.md": "1f2dabbb95477a94ecff2d7df416947dd52bbadb510b06c7f5d5bec7c1a46b4a"
+        }
+      }
+    },
+    {
+      "id": "60",
+      "slug": "pin-metals",
+      "name": "pin-metals",
+      "domain": "Domain: Wonderland [PIN] Lanes & Runtime",
+      "primary_responsibility": "Consolidated Golden, Silver, Bronze, and Steel maturity tiers for [PIN] skills. Use when working with #gold, #silver, #bronze, #steel, or tier promotion and checkpoint rules.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "ab3c36280d390a9899304a60fe86fe9342f0c697aaf89c5f83203cb4111b8a89",
+      "archive_source": {
+        "archive_name": "pin-metals.zip",
+        "archive_sha256": "6b21a79cca903c81d035e60cf3c358ecd4b4bc96743cc9a60c4b4587f211a5f3",
+        "skill_md_member": "pin-metals/SKILL.md",
+        "skill_md_sha256": "ab3c36280d390a9899304a60fe86fe9342f0c697aaf89c5f83203cb4111b8a89",
+        "frontmatter_name": "pin-metals",
+        "frontmatter_description": "Consolidated Golden, Silver, Bronze, and Steel maturity tiers for [PIN] skills. Use when working with #gold, #silver, #bronze, #steel, or tier promotion and checkpoint rules.",
+        "headings_count": 4
+      },
+      "archive_sha256": "6b21a79cca903c81d035e60cf3c358ecd4b4bc96743cc9a60c4b4587f211a5f3",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "pin-metals.zip",
+        "archive_sha256_verified": "6b21a79cca903c81d035e60cf3c358ecd4b4bc96743cc9a60c4b4587f211a5f3",
+        "files": {
+          "pin-metals/SKILL.md": "ab3c36280d390a9899304a60fe86fe9342f0c697aaf89c5f83203cb4111b8a89",
+          "pin-metals/bronze.md": "847ff47eaba776c9e84ecae72052eb43245c50ed12125eaa2b8be40521f254f4",
+          "pin-metals/golden.md": "f824e17c8f828b5b913c32221188386d86022ad63bbf2a82ecf30e100450a9ad",
+          "pin-metals/silver.md": "d0b900a32fbab16494e4f26e307c8a83d3b72cec4f0a48ada11cb7b7b134fe21",
+          "pin-metals/steel.md": "b3af6ac2481485d2207bd6d10b7968d7d442e588ba32be1d4237934e221c1554"
+        }
+      }
+    },
+    {
+      "id": "61",
+      "slug": "adr-gate",
+      "name": "wonderland-adr-gate",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #42 (wonderland-adr-gate) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "218defd723cf1281af80e3a0d3c85664de6d2dd7667d11ae9f964abcb21c23c1",
+      "archive_source": {
+        "archive_name": "wonderland-adr-gate.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-adr-gate/SKILL.md",
+        "skill_md_sha256": "218defd723cf1281af80e3a0d3c85664de6d2dd7667d11ae9f964abcb21c23c1",
+        "frontmatter_name": "wonderland-adr-gate",
+        "frontmatter_description": "Skill #42 (wonderland-adr-gate) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-adr-gate.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-adr-gate/SKILL.md": "218defd723cf1281af80e3a0d3c85664de6d2dd7667d11ae9f964abcb21c23c1"
+        }
+      }
+    },
+    {
+      "id": "62",
+      "slug": "api-contracts",
+      "name": "wonderland-api-contracts",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #29 (wonderland-api-contracts) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "b52e198641c7a51d2c7c49bb157035a3a87f36bd85a38f19afbb3407e1e9748f",
+      "archive_source": {
+        "archive_name": "wonderland-api-contracts.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-api-contracts/SKILL.md",
+        "skill_md_sha256": "b52e198641c7a51d2c7c49bb157035a3a87f36bd85a38f19afbb3407e1e9748f",
+        "frontmatter_name": "wonderland-api-contracts",
+        "frontmatter_description": "Skill #29 (wonderland-api-contracts) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-api-contracts.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-api-contracts/SKILL.md": "b52e198641c7a51d2c7c49bb157035a3a87f36bd85a38f19afbb3407e1e9748f"
+        }
+      }
+    },
+    {
+      "id": "63",
+      "slug": "artifact-signing",
+      "name": "wonderland-artifact-signing",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #28 (wonderland-artifact-signing) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "c977f0435ea349428f1a12dcf739054c0dbb4378dd81917b32f20249a732747e",
+      "archive_source": {
+        "archive_name": "wonderland-artifact-signing.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-artifact-signing/SKILL.md",
+        "skill_md_sha256": "c977f0435ea349428f1a12dcf739054c0dbb4378dd81917b32f20249a732747e",
+        "frontmatter_name": "wonderland-artifact-signing",
+        "frontmatter_description": "Skill #28 (wonderland-artifact-signing) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-artifact-signing.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-artifact-signing/SKILL.md": "c977f0435ea349428f1a12dcf739054c0dbb4378dd81917b32f20249a732747e"
+        }
+      }
+    },
+    {
+      "id": "64",
+      "slug": "atlas-spatial",
+      "name": "wonderland-atlas-spatial",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #38 (wonderland-atlas-spatial) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "bb05f23a48297d3e3b736ed29551300d1334b77014fda409af45da66f5398c4d",
+      "archive_source": {
+        "archive_name": "wonderland-atlas-spatial.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-atlas-spatial/SKILL.md",
+        "skill_md_sha256": "bb05f23a48297d3e3b736ed29551300d1334b77014fda409af45da66f5398c4d",
+        "frontmatter_name": "wonderland-atlas-spatial",
+        "frontmatter_description": "Skill #38 (wonderland-atlas-spatial) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-atlas-spatial.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-atlas-spatial/SKILL.md": "bb05f23a48297d3e3b736ed29551300d1334b77014fda409af45da66f5398c4d"
+        }
+      }
+    },
+    {
+      "id": "65",
+      "slug": "authoring-workflow",
+      "name": "wonderland-authoring-workflow",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #31 (wonderland-authoring-workflow) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "224629df85fb5ce7f511f879262affa32c132394d88e60b679b3400a696b33d0",
+      "archive_source": {
+        "archive_name": "wonderland-authoring-workflow.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-authoring-workflow/SKILL.md",
+        "skill_md_sha256": "224629df85fb5ce7f511f879262affa32c132394d88e60b679b3400a696b33d0",
+        "frontmatter_name": "wonderland-authoring-workflow",
+        "frontmatter_description": "Skill #31 (wonderland-authoring-workflow) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-authoring-workflow.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-authoring-workflow/SKILL.md": "224629df85fb5ce7f511f879262affa32c132394d88e60b679b3400a696b33d0"
+        }
+      }
+    },
+    {
+      "id": "66",
+      "slug": "benchmark-profiling",
+      "name": "wonderland-benchmark-profiling",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #27 (wonderland-benchmark-profiling) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "e5bf5b2dd9393b095a7e405d453bc2a56735f884c23f390c46d8b175ff41f9e5",
+      "archive_source": {
+        "archive_name": "wonderland-benchmark-profiling.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-benchmark-profiling/SKILL.md",
+        "skill_md_sha256": "e5bf5b2dd9393b095a7e405d453bc2a56735f884c23f390c46d8b175ff41f9e5",
+        "frontmatter_name": "wonderland-benchmark-profiling",
+        "frontmatter_description": "Skill #27 (wonderland-benchmark-profiling) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-benchmark-profiling.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-benchmark-profiling/SKILL.md": "e5bf5b2dd9393b095a7e405d453bc2a56735f884c23f390c46d8b175ff41f9e5"
+        }
+      }
+    },
+    {
+      "id": "67",
+      "slug": "capability-grants",
+      "name": "wonderland-capability-grants",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #06 (wonderland-capability-grants) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "5bb39bdb3c40984e55f2e94b0152351be792c043b29112ad36c1e9ba4a73bcc6",
+      "archive_source": {
+        "archive_name": "wonderland-capability-grants.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-capability-grants/SKILL.md",
+        "skill_md_sha256": "5bb39bdb3c40984e55f2e94b0152351be792c043b29112ad36c1e9ba4a73bcc6",
+        "frontmatter_name": "wonderland-capability-grants",
+        "frontmatter_description": "Skill #06 (wonderland-capability-grants) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-capability-grants.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-capability-grants/SKILL.md": "5bb39bdb3c40984e55f2e94b0152351be792c043b29112ad36c1e9ba4a73bcc6"
+        }
+      }
+    },
+    {
+      "id": "68",
+      "slug": "change-safety",
+      "name": "wonderland-change-safety",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #41 (wonderland-change-safety) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "431227de2f0ce1efdd5e84ca94528e4c65db6a9223c0d8098726e02870886cf6",
+      "archive_source": {
+        "archive_name": "wonderland-change-safety.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-change-safety/SKILL.md",
+        "skill_md_sha256": "431227de2f0ce1efdd5e84ca94528e4c65db6a9223c0d8098726e02870886cf6",
+        "frontmatter_name": "wonderland-change-safety",
+        "frontmatter_description": "Skill #41 (wonderland-change-safety) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-change-safety.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-change-safety/SKILL.md": "431227de2f0ce1efdd5e84ca94528e4c65db6a9223c0d8098726e02870886cf6"
+        }
+      }
+    },
+    {
+      "id": "69",
+      "slug": "cli-ergonomics",
+      "name": "wonderland-cli-ergonomics",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #26 (wonderland-cli-ergonomics) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "31798b3100679f8e1ab48b272e691eb4c8af9c0c8c0994f28b3f971279d63da2",
+      "archive_source": {
+        "archive_name": "wonderland-cli-ergonomics.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-cli-ergonomics/SKILL.md",
+        "skill_md_sha256": "31798b3100679f8e1ab48b272e691eb4c8af9c0c8c0994f28b3f971279d63da2",
+        "frontmatter_name": "wonderland-cli-ergonomics",
+        "frontmatter_description": "Skill #26 (wonderland-cli-ergonomics) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-cli-ergonomics.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-cli-ergonomics/SKILL.md": "31798b3100679f8e1ab48b272e691eb4c8af9c0c8c0994f28b3f971279d63da2"
+        }
+      }
+    },
+    {
+      "id": "70",
+      "slug": "compliance-audit",
+      "name": "wonderland-compliance-audit",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #25 (wonderland-compliance-audit) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "d73a44f31d79972391af4faccde2fb70347d4266c96f508ff8f96a4602552678",
+      "archive_source": {
+        "archive_name": "wonderland-compliance-audit.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-compliance-audit/SKILL.md",
+        "skill_md_sha256": "d73a44f31d79972391af4faccde2fb70347d4266c96f508ff8f96a4602552678",
+        "frontmatter_name": "wonderland-compliance-audit",
+        "frontmatter_description": "Skill #25 (wonderland-compliance-audit) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-compliance-audit.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-compliance-audit/SKILL.md": "d73a44f31d79972391af4faccde2fb70347d4266c96f508ff8f96a4602552678"
+        }
+      }
+    },
+    {
+      "id": "71",
+      "slug": "context-compaction",
+      "name": "wonderland-context-compaction",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #24 (wonderland-context-compaction) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "e92f50f6b77385d6fe3df0283a12fe3d4ddb9998d4cd42062dc8d7f04812711b",
+      "archive_source": {
+        "archive_name": "wonderland-context-compaction.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-context-compaction/SKILL.md",
+        "skill_md_sha256": "e92f50f6b77385d6fe3df0283a12fe3d4ddb9998d4cd42062dc8d7f04812711b",
+        "frontmatter_name": "wonderland-context-compaction",
+        "frontmatter_description": "Skill #24 (wonderland-context-compaction) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-context-compaction.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-context-compaction/SKILL.md": "e92f50f6b77385d6fe3df0283a12fe3d4ddb9998d4cd42062dc8d7f04812711b"
+        }
+      }
+    },
+    {
+      "id": "72",
+      "slug": "core-architecture",
+      "name": "wonderland-core-architecture",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #44 (wonderland-core-architecture) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "bb36abb1cf7ef0913f3981f63183749c693a46827889aa9334569c8dfe255fcb",
+      "archive_source": {
+        "archive_name": "wonderland-core-architecture.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-core-architecture/SKILL.md",
+        "skill_md_sha256": "bb36abb1cf7ef0913f3981f63183749c693a46827889aa9334569c8dfe255fcb",
+        "frontmatter_name": "wonderland-core-architecture",
+        "frontmatter_description": "Skill #44 (wonderland-core-architecture) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-core-architecture.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-core-architecture/SKILL.md": "bb36abb1cf7ef0913f3981f63183749c693a46827889aa9334569c8dfe255fcb"
+        }
+      }
+    },
+    {
+      "id": "73",
+      "slug": "crystal-schema",
+      "name": "wonderland-crystal-schema",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #52 (wonderland-crystal-schema) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "ca4cebd3c2d466d6707d1badb56a89b5033eaeb5dc64eff4c7b5d9b3471825dd",
+      "archive_source": {
+        "archive_name": "wonderland-crystal-schema.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-crystal-schema/SKILL.md",
+        "skill_md_sha256": "ca4cebd3c2d466d6707d1badb56a89b5033eaeb5dc64eff4c7b5d9b3471825dd",
+        "frontmatter_name": "wonderland-crystal-schema",
+        "frontmatter_description": "Skill #52 (wonderland-crystal-schema) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-crystal-schema.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-crystal-schema/SKILL.md": "ca4cebd3c2d466d6707d1badb56a89b5033eaeb5dc64eff4c7b5d9b3471825dd"
+        }
+      }
+    },
+    {
+      "id": "74",
+      "slug": "docs-architecture",
+      "name": "wonderland-docs-architecture",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #23 (wonderland-docs-architecture) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "838c98ae02e8e730968ac1507aeb610c49f30fb86f3cb75a455227745e5de7e8",
+      "archive_source": {
+        "archive_name": "wonderland-docs-architecture.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-docs-architecture/SKILL.md",
+        "skill_md_sha256": "838c98ae02e8e730968ac1507aeb610c49f30fb86f3cb75a455227745e5de7e8",
+        "frontmatter_name": "wonderland-docs-architecture",
+        "frontmatter_description": "Skill #23 (wonderland-docs-architecture) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-docs-architecture.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-docs-architecture/SKILL.md": "838c98ae02e8e730968ac1507aeb610c49f30fb86f3cb75a455227745e5de7e8"
+        }
+      }
+    },
+    {
+      "id": "75",
+      "slug": "event-bus",
+      "name": "wonderland-event-bus",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #22 (wonderland-event-bus) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "1d08595f3d13d40a56c2b3e1e14948ca6ea21725e6a1f61b0f4a4bd2c44730ee",
+      "archive_source": {
+        "archive_name": "wonderland-event-bus.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-event-bus/SKILL.md",
+        "skill_md_sha256": "1d08595f3d13d40a56c2b3e1e14948ca6ea21725e6a1f61b0f4a4bd2c44730ee",
+        "frontmatter_name": "wonderland-event-bus",
+        "frontmatter_description": "Skill #22 (wonderland-event-bus) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-event-bus.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-event-bus/SKILL.md": "1d08595f3d13d40a56c2b3e1e14948ca6ea21725e6a1f61b0f4a4bd2c44730ee"
+        }
+      }
+    },
+    {
+      "id": "76",
+      "slug": "evidence-provenance",
+      "name": "wonderland-evidence-provenance",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #37 (wonderland-evidence-provenance) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "0eeb05e54f6272ef0c206a4ff5bc984efdb7854c2630dab5ac813569e1e37694",
+      "archive_source": {
+        "archive_name": "wonderland-evidence-provenance.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-evidence-provenance/SKILL.md",
+        "skill_md_sha256": "0eeb05e54f6272ef0c206a4ff5bc984efdb7854c2630dab5ac813569e1e37694",
+        "frontmatter_name": "wonderland-evidence-provenance",
+        "frontmatter_description": "Skill #37 (wonderland-evidence-provenance) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-evidence-provenance.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-evidence-provenance/SKILL.md": "0eeb05e54f6272ef0c206a4ff5bc984efdb7854c2630dab5ac813569e1e37694"
+        }
+      }
+    },
+    {
+      "id": "77",
+      "slug": "file-formats",
+      "name": "wonderland-file-formats",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #21 (wonderland-file-formats) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "34b90e11e60d524c7f78fed5f838377afbbd0b1a7cca78ba13a53d913db9a976",
+      "archive_source": {
+        "archive_name": "wonderland-file-formats.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-file-formats/SKILL.md",
+        "skill_md_sha256": "34b90e11e60d524c7f78fed5f838377afbbd0b1a7cca78ba13a53d913db9a976",
+        "frontmatter_name": "wonderland-file-formats",
+        "frontmatter_description": "Skill #21 (wonderland-file-formats) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-file-formats.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-file-formats/SKILL.md": "34b90e11e60d524c7f78fed5f838377afbbd0b1a7cca78ba13a53d913db9a976"
+        }
+      }
+    },
+    {
+      "id": "78",
+      "slug": "forge-pipelines",
+      "name": "wonderland-forge-pipelines",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #36 (wonderland-forge-pipelines) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "81ed295efe024d75733cd262293a2c103767ac19ff5b796363c149bec8945c99",
+      "archive_source": {
+        "archive_name": "wonderland-forge-pipelines.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-forge-pipelines/SKILL.md",
+        "skill_md_sha256": "81ed295efe024d75733cd262293a2c103767ac19ff5b796363c149bec8945c99",
+        "frontmatter_name": "wonderland-forge-pipelines",
+        "frontmatter_description": "Skill #36 (wonderland-forge-pipelines) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-forge-pipelines.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-forge-pipelines/SKILL.md": "81ed295efe024d75733cd262293a2c103767ac19ff5b796363c149bec8945c99"
+        }
+      }
+    },
+    {
+      "id": "79",
+      "slug": "forge-prism",
+      "name": "wonderland-forge-prism",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #51 (wonderland-forge-prism) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "25ba74e449ce2f743b69c26ca9ad172dc6e3a6ea1250e7eccb44f5ac510176e6",
+      "archive_source": {
+        "archive_name": "wonderland-forge-prism.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-forge-prism/SKILL.md",
+        "skill_md_sha256": "25ba74e449ce2f743b69c26ca9ad172dc6e3a6ea1250e7eccb44f5ac510176e6",
+        "frontmatter_name": "wonderland-forge-prism",
+        "frontmatter_description": "Skill #51 (wonderland-forge-prism) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-forge-prism.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-forge-prism/SKILL.md": "25ba74e449ce2f743b69c26ca9ad172dc6e3a6ea1250e7eccb44f5ac510176e6"
+        }
+      }
+    },
+    {
+      "id": "80",
+      "slug": "git-dotfiles",
+      "name": "wonderland-git-dotfiles",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #20 (wonderland-git-dotfiles) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "da90e834defc02acaf05b8570de6f7d495f7901a0789c49ad23000e50b98137a",
+      "archive_source": {
+        "archive_name": "wonderland-git-dotfiles.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-git-dotfiles/SKILL.md",
+        "skill_md_sha256": "da90e834defc02acaf05b8570de6f7d495f7901a0789c49ad23000e50b98137a",
+        "frontmatter_name": "wonderland-git-dotfiles",
+        "frontmatter_description": "Skill #20 (wonderland-git-dotfiles) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-git-dotfiles.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-git-dotfiles/SKILL.md": "da90e834defc02acaf05b8570de6f7d495f7901a0789c49ad23000e50b98137a"
+        }
+      }
+    },
+    {
+      "id": "81",
+      "slug": "golden-image-lifecycle",
+      "name": "wonderland-golden-image-lifecycle",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #55 (wonderland-golden-image-lifecycle) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "bc3e8f15d92b78279288d1ed56d2d298b84191efe4bd20da2d608d9d783f8856",
+      "archive_source": {
+        "archive_name": "wonderland-golden-image-lifecycle.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-golden-image-lifecycle/SKILL.md",
+        "skill_md_sha256": "bc3e8f15d92b78279288d1ed56d2d298b84191efe4bd20da2d608d9d783f8856",
+        "frontmatter_name": "wonderland-golden-image-lifecycle",
+        "frontmatter_description": "Skill #55 (wonderland-golden-image-lifecycle) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-golden-image-lifecycle.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-golden-image-lifecycle/SKILL.md": "bc3e8f15d92b78279288d1ed56d2d298b84191efe4bd20da2d608d9d783f8856"
+        }
+      }
+    },
+    {
+      "id": "82",
+      "slug": "governance-gate",
+      "name": "wonderland-governance-gate",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #54 (wonderland-governance-gate) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "825876c6a77f3e238e7ddd1408a5b9fdfa2053db3f1dc0ec26d311d60af51079",
+      "archive_source": {
+        "archive_name": "wonderland-governance-gate.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-governance-gate/SKILL.md",
+        "skill_md_sha256": "825876c6a77f3e238e7ddd1408a5b9fdfa2053db3f1dc0ec26d311d60af51079",
+        "frontmatter_name": "wonderland-governance-gate",
+        "frontmatter_description": "Skill #54 (wonderland-governance-gate) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-governance-gate.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-governance-gate/SKILL.md": "825876c6a77f3e238e7ddd1408a5b9fdfa2053db3f1dc0ec26d311d60af51079"
+        }
+      }
+    },
+    {
+      "id": "83",
+      "slug": "incident-recovery",
+      "name": "wonderland-incident-recovery",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #35 (wonderland-incident-recovery) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "a5a2bd73c52b2b93b2a436f66bcd5f853436c1ea17fd17d21da8285ca63c5a85",
+      "archive_source": {
+        "archive_name": "wonderland-incident-recovery.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-incident-recovery/SKILL.md",
+        "skill_md_sha256": "a5a2bd73c52b2b93b2a436f66bcd5f853436c1ea17fd17d21da8285ca63c5a85",
+        "frontmatter_name": "wonderland-incident-recovery",
+        "frontmatter_description": "Skill #35 (wonderland-incident-recovery) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-incident-recovery.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-incident-recovery/SKILL.md": "a5a2bd73c52b2b93b2a436f66bcd5f853436c1ea17fd17d21da8285ca63c5a85"
+        }
+      }
+    },
+    {
+      "id": "84",
+      "slug": "interface-contracts",
+      "name": "wonderland-interface-contracts",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #34 (wonderland-interface-contracts) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "db89c574c7e350815549da117c10aee89f610ea106320c4db388159c7c3167e7",
+      "archive_source": {
+        "archive_name": "wonderland-interface-contracts.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-interface-contracts/SKILL.md",
+        "skill_md_sha256": "db89c574c7e350815549da117c10aee89f610ea106320c4db388159c7c3167e7",
+        "frontmatter_name": "wonderland-interface-contracts",
+        "frontmatter_description": "Skill #34 (wonderland-interface-contracts) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-interface-contracts.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-interface-contracts/SKILL.md": "db89c574c7e350815549da117c10aee89f610ea106320c4db388159c7c3167e7"
+        }
+      }
+    },
+    {
+      "id": "85",
+      "slug": "iphone-wallpaper-sets",
+      "name": "wonderland-iphone-wallpaper-sets",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #04 (wonderland-iphone-wallpaper-sets) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "9627cd56dc152993822e36668c6d1369ca757a8dca7f8064c8acb354e1324440",
+      "archive_source": {
+        "archive_name": "wonderland-iphone-wallpaper-sets.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-iphone-wallpaper-sets/SKILL.md",
+        "skill_md_sha256": "9627cd56dc152993822e36668c6d1369ca757a8dca7f8064c8acb354e1324440",
+        "frontmatter_name": "wonderland-iphone-wallpaper-sets",
+        "frontmatter_description": "Skill #04 (wonderland-iphone-wallpaper-sets) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-iphone-wallpaper-sets.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-iphone-wallpaper-sets/SKILL.md": "9627cd56dc152993822e36668c6d1369ca757a8dca7f8064c8acb354e1324440"
+        }
+      }
+    },
+    {
+      "id": "86",
+      "slug": "localization-formatting",
+      "name": "wonderland-localization-formatting",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #19 (wonderland-localization-formatting) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "5c4bbc5605ad9b4537bee85369f781bacf6bca29d7eb17e0a2342daba66c6d4f",
+      "archive_source": {
+        "archive_name": "wonderland-localization-formatting.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-localization-formatting/SKILL.md",
+        "skill_md_sha256": "5c4bbc5605ad9b4537bee85369f781bacf6bca29d7eb17e0a2342daba66c6d4f",
+        "frontmatter_name": "wonderland-localization-formatting",
+        "frontmatter_description": "Skill #19 (wonderland-localization-formatting) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-localization-formatting.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-localization-formatting/SKILL.md": "5c4bbc5605ad9b4537bee85369f781bacf6bca29d7eb17e0a2342daba66c6d4f"
+        }
+      }
+    },
+    {
+      "id": "87",
+      "slug": "macbook-air-m4-wallpaper-5k",
+      "name": "wonderland-macbook-air-m4-wallpaper-5k",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #03 (wonderland-macbook-air-m4-wallpaper-5k) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "98be672a62e8829cffdf5629829760f6e7aba17a8e49a2ba033bd28c485eeb94",
+      "archive_source": {
+        "archive_name": "wonderland-macbook-air-m4-wallpaper-5k.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-macbook-air-m4-wallpaper-5k/SKILL.md",
+        "skill_md_sha256": "98be672a62e8829cffdf5629829760f6e7aba17a8e49a2ba033bd28c485eeb94",
+        "frontmatter_name": "wonderland-macbook-air-m4-wallpaper-5k",
+        "frontmatter_description": "Skill #03 (wonderland-macbook-air-m4-wallpaper-5k) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-macbook-air-m4-wallpaper-5k.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-macbook-air-m4-wallpaper-5k/SKILL.md": "98be672a62e8829cffdf5629829760f6e7aba17a8e49a2ba033bd28c485eeb94"
+        }
+      }
+    },
+    {
+      "id": "88",
+      "slug": "mesh-topology",
+      "name": "wonderland-mesh-topology",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #33 (wonderland-mesh-topology) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "bb49117f9caf03e5c5d8ad9f4a47eb01b45d18594e3d1f45231092d88800d99c",
+      "archive_source": {
+        "archive_name": "wonderland-mesh-topology.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-mesh-topology/SKILL.md",
+        "skill_md_sha256": "bb49117f9caf03e5c5d8ad9f4a47eb01b45d18594e3d1f45231092d88800d99c",
+        "frontmatter_name": "wonderland-mesh-topology",
+        "frontmatter_description": "Skill #33 (wonderland-mesh-topology) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-mesh-topology.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-mesh-topology/SKILL.md": "bb49117f9caf03e5c5d8ad9f4a47eb01b45d18594e3d1f45231092d88800d99c"
+        }
+      }
+    },
+    {
+      "id": "89",
+      "slug": "network-profiles",
+      "name": "wonderland-network-profiles",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #18 (wonderland-network-profiles) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "af0257049919da0d61d82502ff2cfebbe087609f44996652873985f9728b93ff",
+      "archive_source": {
+        "archive_name": "wonderland-network-profiles.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-network-profiles/SKILL.md",
+        "skill_md_sha256": "af0257049919da0d61d82502ff2cfebbe087609f44996652873985f9728b93ff",
+        "frontmatter_name": "wonderland-network-profiles",
+        "frontmatter_description": "Skill #18 (wonderland-network-profiles) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-network-profiles.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-network-profiles/SKILL.md": "af0257049919da0d61d82502ff2cfebbe087609f44996652873985f9728b93ff"
+        }
+      }
+    },
+    {
+      "id": "90",
+      "slug": "prompt-evaluation",
+      "name": "wonderland-prompt-evaluation",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #17 (wonderland-prompt-evaluation) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "c838722105ba27d47ae9b37f0b13cf1b8bc6dc1a5f5f5aa95e57c9ea511d8045",
+      "archive_source": {
+        "archive_name": "wonderland-prompt-evaluation.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-prompt-evaluation/SKILL.md",
+        "skill_md_sha256": "c838722105ba27d47ae9b37f0b13cf1b8bc6dc1a5f5f5aa95e57c9ea511d8045",
+        "frontmatter_name": "wonderland-prompt-evaluation",
+        "frontmatter_description": "Skill #17 (wonderland-prompt-evaluation) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-prompt-evaluation.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-prompt-evaluation/SKILL.md": "c838722105ba27d47ae9b37f0b13cf1b8bc6dc1a5f5f5aa95e57c9ea511d8045"
+        }
+      }
+    },
+    {
+      "id": "91",
+      "slug": "python-craft",
+      "name": "wonderland-python-craft",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #47 (wonderland-python-craft) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "715e1de1549a4233f664c3d341367cc054b6aa640460365adb9ee2213a6f26ed",
+      "archive_source": {
+        "archive_name": "wonderland-python-craft.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-python-craft/SKILL.md",
+        "skill_md_sha256": "715e1de1549a4233f664c3d341367cc054b6aa640460365adb9ee2213a6f26ed",
+        "frontmatter_name": "wonderland-python-craft",
+        "frontmatter_description": "Skill #47 (wonderland-python-craft) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-python-craft.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-python-craft/SKILL.md": "715e1de1549a4233f664c3d341367cc054b6aa640460365adb9ee2213a6f26ed"
+        }
+      }
+    },
+    {
+      "id": "92",
+      "slug": "query-retrieval",
+      "name": "wonderland-query-retrieval",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #16 (wonderland-query-retrieval) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "77201493a40520b9d88507619ff6ee66f763826a97d3ce971d5439d6e4ec1e46",
+      "archive_source": {
+        "archive_name": "wonderland-query-retrieval.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-query-retrieval/SKILL.md",
+        "skill_md_sha256": "77201493a40520b9d88507619ff6ee66f763826a97d3ce971d5439d6e4ec1e46",
+        "frontmatter_name": "wonderland-query-retrieval",
+        "frontmatter_description": "Skill #16 (wonderland-query-retrieval) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-query-retrieval.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-query-retrieval/SKILL.md": "77201493a40520b9d88507619ff6ee66f763826a97d3ce971d5439d6e4ec1e46"
+        }
+      }
+    },
+    {
+      "id": "93",
+      "slug": "resource-quotas",
+      "name": "wonderland-resource-quotas",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #15 (wonderland-resource-quotas) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "3319c14a9a39efb2b12257c1b2c58e61103a14e26c75283fafe4d68a4262b38e",
+      "archive_source": {
+        "archive_name": "wonderland-resource-quotas.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-resource-quotas/SKILL.md",
+        "skill_md_sha256": "3319c14a9a39efb2b12257c1b2c58e61103a14e26c75283fafe4d68a4262b38e",
+        "frontmatter_name": "wonderland-resource-quotas",
+        "frontmatter_description": "Skill #15 (wonderland-resource-quotas) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-resource-quotas.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-resource-quotas/SKILL.md": "3319c14a9a39efb2b12257c1b2c58e61103a14e26c75283fafe4d68a4262b38e"
+        }
+      }
+    },
+    {
+      "id": "94",
+      "slug": "runtime-craft",
+      "name": "wonderland-runtime-craft",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #43 (wonderland-runtime-craft) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "7ad16de15ed4f8b369d3f94b47f1d40d4d6e5c3ad75f8168defde7cda7aabaec",
+      "archive_source": {
+        "archive_name": "wonderland-runtime-craft.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-runtime-craft/SKILL.md",
+        "skill_md_sha256": "7ad16de15ed4f8b369d3f94b47f1d40d4d6e5c3ad75f8168defde7cda7aabaec",
+        "frontmatter_name": "wonderland-runtime-craft",
+        "frontmatter_description": "Skill #43 (wonderland-runtime-craft) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-runtime-craft.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-runtime-craft/SKILL.md": "7ad16de15ed4f8b369d3f94b47f1d40d4d6e5c3ad75f8168defde7cda7aabaec"
+        }
+      }
+    },
+    {
+      "id": "95",
+      "slug": "runtime-operations",
+      "name": "wonderland-runtime-operations",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #39 (wonderland-runtime-operations) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "ab0672895d7585cefe3eb6e5566d669e52ae8d87c4fd05d0cedba706527d1cc0",
+      "archive_source": {
+        "archive_name": "wonderland-runtime-operations.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-runtime-operations/SKILL.md",
+        "skill_md_sha256": "ab0672895d7585cefe3eb6e5566d669e52ae8d87c4fd05d0cedba706527d1cc0",
+        "frontmatter_name": "wonderland-runtime-operations",
+        "frontmatter_description": "Skill #39 (wonderland-runtime-operations) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-runtime-operations.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-runtime-operations/SKILL.md": "ab0672895d7585cefe3eb6e5566d669e52ae8d87c4fd05d0cedba706527d1cc0"
+        }
+      }
+    },
+    {
+      "id": "96",
+      "slug": "rust-craft",
+      "name": "wonderland-rust-craft",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #49 (wonderland-rust-craft) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "a4dd99e521407589d712ddb0b0f3681a4f3848b05fccb8c5c6a4762d16c9fabe",
+      "archive_source": {
+        "archive_name": "wonderland-rust-craft.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-rust-craft/SKILL.md",
+        "skill_md_sha256": "a4dd99e521407589d712ddb0b0f3681a4f3848b05fccb8c5c6a4762d16c9fabe",
+        "frontmatter_name": "wonderland-rust-craft",
+        "frontmatter_description": "Skill #49 (wonderland-rust-craft) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-rust-craft.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-rust-craft/SKILL.md": "a4dd99e521407589d712ddb0b0f3681a4f3848b05fccb8c5c6a4762d16c9fabe"
+        }
+      }
+    },
+    {
+      "id": "97",
+      "slug": "sandbox-escape",
+      "name": "wonderland-sandbox-escape",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #14 (wonderland-sandbox-escape) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "198357d8a1d4014cede922107f65204a4f34d265c3c8c83116da0b7e9c5099b2",
+      "archive_source": {
+        "archive_name": "wonderland-sandbox-escape.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-sandbox-escape/SKILL.md",
+        "skill_md_sha256": "198357d8a1d4014cede922107f65204a4f34d265c3c8c83116da0b7e9c5099b2",
+        "frontmatter_name": "wonderland-sandbox-escape",
+        "frontmatter_description": "Skill #14 (wonderland-sandbox-escape) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-sandbox-escape.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-sandbox-escape/SKILL.md": "198357d8a1d4014cede922107f65204a4f34d265c3c8c83116da0b7e9c5099b2"
+        }
+      }
+    },
+    {
+      "id": "98",
+      "slug": "schema-migration",
+      "name": "wonderland-schema-migration",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #13 (wonderland-schema-migration) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "a655fb09fd9d5885f2f9ca5d3f22bc25fbd86e887466e8865bd2a470cdca2777",
+      "archive_source": {
+        "archive_name": "wonderland-schema-migration.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-schema-migration/SKILL.md",
+        "skill_md_sha256": "a655fb09fd9d5885f2f9ca5d3f22bc25fbd86e887466e8865bd2a470cdca2777",
+        "frontmatter_name": "wonderland-schema-migration",
+        "frontmatter_description": "Skill #13 (wonderland-schema-migration) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-schema-migration.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-schema-migration/SKILL.md": "a655fb09fd9d5885f2f9ca5d3f22bc25fbd86e887466e8865bd2a470cdca2777"
+        }
+      }
+    },
+    {
+      "id": "99",
+      "slug": "secret-hygiene",
+      "name": "wonderland-secret-hygiene",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #12 (wonderland-secret-hygiene) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "de2364353fcc2a51813f0c80f48b5bf175694bcc2e6756db7dc8cbd9795e0f6e",
+      "archive_source": {
+        "archive_name": "wonderland-secret-hygiene.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-secret-hygiene/SKILL.md",
+        "skill_md_sha256": "de2364353fcc2a51813f0c80f48b5bf175694bcc2e6756db7dc8cbd9795e0f6e",
+        "frontmatter_name": "wonderland-secret-hygiene",
+        "frontmatter_description": "Skill #12 (wonderland-secret-hygiene) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-secret-hygiene.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-secret-hygiene/SKILL.md": "de2364353fcc2a51813f0c80f48b5bf175694bcc2e6756db7dc8cbd9795e0f6e"
+        }
+      }
+    },
+    {
+      "id": "100",
+      "slug": "shell-wl",
+      "name": "wonderland-shell-wl",
+      "domain": "Domain: Wonderland [PIN] Lanes & Runtime",
+      "primary_responsibility": "Unified Zsh architecture, #pin channel alignment, and on-demand wl CLI helpers for Wonderland on Apple Silicon macOS.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "b4e1cfbbcf38a8ddbb696adb7d3f7ae375b682fa2e6579e8062f156daa4cd8d7",
+      "archive_source": {
+        "archive_name": "wonderland-shell-wl.zip",
+        "archive_sha256": "935d4d1ab27f292d33c31739659fb1ff3ab0d129cf117b12f1b5a48d7fc5966f",
+        "skill_md_member": "wonderland-shell-wl/SKILL.md",
+        "skill_md_sha256": "b4e1cfbbcf38a8ddbb696adb7d3f7ae375b682fa2e6579e8062f156daa4cd8d7",
+        "frontmatter_name": "wonderland-shell-wl",
+        "frontmatter_description": "Unified Zsh architecture, #pin channel alignment, and on-demand wl CLI helpers for Wonderland on Apple Silicon macOS.",
+        "headings_count": 2
+      },
+      "archive_sha256": "935d4d1ab27f292d33c31739659fb1ff3ab0d129cf117b12f1b5a48d7fc5966f",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-shell-wl.zip",
+        "archive_sha256_verified": "935d4d1ab27f292d33c31739659fb1ff3ab0d129cf117b12f1b5a48d7fc5966f",
+        "files": {
+          "wonderland-shell-wl/SKILL.md": "b4e1cfbbcf38a8ddbb696adb7d3f7ae375b682fa2e6579e8062f156daa4cd8d7",
+          "wonderland-shell-wl/bronze.md": "98070981670f580648102b6b2be5a8cf4d95627ef71d5529632caba7f0f849f9",
+          "wonderland-shell-wl/golden.md": "2ee68cbb721c13af2984bb40916374c27147ff59ab3a503a0a765adfd24f9485",
+          "wonderland-shell-wl/silver.md": "8589f8741e540e2ee308d80636d5e7ba6e082aeff96f9e4167fc43d345ad6943",
+          "wonderland-shell-wl/steel.md": "b4e8e315c3a0d50eec9ea7e74f0777f6a3761284e2164b41ba2616a3bd63a2b9"
+        }
+      }
+    },
+    {
+      "id": "101",
+      "slug": "skill-packager",
+      "name": "wonderland-skill-packager",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #53 (wonderland-skill-packager) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "bcc3b3ba31f952e4d4cf151235fd37fb08a03d8a3969af3e6f23cbe93406c2e1",
+      "archive_source": {
+        "archive_name": "wonderland-skill-packager.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-skill-packager/SKILL.md",
+        "skill_md_sha256": "bcc3b3ba31f952e4d4cf151235fd37fb08a03d8a3969af3e6f23cbe93406c2e1",
+        "frontmatter_name": "wonderland-skill-packager",
+        "frontmatter_description": "Skill #53 (wonderland-skill-packager) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-skill-packager.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-skill-packager/SKILL.md": "bcc3b3ba31f952e4d4cf151235fd37fb08a03d8a3969af3e6f23cbe93406c2e1"
+        }
+      }
+    },
+    {
+      "id": "102",
+      "slug": "skill-standard",
+      "name": "wonderland-skill-standard",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #45 (wonderland-skill-standard) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "09e9f1b82d424bda9229ae762a6ebd2d780da5f1c53b240d0f8a0f0149ba2435",
+      "archive_source": {
+        "archive_name": "wonderland-skill-standard.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-skill-standard/SKILL.md",
+        "skill_md_sha256": "09e9f1b82d424bda9229ae762a6ebd2d780da5f1c53b240d0f8a0f0149ba2435",
+        "frontmatter_name": "wonderland-skill-standard",
+        "frontmatter_description": "Skill #45 (wonderland-skill-standard) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-skill-standard.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-skill-standard/SKILL.md": "09e9f1b82d424bda9229ae762a6ebd2d780da5f1c53b240d0f8a0f0149ba2435"
+        }
+      }
+    },
+    {
+      "id": "103",
+      "slug": "storage-volumes",
+      "name": "wonderland-storage-volumes",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #11 (wonderland-storage-volumes) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "1c92c48d780f4cc3c5db9207b09be2cd073c16a9b5bacc1e8b17a7c86d5b184e",
+      "archive_source": {
+        "archive_name": "wonderland-storage-volumes.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-storage-volumes/SKILL.md",
+        "skill_md_sha256": "1c92c48d780f4cc3c5db9207b09be2cd073c16a9b5bacc1e8b17a7c86d5b184e",
+        "frontmatter_name": "wonderland-storage-volumes",
+        "frontmatter_description": "Skill #11 (wonderland-storage-volumes) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-storage-volumes.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-storage-volumes/SKILL.md": "1c92c48d780f4cc3c5db9207b09be2cd073c16a9b5bacc1e8b17a7c86d5b184e"
+        }
+      }
+    },
+    {
+      "id": "104",
+      "slug": "style-drift-audit",
+      "name": "wonderland-style-drift-audit",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #56 (wonderland-style-drift-audit) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "04a534d39168e6071734cb2001db93c2acb412e7ba5780f9cadaa88b5d58fa69",
+      "archive_source": {
+        "archive_name": "wonderland-style-drift-audit.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-style-drift-audit/SKILL.md",
+        "skill_md_sha256": "04a534d39168e6071734cb2001db93c2acb412e7ba5780f9cadaa88b5d58fa69",
+        "frontmatter_name": "wonderland-style-drift-audit",
+        "frontmatter_description": "Skill #56 (wonderland-style-drift-audit) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-style-drift-audit.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-style-drift-audit/SKILL.md": "04a534d39168e6071734cb2001db93c2acb412e7ba5780f9cadaa88b5d58fa69"
+        }
+      }
+    },
+    {
+      "id": "105",
+      "slug": "swift-craft",
+      "name": "wonderland-swift-craft",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #48 (wonderland-swift-craft) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "a1fef510a627e6f14a8ccfc34ca74832cb3cfad53e64f62a181c911d1dd5dcae",
+      "archive_source": {
+        "archive_name": "wonderland-swift-craft.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-swift-craft/SKILL.md",
+        "skill_md_sha256": "a1fef510a627e6f14a8ccfc34ca74832cb3cfad53e64f62a181c911d1dd5dcae",
+        "frontmatter_name": "wonderland-swift-craft",
+        "frontmatter_description": "Skill #48 (wonderland-swift-craft) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-swift-craft.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-swift-craft/SKILL.md": "a1fef510a627e6f14a8ccfc34ca74832cb3cfad53e64f62a181c911d1dd5dcae"
+        }
+      }
+    },
+    {
+      "id": "106",
+      "slug": "taxonomy-tagging",
+      "name": "wonderland-taxonomy-tagging",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #10 (wonderland-taxonomy-tagging) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "7cc2f2d185f56df4e942529492b46ed6a9675d52feac4e0d740192453ccb895a",
+      "archive_source": {
+        "archive_name": "wonderland-taxonomy-tagging.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-taxonomy-tagging/SKILL.md",
+        "skill_md_sha256": "7cc2f2d185f56df4e942529492b46ed6a9675d52feac4e0d740192453ccb895a",
+        "frontmatter_name": "wonderland-taxonomy-tagging",
+        "frontmatter_description": "Skill #10 (wonderland-taxonomy-tagging) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-taxonomy-tagging.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-taxonomy-tagging/SKILL.md": "7cc2f2d185f56df4e942529492b46ed6a9675d52feac4e0d740192453ccb895a"
+        }
+      }
+    },
+    {
+      "id": "107",
+      "slug": "telemetry-observability",
+      "name": "wonderland-telemetry-observability",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #09 (wonderland-telemetry-observability) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "8435ab09fd5f7aca9253ce16a6a4c8daabe34a5d108604d120703e8ea08606ef",
+      "archive_source": {
+        "archive_name": "wonderland-telemetry-observability.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-telemetry-observability/SKILL.md",
+        "skill_md_sha256": "8435ab09fd5f7aca9253ce16a6a4c8daabe34a5d108604d120703e8ea08606ef",
+        "frontmatter_name": "wonderland-telemetry-observability",
+        "frontmatter_description": "Skill #09 (wonderland-telemetry-observability) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-telemetry-observability.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-telemetry-observability/SKILL.md": "8435ab09fd5f7aca9253ce16a6a4c8daabe34a5d108604d120703e8ea08606ef"
+        }
+      }
+    },
+    {
+      "id": "108",
+      "slug": "testing-traceability",
+      "name": "wonderland-testing-traceability",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #30 (wonderland-testing-traceability) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "af1f6b11959549c68d1c3bc7ca4c9414eb28e2f5134160e5d8180d9e3cb60154",
+      "archive_source": {
+        "archive_name": "wonderland-testing-traceability.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-testing-traceability/SKILL.md",
+        "skill_md_sha256": "af1f6b11959549c68d1c3bc7ca4c9414eb28e2f5134160e5d8180d9e3cb60154",
+        "frontmatter_name": "wonderland-testing-traceability",
+        "frontmatter_description": "Skill #30 (wonderland-testing-traceability) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-testing-traceability.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-testing-traceability/SKILL.md": "af1f6b11959549c68d1c3bc7ca4c9414eb28e2f5134160e5d8180d9e3cb60154"
+        }
+      }
+    },
+    {
+      "id": "109",
+      "slug": "trust-attestation",
+      "name": "wonderland-trust-attestation",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #05 (wonderland-trust-attestation) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "12814655da9c91ed3db5be9187da1984586383d93a3fcd6b8edad2c7b4bef7b5",
+      "archive_source": {
+        "archive_name": "wonderland-trust-attestation.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-trust-attestation/SKILL.md",
+        "skill_md_sha256": "12814655da9c91ed3db5be9187da1984586383d93a3fcd6b8edad2c7b4bef7b5",
+        "frontmatter_name": "wonderland-trust-attestation",
+        "frontmatter_description": "Skill #05 (wonderland-trust-attestation) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-trust-attestation.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-trust-attestation/SKILL.md": "12814655da9c91ed3db5be9187da1984586383d93a3fcd6b8edad2c7b4bef7b5"
+        }
+      }
+    },
+    {
+      "id": "110",
+      "slug": "ui-tokens",
+      "name": "wonderland-ui-tokens",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #50 (wonderland-ui-tokens) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "b16cd26de285d6147b04ce29809b4023dfd4a61bb2e92f33404e2a811e593bcb",
+      "archive_source": {
+        "archive_name": "wonderland-ui-tokens.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-ui-tokens/SKILL.md",
+        "skill_md_sha256": "b16cd26de285d6147b04ce29809b4023dfd4a61bb2e92f33404e2a811e593bcb",
+        "frontmatter_name": "wonderland-ui-tokens",
+        "frontmatter_description": "Skill #50 (wonderland-ui-tokens) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-ui-tokens.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-ui-tokens/SKILL.md": "b16cd26de285d6147b04ce29809b4023dfd4a61bb2e92f33404e2a811e593bcb"
+        }
+      }
+    },
+    {
+      "id": "111",
+      "slug": "veil-isolation",
+      "name": "wonderland-veil-isolation",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #32 (wonderland-veil-isolation) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "8078af34a4225077038a744d3b6b640c8430967fda7a2cfb5b7a3bd6bf847432",
+      "archive_source": {
+        "archive_name": "wonderland-veil-isolation.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-veil-isolation/SKILL.md",
+        "skill_md_sha256": "8078af34a4225077038a744d3b6b640c8430967fda7a2cfb5b7a3bd6bf847432",
+        "frontmatter_name": "wonderland-veil-isolation",
+        "frontmatter_description": "Skill #32 (wonderland-veil-isolation) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-veil-isolation.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-veil-isolation/SKILL.md": "8078af34a4225077038a744d3b6b640c8430967fda7a2cfb5b7a3bd6bf847432"
+        }
+      }
+    },
+    {
+      "id": "112",
+      "slug": "workflow-automation",
+      "name": "wonderland-workflow-automation",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #08 (wonderland-workflow-automation) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "846c9c0290f8fbb18ada0e20dff16784414e2bc7c90d1a7c1d77fb80d0b317c6",
+      "archive_source": {
+        "archive_name": "wonderland-workflow-automation.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-workflow-automation/SKILL.md",
+        "skill_md_sha256": "846c9c0290f8fbb18ada0e20dff16784414e2bc7c90d1a7c1d77fb80d0b317c6",
+        "frontmatter_name": "wonderland-workflow-automation",
+        "frontmatter_description": "Skill #08 (wonderland-workflow-automation) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-workflow-automation.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-workflow-automation/SKILL.md": "846c9c0290f8fbb18ada0e20dff16784414e2bc7c90d1a7c1d77fb80d0b317c6"
+        }
+      }
+    },
+    {
+      "id": "113",
+      "slug": "workspace-sync",
+      "name": "wonderland-workspace-sync",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #07 (wonderland-workspace-sync) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "27bcdd13cd38c0106cdf452ec1934aab5c0686940fb00e9412e031ebcd8b426e",
+      "archive_source": {
+        "archive_name": "wonderland-workspace-sync.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-workspace-sync/SKILL.md",
+        "skill_md_sha256": "27bcdd13cd38c0106cdf452ec1934aab5c0686940fb00e9412e031ebcd8b426e",
+        "frontmatter_name": "wonderland-workspace-sync",
+        "frontmatter_description": "Skill #07 (wonderland-workspace-sync) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-workspace-sync.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-workspace-sync/SKILL.md": "27bcdd13cd38c0106cdf452ec1934aab5c0686940fb00e9412e031ebcd8b426e"
+        }
+      }
+    },
+    {
+      "id": "114",
+      "slug": "zone-manifest-governance",
+      "name": "wonderland-zone-manifest-governance",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #57 (wonderland-zone-manifest-governance) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "a54ac729debed277de7f28d1b5554f53f9916f8b878b1cfd0de5d573a73d4539",
+      "archive_source": {
+        "archive_name": "wonderland-zone-manifest-governance.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-zone-manifest-governance/SKILL.md",
+        "skill_md_sha256": "a54ac729debed277de7f28d1b5554f53f9916f8b878b1cfd0de5d573a73d4539",
+        "frontmatter_name": "wonderland-zone-manifest-governance",
+        "frontmatter_description": "Skill #57 (wonderland-zone-manifest-governance) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-zone-manifest-governance.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-zone-manifest-governance/SKILL.md": "a54ac729debed277de7f28d1b5554f53f9916f8b878b1cfd0de5d573a73d4539"
+        }
+      }
+    },
+    {
+      "id": "115",
+      "slug": "zsh-runbook",
+      "name": "wonderland-zsh-runbook",
+      "domain": "Domain: Wonderland Extension Skills",
+      "primary_responsibility": "Skill #46 (wonderland-zsh-runbook) in the 59-skill Gemini bundle.",
+      "provenance_class": "KNOWN_IDENTITY",
+      "lifecycle_state": "IMPLEMENTED",
+      "evidence_state": "VERIFIED_PASS",
+      "transfer_status": "TRANSFERRED",
+      "repo_persistence": "PERSISTED",
+      "approval_status": "UNAPPROVED",
+      "checksum_sha256": "026ad86c7c5dcf39726d13edba7ee43a72ea310fb6b6c1400b38a2a66e7d1bdc",
+      "archive_source": {
+        "archive_name": "wonderland-zsh-runbook.zip",
+        "archive_sha256": "",
+        "skill_md_member": "wonderland-zsh-runbook/SKILL.md",
+        "skill_md_sha256": "026ad86c7c5dcf39726d13edba7ee43a72ea310fb6b6c1400b38a2a66e7d1bdc",
+        "frontmatter_name": "wonderland-zsh-runbook",
+        "frontmatter_description": "Skill #46 (wonderland-zsh-runbook) in the 59-skill Gemini bundle.",
+        "headings_count": 3
+      },
+      "archive_sha256": "",
+      "validation_status": "EXECUTED",
+      "extracted_artifacts": {
+        "target_root": "/Users/wonderland/Wonderland",
+        "archive_name": "wonderland-zsh-runbook.zip",
+        "archive_sha256_verified": "",
+        "files": {
+          "wonderland-zsh-runbook/SKILL.md": "026ad86c7c5dcf39726d13edba7ee43a72ea310fb6b6c1400b38a2a66e7d1bdc"
+        }
+      }
     }
   ],
   "inspection_merge_meta": {
@@ -2190,11 +4371,10 @@
     "errors": []
   },
   "validation_sync_meta": {
-    "source_validation_report": "/tmp/extracted-skills-validation.json",
-    "skills_synced": 23,
-    "validation_passed": 23,
-    "validation_failed": 0,
-    "dry_run": false
+    "synced_at_utc": "2026-12-11T20:30:02Z",
+    "disk_skills_count": 68,
+    "registry_skills_count": 115,
+    "pin_consolidated_count": 9
   },
   "boundaries_meta": {
     "skills_with_boundaries": 50,
