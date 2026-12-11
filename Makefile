@@ -1,5 +1,5 @@
 SHELL := /bin/zsh
-WORKSPACE_ROOT ?= /Users/Wonderland/Wonderland
+WORKSPACE_ROOT ?= $(CURDIR)
 ASSET_DIR ?= $(WORKSPACE_ROOT)/assets
 ROOTFS ?= $(ASSET_DIR)/rootfs.img
 SENTINEL ?= $(ASSET_DIR)/.rootfs.built
