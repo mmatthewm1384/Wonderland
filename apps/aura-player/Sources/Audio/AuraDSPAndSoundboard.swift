@@ -942,7 +942,7 @@ public func recordOrStopBlankPad(_ id: Int, engine: AVAudioEngine) {
         : (AVAudioFormat(standardFormatWithSampleRate: 44100, channels: 2)!)
     let existing = padBuffers[id]
     let resolvedBuffer: AVAudioPCMBuffer
-    if let buf = existing, buf.frameLength > 0 {
+    if let buf = existing, buf.frameLength > 0, measurePeakAmplitude(buf) > 0.0001 {
         resolvedBuffer = buf
     } else if activePadBank != .blankRecord,
               let built = ensureNonSilentBuffer(
