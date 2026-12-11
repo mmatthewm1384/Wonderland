@@ -76,3 +76,24 @@ def test_ledger_verify_detects_missing_commit_hash_and_object_errors(ledger_mod,
     hash_bad_obj = hashlib.sha256(raw_bad_obj).hexdigest()
     (ledger.commits_dir / hash_bad_obj).write_bytes(raw_bad_obj)
     assert ledger.verify_lineage(hash_bad_obj) is False
+
+    # Cyclic commit lineage (commit points to itself as parent)
+    cyclic_commit = {
+        "parent": None,
+        "object_hash": None,
+        "spark_id": "spark-trixie-01",
+        "type": "lineage_cycle_test",
+        "metadata": {},
+        "message": "cyclic self-parent",
+    }
+    seed_hash = hashlib.sha256(
+        json.dumps(cyclic_commit, sort_keys=True).encode("utf-8")
+    ).hexdigest()
+    cyclic_commit["parent"] = seed_hash
+    raw_cyclic = json.dumps(cyclic_commit, sort_keys=True).encode("utf-8")
+    cycle_hash = hashlib.sha256(raw_cyclic).hexdigest()
+    cyclic_commit["parent"] = cycle_hash
+    raw_cyclic = json.dumps(cyclic_commit, sort_keys=True).encode("utf-8")
+    cycle_hash = hashlib.sha256(raw_cyclic).hexdigest()
+    (ledger.commits_dir / cycle_hash).write_bytes(raw_cyclic)
+    assert ledger.verify_lineage(cycle_hash) is False
