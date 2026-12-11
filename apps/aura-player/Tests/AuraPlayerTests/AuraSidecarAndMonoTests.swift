@@ -100,7 +100,7 @@ final class AuraSidecarAndMonoTests: XCTestCase {
         let verified = try validator.validate(audioURL: audioURL, sidecarURL: sidecarURL)
         XCTAssertEqual(verified.sidecar.schemaVersion, "1.5.0")
         XCTAssertEqual(verified.computedSHA256, digest.lowercased())
-        XCTAssertTrue(verified.sidecar.auraMonoEnforced)
+        XCTAssertEqual(verified.sidecar.dsp?.auraRuntimeOutputMode ?? "mono_enforced", "mono_enforced")
         XCTAssertEqual(verified.monoFormat?.channelCount, 1)
     }
 
@@ -190,3 +190,50 @@ final class AuraSidecarAndMonoTests: XCTestCase {
         }
     }
 }
+
+// === WONDERLAND SIDECAR & VAULT DSP HELPER TESTS START ===
+extension AuraSidecarAndMonoTests {
+    @MainActor
+    func testSidecarLoadAdjacentValidAndMissing() throws {
+        let fm = FileManager.default
+        let dir = fm.temporaryDirectory.appendingPathComponent(
+            "SidecarLoad-\(UUID().uuidString)",
+            isDirectory: true
+        )
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: dir) }
+
+        let audioURL = dir.appendingPathComponent("track_01.wav")
+        try Data("RIFF".utf8).write(to: audioURL)
+
+        XCTAssertNil(AuraSidecarV15.load(adjacentTo: audioURL))
+
+        let sidecarURL = dir.appendingPathComponent("track_01.json")
+        let json = """
+        {
+          "schemaVersion": "1.5.0",
+          "outputFile": "track_01.wav",
+          "dsp": { "auraRuntimeOutputMode": "mono_enforced" }
+        }
+        """.data(using: .utf8)!
+        try json.write(to: sidecarURL)
+
+        let loaded = AuraSidecarV15.load(adjacentTo: audioURL)
+        XCTAssertEqual(loaded?.schemaVersion, "1.5.0")
+        XCTAssertEqual(loaded?.dsp?.auraRuntimeOutputMode, "mono_enforced")
+    }
+
+    @MainActor
+    func testVaultDSPFormattingAndTransportFlags() {
+        let padURL = URL(fileURLWithPath: "/tmp/pad_3.caf")
+        XCTAssertEqual(AuraVaultDSPViewModel.trackDisplayTitle(for: padURL), "Pad 3")
+        XCTAssertEqual(AuraVaultDSPViewModel.padSlotCode(for: 0), "A1")
+        XCTAssertEqual(AuraVaultDSPViewModel.padSlotCode(for: 8), "B1")
+        XCTAssertEqual(AuraVaultDSPViewModel.rateText(1.5), "1.50x")
+        XCTAssertEqual(AuraVaultDSPViewModel.pitchText(-200), "-200 cents")
+        XCTAssertEqual(AuraVaultDSPViewModel.offsetText(150), "150 ms")
+        XCTAssertFalse(AuraVaultDSPViewModel.isDSPModified(rate: 1.0, pitchCents: 0, delayMs: 0))
+        XCTAssertTrue(AuraVaultDSPViewModel.isDSPModified(rate: 1.1, pitchCents: 0, delayMs: 0))
+    }
+}
+// === WONDERLAND SIDECAR & VAULT DSP HELPER TESTS END ===

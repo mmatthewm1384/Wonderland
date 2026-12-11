@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		DF5FEDAFE6154284887A7403 /* AuraRoundPadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F56B469257945FAB47CA136 /* AuraRoundPadView.swift */; };
+		F4F70F6612E34DCBB38B94CC /* AuraVaultAndSoundboardSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = E61891603BAF4B7689C5D16D /* AuraVaultAndSoundboardSections.swift */; };
+		5DE088B7E25546E7B7BC96FC /* AuraAudioEngineTransportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7DEABCDC88C46FDAEB3C8CB /* AuraAudioEngineTransportTests.swift */; };
+		E053A07301614D4BBEBA3BEE /* AuraSidecarAndMonoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 216EC0975D0B4205A0EDD857 /* AuraSidecarAndMonoTests.swift */; };
 		ACE204A925DA40C7A7304F74 /* AudioVaultDeleteTrackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74D3AF753C7E4E67BA1B99D3 /* AudioVaultDeleteTrackTests.swift */; };
 		355F54B468D6452C83E644B4 /* AuraSidecarV15ValidatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB471E3386B04FB8B2EEEE4C /* AuraSidecarV15ValidatorTests.swift */; };
 		2DE9B8847DB227C1FB7D9F6D /* BinauralCrossfeedDSP.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F277891A602208FCE06A1CF /* BinauralCrossfeedDSP.swift */; };
@@ -35,6 +39,10 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		6F56B469257945FAB47CA136 /* AuraRoundPadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/UI/AuraRoundPadView.swift"; sourceTree = "<group>"; };
+		E61891603BAF4B7689C5D16D /* AuraVaultAndSoundboardSections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/UI/AuraVaultAndSoundboardSections.swift"; sourceTree = "<group>"; };
+		D7DEABCDC88C46FDAEB3C8CB /* AuraAudioEngineTransportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Tests/AuraPlayerTests/AuraAudioEngineTransportTests.swift"; sourceTree = "<group>"; };
+		216EC0975D0B4205A0EDD857 /* AuraSidecarAndMonoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Tests/AuraPlayerTests/AuraSidecarAndMonoTests.swift"; sourceTree = "<group>"; };
 		74D3AF753C7E4E67BA1B99D3 /* AudioVaultDeleteTrackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests/AuraPlayerTests/AudioVaultDeleteTrackTests.swift; sourceTree = "<group>"; };
 		BB471E3386B04FB8B2EEEE4C /* AuraSidecarV15ValidatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Tests/AuraPlayerTests/AuraSidecarV15ValidatorTests.swift"; sourceTree = "<group>"; };
 		100DE8B56BCBEFCFD6AB6E76 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -236,6 +244,8 @@
 				AFFB82DD30CB466A003569B4 /* Sources/Models/AuraSidecarV15.swift in Sources */,
 				355F54B468D6452C83E644B4 /* AuraSidecarV15ValidatorTests.swift in Sources */,
 				ACE204A925DA40C7A7304F74 /* AudioVaultDeleteTrackTests.swift in Sources */,
+				5DE088B7E25546E7B7BC96FC /* AuraAudioEngineTransportTests.swift in Sources */,
+				E053A07301614D4BBEBA3BEE /* AuraSidecarAndMonoTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -253,6 +263,8 @@
 				CBD0E5A4D9DDC7724A403210 /* AuraSoundboardView.swift in Sources */,
 				2DE9B8847DB227C1FB7D9F6D /* BinauralCrossfeedDSP.swift in Sources */,
 				CF58074B4AD0BB40091EAABE /* ContentView.swift in Sources */,
+				F4F70F6612E34DCBB38B94CC /* AuraVaultAndSoundboardSections.swift in Sources */,
+				DF5FEDAFE6154284887A7403 /* AuraRoundPadView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
