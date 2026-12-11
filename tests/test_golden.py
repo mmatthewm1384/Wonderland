@@ -6,7 +6,8 @@ import re
 import sys
 
 # Corrected workspace root for Wonderland
-WORKSPACE_ROOT = os.environ.get("WORKSPACE_ROOT", "/Users/wonderland/Wonderland")
+_REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+WORKSPACE_ROOT = os.environ.get("WORKSPACE_ROOT", _REPO_ROOT)
 GOLDEN_DIR = os.path.join(WORKSPACE_ROOT, "tests", "golden")
 SERIAL_LOG = os.path.join(WORKSPACE_ROOT, "sparks", "debian-trixie-core", "run", "console.log")
 
