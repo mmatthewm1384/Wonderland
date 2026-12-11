@@ -20,7 +20,7 @@ src_dir = pathlib.Path(sys.argv[1])
 out_path = pathlib.Path(sys.argv[2])
 
 chapter_files = sorted(
-    p for p in src_dir.glob("0[1-9]-*.md")
+    p for p in (src_dir / "chapters").glob("0[1-9]-*.md")
     if not p.name.startswith("01-09-")
 )
 
