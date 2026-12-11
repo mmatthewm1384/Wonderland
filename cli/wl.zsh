@@ -1360,3 +1360,13 @@ wl_push_schumanndrift_stage() {
 if [[ -f "/Users/wonderland/Wonderland/cli/aura-dl.zsh" ]]; then
   source "/Users/wonderland/Wonderland/cli/aura-dl.zsh"
 fi
+
+# Source aura-dl submodule safely if readable
+_wl_aura_dl="${${(%):-%x}:A:h}/aura-dl.zsh"
+if [[ ! -r "$_wl_aura_dl" && -r "/Users/wonderland/Wonderland/cli/aura-dl.zsh" ]]; then
+  _wl_aura_dl="/Users/wonderland/Wonderland/cli/aura-dl.zsh"
+fi
+if [[ -r "$_wl_aura_dl" ]]; then
+  source "$_wl_aura_dl"
+fi
+unset _wl_aura_dl
