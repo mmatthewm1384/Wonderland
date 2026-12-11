@@ -468,3 +468,131 @@ extension View {
         )
     }
 }
+
+// --- WONDERLAND AURA MAIN VAULT/DSP OPTION B START ---
+// Wire these helpers inside ContentView.swift once @State properties are connected:
+// - Disable Pause when !isLocalPlaying; disable Resume when !(hasLoadedFile && !isLocalPlaying);
+//   disable Stop when !(hasLoadedFile || isLocalPlaying).
+// - Render AuraVaultDSPHelpers.displayTrackTitle(for: url) + url.lastPathComponent,
+//   toggling row badge between PLAY and STOP when playing.
+// - Show ACTIVE badge when Rate != 1.0, Pitch != 0, or Audio Offset != 0, and reset all 3 on Reset.
+// - Require 2-step confirmation on Clear Pad with #B00040 crimson border/fill contrast.
+// --- WONDERLAND AURA MAIN VAULT/DSP OPTION B END ---
+
+// === WONDERLAND AURA MAIN VAULT/DSP IMPL START ===
+// Reusable AURA obsidian (#05070A) & crimson (#B00040) components for main vault/DSP UI.
+private struct AuraObsidianCardStyle: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .padding(12)
+            .background(Color(red: 0.02, green: 0.027, blue: 0.04))
+            .overlay(
+                RoundedRectangle(cornerRadius: 12)
+                    .stroke(Color.white.opacity(0.08), lineWidth: 1)
+            )
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+}
+
+extension View {
+    fileprivate func auraObsidianCard() -> some View {
+        modifier(AuraObsidianCardStyle())
+    }
+}
+// === WONDERLAND AURA MAIN VAULT/DSP IMPL END ===
+
+// === WONDERLAND CONTENTVIEW VAULT/DSP WIRING START ===
+import SwiftUI
+
+struct AuraVaultDSPStatusStrip: View {
+    let playbackRate: Float
+    let pitchCents: Float
+    let delayMs: Double
+    let canPause: Bool
+    let canResume: Bool
+    let canStop: Bool
+    let onPause: () -> Void
+    let onResume: () -> Void
+    let onStopAll: () -> Void
+
+    private var dspModified: Bool {
+        AuraVaultDSPViewModel.isDSPModified(
+            rate: playbackRate,
+            pitchCents: pitchCents,
+            delayMs: delayMs
+        )
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("DSP & TRANSPORT")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.white.opacity(0.75))
+                Spacer()
+                if dspModified {
+                    Text("ACTIVE")
+                        .font(.caption2.weight(.bold))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(AuraPalette.focalCrimson.opacity(0.22))
+                        .foregroundStyle(AuraPalette.focalCrimson)
+                        .clipShape(Capsule())
+                }
+            }
+
+            HStack(spacing: 12) {
+                Text("Rate: \(AuraVaultDSPViewModel.rateText(playbackRate))")
+                Text("Pitch: \(AuraVaultDSPViewModel.pitchText(pitchCents))")
+                Text("Offset: \(AuraVaultDSPViewModel.offsetText(delayMs))")
+            }
+            .font(.caption.monospacedDigit())
+            .foregroundStyle(.white.opacity(0.85))
+
+            HStack(spacing: 10) {
+                Button("Pause", action: onPause)
+                    .buttonStyle(.bordered)
+                    .disabled(!canPause)
+
+                Button("Resume", action: onResume)
+                    .buttonStyle(.bordered)
+                    .disabled(!canResume)
+
+                Button("Stop All", role: .destructive, action: onStopAll)
+                    .buttonStyle(.borderedProminent)
+                    .tint(AuraPalette.focalCrimson)
+                    .disabled(!canStop)
+            }
+        }
+        .auraObsidianCard()
+    }
+}
+
+struct AuraVaultSlotBadgeView: View {
+    let slotIndex: Int
+    let fileURL: URL
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Text(AuraVaultDSPViewModel.padSlotCode(for: slotIndex))
+                .font(.caption.weight(.bold).monospaced())
+                .padding(.horizontal, 7)
+                .padding(.vertical, 3)
+                .background(AuraPalette.surfaceElevated)
+                .foregroundStyle(AuraPalette.neonCyan)
+                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(AuraVaultDSPViewModel.trackDisplayTitle(for: fileURL))
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                Text(fileURL.lastPathComponent)
+                    .font(.caption2.monospaced())
+                    .foregroundStyle(.white.opacity(0.6))
+                    .lineLimit(1)
+            }
+        }
+    }
+}
+// === WONDERLAND CONTENTVIEW VAULT/DSP WIRING END ===

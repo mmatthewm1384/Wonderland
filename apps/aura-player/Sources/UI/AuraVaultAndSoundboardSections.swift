@@ -213,3 +213,75 @@ public struct AuraVaultTracksSectionView: View {
         )
     }
 }
+
+// --- WONDERLAND AURA MAIN VAULT/DSP OPTION B START ---
+import SwiftUI
+
+public struct AuraVaultDSPHelpers {
+    public static func displayTrackTitle(for url: URL) -> String {
+        let stem = url.deletingPathExtension().lastPathComponent
+        let parts = stem.split(separator: "_")
+        if stem.lowercased().hasPrefix("pad_"),
+           let last = parts.last,
+           let idx = Int(last) {
+            return "Pad \(idx)"
+        }
+        return stem
+    }
+
+    public static func padCode(for index: Int) -> String {
+        index < 8 ? "A\(index + 1)" : "B\(index - 7)"
+    }
+
+    public static func formatRate(_ rate: Float) -> String {
+        String(format: "%.2fx", rate)
+    }
+
+    public static func formatPitch(_ cents: Float) -> String {
+        "\(Int(cents)) cents"
+    }
+
+    public static func formatOffset(_ ms: Double) -> String {
+        "\(Int(ms)) ms"
+    }
+}
+// --- WONDERLAND AURA MAIN VAULT/DSP OPTION B END ---
+
+// === WONDERLAND AURA MAIN VAULT/DSP IMPL START ===
+import SwiftUI
+
+public enum AuraVaultDSPViewModel {
+    public static func trackDisplayTitle(for url: URL) -> String {
+        let stem = url.deletingPathExtension().lastPathComponent
+        let parts = stem.split(separator: "_")
+        if stem.lowercased().hasPrefix("pad_"),
+           let last = parts.last,
+           let idx = Int(last) {
+            return "Pad \(idx)"
+        }
+        return stem
+    }
+
+    public static func padSlotCode(for index: Int) -> String {
+        index < 8 ? "A\(index + 1)" : "B\(index - 7)"
+    }
+
+    public static func rateText(_ rate: Float) -> String {
+        String(format: "%.2fx", rate)
+    }
+
+    public static func pitchText(_ cents: Float) -> String {
+        "\(Int(cents)) cents"
+    }
+
+    public static func offsetText(_ ms: Double) -> String {
+        "\(Int(ms)) ms"
+    }
+
+    public static func isDSPModified(rate: Float, pitchCents: Float, delayMs: Double) -> Bool {
+        abs(Double(rate) - 1.0) > 0.001
+            || abs(Double(pitchCents)) > 0.001
+            || abs(delayMs) > 0.001
+    }
+}
+// === WONDERLAND AURA MAIN VAULT/DSP IMPL END ===

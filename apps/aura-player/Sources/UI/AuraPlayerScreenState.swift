@@ -257,3 +257,24 @@ public struct AuraMainContentView: View {
         .buttonStyle(.plain)
     }
 }
+
+// === WONDERLAND AURA MAIN VAULT/DSP IMPL START ===
+extension AuraPlayerScreenState {
+    public var canPauseTransport: Bool {
+        isTransportPlaying
+    }
+
+    public var canResumeTransport: Bool {
+        !isTransportPlaying && (activeCatalogTrackID != nil || playingVaultTrackID != nil)
+    }
+
+    public var canStopTransport: Bool {
+        isTransportPlaying || activeCatalogTrackID != nil || playingVaultTrackID != nil
+    }
+
+    public func stopAllPlaybackState() {
+        chokeAll()
+        activeCatalogTrackID = nil
+    }
+}
+// === WONDERLAND AURA MAIN VAULT/DSP IMPL END ===
