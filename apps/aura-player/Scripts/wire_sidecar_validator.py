@@ -5,7 +5,7 @@ import re
 import shutil
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 APP_ROOT = Path("/Users/wonderland/Wonderland/apps/aura-player")
@@ -65,8 +65,7 @@ private extension AudioVaultManager {{
 }}
 {END_MARKER}
 """
-    updated = content.rstrip() + "
-" + helper_block
+    updated = content.rstrip() + "\n" + helper_block
     return updated, True
 
 
@@ -139,7 +138,7 @@ def main() -> int:
             print(f"Missing required file: {required}", file=sys.stderr)
             return 1
 
-    ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+    ts = datetime.now(UTC).strftime("%Y%m%d_%H%M%S")
     vault_orig = VAULT_PATH.read_text(encoding="utf-8")
     pbx_orig = PBXPROJ_PATH.read_text(encoding="utf-8")
 
