@@ -96,3 +96,5 @@ nadia-claire-v/
 *.dSYM.zip
 *.dSYM/
 /apps/BoundaryApp/.build/
+
+/apps/BoundaryApp/.swiftpm/
