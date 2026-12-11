@@ -5,6 +5,8 @@ import os
 import subprocess
 import sys
 
+import pytest
+
 _REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 WORKSPACE_ROOT = os.environ.get("WORKSPACE_ROOT", _REPO_ROOT)
 GOLDEN_DIR = os.path.join(WORKSPACE_ROOT, "tests", "golden")
@@ -14,8 +16,7 @@ ROOTFS_IMG = os.environ.get("ROOTFS_IMG", os.path.join(WORKSPACE_ROOT, "sparks",
 
 def get_installed_packages():
     if not os.path.exists(ROOTFS_IMG):
-        print(f"[!] Error: RootFS image not found at {ROOTFS_IMG}. Run 'make up' first.")
-        sys.exit(1)
+        pytest.skip(f"RootFS image not found at {ROOTFS_IMG}; skipping manifest golden check.")
 
     cmd = f"echo 'cat /var/lib/dpkg/status' | /opt/homebrew/opt/e2fsprogs/sbin/debugfs -i {ROOTFS_IMG} 2>/dev/null"
     result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
