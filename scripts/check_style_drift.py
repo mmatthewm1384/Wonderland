@@ -3,10 +3,10 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 import hashlib
 import re
 import sys
+from pathlib import Path
 
 WORKSPACE_ROOT = Path("/Users/wonderland/Wonderland").resolve()
 DEFAULT_DOCS_ROOT = WORKSPACE_ROOT / "docs"

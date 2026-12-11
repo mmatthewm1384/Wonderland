@@ -131,7 +131,7 @@ def cmd_move_edit(
     del lines[idx:end]
     remaining = "".join(lines)
     if orig_file.resolve() != daily_file.resolve() and not any(
-        l.lstrip().startswith("- ") for l in remaining.splitlines()
+        line_item.lstrip().startswith("- ") for line_item in remaining.splitlines()
     ):
         orig_file.unlink(missing_ok=True)
     else:

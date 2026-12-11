@@ -119,7 +119,7 @@ def apply_injection(
     if dry_run:
         return None
 
-    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%dT%H%M%SZ")
     backup_path = target_path.with_name(f"{target_path.name}.{stamp}.bak")
     shutil.copy2(target_path, backup_path)
 

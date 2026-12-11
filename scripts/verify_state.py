@@ -5,7 +5,8 @@ from __future__ import annotations
 
 import tempfile
 from pathlib import Path
-from app.state_store import StateStore, IntegrityError, SnapshotError
+
+from app.state_store import StateStore
 
 
 def main() -> None:

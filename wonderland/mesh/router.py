@@ -2,13 +2,12 @@
 mesh/router.py - Crystal Mesh User-Mode Networking & gvproxy Orchestration
 Located at: wonderland/mesh/router.py
 """
-import subprocess
-import logging
 import argparse
-from pathlib import Path
-from dataclasses import dataclass
-from typing import Optional
+import logging
+import subprocess
 import time
+from dataclasses import dataclass
+from pathlib import Path
 
 logging.basicConfig(level=logging.INFO, format="[MeshRouter] %(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
@@ -21,7 +20,7 @@ class MeshConfig:
     gateway: str = "192.168.127.1"
     mtu: int = 1500
     ssh_port: int = 2223
-    tailscale_auth_key: Optional[str] = None
+    tailscale_auth_key: str | None = None
 
 
 class MeshRouter:

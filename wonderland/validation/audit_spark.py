@@ -9,11 +9,10 @@ and user privileges inside a spawned Spark guest or host environment.
 
 import json
 import os
+import platform
 import pwd
 import sys
-import platform
 from pathlib import Path
-
 
 # Standard Linux POSIX capability mappings (Kernel 6.x / Debian Trixie baseline)
 CAPABILITIES = {
@@ -84,7 +83,7 @@ def get_process_status():
         return status
 
     try:
-        with open(proc_status_path, "r", encoding="utf-8") as f:
+        with open(proc_status_path, encoding="utf-8") as f:
             for line in f:
                 parts = line.split(":", 1)
                 if len(parts) == 2:
@@ -157,7 +156,7 @@ def audit_spark():
     mounts_path = Path("/proc/mounts")
     if mounts_path.exists():
         try:
-            with open(mounts_path, "r", encoding="utf-8") as f:
+            with open(mounts_path, encoding="utf-8") as f:
                 for line in f:
                     if "/opt/wonderland" in line or "/var/lib/wonderland" in line or "crystal" in line:
                         mounts.append(line.strip())

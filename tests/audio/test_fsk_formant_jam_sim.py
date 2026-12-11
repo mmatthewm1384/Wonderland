@@ -1,11 +1,14 @@
 from __future__ import annotations
 
 import csv
-from pathlib import Path
 import sys
+from pathlib import Path
+
 import numpy as np
 import pytest
 
+import scripts.sweep_jsr_fsk_formant as sweep_mod
+from scripts.sweep_jsr_fsk_formant import run_jsr_sweep, write_sweep_csv
 from src.audio.fsk_formant_jam_sim import (
     CovertChannelConfig,
     _tone_energy,
@@ -14,9 +17,6 @@ from src.audio.fsk_formant_jam_sim import (
     modulate_bits,
 )
 from src.audio.haptic_no_speaker_bridge import NoSpeakerHapticProfile
-import scripts.sweep_jsr_fsk_formant as sweep_mod
-from scripts.sweep_jsr_fsk_formant import run_jsr_sweep, write_sweep_csv
-
 
 PAYLOAD = np.array([1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1], dtype=np.int64)
 

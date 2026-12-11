@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path("/Users/wonderland/Wonderland")
@@ -77,7 +77,7 @@ def build_ledger() -> dict:
 
     return {
         "schema_version": "1.0.0",
-        "updated_at": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
+        "updated_at": datetime.now(UTC).astimezone().isoformat(timespec="seconds"),
         "active_baselines": active_baselines,
         "retired_candidates": retired_candidates,
         "releases": releases,

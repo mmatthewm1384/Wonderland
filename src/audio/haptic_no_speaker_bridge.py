@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
 import json
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Protocol
+
 import numpy as np
 
 from src.audio.erb_spectral_subtraction import (

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+
 import numpy as np
 
 from src.audio.erb_spectral_subtraction import ErbFilterBankConfig, build_erb_weight_matrix
