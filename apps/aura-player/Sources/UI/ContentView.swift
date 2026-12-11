@@ -22,7 +22,9 @@ public struct ContentView: View {
 
     public init() {}
 
-    public var body: some View {
+    @State private var pendingDeletionURL: URL? = nil
+
+public var body: some View {
         ZStack {
             Color.auraPlayerSurfaceBg.ignoresSafeArea()
 
@@ -60,7 +62,12 @@ public struct ContentView: View {
                 statusMessage = "INIT NOTICE: \(error.localizedDescription)"
             }
         }
-    }
+    
+
+        .auraVaultDeleteConfirmation(pendingDeletionURL: $pendingDeletionURL) { confirmedURL in
+            handleConfirmedVaultDelete(confirmedURL)
+        }
+}
 
     private var headerBar: some View {
         HStack {
@@ -382,5 +389,82 @@ public struct ContentView: View {
         case .failure(let error):
             statusMessage = "PICKER ERR: \(error.localizedDescription)"
         }
+    }
+
+    @MainActor
+    private func handleConfirmedVaultDelete(_ targetURL: URL) {
+        let manager = AudioVaultManager()
+        _ = try? manager.deleteVaultTrack(
+            at: targetURL,
+            activePlayingURL: nil,
+            stopPlayback: {}
+        )
+    }
+}
+
+import SwiftUI
+
+struct AuraVaultRowSwipeModifier: ViewModifier {
+    let fileURL: URL
+    let onDelete: (URL) -> Void
+
+    func body(content: Content) -> some View {
+        content
+            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                Button(role: .destructive) {
+                    onDelete(fileURL)
+                } label: {
+                    Label("Delete", systemImage: "trash")
+                }
+                .tint(Color(red: 0.690, green: 0.000, blue: 0.251)) // #B00040
+            }
+    }
+}
+
+extension View {
+    func auraVaultSwipeDelete(fileURL: URL, onDelete: @escaping (URL) -> Void) -> some View {
+        modifier(AuraVaultRowSwipeModifier(fileURL: fileURL, onDelete: onDelete))
+    }
+}
+
+struct AuraVaultDeleteConfirmationModifier: ViewModifier {
+    @Binding var pendingDeletionURL: URL?
+    let onConfirmDelete: (URL) -> Void
+
+    func body(content: Content) -> some View {
+        content.confirmationDialog(
+            "Delete Vault File?",
+            isPresented: Binding(
+                get: { pendingDeletionURL != nil },
+                set: { if !$0 { pendingDeletionURL = nil } }
+            ),
+            titleVisibility: .visible,
+            presenting: pendingDeletionURL
+        ) { targetURL in
+            Button("Delete \(targetURL.lastPathComponent)", role: .destructive) {
+                let urlToDelete = targetURL
+                pendingDeletionURL = nil
+                onConfirmDelete(urlToDelete)
+            }
+            Button("Cancel", role: .cancel) {
+                pendingDeletionURL = nil
+            }
+        } message: { targetURL in
+            Text("Permanently remove \(targetURL.lastPathComponent) and any adjacent sidecar file from AuraVault?")
+        }
+    }
+}
+
+extension View {
+    func auraVaultDeleteConfirmation(
+        pendingDeletionURL: Binding<URL?>,
+        onConfirmDelete: @escaping (URL) -> Void
+    ) -> some View {
+        modifier(
+            AuraVaultDeleteConfirmationModifier(
+                pendingDeletionURL: pendingDeletionURL,
+                onConfirmDelete: onConfirmDelete
+            )
+        )
     }
 }
