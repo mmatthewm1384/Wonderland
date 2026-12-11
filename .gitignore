@@ -99,3 +99,4 @@ nadia-claire-v/
 
 /apps/BoundaryApp/.swiftpm/
 !/forge/crystals/verify_crystal.sh
+dist/
