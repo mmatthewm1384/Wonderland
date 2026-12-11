@@ -5,7 +5,8 @@ import os
 import subprocess
 import sys
 
-WORKSPACE_ROOT = os.environ.get("WORKSPACE_ROOT", "/Users/wonderland/Wonderland")
+_REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+WORKSPACE_ROOT = os.environ.get("WORKSPACE_ROOT", _REPO_ROOT)
 GOLDEN_DIR = os.path.join(WORKSPACE_ROOT, "tests", "golden")
 MANIFEST_GOLDEN = os.path.join(GOLDEN_DIR, "rootfs_manifest.golden")
 ROOTFS_IMG = os.environ.get("ROOTFS_IMG", os.path.join(WORKSPACE_ROOT, "sparks", "debian-trixie-core", "disk", "rootfs-trixie-arm64.raw"))
