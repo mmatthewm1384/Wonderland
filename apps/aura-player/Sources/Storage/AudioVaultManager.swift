@@ -314,5 +314,48 @@ private extension AudioVaultManager {
         let validator = AuraSidecarV15Validator()
         _ = try validator.validate(audioURL: audioURL, sidecarURL: sidecarURL)
     }
+
 }
-// --- AURA_SIDECAR_V15_WIRING_END ---
+
+extension AudioVaultManager {
+    func sidecarURLs(forAudioURL audioURL: URL) -> [URL] {
+        let stemURL = audioURL.deletingPathExtension()
+        return [
+            stemURL.appendingPathExtension("aura.json"),
+            stemURL.appendingPathExtension("json")
+        ]
+    }
+
+    @MainActor
+    func deleteVaultTrack(
+        at fileURL: URL,
+        activePlayingURL: URL?,
+        stopPlayback: () -> Void
+    ) throws -> [URL] {
+        let targetCanonical = fileURL.standardizedFileURL
+
+        if activePlayingURL?.standardizedFileURL == targetCanonical {
+            stopPlayback()
+        }
+
+        if fileManager.fileExists(atPath: targetCanonical.path) {
+            try fileManager.removeItem(at: targetCanonical)
+        }
+
+        for sidecar in sidecarURLs(forAudioURL: targetCanonical) {
+            if fileManager.fileExists(atPath: sidecar.path) {
+                try? fileManager.removeItem(at: sidecar)
+            }
+        }
+        let exts: Set<String> = ["caf", "m4a", "wav", "aiff", "mp3"]
+        let targetDir = targetCanonical.deletingLastPathComponent()
+        let remaining = ((try? fileManager.contentsOfDirectory(
+            at: targetDir,
+            includingPropertiesForKeys: [.isRegularFileKey],
+            options: [.skipsHiddenFiles]
+        )) ?? [])
+            .filter { exts.contains($0.pathExtension.lowercased()) }
+            .sorted { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }
+        return remaining
+    }
+}
