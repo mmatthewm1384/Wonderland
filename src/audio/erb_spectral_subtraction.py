@@ -3,7 +3,14 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
-from numba import njit
+
+try:
+    from numba import njit
+except ImportError:  # pragma: no cover
+    def njit(*_args, **_kwargs):
+        def _decorator(func):
+            return func
+        return _decorator
 
 
 def hz_to_erb(freq_hz: np.ndarray | float) -> np.ndarray:
