@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import csv
 from pathlib import Path
+
 import numpy as np
 
 from src.audio.fsk_formant_jam_sim import (

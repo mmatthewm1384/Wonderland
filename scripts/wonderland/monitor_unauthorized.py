@@ -2,7 +2,7 @@
 import json
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 WORKSPACE_ROOT = Path("/Users/wonderland/Wonderland")
@@ -21,7 +21,7 @@ def run_discovery() -> dict:
 
 def audit_and_contain(discovery_data: dict):
     LEDGER_PATH.parent.mkdir(parents=True, exist_ok=True)
-    timestamp = datetime.now(timezone.utc).isoformat()
+    timestamp = datetime.now(UTC).isoformat()
     candidates = discovery_data.get("candidates", [])
     audit_records = []
 

@@ -28,7 +28,7 @@ def verify_ledger() -> bool:
 
     print(f"[INFO] Inspecting Crystal evidence ledger: {LEDGER_PATH}")
     
-    with open(LEDGER_PATH, "r", encoding="utf-8") as f:
+    with open(LEDGER_PATH, encoding="utf-8") as f:
         lines = f.readlines()
 
     if not lines:

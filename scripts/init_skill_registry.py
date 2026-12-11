@@ -115,7 +115,7 @@ def build_manifest(workspace_root: Path) -> dict:
             validation_status = "PLANNED"
             approval_status = "UNAPPROVED"
 
-        digest = hashlib.sha256(f"{sid}|{slug}|{resp}|{prov_class}".encode("utf-8")).hexdigest()
+        digest = hashlib.sha256(f"{sid}|{slug}|{resp}|{prov_class}".encode()).hexdigest()
         skills.append({
             "id": sid,
             "slug": slug,

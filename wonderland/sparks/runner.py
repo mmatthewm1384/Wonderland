@@ -6,7 +6,6 @@ import os
 import pty
 import shutil
 import subprocess
-from pathlib import Path
 
 from wonderland.sparks.config import SparkConfig
 from wonderland.sparks.rootfs import SparkRootFSBuilder

@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-import sys
-import os
-import json
 import hashlib
-from pathlib import Path
+import json
+import os
 import subprocess
+import sys
+from pathlib import Path
+
 from PIL import Image, ImageOps
+
 
 def process_icon(input_path: str, output_dir: str):
     if not os.path.exists(input_path):

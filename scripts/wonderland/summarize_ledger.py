@@ -5,10 +5,9 @@ Parses the immutable JSONL evidence ledger, aggregates security events
 and unauthorized intrusion attempts, and outputs a structured Markdown report.
 """
 
-from collections import Counter
 import json
-import sys
-from datetime import datetime, timezone
+from collections import Counter
+from datetime import UTC, datetime
 from pathlib import Path
 
 WORKSPACE_ROOT = Path("/Users/wonderland/Wonderland")
@@ -29,7 +28,7 @@ def generate_summary_report():
     target_counts = Counter()
     records = []
 
-    with open(LEDGER_PATH, "r", encoding="utf-8") as f:
+    with open(LEDGER_PATH, encoding="utf-8") as f:
         for line in f:
             line_str = line.strip()
             if not line_str:
@@ -45,7 +44,7 @@ def generate_summary_report():
             except json.JSONDecodeError:
                 continue
 
-    report_timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+    report_timestamp = datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S UTC")
 
     # Build Markdown report content
     markdown_lines = [

@@ -20,7 +20,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install pytest
-        run: python3 -m pip install --upgrade pip pytest
+        run: python3 -m pip install --upgrade pip pytest pytest-cov
       - name: Run Regression Suite
         run: |
           pytest
