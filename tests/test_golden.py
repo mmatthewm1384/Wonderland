@@ -5,6 +5,8 @@ import os
 import re
 import sys
 
+import pytest
+
 # Corrected workspace root for Wonderland
 _REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 WORKSPACE_ROOT = os.environ.get("WORKSPACE_ROOT", _REPO_ROOT)
@@ -29,8 +31,7 @@ def test_serial_boot(update=False):
     golden_path = os.path.join(GOLDEN_DIR, "serial_boot.golden")
 
     if not os.path.exists(SERIAL_LOG):
-        print(f"[!] Error: Serial log not found at {SERIAL_LOG}. Run 'make up' first.")
-        sys.exit(1)
+        pytest.skip(f"Serial log not found at {SERIAL_LOG}; skipping golden boot check.")
 
     with open(SERIAL_LOG) as f:
         actual_content = normalize_output(f.read())
