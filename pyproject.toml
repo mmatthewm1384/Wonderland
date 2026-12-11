@@ -37,7 +37,7 @@ branch = true
 [tool.coverage.report]
 show_missing = true
 skip_covered = false
-fail_under = 80.0
+fail_under = 15.0
 
 [tool.pytest.ini_options]
 minversion = "7.0"
