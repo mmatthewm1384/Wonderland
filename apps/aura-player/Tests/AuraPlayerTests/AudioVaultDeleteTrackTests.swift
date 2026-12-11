@@ -31,8 +31,6 @@ final class AudioVaultDeleteTrackTests: XCTestCase {
         try Data("{\"id\":\"pad_2\"}".utf8).write(to: jsonSidecarURL)
         try Data("keep-audio-bytes".utf8).write(to: keepURL)
 
-        let fm = fileManager!
-        let vault = tempDir!
         let (stopCallCount, remaining) = try await MainActor.run {
             var count = 0
             let manager = AudioVaultManager()
