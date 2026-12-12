@@ -109,3 +109,10 @@ dist/
 *.mobileprovision
 *secret*
 *SECRET*
+
+# Wonderland build, cache, log, and Drive staging exclusions
+build/
+.venv-docs/
+.ruff_cache/
+*.log
+.tmp.drivedownload/
