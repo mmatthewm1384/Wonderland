@@ -7,7 +7,7 @@ import json
 import os
 import shutil
 import tempfile
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 AUDIO_EXTENSIONS = {".mp3", ".m4a", ".flac", ".wav", ".aac", ".ogg", ".opus", ".alac"}
@@ -88,7 +88,7 @@ def _record(root: Path, txid: str, records: list[dict], source: Path) -> None:
     out.write_text(json.dumps({
         "protocol": "wonderland.music.import/1.0",
         "transaction": txid,
-        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "timestamp": datetime.now(UTC).isoformat(),
         "source": str(source),
         "records": records,
         "status": "COMMITTED",
@@ -103,7 +103,7 @@ def import_path(root: Path, source: Path, cleanup: bool = True) -> dict:
     if not files:
         raise RuntimeError(f"no supported audio files found: {source}")
 
-    txid = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    txid = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
     tx = Path(tempfile.mkdtemp(prefix=f"{txid}-", dir=p["staging"]))
     records: list[dict] = []
     committed: list[Path] = []
