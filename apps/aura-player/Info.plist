@@ -34,5 +34,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>WonderlandAppGroupID</key>
+	<string>$(WONDERLAND_APP_GROUP_ID)</string>
+	<key>WonderlandWorkspaceRoot</key>
+	<string>$(WONDERLAND_WORKSPACE_ROOT)</string>
 </dict>
 </plist>
