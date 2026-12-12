@@ -182,9 +182,11 @@ public final class AuraDSPController {
 
     public func startRecordingPad(_ id: Int, engine: AVAudioEngine) throws {
         guard recordingPadID == nil, pads.indices.contains(id) else { return }
+        #if os(iOS)
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetoothA2DP])
         try session.setActive(true)
+        #endif
 
         let input = engine.inputNode
         let inputFormat = input.outputFormat(forBus: 0)
@@ -255,7 +257,9 @@ public final class AuraDSPController {
         activeRecordingFile = nil
         recordingPadID = nil
 
-        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])
+        #if os(iOS)
+     try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])
+     #endif
         let fileName = "pad_\(id).caf"
         let dstURL = vaultDirectory.appendingPathComponent(fileName)
         if let file = try? AVAudioFile(forReading: dstURL),
@@ -890,9 +894,11 @@ public func recordOrStopBlankPad(_ id: Int, engine: AVAudioEngine) {
         return
     }
     do {
+        #if os(iOS)
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetoothHFP])
         try session.setActive(true)
+        #endif
         try startRecordingPad(id, engine: engine)
         logPadDiag("started recording on blank pad id=\(id)")
     } catch {
@@ -991,11 +997,15 @@ public func recordOrStopBlankPad(_ id: Int, engine: AVAudioEngine) {
     }
 
     do {
+        #if os(iOS)
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(.playback, mode: .default, options: [])
         try session.setActive(true)
         let outputs = session.currentRoute.outputs.map { "\($0.portType.rawValue):\($0.portName)" }.joined(separator: ",")
         logPadDiag("session active id=\(id) route=[\(outputs)] outVol=\(session.outputVolume)")
+        #else
+        logPadDiag("session active id=\(id) platform=macOS")
+        #endif
     } catch {
         logPadDiag("session error id=\(id) err=\(error.localizedDescription)")
         return
