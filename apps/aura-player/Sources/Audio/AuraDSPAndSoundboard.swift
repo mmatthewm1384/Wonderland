@@ -845,6 +845,47 @@ private func convertPadPCMBuffer(_ buffer: AVAudioPCMBuffer, to targetFormat: AV
     }
 }
 
+private func ensurePadConnected(_ id: Int, engine: AVAudioEngine, preferredFormat: AVAudioFormat?) {
+    guard padPlayers.indices.contains(id) else { return }
+    let player = padPlayers[id]
+    if player.engine !== engine {
+        if player.engine != nil {
+            engine.detach(player)
+        }
+        engine.attach(player)
+    }
+    let outFmt = player.outputFormat(forBus: 0)
+    let mixFmt = engine.mainMixerNode.inputFormat(forBus: 0)
+    let resolvedFmt: AVAudioFormat?
+    if let pref = preferredFormat, pref.sampleRate > 0, pref.channelCount > 0 {
+        resolvedFmt = pref
+    } else if mixFmt.sampleRate > 0, mixFmt.channelCount > 0 {
+        resolvedFmt = mixFmt
+    } else if outFmt.sampleRate > 0, outFmt.channelCount > 0 {
+        resolvedFmt = outFmt
+    } else {
+        resolvedFmt = AVAudioFormat(standardFormatWithSampleRate: 44100, channels: 2)
+    }
+    guard let targetFmt = resolvedFmt else { return }
+    let conns = engine.outputConnectionPoints(for: player, outputBus: 0)
+    let needsReconnect = conns.isEmpty || conns.contains { conn in
+        guard let node = conn.node else { return true }
+        let busFmt = node.inputFormat(forBus: conn.bus)
+        return busFmt.sampleRate != targetFmt.sampleRate || busFmt.channelCount != targetFmt.channelCount
+    }
+    if needsReconnect {
+        do {
+            try engine.connectNode(player, to: engine.mainMixerNode, fromBus: 0, toBus: 0, format: targetFmt)
+            engine.prepare()
+            if !engine.isRunning {
+                try? engine.start()
+            }
+        } catch {
+            padLogger.error("ensurePadConnected failed id=\(id, privacy: .public) err=\(error.localizedDescription, privacy: .public)")
+        }
+    }
+}
+
 private func scheduleTapFlashClear(for id: Int) {
     Task { @MainActor [weak self] in
         try? await Task.sleep(nanoseconds: 160_000_000)
@@ -1050,20 +1091,7 @@ public func recordOrStopBlankPad(_ id: Int, engine: AVAudioEngine) {
     }
 
     do {
-        if id == 15 {
-    let fmt15 = player.outputFormat(forBus: 0)
-    let safe15 = (fmt15.sampleRate > 0 && fmt15.channelCount > 0)
-        ? fmt15
-        : (AVAudioFormat(standardFormatWithSampleRate: 44100, channels: 2)!)
-    if player.engine !== engine {
-        engine.attach(player)
-    }
-    try engine.connectNode(player, to: engine.mainMixerNode, fromBus: 0, toBus: 0, format: safe15)
-    engine.prepare()
-    if !engine.isRunning {
-        try? engine.start()
-    }
-}
+        ensurePadConnected(id, engine: engine, preferredFormat: nodeFormat)
 try player.playAudio()
         logPadDiag("playAudio ok id=\(id) isPlaying=\(player.isPlaying)")
     } catch {
