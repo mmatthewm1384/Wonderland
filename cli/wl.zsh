@@ -469,7 +469,7 @@ wl-drive() {
     print -u2 "WONDERLAND_DRIVE_DIR is not set or not a directory: ${drive_root:-<unset>}"
     return 1
   fi
-  local staging_dir="$drive_root/05 - Crystals, Staging & Archive/05 - Staging & Scratch (Ephemeral)"
+  local staging_dir="${WONDERLAND_STAGING:-$drive_root/05 - Staging & Scratch (Ephemeral)}"
   print -r -- "Wonderland Drive Root: $drive_root"
   print -r -- ""
   print -r -- "Tiers & Top-Level Entries (read-only):"
