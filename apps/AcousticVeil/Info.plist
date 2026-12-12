@@ -20,5 +20,9 @@
 	<string>Acoustic Veil captures incoming audio locally for real-time telemetry and PCM WAV archiving.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Acoustic Veil transcribes captured voice events on-device without external transmission.</string>
+	<key>WonderlandAppGroupID</key>
+	<string>$(WONDERLAND_APP_GROUP_ID)</string>
+	<key>WonderlandWorkspaceRoot</key>
+	<string>$(WONDERLAND_WORKSPACE_ROOT)</string>
 </dict>
 </plist>
