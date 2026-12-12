@@ -1370,3 +1370,29 @@ if [[ -r "$_wl_aura_dl" ]]; then
   source "$_wl_aura_dl"
 fi
 unset _wl_aura_dl
+
+# >>> WONDERLAND_SHARED_PATHS >>>
+wl_shared_root() {
+  print -r -- "${WONDERLAND_ROOT:-/Users/wonderland/Wonderland}"
+}
+
+wl_shared_dirs() {
+  local root
+  root="$(wl_shared_root)"
+  print -r -- \
+    "$root/apps/shared" \
+    "$root/artifacts/adr" \
+    "$root/artifacts/ledger" \
+    "$root/artifacts/staging" \
+    "$root/audio/normalized" \
+    "$root/packages/aura-tokens"
+}
+
+wl_shared_links() {
+  local root
+  root="$(wl_shared_root)"
+  print -r -- \
+    "$root/apps/shared/aura.css|$root/packages/aura-tokens/aura.css" \
+    "$root/apps/governance/artifacts|$root/artifacts"
+}
+# <<< WONDERLAND_SHARED_PATHS <<<

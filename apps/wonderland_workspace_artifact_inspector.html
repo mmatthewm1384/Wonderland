@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wonderland Workspace &amp; Artifact Inspector — AURA</title>
+  <!-- Load Inter and JetBrains Mono for crisp telemetry and AURA legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          colors: {
+            aura: {
+              canvas: '#08090C',
+              elevated: '#101218',
+              overlay: '#161922',
+              border: '#232836',
+              accent: '#B00040',
+              accentHover: '#CC004B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar for dark AURA inspector tables and code panes */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #08090C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232836;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #343B4E;
+    }
+  </style>
+</head>
+<body class="bg-[#08090C] text-[#F2F4F8] font-sans antialiased min-h-screen flex flex-col selection:bg-[#B00040] selection:text-white">
+
+  <!-- Non-blocking Copy / Status Banner -->
+  <div id="status-banner" role="status" aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-2.5 rounded-lg bg-[#101218] border border-[#B00040]/70 text-xs font-mono text-[#F2F4F8] shadow-2xl">
+    <span class="w-2 h-2 rounded-full bg-[#B00040]"></span>
+    <span id="status-banner-text">Command copied to clipboard</span>
+  </div>
+
+  <!-- Top Telemetry Header -->
+  <header class="sticky top-0 z-30 bg-[#08090C]/95 backdrop-blur-md border-b border-[#232836] px-4 sm:px-6 py-4">
+    <div class="max-w-[1440px] mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-start sm:items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-[#B00040]/15 border border-[#B00040]/60 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+          <svg class="w-4 h-4 text-[#B00040]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-semibold tracking-tight text-white">Wonderland Workspace &amp; Artifact Inspector</h1>
+            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-[#B00040]/15 text-[#FF4D88] border border-[#B00040]/50">READ-ONLY SNAPSHOT</span>
+            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-[#101218] text-emerald-400 border border-[#232836]">git: main</span>
+          </div>
+          <p class="text-xs font-mono text-[#A7B0C0] mt-0.5 break-all">/Users/wonderland/Wonderland</p>
+        </div>
+      </div>
+
+      <!-- Verification Command Copy Action -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="copy-all-verify-btn" onclick="copyVerificationCommand('all')"
+          class="px-3.5 py-2 rounded-lg bg-[#B00040] hover:bg-[#CC004B] text-white text-xs font-mono font-medium transition-colors cursor-pointer flex items-center gap-2">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Copy Checksum &amp; Audit Cmd</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Read-Only Inspector Content -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- KPI Telemetry Strip -->
+    <section aria-label="Workspace Telemetry Summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div class="bg-[#101218] border border-[#232836] rounded-xl p-4">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-[#A7B0C0]">Image Tarballs</span>
+          <span class="text-[11px] font-mono text-emerald-400">3 ARCHIVES</span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span class="text-2xl font-mono font-semibold text-white">510M</span>
+          <span class="text-xs font-mono text-[#A7B0C0]">~170M each (Nov 15)</span>
+        </div>
+        <p class="text-[11px] font-mono text-[#6E7787] mt-1 truncate">/Users/wonderland/Wonderland/artifacts/images</p>
+      </div>
+
+      <div class="bg-[#101218] border border-[#232836] rounded-xl p-4">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-[#A7B0C0]">Governance Subdirs</span>
+          <span class="text-[11px] font-mono text-sky-400">3 STAGED</span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span class="text-2xl font-mono font-semibold text-white">0B</span>
+          <span class="text-xs font-mono text-[#A7B0C0]">adr · ledger · staging</span>
+        </div>
+        <p class="text-[11px] font-mono text-[#6E7787] mt-1">Empty subdirectories ready for records</p>
+      </div>
+
+      <div class="bg-[#101218] border border-[#232836] rounded-xl p-4">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-[#A7B0C0]">.gitignore Additions</span>
+          <span class="text-[11px] font-mono text-[#FF4D88]">+5 ENTRIES</span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span class="text-2xl font-mono font-semibold text-white">5</span>
+          <span class="text-xs font-mono text-[#A7B0C0]">build · venvs · caches · logs</span>
+        </div>
+        <p class="text-[11px] font-mono text-[#6E7787] mt-1">Includes .tmp.drivedownload/</p>
+      </div>
+
+      <div class="bg-[#101218] border border-[#232836] rounded-xl p-4">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-[#A7B0C0]">Inspector Mode</span>
+          <span class="text-[11px] font-mono text-amber-400">IMMUTABLE</span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span class="text-2xl font-mono font-semibold text-white">R/O</span>
+          <span class="text-xs font-mono text-[#A7B0C0]">Zero filesystem mutations</span>
+        </div>
+        <p class="text-[11px] font-mono text-[#6E7787] mt-1">Local snapshot &amp; CLI verification</p>
+      </div>
+    </section>
+
+    <!-- Filter & Search Bar -->
+    <section aria-label="Inspector Filters" class="bg-[#101218] border border-[#232836] rounded-xl p-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter inspector items by category">
+          <button type="button" data-filter="all" onclick="setActiveFilter('all')"
+            class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-[#B00040] text-white border border-[#B00040] cursor-pointer">
+            All Items
+          </button>
+          <button type="button" data-filter="tarball" onclick="setActiveFilter('tarball')"
+            class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-[#08090C] text-[#A7B0C0] hover:text-white border border-[#232836] cursor-pointer">
+            Image Tarballs (3)
+          </button>
+          <button type="button" data-filter="subdir" onclick="setActiveFilter('subdir')"
+            class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-[#08090C] text-[#A7B0C0] hover:text-white border border-[#232836] cursor-pointer">
+            Empty Subdirs (3)
+          </button>
+          <button type="button" data-filter="gitignore" onclick="setActiveFilter('gitignore')"
+            class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-[#08090C] text-[#A7B0C0] hover:text-white border border-[#232836] cursor-pointer">
+            .gitignore Diff (5)
+          </button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-80">
+          <input type="search" id="inspector-search" oninput="handleSearchInput(this.value)"
+            placeholder="Filter filenames, paths, or rules..."
+            aria-label="Filter filenames, paths, or rules"
+            class="w-full px-3 py-1.5 rounded-lg bg-[#08090C] border border-[#232836] focus:border-[#B00040] focus:outline-none text-xs font-mono text-[#F2F4F8] placeholder-[#6E7787]" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Grid: Artifacts & Subdirectories (Left 7 cols) + .gitignore Diff & Verification Commands (Right 5 cols) -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+
+      <!-- Left Column: Image Tarballs + Empty Subdirectories + Workspace Layout -->
+      <div class="xl:col-span-7 space-y-6">
+
+        <!-- Image Tarballs Table Card -->
+        <section id="card-tarballs" aria-labelledby="heading-tarballs" class="bg-[#101218] border border-[#232836] rounded-xl overflow-hidden">
+          <div class="px-5 py-4 border-b border-[#232836] flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 id="heading-tarballs" class="text-sm font-semibold tracking-tight text-white flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#B00040]"></span>
+                <span>Artifact Image Tarballs</span>
+              </h2>
+              <p class="text-xs font-mono text-[#A7B0C0] mt-0.5">/Users/wonderland/Wonderland/artifacts/images · Total: 510M</p>
+            </div>
+            <button type="button" onclick="copyVerificationCommand('tarballs')"
+              class="px-2.5 py-1.5 rounded-lg bg-[#08090C] hover:bg-[#161922] text-xs font-mono text-[#F2F4F8] border border-[#232836] cursor-pointer">
+              Copy shasum Cmd
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[#232836] bg-[#08090C]/70 text-[11px] font-mono uppercase tracking-wider text-[#A7B0C0]">
+                  <th class="py-2.5 px-4">Archive Filename</th>
+                  <th class="py-2.5 px-4">Target Role</th>
+                  <th class="py-2.5 px-4">Size</th>
+                  <th class="py-2.5 px-4">Date</th>
+                  <th class="py-2.5 px-4 text-right">Verify</th>
+                </tr>
+              </thead>
+              <tbody id="tarballs-tbody" class="divide-y divide-[#232836] text-xs font-mono">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Empty Governance Subdirectories Card -->
+        <section id="card-subdirs" aria-labelledby="heading-subdirs" class="bg-[#101218] border border-[#232836] rounded-xl overflow-hidden">
+          <div class="px-5 py-4 border-b border-[#232836] flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 id="heading-subdirs" class="text-sm font-semibold tracking-tight text-white flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                <span>Empty Governance Subdirectories</span>
+              </h2>
+              <p class="text-xs font-mono text-[#A7B0C0] mt-0.5">/Users/wonderland/Wonderland/artifacts/{adr,ledger,staging}</p>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-[#08090C] text-[#A7B0C0] border border-[#232836]">0B EACH</span>
+          </div>
+
+          <div id="subdirs-grid" class="p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- Read-Only Workspace Layout Overview -->
+        <section aria-labelledby="heading-layout" class="bg-[#101218] border border-[#232836] rounded-xl overflow-hidden">
+          <div class="px-5 py-4 border-b border-[#232836]">
+            <h2 id="heading-layout" class="text-sm font-semibold tracking-tight text-white">Canonical Workspace Layout Summary</h2>
+            <p class="text-xs font-mono text-[#A7B0C0] mt-0.5">Read-only map of core directories under /Users/wonderland/Wonderland</p>
+          </div>
+          <div class="p-4">
+            <pre class="p-4 rounded-lg bg-[#08090C] border border-[#232836] text-xs font-mono leading-relaxed text-[#A7B0C0] overflow-x-auto">/Users/wonderland/Wonderland/
+├── apps/                        # Web apps, governance HTML, serve.zsh, smoke_test.zsh
+│   └── shared/                  # Shared stylesheet &amp; web assets symlink target
+├── artifacts/
+│   ├── adr/                     # 0B — Architecture Decision Records (empty)
+│   ├── images/                  # 510M — 3 image tarballs (~170M each, Nov 15)
+│   ├── ledger/                  # 0B — Hash-chained provenance logs (empty)
+│   └── staging/                 # 0B — Staged intake / verification drop (empty)
+├── cli/                         # Zsh tooling (wl.zsh, serve.zsh)
+├── packages/                    # Shared tokens (aura-tokens) &amp; WonderlandKit
+└── .gitignore                   # Updated with build/, .venv-docs/, .ruff_cache/, *.log, .tmp.drivedownload/</pre>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Column: .gitignore Diff Additions + Verification Command Reference -->
+      <div class="xl:col-span-5 space-y-6">
+
+        <!-- .gitignore Diff Additions Card -->
+        <section id="card-gitignore" aria-labelledby="heading-gitignore" class="bg-[#101218] border border-[#232836] rounded-xl overflow-hidden">
+          <div class="px-5 py-4 border-b border-[#232836] flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 id="heading-gitignore" class="text-sm font-semibold tracking-tight text-white flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#B00040]"></span>
+                <span>.gitignore Diff Additions</span>
+              </h2>
+              <p class="text-xs font-mono text-[#A7B0C0] mt-0.5">diff --git a/.gitignore b/.gitignore</p>
+            </div>
+            <button type="button" onclick="copyVerificationCommand('gitignore')"
+              class="px-2.5 py-1.5 rounded-lg bg-[#08090C] hover:bg-[#161922] text-xs font-mono text-[#F2F4F8] border border-[#232836] cursor-pointer">
+              Copy Diff Cmd
+            </button>
+          </div>
+
+          <div class="p-4 space-y-3">
+            <div id="gitignore-entries-list" class="space-y-2">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="pt-2">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-[#6E7787] mb-1.5">Unified Patch Excerpt</div>
+              <pre class="p-3.5 rounded-lg bg-[#08090C] border border-[#232836] text-xs font-mono leading-relaxed text-[#A7B0C0] overflow-x-auto">@@ -109,3 +109,10 @@ dist/
+ *.mobileprovision
+ *secret*
+ *SECRET*
++
++# Wonderland build, cache, log, and Drive staging exclusions
++<span class="text-emerald-400">+build/</span>
++<span class="text-emerald-400">+.venv-docs/</span>
++<span class="text-emerald-400">+.ruff_cache/</span>
++<span class="text-emerald-400">+*.log</span>
++<span class="text-emerald-400">+.tmp.drivedownload/</span></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- Checksum & Audit Verification Commands Card -->
+        <section aria-labelledby="heading-verify" class="bg-[#101218] border border-[#232836] rounded-xl overflow-hidden">
+          <div class="px-5 py-4 border-b border-[#232836] flex items-center justify-between gap-2">
+            <div>
+              <h2 id="heading-verify" class="text-sm font-semibold tracking-tight text-white">Checksum &amp; Verification Commands</h2>
+              <p class="text-xs font-mono text-[#A7B0C0] mt-0.5">Read-only inspection &amp; SHA-256 checksum commands</p>
+            </div>
+            <button type="button" onclick="copyVerificationCommand('all')"
+              class="px-3 py-1.5 rounded-lg bg-[#B00040] hover:bg-[#CC004B] text-white text-xs font-mono font-medium cursor-pointer">
+              Copy Full Cmd
+            </button>
+          </div>
+
+          <div class="p-4 space-y-3">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-mono text-[#A7B0C0]">1. SHA-256 Tarball Checksums</span>
+                <button type="button" onclick="copyVerificationCommand('sha256')" class="text-[11px] font-mono text-[#FF4D88] hover:underline cursor-pointer">Copy</button>
+              </div>
+              <pre id="cmd-sha256" class="p-3 rounded-lg bg-[#08090C] border border-[#232836] text-[11px] font-mono text-[#F2F4F8] overflow-x-auto">shasum -a 256 /Users/wonderland/Wonderland/artifacts/images/wonderland-slim-trixie.tar.gz \
+  /Users/wonderland/Wonderland/artifacts/images/wonderland-spark-default.tar.gz \
+  /Users/wonderland/Wonderland/artifacts/images/wonderland-spark-spark-node-alpha.tar.gz</pre>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-mono text-[#A7B0C0]">2. Artifact Sizes &amp; Empty Subdir Check</span>
+                <button type="button" onclick="copyVerificationCommand('sizes')" class="text-[11px] font-mono text-[#FF4D88] hover:underline cursor-pointer">Copy</button>
+              </div>
+              <pre id="cmd-sizes" class="p-3 rounded-lg bg-[#08090C] border border-[#232836] text-[11px] font-mono text-[#F2F4F8] overflow-x-auto">ls -lh /Users/wonderland/Wonderland/artifacts/images && \
+  du -sh /Users/wonderland/Wonderland/artifacts/{adr,images,ledger,staging}</pre>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-mono text-[#A7B0C0]">3. Git Status &amp; .gitignore Diff</span>
+                <button type="button" onclick="copyVerificationCommand('gitignore')" class="text-[11px] font-mono text-[#FF4D88] hover:underline cursor-pointer">Copy</button>
+              </div>
+              <pre id="cmd-gitignore" class="p-3 rounded-lg bg-[#08090C] border border-[#232836] text-[11px] font-mono text-[#F2F4F8] overflow-x-auto">git -C /Users/wonderland/Wonderland status --short && \
+  git -C /Users/wonderland/Wonderland diff .gitignore</pre>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="border-t border-[#232836] bg-[#08090C] px-4 sm:px-6 py-3">
+    <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono text-[#6E7787]">
+      <span>WONDERLAND AURA INSPECTOR · READ-ONLY VIEW</span>
+      <span>ARTIFACTS: 510M (3 TARBALLS) · SUBDIRS: ADR / LEDGER / STAGING (0B)</span>
+    </div>
+  </footer>
+
+  <script>
+    // Read-only inspector dataset matching the verified workspace snapshot
+    const TARBALLS = [
+      {
+        name: 'wonderland-slim-trixie.tar.gz',
+        fullPath: '/Users/wonderland/Wonderland/artifacts/images/wonderland-slim-trixie.tar.gz',
+        role: 'Slim Trixie Base Image',
+        size: '~170M',
+        date: 'Nov 15',
+        category: 'tarball'
+      },
+      {
+        name: 'wonderland-spark-default.tar.gz',
+        fullPath: '/Users/wonderland/Wonderland/artifacts/images/wonderland-spark-default.tar.gz',
+        role: 'Default Spark Image',
+        size: '~170M',
+        date: 'Nov 15',
+        category: 'tarball'
+      },
+      {
+        name: 'wonderland-spark-spark-node-alpha.tar.gz',
+        fullPath: '/Users/wonderland/Wonderland/artifacts/images/wonderland-spark-spark-node-alpha.tar.gz',
+        role: 'Spark Node Alpha Image',
+        size: '~170M',
+        date: 'Nov 15',
+        category: 'tarball'
+      }
+    ];
+
+    const SUBDIRS = [
+      {
+        name: 'adr',
+        path: '/Users/wonderland/Wonderland/artifacts/adr',
+        size: '0B',
+        state: 'EMPTY',
+        purpose: 'Architecture Decision Records & policy overrides',
+        category: 'subdir'
+      },
+      {
+        name: 'ledger',
+        path: '/Users/wonderland/Wonderland/artifacts/ledger',
+        size: '0B',
+        state: 'EMPTY',
+        purpose: 'Append-only hash-chained provenance logs',
+        category: 'subdir'
+      },
+      {
+        name: 'staging',
+        path: '/Users/wonderland/Wonderland/artifacts/staging',
+        size: '0B',
+        state: 'EMPTY',
+        purpose: 'Staged intake & pre-seal artifact verification',
+        category: 'subdir'
+      }
+    ];
+
+    const GITIGNORE_ADDITIONS = [
+      { rule: 'build/', scope: 'Build output directory', category: 'gitignore' },
+      { rule: '.venv-docs/', scope: 'Documentation Python virtual environment', category: 'gitignore' },
+      { rule: '.ruff_cache/', scope: 'Ruff linter cache directory', category: 'gitignore' },
+      { rule: '*.log', scope: 'Runtime and daemon log files', category: 'gitignore' },
+      { rule: '.tmp.drivedownload/', scope: 'Google Drive temporary download scratch', category: 'gitignore' }
+    ];
+
+    const COMMANDS = {
+      sha256: `shasum -a 256 /Users/wonderland/Wonderland/artifacts/images/wonderland-slim-trixie.tar.gz \\
+  /Users/wonderland/Wonderland/artifacts/images/wonderland-spark-default.tar.gz \\
+  /Users/wonderland/Wonderland/artifacts/images/wonderland-spark-spark-node-alpha.tar.gz`,
+      sizes: `ls -lh /Users/wonderland/Wonderland/artifacts/images && \\
+  du -sh /Users/wonderland/Wonderland/artifacts/{adr,images,ledger,staging}`,
+      gitignore: `git -C /Users/wonderland/Wonderland status --short && \\
+  git -C /Users/wonderland/Wonderland diff .gitignore`,
+      tarballs: `shasum -a 256 /Users/wonderland/Wonderland/artifacts/images/wonderland-slim-trixie.tar.gz \\
+  /Users/wonderland/Wonderland/artifacts/images/wonderland-spark-default.tar.gz \\
+  /Users/wonderland/Wonderland/artifacts/images/wonderland-spark-spark-node-alpha.tar.gz`
+    };
+    COMMANDS.all = `${COMMANDS.sha256}\n\n${COMMANDS.sizes}\n\n${COMMANDS.gitignore}`;
+
+    let activeFilter = 'all';
+    let searchQuery = '';
+    let toastTimer = null;
+
+    function matchesSearch(haystack) {
+      if (!searchQuery) return true;
+      return haystack.toLowerCase().includes(searchQuery.toLowerCase());
+    }
+
+    function shouldShowCategory(cat) {
+      return activeFilter === 'all' || activeFilter === cat;
+    }
+
+    function setActiveFilter(filter) {
+      activeFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isActive = btn.dataset.filter === filter;
+        btn.className = isActive
+          ? 'filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-[#B00040] text-white border border-[#B00040] cursor-pointer'
+          : 'filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-[#08090C] text-[#A7B0C0] hover:text-white border border-[#232836] cursor-pointer';
+      });
+      renderAll();
+    }
+
+    function handleSearchInput(val) {
+      searchQuery = val.trim();
+      renderAll();
+    }
+
+    function copySingleFileChecksum(fullPath, fileName) {
+      const cmd = `shasum -a 256 "${fullPath}"`;
+      copyToClipboard(cmd, `Copied checksum cmd for ${fileName}`);
+    }
+
+    function copyVerificationCommand(key) {
+      const cmd = COMMANDS[key] || COMMANDS.all;
+      const labelMap = {
+        all: 'Copied full checksum & audit verification command',
+        sha256: 'Copied SHA-256 tarball checksum command',
+        sizes: 'Copied artifact size & subdirectory check command',
+        gitignore: 'Copied .gitignore status & diff command',
+        tarballs: 'Copied SHA-256 tarball checksum command'
+      };
+      copyToClipboard(cmd, labelMap[key] || 'Copied verification command');
+    }
+
+    function copyToClipboard(text, message) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showStatusBanner(message);
+      } catch (_err) {
+        showStatusBanner('Copy failed in current browser context');
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    function showStatusBanner(msg) {
+      const banner = document.getElementById('status-banner');
+      const label = document.getElementById('status-banner-text');
+      label.textContent = msg;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }, 2600);
+    }
+
+    function renderTarballs() {
+      const card = document.getElementById('card-tarballs');
+      const tbody = document.getElementById('tarballs-tbody');
+      const rows = TARBALLS.filter(item =>
+        shouldShowCategory(item.category) &&
+        matchesSearch(`${item.name} ${item.role} ${item.size} ${item.date} ${item.fullPath}`)
+      );
+
+      card.classList.toggle('hidden', !shouldShowCategory('tarball') && rows.length === 0);
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-6 px-4 text-center text-[#6E7787] font-sans text-xs">
+              No image tarballs match the active filter.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(item => `
+        <tr class="hover:bg-[#161922]/70 transition-colors">
+          <td class="py-3 px-4 text-[#F2F4F8] font-medium break-all">${item.name}</td>
+          <td class="py-3 px-4 text-[#A7B0C0] font-sans">${item.role}</td>
+          <td class="py-3 px-4 text-emerald-400 whitespace-nowrap">${item.size}</td>
+          <td class="py-3 px-4 text-[#A7B0C0] whitespace-nowrap">${item.date}</td>
+          <td class="py-3 px-4 text-right whitespace-nowrap">
+            <button type="button" onclick="copySingleFileChecksum('${item.fullPath}', '${item.name}')"
+              class="px-2.5 py-1 rounded bg-[#08090C] hover:bg-[#B00040] text-[#F2F4F8] border border-[#232836] hover:border-[#B00040] text-[11px] font-mono transition-colors cursor-pointer">
+              sha256
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderSubdirs() {
+      const card = document.getElementById('card-subdirs');
+      const grid = document.getElementById('subdirs-grid');
+      const items = SUBDIRS.filter(item =>
+        shouldShowCategory(item.category) &&
+        matchesSearch(`${item.name} ${item.path} ${item.size} ${item.purpose}`)
+      );
+
+      card.classList.toggle('hidden', !shouldShowCategory('subdir') && items.length === 0);
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-4 text-center text-xs text-[#6E7787]">
+            No governance subdirectories match the active filter.
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => `
+        <div class="p-3.5 rounded-lg bg-[#08090C] border border-[#232836] flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-mono font-semibold text-white">${item.name}/</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-sky-500/10 text-sky-300 border border-sky-500/30">${item.size} · ${item.state}</span>
+            </div>
+            <p class="text-xs text-[#A7B0C0] mt-1.5 leading-relaxed">${item.purpose}</p>
+          </div>
+          <div class="mt-3 pt-2 border-t border-[#232836]/70 text-[10px] font-mono text-[#6E7787] truncate" title="${item.path}">
+            ${item.path}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderGitignore() {
+      const card = document.getElementById('card-gitignore');
+      const list = document.getElementById('gitignore-entries-list');
+      const items = GITIGNORE_ADDITIONS.filter(item =>
+        shouldShowCategory(item.category) &&
+        matchesSearch(`${item.rule} ${item.scope}`)
+      );
+
+      card.classList.toggle('hidden', !shouldShowCategory('gitignore') && items.length === 0);
+
+      if (items.length === 0) {
+        list.innerHTML = `
+          <div class="py-4 text-center text-xs text-[#6E7787]">
+            No .gitignore entries match the active filter.
+          </div>`;
+        return;
+      }
+
+      list.innerHTML = items.map(item => `
+        <div class="px-3 py-2.5 rounded-lg bg-[#08090C] border border-[#232836] flex items-center justify-between gap-3">
+          <code class="text-xs font-mono text-emerald-400 font-medium">+ ${item.rule}</code>
+          <span class="text-xs text-[#A7B0C0] text-right">${item.scope}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderTarballs();
+      renderSubdirs();
+      renderGitignore();
+    }
+
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>
