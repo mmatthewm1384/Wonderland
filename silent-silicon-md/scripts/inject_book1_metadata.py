@@ -130,7 +130,7 @@ def atomic_write_with_backup(target: Path, new_text: str, backup_dir: Path | Non
         if before_digest == after_digest:
             return f"UNCHANGED {target} (sha256={before_digest[:12]})"
 
-        stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%dT%H%M%SZ")
         bak_parent = backup_dir if backup_dir is not None else target.parent
         bak_parent.mkdir(parents=True, exist_ok=True)
         bak_path = bak_parent / f"{target.name}.{stamp}.bak"
