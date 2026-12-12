@@ -38,3 +38,9 @@ A sound boundary is not a wall meant to shut out connection; it is honest ground
 1. **Sovereignty released into trust:** Clear ownership and verified digests establish trustable ground so shared work does not risk silent corruption or unannounced change.
 2. **Quiet as shared presence:** Removing background clutter reclaims time and attention for real life—the table, conversation, and unhurried work—rather than treating every pause as a threat.
 3. **Explicit limits over false certainty:** Naming what is measured (`KNOWN`) and what remains unmeasured (`UNKNOWN`) keeps engineering honest as the system scales across devices and over time.
+
+<!-- SILENT_SILICON_BOOK1_INJECT_START -->
+## Shared-Table & Zero-Daemon Restraint Note (`shared_connection`)
+
+Rather than ending in solitary fortification, a steady local floor and verified storage boundaries make room for an open, shared table—where trust replaces constant vigilance and distance does not rely on opaque middlemen.
+<!-- SILENT_SILICON_BOOK1_INJECT_END -->
