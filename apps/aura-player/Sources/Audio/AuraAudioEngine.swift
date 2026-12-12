@@ -91,23 +91,82 @@ public final class AuraAudioEngine: ObservableObject {
         }
     }
 
-    public func play(fileURL: URL) throws {
-        try startIfNeeded()
-        let file = try AVAudioFile(forReading: fileURL)
-        let nodeFormat = playerNode.outputFormat(forBus: 0)
-        guard playerNode.engine === engine, nodeFormat.sampleRate > 0, nodeFormat.channelCount > 0 else {
-            return
-        }
-        playerNode.stop()
-        playerNode.scheduleFile(file, at: nil) { [weak self] in
-            let target = self
-            Task { @MainActor in
-                target?.isPlaying = false
-            }
-        }
-        try playerNode.playAudio(at: nil)
-        isPlaying = true
-    }
+    private func convertBuffer(_ inputBuffer: AVAudioPCMBuffer, to targetFormat: AVAudioFormat) throws -> AVAudioPCMBuffer {
+     let sourceFormat = inputBuffer.format
+     if sourceFormat == targetFormat {
+         return inputBuffer
+     }
+     guard let converter = AVAudioConverter(from: sourceFormat, to: targetFormat) else {
+         throw NSError(
+             domain: "AuraAudioEngine",
+             code: -10867,
+             userInfo: [NSLocalizedDescriptionKey: "Unable to create AVAudioConverter from \(sourceFormat) to \(targetFormat)"]
+         )
+     }
+     let ratio = targetFormat.sampleRate / max(1.0, sourceFormat.sampleRate)
+     let capacity = max(AVAudioFrameCount(1), AVAudioFrameCount(Double(inputBuffer.frameLength) * ratio) + 32)
+     guard let outputBuffer = AVAudioPCMBuffer(pcmFormat: targetFormat, frameCapacity: capacity) else {
+         throw NSError(
+             domain: "AuraAudioEngine",
+             code: -10867,
+             userInfo: [NSLocalizedDescriptionKey: "Unable to allocate converted PCM buffer"]
+         )
+     }
+     var consumed = false
+     var conversionError: NSError?
+     let status = converter.convert(to: outputBuffer, error: &conversionError) { _, outStatus in
+         if consumed {
+             outStatus.pointee = .noDataNow
+             return nil
+         }
+         consumed = true
+         outStatus.pointee = .haveData
+         return inputBuffer
+     }
+     if let conversionError {
+         throw conversionError
+     }
+     if status == .error {
+         throw NSError(
+             domain: "AuraAudioEngine",
+             code: -10867,
+             userInfo: [NSLocalizedDescriptionKey: "AVAudioConverter returned error status"]
+         )
+     }
+     return outputBuffer
+ }
+
+ public func play(fileURL: URL) throws {
+     let file = try AVAudioFile(forReading: fileURL)
+     let frameCount = AVAudioFrameCount(file.length)
+     guard frameCount > 0,
+           let rawBuffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: frameCount) else {
+         return
+     }
+     try file.read(into: rawBuffer)
+
+     if engine.mainMixerNode.engine == nil {
+         configureEngine()
+     }
+     try startIfNeeded()
+     engine.prepare()
+
+     let nodeFormat = playerNode.outputFormat(forBus: 0)
+     guard playerNode.engine === engine, nodeFormat.sampleRate > 0, nodeFormat.channelCount > 0 else {
+         return
+     }
+
+     let playbackBuffer = try convertBuffer(rawBuffer, to: nodeFormat)
+     playerNode.stop()
+     playerNode.scheduleBuffer(playbackBuffer, at: nil) { [weak self] in
+         let target = self
+         Task { @MainActor in
+             target?.isPlaying = false
+         }
+     }
+     try playerNode.playAudio(at: nil)
+     isPlaying = true
+ }
 
     public func pause() {
         playerNode.pause()

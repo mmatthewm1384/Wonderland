@@ -1,4 +1,6 @@
 import AVFAudio
+import AVFoundation
+import AudioToolbox
 import Accelerate
 import Foundation
 
@@ -63,7 +65,9 @@ final class WillametteRiverOfflineRenderer {
         let engine = AVAudioEngine()
         let player = AVAudioPlayerNode()
         let eq = AVAudioUnitEQ(numberOfBands: 4)
+        #if os(iOS) || targetEnvironment(macCatalyst)
         let dynamics = AVAudioUnitDynamicsProcessor()
+        #endif
 
         eq.bands[0].filterType = .highPass
         eq.bands[0].frequency = config.highPassHz
@@ -88,6 +92,7 @@ final class WillametteRiverOfflineRenderer {
         eq.bands[3].gain = config.airShelfGainDB
         eq.bands[3].bypass = false
 
+        #if os(iOS) || targetEnvironment(macCatalyst)
         dynamics.threshold = config.compressorThresholdDB
         dynamics.headRoom = config.compressorHeadroomDB
         dynamics.expansionRatio = 1.0
@@ -96,14 +101,21 @@ final class WillametteRiverOfflineRenderer {
         dynamics.releaseTime = 0.160
         dynamics.overallGain = 0.0
         dynamics.bypass = false
+        #endif
 
         engine.attach(player)
         engine.attach(eq)
+        #if os(iOS) || targetEnvironment(macCatalyst)
         engine.attach(dynamics)
+        #endif
 
         engine.connect(player, to: eq, format: format)
+        #if os(iOS) || targetEnvironment(macCatalyst)
         engine.connect(eq, to: dynamics, format: format)
         engine.connect(dynamics, to: engine.mainMixerNode, format: format)
+        #else
+        engine.connect(eq, to: engine.mainMixerNode, format: format)
+        #endif
 
         let maxChunkFrames: AVAudioFrameCount = 4096
         try engine.enableManualRenderingMode(
