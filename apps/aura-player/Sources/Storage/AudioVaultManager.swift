@@ -38,7 +38,7 @@ extension AudioVaultManager {
         }
 
         guard fileManager.fileExists(atPath: audioURL.path) else {
-            throw AudioVaultError.unreadableAudioFile
+            throw AudioVaultError.fileNotFound(audioURL.path)
         }
 
         let validator = AuraSidecarV15Validator()
@@ -50,6 +50,7 @@ extension AudioVaultManager {
 
 enum AudioVaultError: Error, LocalizedError {
     case securityScopeDenied
+    case fileNotFound(String)
     case unreadableAudioFile
     case sidecarHashMismatch(expected: String, actual: String)
 
@@ -57,6 +58,8 @@ enum AudioVaultError: Error, LocalizedError {
         switch self {
         case .securityScopeDenied:
             return "Could not access selected file permission."
+        case let .fileNotFound(filePath):
+            return "Audio file not found at path: \(filePath)"
         case .unreadableAudioFile:
             return "Audio file format or header is unreadable."
         case let .sidecarHashMismatch(expected, actual):
