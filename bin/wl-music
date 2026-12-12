@@ -28,7 +28,11 @@ status() {
   local size flac_count manifest_count
   size="$(du -sh "$MUSIC_ROOT" 2>/dev/null | awk '{print $1}')"
   flac_count="$(find "$MUSIC_ROOT" -type f -iname "*.flac" 2>/dev/null | wc -l | tr -d ' ')"
-  manifest_count="$(find "$MANIFEST_DIR" -type f \( -name "*.sha256" -o -name "*.json" \) 2>/dev/null | wc -l | tr -d ' ')"
+  if [ -d "$MANIFEST_DIR" ]; then
+    manifest_count="$(find "$MANIFEST_DIR" -type f \( -name "*.sha256" -o -name "*.json" \) 2>/dev/null | wc -l | tr -d ' ')"
+  else
+    manifest_count=0
+  fi
 
   echo "Wonderland Music Status"
   echo
