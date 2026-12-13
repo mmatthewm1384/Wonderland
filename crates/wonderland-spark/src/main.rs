@@ -11,10 +11,11 @@ use std::process::{Command, Stdio};
 use std::thread;
 use std::time::Duration;
 
-fn parse_args() -> Result<(String, PathBuf)> {
+fn parse_args() -> Result<(String, PathBuf, bool)> {
     let mut args = env::args().skip(1);
     let subcmd = args.next().unwrap_or_else(|| "status".to_string());
     let mut spark_dir: Option<PathBuf> = None;
+    let mut interactive = false;
 
     while let Some(arg) = args.next() {
         match arg.as_str() {
@@ -22,12 +23,15 @@ fn parse_args() -> Result<(String, PathBuf)> {
                 let val = args.next().context("--spark-dir requires a path")?;
                 spark_dir = Some(PathBuf::from(val));
             }
+            "--interactive" => {
+                interactive = true;
+            }
             other => bail!("unknown argument: {other}"),
         }
     }
 
     let spark_dir = spark_dir.context("missing required --spark-dir <path>")?;
-    Ok((subcmd, spark_dir))
+    Ok((subcmd, spark_dir, interactive))
 }
 
 fn read_pid(pid_path: &Path) -> Option<u32> {
@@ -95,7 +99,7 @@ fn cmd_validate(spark_dir: &Path) -> Result<()> {
     Ok(())
 }
 
-fn cmd_up(spark_dir: &Path) -> Result<()> {
+fn cmd_up(spark_dir: &Path, interactive: bool) -> Result<()> {
     let cfg = SparkConfig::load(&spark_dir.join("spark.toml"))?;
     let paths = RuntimePaths::from_spark_dir(spark_dir);
 
@@ -111,12 +115,16 @@ fn cmd_up(spark_dir: &Path) -> Result<()> {
     );
 
     let _gv = spawn_gvproxy(&cfg, &paths)?;
-    let (_vm, _tty_guard) = spawn_vfkit(&cfg, &paths, false)?;
+    let (mut vm, _tty_guard) = spawn_vfkit(&cfg, &paths, interactive)?;
     println!(
-        "STARTED: spark={} run_dir={}",
+        "STARTED: spark={} run_dir={} interactive={}",
         cfg.spark.name,
-        paths.run_dir.display()
+        paths.run_dir.display(),
+        interactive
     );
+    if interactive {
+        let _ = vm.wait()?;
+    }
     Ok(())
 }
 
@@ -220,10 +228,10 @@ fn cmd_health(spark_dir: &Path) -> Result<()> {
 }
 
 fn main() -> Result<()> {
-    let (subcmd, spark_dir) = parse_args()?;
+    let (subcmd, spark_dir, interactive) = parse_args()?;
     match subcmd.as_str() {
         "validate" => cmd_validate(&spark_dir),
-        "up" => cmd_up(&spark_dir),
+        "up" => cmd_up(&spark_dir, interactive),
         "down" => cmd_down(&spark_dir),
         "status" => cmd_status(&spark_dir),
         "health" => cmd_health(&spark_dir),
