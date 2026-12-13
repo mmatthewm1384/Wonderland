@@ -1088,7 +1088,30 @@ wl_spark() {
     shift
   fi
 
-  local spark_name="${1:-debian-trixie-core}"
+  local spark_name=""
+  local interactive=0
+  local arg
+  for arg in "$@"; do
+    case "$arg" in
+      --interactive|--tty)
+        interactive=1
+        ;;
+      -*)
+        print -u2 "unknown wl spark option: $arg"
+        return 2
+        ;;
+      *)
+        if [[ -z "$spark_name" ]]; then
+          spark_name="$arg"
+        else
+          print -u2 "unexpected argument: $arg"
+          return 2
+        fi
+        ;;
+    esac
+  done
+  spark_name="${spark_name:-debian-trixie-core}"
+
   local spark_dir="${WONDERLAND_ROOT}/sparks/${spark_name}"
   local ws_bin="${WONDERLAND_ROOT}/target/release/wonderland-spark"
   local crate_bin="${WONDERLAND_ROOT}/crates/wonderland-spark/target/release/wonderland-spark"
@@ -1104,11 +1127,18 @@ wl_spark() {
   fi
 
   case "$action" in
-    validate|up|down|status|health)
+    validate|down|status|health)
       "$bin" "$action" --spark-dir "$spark_dir"
       ;;
+    up)
+      if (( interactive )); then
+        "$bin" up --spark-dir "$spark_dir" --interactive
+      else
+        "$bin" up --spark-dir "$spark_dir"
+      fi
+      ;;
     *)
-      print -u2 "usage: wl spark <validate|up|down|status> [spark-name]"
+      print -u2 "usage: wl spark <validate|up|down|status|health> [spark-name] [--interactive]"
       return 2
       ;;
   esac
