@@ -136,7 +136,11 @@ pub fn spawn_vfkit(
         .arg("--device")
         .arg(net_dev)
         .arg("--device")
-        .arg(format!("virtio-serial,logFilePath={}", paths.serial_log.display()));
+        .arg(if interactive {
+            "virtio-serial,stdio".to_string()
+        } else {
+            format!("virtio-serial,logFilePath={}", paths.serial_log.display())
+        });
 
     for share in &cfg.mounts.shares {
         let _ = share.read_only;
