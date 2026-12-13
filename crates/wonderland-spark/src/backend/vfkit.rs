@@ -1,11 +1,18 @@
-// crates/wonderland-spark/src/backend/vfkit.rs
-use crate::config::SparkConfig;
-use anyhow::{Context, Result};
 use std::fs::{self, OpenOptions};
-use std::io::{self, IsTerminal};
-use std::os::fd::AsRawFd;
+use std::io;
+use std::os::unix::io::AsRawFd;
+use std::os::unix::net::UnixDatagram;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
+use std::thread;
+use std::time::{Duration, Instant};
+
+use anyhow::{bail, Context, Result};
+
+use crate::config::SparkConfig;
+
+const GVPROXY_READY_TIMEOUT: Duration = Duration::from_secs(5);
+const GVPROXY_POLL_INTERVAL: Duration = Duration::from_millis(25);
 
 pub struct RuntimePaths {
     pub run_dir: PathBuf,
@@ -32,8 +39,82 @@ impl RuntimePaths {
     }
 }
 
+pub struct RawTtyGuard {
+    fd: i32,
+    orig: libc::termios,
+}
+
+impl RawTtyGuard {
+    fn enter_if_tty() -> Result<Option<Self>> {
+        let stdin = io::stdin();
+        let fd = stdin.as_raw_fd();
+        unsafe {
+            if libc::isatty(fd) != 1 {
+                return Ok(None);
+            }
+            let mut orig: libc::termios = std::mem::zeroed();
+            if libc::tcgetattr(fd, &mut orig) != 0 {
+                return Err(io::Error::last_os_error()).context("failed reading terminal attributes");
+            }
+            let mut raw = orig;
+            libc::cfmakeraw(&mut raw);
+            if libc::tcsetattr(fd, libc::TCSANOW, &raw) != 0 {
+                return Err(io::Error::last_os_error()).context("failed enabling raw TTY mode");
+            }
+            Ok(Some(Self { fd, orig }))
+        }
+    }
+}
+
+impl Drop for RawTtyGuard {
+    fn drop(&mut self) {
+        unsafe {
+            let _ = libc::tcsetattr(self.fd, libc::TCSANOW, &self.orig);
+        }
+    }
+}
+
+fn wait_for_vfkit_net_socket(
+    sock_path: &Path,
+    child: &mut Child,
+    timeout: Duration,
+    poll_interval: Duration,
+) -> Result<()> {
+    let deadline = Instant::now() + timeout;
+
+    loop {
+        if let Some(status) = child
+            .try_wait()
+            .context("failed polling gvproxy child status")?
+        {
+            bail!(
+                "gvproxy exited ({status}) before binding vfkit socket {}",
+                sock_path.display()
+            );
+        }
+
+        if sock_path.exists() {
+            if let Ok(probe) = UnixDatagram::unbound() {
+                if probe.connect(sock_path).is_ok() {
+                    return Ok(());
+                }
+            }
+        }
+
+        if Instant::now() >= deadline {
+            bail!(
+                "timed out after {:?} waiting for gvproxy socket {}",
+                timeout,
+                sock_path.display()
+            );
+        }
+
+        thread::sleep(poll_interval);
+    }
+}
+
 pub fn spawn_gvproxy(cfg: &SparkConfig, paths: &RuntimePaths) -> Result<Child> {
-    fs::create_dir_all(&paths.run_dir)?;
+    fs::create_dir_all(&paths.run_dir).context("failed creating spark runtime directory")?;
     let _ = fs::remove_file(&paths.gvproxy_sock);
     let _ = fs::remove_file(&paths.vfkit_net_sock);
 
@@ -42,9 +123,12 @@ pub fn spawn_gvproxy(cfg: &SparkConfig, paths: &RuntimePaths) -> Result<Child> {
         .append(true)
         .open(&paths.serial_log)
         .context("failed opening console/runtime log")?;
-    let err_file = log_file.try_clone()?;
+    let err_file = log_file
+        .try_clone()
+        .context("failed cloning console/runtime log handle")?;
 
     let mut cmd = Command::new(&cfg.network.gvproxy_bin);
+    cmd.arg("--ssh-port").arg("22222");
     cmd.arg("--listen-vfkit")
         .arg(format!("unixgram://{}", paths.vfkit_net_sock.display()))
         .arg("--listen")
@@ -53,51 +137,22 @@ pub fn spawn_gvproxy(cfg: &SparkConfig, paths: &RuntimePaths) -> Result<Child> {
         .stdout(Stdio::from(log_file))
         .stderr(Stdio::from(err_file));
 
-    let child = cmd.spawn().context("failed spawning gvproxy")?;
-    fs::write(&paths.gvproxy_pid, child.id().to_string())?;
+    let mut child = cmd.spawn().context("failed spawning gvproxy")?;
+    fs::write(&paths.gvproxy_pid, child.id().to_string())
+        .context("failed writing gvproxy pid file")?;
+
+    if let Err(err) = wait_for_vfkit_net_socket(
+        &paths.vfkit_net_sock,
+        &mut child,
+        GVPROXY_READY_TIMEOUT,
+        GVPROXY_POLL_INTERVAL,
+    ) {
+        let _ = child.kill();
+        let _ = child.wait();
+        return Err(err);
+    }
+
     Ok(child)
-}
-
-pub struct RawTtyGuard {
-    fd: i32,
-    orig: libc::termios,
-    active: bool,
-}
-
-impl RawTtyGuard {
-    pub fn enter_if_tty() -> Result<Self> {
-        let stdin = io::stdin();
-        if !stdin.is_terminal() {
-            return Ok(Self {
-                fd: -1,
-                orig: unsafe { std::mem::zeroed() },
-                active: false,
-            });
-        }
-        let fd = stdin.as_raw_fd();
-        let mut orig: libc::termios = unsafe { std::mem::zeroed() };
-        let rc = unsafe { libc::tcgetattr(fd, &mut orig) };
-        if rc != 0 {
-            return Err(io::Error::last_os_error()).context("tcgetattr failed on stdin");
-        }
-        let mut raw = orig;
-        unsafe { libc::cfmakeraw(&mut raw) };
-        let set_rc = unsafe { libc::tcsetattr(fd, libc::TCSANOW, &raw) };
-        if set_rc != 0 {
-            return Err(io::Error::last_os_error()).context("tcsetattr raw mode failed");
-        }
-        Ok(Self { fd, orig, active: true })
-    }
-}
-
-impl Drop for RawTtyGuard {
-    fn drop(&mut self) {
-        if self.active && self.fd >= 0 {
-            unsafe {
-                let _ = libc::tcsetattr(self.fd, libc::TCSANOW, &self.orig);
-            }
-        }
-    }
 }
 
 pub fn spawn_vfkit(
@@ -105,15 +160,20 @@ pub fn spawn_vfkit(
     paths: &RuntimePaths,
     interactive: bool,
 ) -> Result<(Child, Option<RawTtyGuard>)> {
-    let _ = fs::remove_file(&paths.vsock_path);
+    fs::create_dir_all(&paths.run_dir).context("failed creating spark runtime directory")?;
 
     let log_file = OpenOptions::new()
         .create(true)
         .append(true)
-        .open(&paths.serial_log)?;
-    let err_file = log_file.try_clone()?;
+        .open(&paths.serial_log)
+        .context("failed opening console/runtime log")?;
+    let err_file = log_file
+        .try_clone()
+        .context("failed cloning console/runtime log handle")?;
 
     let rootfs_dev = format!("virtio-blk,path={}", cfg.image.rootfs_path.display());
+    let local_sock = paths.run_dir.join(format!("vfkit-{:x}.sock", std::process::id()));
+    let _ = fs::remove_file(&local_sock);
     let net_dev = format!(
         "virtio-net,unixSocketPath={},mac={}",
         paths.vfkit_net_sock.display(),
@@ -152,6 +212,7 @@ pub fn spawn_vfkit(
     }
 
     if cfg.vsock.enabled {
+        let _ = fs::remove_file(&paths.vsock_path);
         cmd.arg("--device").arg(format!(
             "virtio-vsock,port={},socketURL={}",
             cfg.vsock.agent_port,
@@ -164,7 +225,7 @@ pub fn spawn_vfkit(
         cmd.stdin(Stdio::inherit())
             .stdout(Stdio::inherit())
             .stderr(Stdio::from(err_file));
-        Some(guard)
+        guard
     } else {
         cmd.stdin(Stdio::null())
             .stdout(Stdio::from(log_file))
@@ -172,7 +233,15 @@ pub fn spawn_vfkit(
         None
     };
 
-    let child = cmd.spawn().context("failed spawning vfkit")?;
-    fs::write(&paths.vfkit_pid, child.id().to_string())?;
+    let mut child = cmd.spawn().context("failed spawning vfkit")?;
+    fs::write(&paths.vfkit_pid, child.id().to_string())
+        .context("failed writing vfkit pid file")?;
+
+    if let Err(err) = child.try_wait() {
+        let _ = child.kill();
+        let _ = child.wait();
+        return Err(err).context("failed checking vfkit initial state");
+    }
+
     Ok((child, tty_guard))
 }
