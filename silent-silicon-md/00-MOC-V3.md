@@ -1,6 +1,6 @@
 ---
 title: "Silent Silicon: Zero-Daemon Systems on Apple Silicon"
-author: "Matthew Ross Mahaney"
+author: "Matthew Mahaney"
 status: v3-compiled
 tags:
   - book/silent-silicon

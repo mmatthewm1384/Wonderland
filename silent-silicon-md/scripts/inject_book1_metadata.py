@@ -32,7 +32,7 @@ CLOSING_CHAPTER_CANDIDATES = [
 FRONT_MATTER_BLOCK = f"""{START_MARKER}
 # Silent Silicon: Zero-Daemon Systems on Apple Silicon
 
-Copyright © 2026 Matthew Ross Mahaney. All rights reserved.
+Copyright © 2026 Matthew Mahaney. All rights reserved.
 
 Workspace Root: `/Users/wonderland/Wonderland`
 Closing Arc: `shared_connection`

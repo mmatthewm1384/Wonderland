@@ -15,7 +15,7 @@ tags:
   - book/artwork
 ---
 
-# Appendix B — Subterranean Server Corridor Back-Panel Notes (`silent-silicone-artwork.png`)
+# Appendix B — Subterranean Server Corridor Back-Panel Notes
 
 ## Visual & Editorial Intent
 
