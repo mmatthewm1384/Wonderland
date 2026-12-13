@@ -17,6 +17,28 @@ DRIVE_MOUNT = Path(
 )
 STAGE_DIR = WORKSPACE_ROOT / ".stage" / "drive-import"
 BACKUP_ROOT = WORKSPACE_ROOT / ".backups"
+EXCLUDED_NAMES = {".DS_Store"}
+EXCLUDED_SUFFIXES = {".gdoc"}
+
+
+def is_importable_file(path: Path) -> bool:
+    if not path.is_file():
+        return False
+    if path.name in EXCLUDED_NAMES:
+        return False
+    if path.suffix.lower() in EXCLUDED_SUFFIXES:
+        return False
+    return True
+
+
+def list_skipped_gdocs(root: Path) -> list[str]:
+    if not root.exists():
+        return []
+    return sorted(
+        p.relative_to(root).as_posix()
+        for p in root.rglob("*")
+        if p.is_file() and p.suffix.lower() in EXCLUDED_SUFFIXES
+    )
 
 
 def sha256_file(path: Path) -> str:
@@ -28,10 +50,16 @@ def sha256_file(path: Path) -> str:
 
 
 def pull_from_drive(source_subpath: str, dry_run: bool) -> Path:
-    STAGE_DIR.mkdir(parents=True, exist_ok=True)
     mount_source = DRIVE_MOUNT / source_subpath
+    if dry_run and mount_source.exists():
+        return mount_source
+
+    if not dry_run and STAGE_DIR.exists():
+        shutil.rmtree(STAGE_DIR)
+    STAGE_DIR.mkdir(parents=True, exist_ok=True)
+
     if mount_source.exists():
-        cmd = ["rsync", "-av", "--exclude=.DS_Store"]
+        cmd = ["rsync", "-av", "--exclude=.DS_Store", "--exclude=*.gdoc"]
         if dry_run:
             cmd.append("--dry-run")
         cmd.extend([f"{mount_source}/", f"{STAGE_DIR}/"])
@@ -39,7 +67,7 @@ def pull_from_drive(source_subpath: str, dry_run: bool) -> Path:
         return STAGE_DIR
 
     remote = f"gdrive:Wonderland/{source_subpath}".rstrip("/")
-    cmd = ["rclone", "copy", remote, str(STAGE_DIR), "--fast-list"]
+    cmd = ["rclone", "copy", remote, str(STAGE_DIR), "--fast-list", "--exclude", "*.gdoc"]
     if dry_run:
         cmd.append("--dry-run")
     subprocess.run(cmd, check=True)
@@ -51,7 +79,7 @@ def backup_existing_targets(staged_root: Path, target_root: Path, dry_run: bool)
     backup_dir = BACKUP_ROOT / f"drive-import-{timestamp}"
     backed_up = 0
 
-    for staged_file in sorted(p for p in staged_root.rglob("*") if p.is_file()):
+    for staged_file in sorted(p for p in staged_root.rglob("*") if is_importable_file(p)):
         rel = staged_file.relative_to(staged_root)
         dest_file = (target_root / rel).resolve()
         if target_root not in dest_file.parents and dest_file != target_root:
@@ -68,7 +96,7 @@ def backup_existing_targets(staged_root: Path, target_root: Path, dry_run: bool)
 
 def import_staged_files(staged_root: Path, target_root: Path, dry_run: bool) -> list[dict[str, str]]:
     manifest: list[dict[str, str]] = []
-    for staged_file in sorted(p for p in staged_root.rglob("*") if p.is_file()):
+    for staged_file in sorted(p for p in staged_root.rglob("*") if is_importable_file(p)):
         rel = staged_file.relative_to(staged_root)
         dest_file = (target_root / rel).resolve()
         if target_root not in dest_file.parents and dest_file != target_root:
@@ -100,9 +128,11 @@ def main() -> int:
     args = parser.parse_args()
 
     target_root = args.target_root.resolve()
-    pull_from_drive(args.source, args.dry_run)
-    backup_dir = backup_existing_targets(STAGE_DIR, target_root, args.dry_run)
-    imported = import_staged_files(STAGE_DIR, target_root, args.dry_run)
+    mount_source = DRIVE_MOUNT / args.source
+    scan_root = pull_from_drive(args.source, args.dry_run)
+    skipped_gdoc = list_skipped_gdocs(mount_source if mount_source.exists() else scan_root)
+    backup_dir = backup_existing_targets(scan_root, target_root, args.dry_run)
+    imported = import_staged_files(scan_root, target_root, args.dry_run)
 
     report = {
         "status": "DRY_RUN" if args.dry_run else "IMPORTED",
@@ -111,6 +141,7 @@ def main() -> int:
         "backup_snapshot": str(backup_dir) if backup_dir else None,
         "files_processed": len(imported),
         "files": imported,
+        "skipped_gdoc": skipped_gdoc,
     }
     print(json.dumps(report, indent=2))
     return 0
