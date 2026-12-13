@@ -111,7 +111,7 @@ fn cmd_up(spark_dir: &Path) -> Result<()> {
     );
 
     let _gv = spawn_gvproxy(&cfg, &paths)?;
-    let _vm = spawn_vfkit(&cfg, &paths)?;
+    let (_vm, _tty_guard) = spawn_vfkit(&cfg, &paths, false)?;
     println!(
         "STARTED: spark={} run_dir={}",
         cfg.spark.name,

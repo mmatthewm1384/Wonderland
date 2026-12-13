@@ -2,6 +2,8 @@
 use crate::config::SparkConfig;
 use anyhow::{Context, Result};
 use std::fs::{self, OpenOptions};
+use std::io::{self, IsTerminal};
+use std::os::fd::AsRawFd;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 
@@ -56,7 +58,53 @@ pub fn spawn_gvproxy(cfg: &SparkConfig, paths: &RuntimePaths) -> Result<Child> {
     Ok(child)
 }
 
-pub fn spawn_vfkit(cfg: &SparkConfig, paths: &RuntimePaths) -> Result<Child> {
+pub struct RawTtyGuard {
+    fd: i32,
+    orig: libc::termios,
+    active: bool,
+}
+
+impl RawTtyGuard {
+    pub fn enter_if_tty() -> Result<Self> {
+        let stdin = io::stdin();
+        if !stdin.is_terminal() {
+            return Ok(Self {
+                fd: -1,
+                orig: unsafe { std::mem::zeroed() },
+                active: false,
+            });
+        }
+        let fd = stdin.as_raw_fd();
+        let mut orig: libc::termios = unsafe { std::mem::zeroed() };
+        let rc = unsafe { libc::tcgetattr(fd, &mut orig) };
+        if rc != 0 {
+            return Err(io::Error::last_os_error()).context("tcgetattr failed on stdin");
+        }
+        let mut raw = orig;
+        unsafe { libc::cfmakeraw(&mut raw) };
+        let set_rc = unsafe { libc::tcsetattr(fd, libc::TCSANOW, &raw) };
+        if set_rc != 0 {
+            return Err(io::Error::last_os_error()).context("tcsetattr raw mode failed");
+        }
+        Ok(Self { fd, orig, active: true })
+    }
+}
+
+impl Drop for RawTtyGuard {
+    fn drop(&mut self) {
+        if self.active && self.fd >= 0 {
+            unsafe {
+                let _ = libc::tcsetattr(self.fd, libc::TCSANOW, &self.orig);
+            }
+        }
+    }
+}
+
+pub fn spawn_vfkit(
+    cfg: &SparkConfig,
+    paths: &RuntimePaths,
+    interactive: bool,
+) -> Result<(Child, Option<RawTtyGuard>)> {
     let _ = fs::remove_file(&paths.vsock_path);
 
     let log_file = OpenOptions::new()
@@ -107,11 +155,20 @@ pub fn spawn_vfkit(cfg: &SparkConfig, paths: &RuntimePaths) -> Result<Child> {
         ));
     }
 
-    cmd.stdin(Stdio::null())
-        .stdout(Stdio::from(log_file))
-        .stderr(Stdio::from(err_file));
+    let tty_guard = if interactive {
+        let guard = RawTtyGuard::enter_if_tty()?;
+        cmd.stdin(Stdio::inherit())
+            .stdout(Stdio::inherit())
+            .stderr(Stdio::from(err_file));
+        Some(guard)
+    } else {
+        cmd.stdin(Stdio::null())
+            .stdout(Stdio::from(log_file))
+            .stderr(Stdio::from(err_file));
+        None
+    };
 
     let child = cmd.spawn().context("failed spawning vfkit")?;
     fs::write(&paths.vfkit_pid, child.id().to_string())?;
-    Ok(child)
+    Ok((child, tty_guard))
 }
