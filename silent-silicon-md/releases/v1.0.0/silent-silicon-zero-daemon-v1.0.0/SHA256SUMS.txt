@@ -1,0 +1,2 @@
+3dcd03659608d16fd66955dcde573f6bbdecd8f44af6d7d60ebbd9f1f1f91e8c  silent-silicon-zero-daemon.epub
+d565562b47d25796cf644b3b030acf42443ddc6e3aad59b580f74d7581aa9589  silent-silicon-zero-daemon.pdf
