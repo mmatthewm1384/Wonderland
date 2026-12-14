@@ -212,6 +212,8 @@ pub fn spawn_vfkit(
     }
 
     if cfg.vsock.enabled {
+        fs::create_dir_all(&paths.run_dir)
+            .with_context(|| format!("failed to create run dir {}", paths.run_dir.display()))?;
         let _ = fs::remove_file(&paths.vsock_path);
         cmd.arg("--device").arg(format!(
             "virtio-vsock,port={},socketURL={},listen",

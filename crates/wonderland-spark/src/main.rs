@@ -257,35 +257,40 @@ fn read_live_pid(pid_path: &Path) -> Option<i32> {
     }
 }
 
-fn resolve_shell_transport(cfg: &SparkConfig, paths: &RuntimePaths) -> Result<Vec<String>> {
+fn resolve_shell_transport(cfg: &SparkConfig, paths: &RuntimePaths) -> Result<(String, Vec<String>)> {
     if let Some(fwd) = cfg
         .network
         .port_forwards
         .iter()
-        .find(|pf| pf.guest_port == 22222 || pf.host_port == 22222)
+        .find(|pf| pf.guest_port == 22 || pf.host_port == 22222)
     {
-        return Ok(vec![
+        return Ok((
             "ssh".to_string(),
-            "-o".to_string(),
-            "StrictHostKeyChecking=no".to_string(),
-            "-o".to_string(),
-            "UserKnownHostsFile=/dev/null".to_string(),
-            "-p".to_string(),
-            fwd.host_port.to_string(),
-            format!("root@{}", fwd.host_ip),
-            "if [ -f /etc/profile.d/wonderland-prompt.sh ]; then . /etc/profile.d/wonderland-prompt.sh; fi; exec sh -l".to_string(),
-        ]);
+            vec![
+                "-o".to_string(),
+                "BatchMode=yes".to_string(),
+                "-o".to_string(),
+                "ConnectTimeout=2".to_string(),
+                "-o".to_string(),
+                "StrictHostKeyChecking=no".to_string(),
+                "-o".to_string(),
+                "UserKnownHostsFile=/dev/null".to_string(),
+                "-p".to_string(),
+                fwd.host_port.to_string(),
+                format!("root@{}", fwd.host_ip),
+                format!(
+                    "export WL_SPARK_NAME=\"{name}\"; if [ -r /etc/profile.d/wonderland-prompt.sh ]; then . /etc/profile.d/wonderland-prompt.sh; fi; exec sh -l",
+                    name = cfg.spark.name.replace('"', "")
+                ),
+            ],
+        ));
     }
 
-    Ok(vec![
-        "/bin/sh".to_string(),
-        "-c".to_string(),
-        format!(
-            "echo 'Spark {} running (run_dir={}). Source /etc/profile.d/wonderland-prompt.sh in guest shell.'; exec sh -i",
-            cfg.spark.name,
-            paths.run_dir.display()
-        ),
-    ])
+    bail!(
+        "strict guest transport required for spark '{}': no guest SSH forward (port 22 / 22222) configured and vsock socket is {}",
+        cfg.spark.name,
+        paths.vsock_path.display()
+    )
 }
 
 fn cmd_shell(spark_dir: &Path) -> Result<()> {
@@ -302,7 +307,10 @@ fn cmd_shell(spark_dir: &Path) -> Result<()> {
         vm_pid
     );
 
-    let argv = resolve_shell_transport(&cfg, &paths)?;
+    let (shell_program, shell_args) = resolve_shell_transport(&cfg, &paths)?;
+    let mut argv = Vec::with_capacity(1 + shell_args.len());
+    argv.push(shell_program);
+    argv.extend(shell_args);
     let (program, args) = argv
         .split_first()
         .ok_or_else(|| anyhow::anyhow!("empty shell command argv"))?;
