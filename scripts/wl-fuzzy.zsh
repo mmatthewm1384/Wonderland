@@ -14,7 +14,6 @@ _wl_fuzzy_synonyms() {
     index)         print -r -- "rebuild index catalog docs list" ;;
     find)          print -r -- "search text keyword grep ripgrep look up" ;;
     golden)        print -r -- "image test pytest rootfs serial manifest baseline" ;;
-    podman)        print -r -- "container vm machine image build ps start status" ;;
     registry)      print -r -- "manifest ledger artifacts json markdown" ;;
     apps)          print -r -- "app server port start open smoke test build clean bak" ;;
     spark*)        print -r -- "compute run task burst parallel session debian slim" ;;
@@ -91,7 +90,7 @@ wl_fuzzy() {
 
   # For mutating routes, run --dry-run first when supported before executing.
   case "$cmd" in
-    "wl flow"|"wl preserve"|"wl weave"|"wl podman"|"wl apps")
+    "wl flow"|"wl preserve"|"wl weave"|"wl apps")
       print -u2 "checking --dry-run for: $cmd"
       eval "$cmd --dry-run" 2>/dev/null || true
       ;;
