@@ -12,6 +12,9 @@ tags:
 
 # Chapter 04 — Merkle-DAG Ledgers, TTLs & Sovereign Vaults
 
+![Chapter 04 — Merkle-DAG Ledgers, TTLs, and Sovereign Vaults: Content-Addressed Lineage and Ephemeral Lifecycle Rules](../assets/diagram-04-merkle-dag-and-ttls.png)
+
+
 ## Working Thesis
 
 Zero-daemon systems preserve durable truth and auditable history without

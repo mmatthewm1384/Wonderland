@@ -246,6 +246,9 @@ wgolden() {
       fi
       return $(( updated ? 0 : 2 ))
       ;;
+    shell)
+      wl_spark_shell "$@"
+      ;;
     *)
       print -u2 "Usage: wgolden [list|check|update]"
       return 1
@@ -1083,12 +1086,38 @@ HELP_EOF
 
 # >>> wonderland-spark-fn >>>
 wl_spark() {
-  local action="${1:-status}"
+  local action="${1:-up}"
   if (( $# > 0 )); then
     shift
   fi
 
-  local spark_name="${1:-debian-trixie-core}"
+  local spark_name=""
+  local interactive=1
+  local arg
+  for arg in "$@"; do
+    case "$arg" in
+      --interactive|--tty)
+        interactive=1
+        ;;
+      --no-interactive)
+        interactive=0
+        ;;
+      -*)
+        print -u2 "unknown wl spark option: $arg"
+        return 2
+        ;;
+      *)
+        if [[ -z "$spark_name" ]]; then
+          spark_name="$arg"
+        else
+          print -u2 "unexpected argument: $arg"
+          return 2
+        fi
+        ;;
+    esac
+  done
+  spark_name="${spark_name:-debian-trixie-core}"
+
   local spark_dir="${WONDERLAND_ROOT}/sparks/${spark_name}"
   local ws_bin="${WONDERLAND_ROOT}/target/release/wonderland-spark"
   local crate_bin="${WONDERLAND_ROOT}/crates/wonderland-spark/target/release/wonderland-spark"
@@ -1104,11 +1133,18 @@ wl_spark() {
   fi
 
   case "$action" in
-    validate|up|down|status|health)
+    validate|down|status|health)
       "$bin" "$action" --spark-dir "$spark_dir"
       ;;
+    up)
+      if (( interactive )); then
+        "$bin" up --spark-dir "$spark_dir" --interactive
+      else
+        "$bin" up --spark-dir "$spark_dir"
+      fi
+      ;;
     *)
-      print -u2 "usage: wl spark <validate|up|down|status> [spark-name]"
+      print -u2 "usage: wl spark <validate|up|down|status|health> [spark-name] [--interactive|--no-interactive]"
       return 2
       ;;
   esac
@@ -1396,3 +1432,48 @@ wl_shared_links() {
     "$root/apps/governance/artifacts|$root/artifacts"
 }
 # <<< WONDERLAND_SHARED_PATHS <<<
+
+wl_spark_probe_vsock_rtt() {
+  local sock="${1:-/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock}"
+  if [[ ! -S "$sock" ]]; then
+    print "vsock-agent.sock not present; virtio_vsock_active_rtt=UNKNOWN"
+    return 0
+  fi
+
+  python3 - "$sock" <<'PY'
+import socket, sys, time
+
+path = sys.argv[1]
+t0 = time.perf_counter()
+try:
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+        s.settimeout(3.0)
+        s.connect(path)
+        s.sendall(b'{"cmd":"nerdctl version"}\n')
+        data = b""
+        while not data.endswith(b"\n"):
+            chunk = s.recv(4096)
+            if not chunk:
+                break
+            data += chunk
+    dt_ms = (time.perf_counter() - t0) * 1000.0
+    if not data:
+        print("empty probe response; virtio_vsock_active_rtt=UNKNOWN")
+    else:
+        print(f"virtio_vsock_active_rtt={dt_ms:.3f}ms response={data.decode('utf-8', errors='replace')!r}")
+except OSError as e:
+    print(f"probe failed: errno={e.errno} ({e.strerror}); virtio_vsock_active_rtt=UNKNOWN")
+PY
+}
+
+wl_spark_shell() {
+  local repo="/Users/wonderland/Wonderland"
+  local spark_dir="$repo/sparks/debian-trixie-core"
+  local bin="$repo/target/release/wonderland-spark"
+  if [[ -x "$bin" ]]; then
+    "$bin" shell --spark-dir "$spark_dir" "$@"
+  else
+    print -u2 "missing binary: $bin"
+    return 1
+  fi
+}

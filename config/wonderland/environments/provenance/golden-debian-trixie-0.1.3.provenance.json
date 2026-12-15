@@ -1,0 +1,19 @@
+{
+  "apiVersion": "wonderland.dev/v1",
+  "kind": "ProvenanceBaseline",
+  "metadata": {
+    "id": "golden-debian-trixie-0.1.3",
+    "name": "Golden Debian Trixie 0.1.3"
+  },
+  "artifact": {
+    "imageTag": "wonderland/golden-debian:0.1.3",
+    "rootfsPath": "images/debian-golden/out/golden-debian-trixie-0.1.3.img",
+    "rootfsSha256": "436baea282892ccdec4dd3414f88b1caee1954ad53c32b2b7a361deb43f4fe15",
+    "customFilesManifestPath": "images/debian-golden/out/golden-debian-trixie-0.1.3-custom-files.manifest.json",
+    "customFilesManifestSha256": "8310e2a9cb7d0d136cd531b1384e55ffcc38df6606dc4464607af67f96298d82",
+    "kernelPath": "runtime/kernels/vmlinuz",
+    "kernelSha256": "84b9c190bb4589c4a9527e3191fec051f9f115e88f0a3e8afae96ba0dfb4dfef",
+    "initrdPath": "runtime/kernels/initrd.img",
+    "initrdSha256": "4b9768c999c771d33ad27a4ccfc324c2072c82f1037fef13c228a13339461270"
+  }
+}

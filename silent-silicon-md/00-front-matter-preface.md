@@ -1,7 +1,7 @@
 <!-- SILENT_SILICON_BOOK1_INJECT_START -->
 # Silent Silicon: Zero-Daemon Systems on Apple Silicon
 
-Copyright © 2026 Matthew Ross Mahaney. All rights reserved.
+Copyright © 2026 Matthew Mahaney. All rights reserved.
 
 Workspace Root: `/Users/wonderland/Wonderland`
 Closing Arc: `shared_connection`
