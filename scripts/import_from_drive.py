@@ -8,7 +8,7 @@ import hashlib
 import json
 import shutil
 import subprocess
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 WORKSPACE_ROOT = Path("/Users/wonderland/Wonderland").resolve()
@@ -75,7 +75,7 @@ def pull_from_drive(source_subpath: str, dry_run: bool) -> Path:
 
 
 def backup_existing_targets(staged_root: Path, target_root: Path, dry_run: bool) -> Path | None:
-    timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    timestamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     backup_dir = BACKUP_ROOT / f"drive-import-{timestamp}"
     backed_up = 0
 
