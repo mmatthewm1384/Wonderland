@@ -58,3 +58,6 @@ Every technical or quantitative statement in the manuscript belongs to one of fo
 - **Remaining `UNKNOWN` Queue:**
   - `virtio_vsock_active_rtt` (`UNKNOWN` in `20261205T153535Z`: `vsock_socket_not_bound_or_guest_listener_inactive`).
   - Idle/active Apple M4 power draw distributions, native BLAKE3 full-corpus hashing, guest-internal init readiness prior to `SIGTERM`, sealed `run_manifest_sha256` digest timing, peer sync reconciliation latency, `.mobileconfig` install latency, and `flow_free_purge.py` / `Ctrl+X f` widget cycle latency.
+  - Tailscale ping to `iphone171` (`100.88.17.32`, `2026-12-14 18:43` PST): `14ms` direct pong (`via 10.144.66.27:41641`) with `syncthing` (`16603`, `16442`) and `tailscaled` (`551`) active; end-to-end file sync reconciliation remains `UNKNOWN`.
+  - `vsock-agent.sock` probe (`2026-12-14 18:42` PST): socket absent in `sparks/debian-trixie-core/run/`, printing `vsock-agent.sock not present; virtio_vsock_active_rtt=UNKNOWN`.
+  - `flow_free_purge.cpython-315.pyc --dry-run` (`2026-12-14 18:43` PST, `/tmp` 1-file fixture): `0.043s` total (`0.02s` user, `0.01s` sys, `67%` CPU), `files_scanned: 1`, `files_purged: 0`, `tokens_reclaimed: 6`, `redactions_applied: 3`, `status: "PASS"`; `/Users/Wonderland/wonderland/crystals/aether_traps` absent.
