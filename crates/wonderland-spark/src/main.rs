@@ -11,10 +11,11 @@ use std::process::{Command, Stdio};
 use std::thread;
 use std::time::Duration;
 
-fn parse_args() -> Result<(String, PathBuf)> {
+fn parse_args() -> Result<(String, PathBuf, bool)> {
     let mut args = env::args().skip(1);
     let subcmd = args.next().unwrap_or_else(|| "status".to_string());
     let mut spark_dir: Option<PathBuf> = None;
+    let mut interactive = false;
 
     while let Some(arg) = args.next() {
         match arg.as_str() {
@@ -22,12 +23,15 @@ fn parse_args() -> Result<(String, PathBuf)> {
                 let val = args.next().context("--spark-dir requires a path")?;
                 spark_dir = Some(PathBuf::from(val));
             }
+            "--interactive" => {
+                interactive = true;
+            }
             other => bail!("unknown argument: {other}"),
         }
     }
 
     let spark_dir = spark_dir.context("missing required --spark-dir <path>")?;
-    Ok((subcmd, spark_dir))
+    Ok((subcmd, spark_dir, interactive))
 }
 
 fn read_pid(pid_path: &Path) -> Option<u32> {
@@ -95,7 +99,7 @@ fn cmd_validate(spark_dir: &Path) -> Result<()> {
     Ok(())
 }
 
-fn cmd_up(spark_dir: &Path) -> Result<()> {
+fn cmd_up(spark_dir: &Path, interactive: bool) -> Result<()> {
     let cfg = SparkConfig::load(&spark_dir.join("spark.toml"))?;
     let paths = RuntimePaths::from_spark_dir(spark_dir);
 
@@ -111,12 +115,16 @@ fn cmd_up(spark_dir: &Path) -> Result<()> {
     );
 
     let _gv = spawn_gvproxy(&cfg, &paths)?;
-    let _vm = spawn_vfkit(&cfg, &paths)?;
+    let (mut vm, _tty_guard) = spawn_vfkit(&cfg, &paths, interactive)?;
     println!(
-        "STARTED: spark={} run_dir={}",
+        "STARTED: spark={} run_dir={} interactive={}",
         cfg.spark.name,
-        paths.run_dir.display()
+        paths.run_dir.display(),
+        interactive
     );
+    if interactive {
+        let _ = vm.wait()?;
+    }
     Ok(())
 }
 
@@ -145,24 +153,21 @@ fn cmd_status(spark_dir: &Path) -> Result<()> {
     Ok(())
 }
 
-fn has_vfkit_socket(run_dir: &Path) -> bool {
-    let Ok(entries) = fs::read_dir(run_dir) else {
+fn has_vsock_socket(paths: &RuntimePaths) -> bool {
+    if paths.vsock_path.exists() {
+        return true;
+    }
+    let Ok(entries) = fs::read_dir(&paths.run_dir) else {
         return false;
     };
-    for entry in entries.flatten() {
+    entries.flatten().any(|entry| {
         let name = entry.file_name();
         let name_str = name.to_string_lossy();
-        if name_str.starts_with("vfkit-")
+        name_str.starts_with("vfkit-")
             && name_str.ends_with(".sock")
             && name_str != "vfkit-net.sock"
-        {
-            return true;
-        }
-    }
-    false
+    })
 }
-
-// In cmd_health (lines 158 and 165):
 
 fn cmd_health(spark_dir: &Path) -> Result<()> {
     let cfg = SparkConfig::load(&spark_dir.join("spark.toml"))?;
@@ -172,12 +177,12 @@ fn cmd_health(spark_dir: &Path) -> Result<()> {
     let vm_alive = read_pid(&paths.vfkit_pid).map(is_pid_alive).unwrap_or(false);
     let mut gv_sock_ok = paths.gvproxy_sock.exists();
     let mut net_sock_ok = paths.vfkit_net_sock.exists();
-    let mut vsock_ok = !cfg.vsock.enabled || (paths.vsock_path.exists() || has_vfkit_socket(&paths.run_dir));
+    let mut vsock_ok = !cfg.vsock.enabled || has_vsock_socket(&paths);
 
     for _ in 0..50 {
         gv_sock_ok = paths.gvproxy_sock.exists();
         net_sock_ok = paths.vfkit_net_sock.exists();
-        vsock_ok = !cfg.vsock.enabled || (paths.vsock_path.exists() || has_vfkit_socket(&paths.run_dir));
+        vsock_ok = !cfg.vsock.enabled || has_vsock_socket(&paths);
         if gv_sock_ok && net_sock_ok && vsock_ok {
             break;
         }
@@ -220,13 +225,110 @@ fn cmd_health(spark_dir: &Path) -> Result<()> {
 }
 
 fn main() -> Result<()> {
-    let (subcmd, spark_dir) = parse_args()?;
+    let (subcmd, spark_dir, interactive) = parse_args()?;
     match subcmd.as_str() {
         "validate" => cmd_validate(&spark_dir),
-        "up" => cmd_up(&spark_dir),
+        "up" => cmd_up(&spark_dir, interactive),
+        "shell" => cmd_shell(&spark_dir),
         "down" => cmd_down(&spark_dir),
         "status" => cmd_status(&spark_dir),
         "health" => cmd_health(&spark_dir),
         other => bail!("unknown subcommand '{other}'; expected validate|up|down|status|health"),
     }
 }
+
+fn read_live_pid(pid_path: &Path) -> Option<i32> {
+    let raw = fs::read_to_string(pid_path).ok()?;
+    let pid: i32 = raw.trim().parse().ok()?;
+    if pid <= 0 {
+        return None;
+    }
+    let alive = Command::new("kill")
+        .args(["-0", &pid.to_string()])
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status()
+        .map(|s| s.success())
+        .unwrap_or(false);
+    if alive {
+        Some(pid)
+    } else {
+        None
+    }
+}
+
+fn resolve_shell_transport(cfg: &SparkConfig, paths: &RuntimePaths) -> Result<(String, Vec<String>)> {
+    if let Some(fwd) = cfg
+        .network
+        .port_forwards
+        .iter()
+        .find(|pf| pf.guest_port == 22 || pf.host_port == 22222)
+    {
+        return Ok((
+            "ssh".to_string(),
+            vec![
+                "-o".to_string(),
+                "BatchMode=yes".to_string(),
+                "-o".to_string(),
+                "ConnectTimeout=2".to_string(),
+                "-o".to_string(),
+                "StrictHostKeyChecking=no".to_string(),
+                "-o".to_string(),
+                "UserKnownHostsFile=/dev/null".to_string(),
+                "-p".to_string(),
+                fwd.host_port.to_string(),
+                format!("root@{}", fwd.host_ip),
+                format!(
+                    "export WL_SPARK_NAME=\"{name}\"; if [ -r /etc/profile.d/wonderland-prompt.sh ]; then . /etc/profile.d/wonderland-prompt.sh; fi; exec sh -l",
+                    name = cfg.spark.name.replace('"', "")
+                ),
+            ],
+        ));
+    }
+
+    bail!(
+        "strict guest transport required for spark '{}': no guest SSH forward (port 22 / 22222) configured and vsock socket is {}",
+        cfg.spark.name,
+        paths.vsock_path.display()
+    )
+}
+
+fn cmd_shell(spark_dir: &Path) -> Result<()> {
+    let cfg = SparkConfig::load(&spark_dir.join("spark.toml"))?;
+    let paths = RuntimePaths::from_spark_dir(spark_dir);
+
+    let gv_pid = read_live_pid(&paths.gvproxy_pid);
+    let vm_pid = read_live_pid(&paths.vfkit_pid);
+    ensure!(
+        gv_pid.is_some() && vm_pid.is_some(),
+        "spark '{}' is not running (gvproxy_pid={:?}, vfkit_pid={:?}); start it non-blocking first",
+        cfg.spark.name,
+        gv_pid,
+        vm_pid
+    );
+
+    let (shell_program, shell_args) = resolve_shell_transport(&cfg, &paths)?;
+    let mut argv = Vec::with_capacity(1 + shell_args.len());
+    argv.push(shell_program);
+    argv.extend(shell_args);
+    let (program, args) = argv
+        .split_first()
+        .ok_or_else(|| anyhow::anyhow!("empty shell command argv"))?;
+
+    let mut child = Command::new(program)
+        .args(args)
+        .stdin(Stdio::inherit())
+        .stdout(Stdio::inherit())
+        .stderr(Stdio::inherit())
+        .spawn()
+        .with_context(|| format!("failed launching shell client '{}'", program))?;
+
+    let status = child.wait().context("failed waiting on shell client")?;
+    use std::io::Write as _;
+    std::io::stdout().flush().ok();
+    if !status.success() {
+        bail!("shell session exited with status {:?}", status.code());
+    }
+    Ok(())
+}
+

@@ -1,0 +1,12 @@
+{
+  "release": "v1.0.0",
+  "trim_inches": { "width": 6.0, "height": 9.0 },
+  "page_count": 67,
+  "paper_profile": "white",
+  "per_page_thickness_inches": 0.002252,
+  "bleed_inches_per_side": 0.125,
+  "spine_width_inches": 0.1509,
+  "spine_text_eligible": false,
+  "full_cover_inches": { "width": 12.4009, "height": 9.2500 },
+  "canvas_300dpi_pixels": { "width": 3720, "height": 2775 }
+}

@@ -132,6 +132,50 @@ _aura_stage_ios() {
   cp -f "$sidecar_path" "${stage_root}/$(basename "$sidecar_path")"
 }
 
+_aura_verify_mono_audio() {
+  local out_audio="$1"
+  local sidecar_path="${2:-}"
+  if [[ ! -s "$out_audio" ]]; then
+    print -u2 -- "[aura-dl] sanity gate failed: missing or empty $out_audio"
+    [[ -n "$sidecar_path" ]] && rm -f "$out_audio" "$sidecar_path"
+    return 1
+  fi
+
+  local probe_info codec channels srate duration
+  probe_info=$(ffprobe -v error -select_streams a:0 \
+    -show_entries stream=codec_name,channels,sample_rate:format=duration \
+    -of default=noprint_wrappers=1 "$out_audio" 2>/dev/null)
+  codec=$(print -r -- "$probe_info" | awk -F= '$1=="codec_name"{print $2}')
+  channels=$(print -r -- "$probe_info" | awk -F= '$1=="channels"{print $2}')
+  srate=$(print -r -- "$probe_info" | awk -F= '$1=="sample_rate"{print $2}')
+  duration=$(print -r -- "$probe_info" | awk -F= '$1=="duration"{print $2}')
+
+  if [[ -z "$codec" ]] || ! awk -v c="$channels" -v sr="$srate" -v d="$duration" 'BEGIN {
+    if (c + 0 != 1 || sr + 0 < 8000 || d + 0 <= 0.1) exit 1;
+    exit 0;
+  }'; then
+    print -u2 -- "[aura-dl] sanity gate failed for $out_audio: codec=${codec:-none} ch=${channels:-?} sr=${srate:-?} dur=${duration:-?}"
+    [[ -n "$sidecar_path" ]] && rm -f "$out_audio" "$sidecar_path"
+    return 1
+  fi
+
+  local peak_raw
+  peak_raw=$(ffmpeg -hide_banner -v error -i "$out_audio" \
+    -af "astats=metadata=1:reset=0,ametadata=print:key=lavfi.astats.Overall.Peak_level:file=-" \
+    -f null - 2>/dev/null | awk -F= '$1=="lavfi.astats.Overall.Peak_level"{print $2}' | tail -n 1)
+
+  if ! awk -v p="$peak_raw" 'BEGIN {
+    if (p == "" || p == "-inf" || p + 0 < -70.0 || p + 0 > 0.0) exit 1;
+    exit 0;
+  }'; then
+    print -u2 -- "[aura-dl] sanity gate failed for $out_audio: peak=${peak_raw:-?} dBFS"
+    [[ -n "$sidecar_path" ]] && rm -f "$out_audio" "$sidecar_path"
+    return 1
+  fi
+
+  return 0
+}
+
 aura-dl() {
   setopt local_options rm_star_silent
 
@@ -192,6 +236,7 @@ aura-dl() {
       continue
     fi
     low_sha="$(_aura_sha256 "$low_out")" || { status=1; rm -f "${raw_dir}"/* 2>/dev/null; continue; }
+    _aura_verify_mono_audio "$low_out" "$low_sidecar" || { status=1; rm -f "${raw_dir}"/* 2>/dev/null; continue; }
     _aura_write_sidecar_v15 "$low_sidecar" "$base_name" "$title" "$target" "$low_out" "$low_sha" 44100 "64k" "low-ready" || { status=1; rm -f "${raw_dir}"/* 2>/dev/null; continue; }
     _aura_append_index "$index_file" "$base_name" "$title" "$low_out" "$low_sidecar" "$low_sha" "low-ready"
 
@@ -201,6 +246,7 @@ aura-dl() {
       hi_sidecar="${hi_dir}/${base_name}.aura.json"
       if _aura_two_pass_normalize "$src_file" "$hi_out" 48000 "192k" 1; then
         hi_sha="$(_aura_sha256 "$hi_out")"
+        _aura_verify_mono_audio "$hi_out" "$hi_sidecar" || { status=1; continue; }
         _aura_write_sidecar_v15 "$hi_sidecar" "$base_name" "$title" "$target" "$hi_out" "$hi_sha" 48000 "192k" "ready-192k"
         _aura_append_index "$index_file" "$base_name" "$title" "$hi_out" "$hi_sidecar" "$hi_sha" "ready-192k"
       else

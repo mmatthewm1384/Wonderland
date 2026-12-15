@@ -12,6 +12,9 @@ tags:
 
 # Chapter 07 — Zero-Trust Federation & Offline-First Sync Boundaries
 
+![Chapter 07 — Zero-Trust Federation and Offline-First Sync: Ingress Boundaries, Quarantine Gate, and 0600 Vault Promotion](../assets/diagram-07-zero-trust-federation-sync.png)
+
+
 ## Working Thesis
 
 Local-first systems stay resilient and sovereign across machines and

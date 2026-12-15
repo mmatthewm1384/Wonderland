@@ -12,6 +12,9 @@ tags:
 
 # Chapter 01 — The Zero-Daemon Premise
 
+![Chapter 01 — The Zero-Daemon Premise: Persistent Background Daemons vs. On-Demand Apple Silicon M4 CLI Invocation](../assets/diagram-01-zero-daemon-premise.png)
+
+
 ## Working Thesis
 
 Systems on Apple Silicon achieve higher determinism, lower idle
@@ -245,7 +248,7 @@ Every command in a zero-daemon workflow is invoked deliberately with explicit pa
   paths cleanly only after confirming no active I/O holds them, and
   re-run read-only status checks to verify a clean baseline.
 
-### Subterranean Corridor & Zero-Daemon Silence (`silent-silicone-artwork.png`)
+### Subterranean Corridor & Zero-Daemon Silence
 
 Visual motifs from `silent-silicone-artwork.png` depict a quiet subterranean corridor where compute occurs deliberately rather than through perpetual background polling (`PROPOSED`). In *Silent Silicon*, that corridor represents an Apple M4 workstation running macOS and Zsh without resident daemons: state lives explicitly on disk and across verified Gems in Crystal, while ephemeral Spark micro-VMs boot slim Debian ARM64 images (`debian:trixie-slim` / `debian:bookworm-slim`) on demand and tear down cleanly when finished (`KNOWN` baseline: `6035–6040 ms` across five `vfkit` cycles with zero lingering `vfkit` processes).
 
