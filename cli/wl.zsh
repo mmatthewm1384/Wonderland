@@ -256,62 +256,6 @@ wgolden() {
   esac
 }
 
-wpodman() {
-  local root="${WONDERLAND_ROOT}"
-  local machine_name="wonderland-podman-0-1-0"
-  local default_ctx="$root/wonderland/forge/images/wonderland-slim"
-
-  if ! (( $+commands[podman] )); then
-    print -u2 "ERROR: 'podman' not found in PATH."
-    return 1
-  fi
-
-  case "${1:-status}" in
-    status)
-      podman machine list
-      podman ps -a
-      ;;
-    start|up)
-      shift
-      podman machine start "$machine_name" "$@"
-      ;;
-    build)
-      shift
-      if [[ "$#" -eq 0 ]]; then
-        if [[ ! -d "$default_ctx" ]]; then
-          print -u2 "ERROR: Default build context not found: $default_ctx"
-          return 1
-        fi
-        podman build -t wonderland-slim:dev "$default_ctx"
-      else
-        podman build "$@"
-      fi
-      ;;
-    ps|containers)
-      shift
-      podman ps "$@"
-      ;;
-    images)
-      shift
-      podman images "$@"
-      ;;
-    machine)
-      shift
-      podman machine "${@:-list}"
-      ;;
-    info)
-      podman info
-      ;;
-    run|exec|logs|stop|rm)
-      local cmd="$1"; shift
-      podman "$cmd" "$@"
-      ;;
-    *)
-      podman machine list
-      ;;
-  esac
-}
-
 # --- Apps Suite (`wapps` / `wl apps`) ---
 wapps-status() {
   [[ -d "$WONDERLAND_APPS_DIR" ]] || { print -u2 "Apps dir not found: $WONDERLAND_APPS_DIR"; return 1; }
@@ -792,12 +736,6 @@ RECALL_LEXICON = {
         "summary": "List, verify (pytest golden/manifest checks), or update golden serial and rootfs manifest baselines.",
         "words": {"golden", "goldens", "baseline", "manifest", "serial", "rootfs", "pytest", "check", "verify", "update"},
     },
-    "podman": {
-        "kind": "route",
-        "command": "wl podman [status|start|build|ps|images|machine|info]",
-        "summary": "Manage the Wonderland Podman machine, build container images, or inspect containers and images.",
-        "words": {"podman", "container", "containers", "image", "images", "build", "machine", "oci", "slim"},
-    },
     "registry": {
         "kind": "route",
         "command": "wl registry [--md]",
@@ -1078,7 +1016,7 @@ Routes & Definitions:
   wl cmd                              Browse all definitions & routes interactively with fzf
   wl note [list|read|find <kw>|<text>] Notes via fzf (Ctrl-G weeks, Enter edit in micro, Ctrl-D del)
   wl doc [file] | edit <file> | index | find <kw>
-  wl welcome | weave | preserve | rest | flow | golden | podman | registry
+  wl welcome | weave | preserve | rest | flow | golden |  | registry
   wl apps [list|status [port]|open <target> [port]|serve [port]|smoke [port]|build|test|clean-bak]
   wl restore | hidden | copy | stage
 HELP_EOF
@@ -1268,9 +1206,6 @@ wl() {
       ;;
     golden|goldens)
       wgolden "${rest_args[@]}"
-      ;;
-    podman)
-      wpodman "${rest_args[@]}"
       ;;
     registry|artifacts|ledger)
       local ledger="${WONDERLAND_ROOT}/images/manifest-ledger.json"
