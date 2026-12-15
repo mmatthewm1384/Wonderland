@@ -327,3 +327,10 @@ Tracking sheet for empirical measurements, traces, and benchmark runs on Apple S
   - `4096 B` (`slots=1024`, `iters=25000`): `p50_us=0.084`, `p99_us=0.584`, `p999_us=0.875`
   - `65536 B` (`slots=4096`, `iters=10000`): `p50_us=3.667`, `p99_us=8.500`, `p999_us=18.084`
 - **Still Unmeasured (`UNKNOWN`, `2026-12-15`):** `virtio-fs` guest round-trip timing, `virtio_vsock_active_rtt`, `vsock_host_uds_rtt_ms`, `nerdctl_probe_ms`, corpus hashing/SSD profiles beyond `2026-12-01`, `termios` restoration timing, Keychain / `.mobileconfig` verification latency, and uncaptured M4 power draw distributions remain `UNKNOWN` until executed and logged.
+
+### Additional 2026-12-15 JSONL Benchmark Readings (`KNOWN` vs. `UNKNOWN`)
+- **Host `virtio-fs` File Round-Trip (`virtio_fs_host_fsync_rtt_ms` — `KNOWN`, `2026-12-15`):** Measured `0.14 ms` (`20261215T212051Z`, `host_only_write_fsync_read_unlink`); guest round-trip (`virtio_fs_guest_rtt_ms`) remained `UNKNOWN` (`guest_mount_roundtrip_not_executed` / `missing_sock:.../run/vsock-agent.sock`).
+- **Keychain & `.mobileconfig` Verification (`keychain_mobileconfig_verify_ms` — `KNOWN`, `2026-12-15`):** Measured `807.702 ms` (`20261215T212052Z`, `profiles_dir=/Users/wonderland/Wonderland/infra/ios-profiles/dist`).
+- **Native BLAKE3 Throughput (`native_blake3_throughput` — `KNOWN`, `2026-12-15`):** Measured `2754.06 MB/s` over `1024.0 MB` in `371.815 ms` (`20261215T212313Z`, `attempt=1`).
+- **M4 `powermetrics` Sample (`m4_powermetrics_sample_ms` — `KNOWN`, `2026-12-15`):** Measured `432.193 ms` (`20261215T215527Z`, `rc=0,bytes=3779`).
+- **Vsock & Guest `nerdctl` Probes (`UNKNOWN`, `2026-12-15`):** `virtio_vsock_active_rtt`, `nerdctl_probe_ms`, and `virtio_fs_guest_rtt_ms` stayed `UNKNOWN` across those runs because `/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock` was not present (`missing_sock`).
