@@ -261,3 +261,17 @@ Tracking sheet for empirical measurements, traces, and benchmark runs on Apple S
   - `health`: `mean=112.10 ms`, `min=109.67 ms`, `max=113.89 ms` (`gvproxy_alive=true`, `vfkit_alive=true`, `gvproxy_sock=true`, `net_sock=true`, `vsock_sock=true`)
   - `down`: `mean=14.44 ms`, `min=14.03 ms`, `max=15.11 ms` (cleans `.pid`/`.sock` files in `sparks/debian-trixie-core/run`; `vfkit` child process may still be unwinding after `down` returns)
 - **Console & Vsock Observations (`KNOWN` / `UNKNOWN`):** `console.log` at `12:12:14-08:00` also logged `failed to remove .../vfkit-1e31-e336.sock: no such file or directory`, `Error: timeout waiting for VM state` (with `vfkit` usage output), and `timeout waiting for VM state`. `virtio_vsock_active_rtt=UNKNOWN` because `vsock-agent.sock` is absent on the host in connect mode.
+
+<!-- vfkit-exit-bench:a05fc1a2c:2026-12-15T12:20-08:00 -->
+## debian-trixie-core True vfkit PID Exit & Stop Timeout Benchmark (2026-12-15 12:20 PST, main @ a05fc1a2c)
+
+- **Scope & Build:** Measured true `vfkit` process exit after `wonderland-spark down` (`v0.1.0` release binary on `main` `a05fc1a2c`) across `3` runs on `debian-trixie-core`, polling `vfkit` PID liveness until exit (`timed_out_waits=0` against a `15s` cap; `clean_exit=True` all runs).
+- **Iteration Timings (`n=3`):**
+  - `iter=1` (`pid=8597`): `down_cli_ms=13.79`, `post_down_vfkit_exit_ms=5008.65`, `total_exit_ms=5022.44`
+  - `iter=2` (`pid=8620`): `down_cli_ms=11.61`, `post_down_vfkit_exit_ms=5007.73`, `total_exit_ms=5019.34`
+  - `iter=3` (`pid=8645`): `down_cli_ms=10.81`, `post_down_vfkit_exit_ms=5011.11`, `total_exit_ms=5021.92`
+- **Summary (`KNOWN`, `2026-12-15`):**
+  - `down_cli_ms`: `mean=12.07 ms`, `min=10.81 ms`, `max=13.79 ms`
+  - `post_down_vfkit_exit_ms`: `mean=5009.16 ms`, `min=5007.73 ms`, `max=5011.11 ms`
+  - `total_exit_ms`: `mean=5021.24 ms`, `min=5019.34 ms`, `max=5022.44 ms`
+- **Console & Stop Timeout Findings (`KNOWN` / `INFERRED`):** Each iteration logged `gvproxy exiting: signal caught` and closed `127.0.0.1:22222` / `vfkit-net.sock`, followed ~`5s` later by `failed to wait for VM stop: timeout waiting for VM state, forcing stop` and `failed to remove .../vfkit-<id>.sock: ...: no such file or directory` after `wonderland-spark down` had already unlinked the socket (`INFERRED`: `vfkit` hits a ~`5s` stop wait before forcing stop rather than hanging past `15s`).
