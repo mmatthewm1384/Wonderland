@@ -301,3 +301,9 @@ Tracking sheet for empirical measurements, traces, and benchmark runs on Apple S
 - **Active Vsock RTT (`virtio_vsock_active_rtt` socket absence — `KNOWN`, `2026-12-15`):** Confirmed via `sock_exists=False` after `wonderland-spark up` (`up_rc=0`) and `[Errno 2] No such file or directory` across 10 host socket probe attempts on `/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock` (`a05fc1a2c`).
 - **Guest `nerdctl` Probe Transport Gate (`nerdctl_probe_ms` — `KNOWN`, `2026-12-15`):** Confirmed via `wonderland-spark shell` exiting with `rc=1` (`6.67 ms`) due to missing guest transport (`no guest SSH forward (port 22 / 22222) configured and vsock socket is /Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock`).
 - **Sequential `n=10` Distribution (`up_ms` / `health_ms` — `KNOWN`, `2026-12-15`):** Confirmed across 10 sequential runs (`up_ms`: `mean=36.91 ms`, `min=32.35 ms`, `max=52.29 ms`, `up_rc=0` all runs; `health_ms`: `mean=112.01 ms`, `min=108.71 ms`, `max=113.73 ms`, `hl_rc=0` all runs) without separate cold-first-run vs. warm-run stratification.
+
+<!-- host-tty-keychain-profiles-bench:2026-12-15T12:41-08:00 -->
+## Host /dev/tty termios, Keychain & Profiles Probes (2026-12-15, main @ a05fc1a2c)
+
+- **Raw-TTY `termios` Round-Trip (`KNOWN`, `2026-12-15`):** `/dev/tty` `tcgetattr` + `tcsetattr` (`TCSANOW`) restoration probe across `n=20` iterations measured `mean=0.0056 ms`, `min=0.0050 ms`, `max=0.0100 ms`.
+- **Keychain & Profiles Probes (`KNOWN`, `2026-12-15`):** `security find-generic-password` non-existent check (`n=5`, `rc=44`) measured `mean=10.74 ms` (`min=9.80 ms`, `max=12.24 ms`); `profiles list` (`rc=0`) measured `41.16 ms`.
