@@ -294,3 +294,10 @@ Tracking sheet for empirical measurements, traces, and benchmark runs on Apple S
 
 - **Observed Exit Cadence (`KNOWN`, `2026-12-15`):** After `wonderland-spark down` (`down_cli_ms=8.59 ms`, `pid=9757` `vfkit`, `pid=9756` `gvproxy`), `gvproxy_alive` became `False` by `1.01s`, whereas `vfkit_alive` remained `True` at `1.01s`, `2.01s`, `3.01s`, and `4.02s` before becoming `False` by `5.02s`.
 - **Probe Caveats (`KNOWN` / `UNKNOWN`):** `sock_exists=False` after `up` prevented host UDS RTT measurement (`vsock_host_uds_rtt_ms=UNKNOWN`, `[Errno 2] No such file or directory`), and `wonderland-spark shell` reported strict guest transport missing (`nerdctl_probe_ms=UNKNOWN`).
+
+<!-- vfkit-known-gaps:a05fc1a2c:2026-12-15T12:30-08:00 -->
+## debian-trixie-core Known Benchmark Conditions & Probe Gaps (2026-12-15, main @ a05fc1a2c)
+
+- **Active Vsock RTT (`virtio_vsock_active_rtt` socket absence — `KNOWN`, `2026-12-15`):** Confirmed via `sock_exists=False` after `wonderland-spark up` (`up_rc=0`) and `[Errno 2] No such file or directory` across 10 host socket probe attempts on `/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock` (`a05fc1a2c`).
+- **Guest `nerdctl` Probe Transport Gate (`nerdctl_probe_ms` — `KNOWN`, `2026-12-15`):** Confirmed via `wonderland-spark shell` exiting with `rc=1` (`6.67 ms`) due to missing guest transport (`no guest SSH forward (port 22 / 22222) configured and vsock socket is /Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock`).
+- **Sequential `n=10` Distribution (`up_ms` / `health_ms` — `KNOWN`, `2026-12-15`):** Confirmed across 10 sequential runs (`up_ms`: `mean=36.91 ms`, `min=32.35 ms`, `max=52.29 ms`, `up_rc=0` all runs; `health_ms`: `mean=112.01 ms`, `min=108.71 ms`, `max=113.73 ms`, `hl_rc=0` all runs) without separate cold-first-run vs. warm-run stratification.
