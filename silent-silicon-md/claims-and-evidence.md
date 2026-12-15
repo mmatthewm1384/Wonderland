@@ -53,3 +53,8 @@ Master epistemic ledger tracking what is established (`KNOWN`), logically derive
 - [[appendix-a-epistemic-boundaries|Appendix A — Shared-Table Closing Arc & Epistemic Boundaries]]
 - [[appendix-b-corridor-back-panel-notes|Appendix B — Subterranean Server Corridor Back-Panel Notes]]
 - [[appendix-c-build-epub-pdf-contract|Appendix C — On-Demand Build, EPUB & PDF Pipeline Contract]]
+
+## Snapshot Cross-Check (`benchmarks/20261214T160511Z`)
+
+- **Recorded (`KNOWN`):** `build_silent_silicon_zsh` (`2739.526 ms`, `2525.725 ms`), `cargo_test_workspace` (`1926.632 ms`), `release_and_export_shasum_verify` (3 runs, `64.459–68.464 ms`, `rc=0`), and `release_artifacts_sha256_hash` (10 runs, `37.427–47.912 ms`, `rc=0`).
+- **Recorded Probe/Skip Outcomes (`KNOWN`):** `spark_vsock_agent_uds_probe` (`rc=1`, `60.797 ms`) and `vfkit_debian_slim_ephemeral_cycle` (`rc=2`, `skipped=missing_vfkit_or_guest_assets`) in `20261214T160511Z/results.jsonl`.

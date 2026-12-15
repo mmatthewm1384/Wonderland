@@ -4,7 +4,7 @@ appendix: A
 status: v3-compiled
 closing_arc: shared_connection
 epistemic_status: PARTIAL
-benchmark_sync: V12+20261205
+benchmark_sync: V12+20261214T222722Z
 tags:
 - book/silent-silicon
 - book/appendix
@@ -51,6 +51,10 @@ Every technical or quantitative statement in the manuscript belongs to one of fo
   - `zsh_interactive_startup_10x`: `mean 206.802 ms`, `median 202.371 ms`; `sha256_corpus_500x`: `31.523 ms` (`146,460` B, `2215.47 MiB/s`); `termios_raw_restore`: `29–33 ms`; `keychain_list_read_only`: `32–34 ms`; `virtio_vsock_runtime_probe`: `395–909 ms` (`vsock_socket_matches: 1`).
   - `merkle_dag_corpus_lineage` (`20261205T153535Z`): `26` files (`357,362` B) built in `5.597 ms` and verified in `0.003 ms` (`60.89 MiB/s`, `sha256_stdlib`).
   - `spsc_arm64_tail_scaling` (`20261205T153034Z` / `20261205T153535Z`): `64 B` (`p50 0.042 µs`, `p99 0.084 µs`, `p99.9 0.125 µs`), `512 B` (`p50 0.125 µs`, `p99 0.167 µs`, `p99.9 0.167–0.209 µs`), `4096 B` (`p50 0.084–0.167 µs`, `p99 0.708–1.083 µs`, `p99.9 0.917–1.500 µs`), `65536 B` (`p50 3.291–4.209 µs`, `p99 8.333–14.167 µs`, `p99.9 17.250–60.458 µs`).
+- **December 14, 2026 M4 Snapshot & Ledger Runs (`20261214T160511Z`, `20261214T222343Z`, `20261214T222722Z`):**
+  - `build_silent_silicon.zsh` (`20261214T160511Z`): `2739.526 ms` (run 1) and `2525.725 ms` (run 2); `cargo_test_workspace`: `1926.632 ms`; `release_and_export_shasum_verify`: `64.459–68.464 ms` (`rc=0`); `release_artifacts_sha256_hash` (10 runs): `37.427–47.912 ms` (`rc=0`).
+  - `20261214T160511Z` non-zero/skipped probes (`KNOWN` observations): `spark_vsock_agent_uds_probe` exited `1` (`60.797 ms` on `vsock-agent.sock`), and `vfkit_debian_slim_ephemeral_cycle` exited `2` (`skipped=missing_vfkit_or_guest_assets`).
+  - `20261214T222343Z` / `20261214T222722Z` & `v1.0.0` bundle (`345,702` bytes, `67` pages, `sha256: 2fcfdbfc484ff20685eb2373321c13dd91c9fdc59765e44de353b43aeb7d733d`, `run_manifest_sha256: 0acebb1d153e1f256af8ebb4d35e8c2537055959c15b721f757b0d1935be0f5b` sealed in `1.500 ms`) are recorded in `claims-and-evidence.md`.
 - **Remaining `UNKNOWN` Queue:**
   - `virtio_vsock_active_rtt` (`UNKNOWN` in `20261205T153535Z`: `vsock_socket_not_bound_or_guest_listener_inactive`).
   - Idle/active Apple M4 power draw distributions, native BLAKE3 full-corpus hashing, guest-internal init readiness prior to `SIGTERM`, sealed `run_manifest_sha256` digest timing, peer sync reconciliation latency, `.mobileconfig` install latency, and `flow_free_purge.py` / `Ctrl+X f` widget cycle latency.
