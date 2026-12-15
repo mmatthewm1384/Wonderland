@@ -32,4 +32,4 @@ benchmark_sync: V12+20261214T222722Z
 ## Release & Sync Baseline (`main` @ `14e8cf135`, `2026-12-14`)
 
 - **Chapters & Diagrams:** Chapters `01`–`10` embed `diagram-01` through `diagram-10` from `assets/`.
-- **v1.0.0 Bundle (`KNOWN`):** `releases/v1.0.0/silent-silicon-zero-daemon-v1.0.0.zip` (`345,702` bytes, `67` pages, `sha256: 2fcfdbfc484ff20685eb2373321c13dd91c9fdc59765e44de353b43aeb7d733d`), built via `scripts/build_silent_silicon.zsh` and packaged via `scripts/package_silent_silicon_v1.zsh`.
+- **v1.0.0 Bundle (`KNOWN`):** `releases/v1.0.0/silent-silicon-zero-daemon-v1.0.0.zip` (`80` pages, `0.1802` in spine, `spine_text_eligible: true`, `12.4302 x 9.2500` in full cover with `0.125` in bleed, `3729 x 2775` px at 300 DPI, EPUB `e89519927eaebbece1ddcd391a26ddd020c310cdc080fb9bd07322d657f08d4f`, PDF `006c7b077bfda122d91181440930b80d69114c89e20651ec99d056244dd2b996`, ZIP `sha256: 252134980152231df309a470e10e12f53950fa9632fc9d38da88ae20128435d7`), built via `scripts/build_silent_silicon.zsh` and packaged via `scripts/package_silent_silicon_v1.zsh`.
