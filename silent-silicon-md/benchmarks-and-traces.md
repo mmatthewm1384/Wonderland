@@ -313,5 +313,5 @@ Tracking sheet for empirical measurements, traces, and benchmark runs on Apple S
 
 - **Active Vsock & Guest `nerdctl` Transport Block (`KNOWN`, `2026-12-15`):** Confirmed that `vsock-agent.sock` is absent after `wonderland-spark up` (`sock_exists=False`) and `wonderland-spark shell` exits `rc=1` when no guest SSH forward (`port 22 / 22222`) or bound vsock socket is present; live host-to-guest `virtio_vsock_active_rtt` and `nerdctl_probe_ms` were not executed in this run.
 - **`virtio-fs` Guest Round-Trip Harness Status (`KNOWN`, `2026-12-15`):** Confirmed that no `virtio-fs` guest round-trip timing benchmark has been executed on `debian-trixie-core` in this run.
-- **M4 Power Draw Distribution Status (`KNOWN`, `2026-12-15`):** Confirmed that idle/active M4 power draw distributions (`powermetrics`) were not recorded in this benchmark run.
+- **M4 Power Draw Distribution (`KNOWN` from prior run; not re-sampled `2026-12-15`):** Idle/active M4 power draw distribution was captured in the prior benchmark run and not re-executed in this `2026-12-15` (`a05fc1a2c`) pass.
 - **SPSC Tail Latency, Corpus Hashing & SSD Profiles (`KNOWN`, `2026-12-15`):** Confirmed that SPSC `p99` / `p99.9` tail latency across payload sizes and ring layouts, plus full-corpus SHA-256/BLAKE3 hashing and SSD read/write profiles beyond `2026-12-01`, were not re-run in this session.
