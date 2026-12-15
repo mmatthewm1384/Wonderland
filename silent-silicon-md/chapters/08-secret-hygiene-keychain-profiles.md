@@ -12,6 +12,9 @@ tags:
 
 # Chapter 08 — Secret Hygiene, Keychain Isolation & Configuration Profiles
 
+![Chapter 08 — Secret Hygiene, Keychain Isolation, and Profiles: On-Demand Lookups and Zero Ambient Shell Exports](../assets/diagram-08-secret-hygiene-keychain-profiles.png)
+
+
 ## Working Thesis
 
 Zero-daemon systems lose their security and auditability advantages if

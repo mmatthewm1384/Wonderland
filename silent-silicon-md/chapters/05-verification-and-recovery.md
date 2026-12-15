@@ -12,6 +12,9 @@ tags:
 
 # Chapter 05 — Reproducible Verification & Clean Rollback
 
+![Chapter 05 — Reproducible Verification and Clean Rollback: Staged Builds, SHA-256 Gates, Snapshots, and Recovery](../assets/diagram-05-verification-and-recovery.png)
+
+
 ## Working Thesis
 
 A zero-daemon system earns its reliability through reproducible

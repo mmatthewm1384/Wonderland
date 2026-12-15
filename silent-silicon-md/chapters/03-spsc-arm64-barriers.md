@@ -12,6 +12,9 @@ tags:
 
 # Chapter 03 — SPSC Rings & ARM64 Acquire/Release Barriers
 
+![Chapter 03 — SPSC Rings and ARM64 Barriers: 128-Byte Cache-Line Alignment and Acquire/Release Ordering](../assets/diagram-03-spsc-arm64-barriers.png)
+
+
 ## Working Thesis
 
 Zero-daemon systems do not need a background message broker or heavy

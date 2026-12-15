@@ -14,6 +14,9 @@ tags:
 
 # Chapter 10 — The Shared Table & Zero-Daemon Restraint
 
+![Chapter 10 — Zero-Daemon Restraint in Practice: On-Demand Compute, Verified Gems, and the Shared-Table Local Floor](../assets/diagram-10-zero-daemon-restraint.png)
+
+
 ## Why Restraint Matters After the Architecture Works
 
 By the time a system boots ephemeral ARM64 micro-VMs on demand, moves frames across lock-free single-producer single-consumer (SPSC) rings, hashes state into content-addressed Merkle-DAG ledgers, and restores raw TTY sessions cleanly, the most tempting mistake is to build a fortress around the machine and call the work finished. A solitary fortress looks tidy on a diagram. In practice, a machine tuned to treat every pause, network boundary, or outside presence as an intrusion demands constant supervision from the human sitting in front of it.

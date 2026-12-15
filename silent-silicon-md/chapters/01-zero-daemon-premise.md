@@ -12,6 +12,9 @@ tags:
 
 # Chapter 01 — The Zero-Daemon Premise
 
+![Chapter 01 — The Zero-Daemon Premise: Persistent Background Daemons vs. On-Demand Apple Silicon M4 CLI Invocation](../assets/diagram-01-zero-daemon-premise.png)
+
+
 ## Working Thesis
 
 Systems on Apple Silicon achieve higher determinism, lower idle

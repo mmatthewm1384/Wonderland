@@ -62,17 +62,18 @@ META_FILE="$BUILD_DIR/metadata.yaml"
 CSS_FILE="$BUILD_DIR/aura-epub.css"
 COVER_IMG="$BOOK_ROOT/assets/silent-silicon-epub-cover.png"
 
-PANDOC_ARGS=("$STAGED_MD" --toc --toc-depth=2 --syntax-highlighting=idiomatic)
+PANDOC_ARGS=(-f markdown-tex_math_dollars "$STAGED_MD" --toc --toc-depth=2 --syntax-highlighting=idiomatic)
 [[ -f "$META_FILE" ]] && PANDOC_ARGS+=(--metadata-file="$META_FILE")
 [[ -f "$CSS_FILE" ]] && PANDOC_ARGS+=(--css="$CSS_FILE")
 [[ -f "$COVER_IMG" ]] && PANDOC_ARGS+=(--epub-cover-image="$COVER_IMG")
 
-pandoc "${PANDOC_ARGS[@]}" -o "$EPUB_OUT"
+pandoc "${PANDOC_ARGS[@]}" -o "$EPUB_OUT" --resource-path=".:/Users/wonderland/Wonderland/silent-silicon-md:/Users/wonderland/Wonderland/silent-silicon-md/assets:/Users/wonderland/Wonderland/silent-silicon-md/chapters:/Users/wonderland/Wonderland/silent-silicon-md/build"
 
 if command -v weasyprint >/dev/null 2>&1; then
-  pandoc "$STAGED_MD" --toc --toc-depth=2 --pdf-engine=weasyprint -o "$PDF_OUT"
+  pandoc -f markdown-tex_math_dollars "$STAGED_MD" --toc --toc-depth=2 --pdf-engine=weasyprint -o "$PDF_OUT" --resource-path=".:/Users/wonderland/Wonderland/silent-silicon-md:/Users/wonderland/Wonderland/silent-silicon-md/assets:/Users/wonderland/Wonderland/silent-silicon-md/chapters:/Users/wonderland/Wonderland/silent-silicon-md/build"
 elif command -v tectonic >/dev/null 2>&1; then
-  pandoc "$STAGED_MD" --toc --toc-depth=2 --pdf-engine=tectonic -o "$PDF_OUT"
+  pandoc -f markdown-tex_math_dollars "$STAGED_MD" --toc --toc-depth=2 --pdf-engine=tectonic -o "$PDF_OUT" --resource-path=".:/Users/wonderland/Wonderland/silent-silicon-md:/Users/wonderland/Wonderland/silent-silicon-md/assets:/Users/wonderland/Wonderland/silent-silicon-md/chapters:/Users/wonderland/Wonderland/silent-silicon-md/build"
 fi
 
-shasum -a 256 "$EPUB_OUT" $([[ -f "$PDF_OUT" ]] && printf "%s" "$PDF_OUT") | tee "$EXPORT_DIR/SHA256SUMS.txt"
+shasum -a 256 "$EPUB_OUT" $([[ -f "$PDF_OUT" ]] && printf "%s" "$PDF_OUT") | tee "$EXPORT_DIR/SHA256SUMS"
+cp "$EXPORT_DIR/SHA256SUMS" "$EXPORT_DIR/SHA256SUMS.txt"
