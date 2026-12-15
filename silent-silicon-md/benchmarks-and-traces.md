@@ -42,7 +42,7 @@ Tracking sheet for empirical measurements, traces, and benchmark runs on Apple S
     - `zsh_interactive_startup_10x`: `exit_status: 0`, `mean_ms: 206.802`, `median_ms: 202.371`
     - `sha256_corpus_500x`: `exit_status: 0`, `elapsed_ms: 31.523`, `mib_per_sec: 2215.47` (`146460` bytes x `500`)
     - `spsc_ring_50k_microbench`: `exit_status: 0`, `elapsed_ms: 17.314`, `p50_us: 0.25`, `p99_us: 0.292`, `p999_us: 1.334`
-  - **Unmeasured / Fixture-Gated Items (UNKNOWN):** `vfkit` boot/teardown timing, `virtio-vsock` / `virtio-fs` guest round-trips, raw-TTY (`termios`) restoration timing, Keychain / `.mobileconfig` verification latency, and M4 power draw remain `UNKNOWN` until their dedicated harnesses run.
+  - **Fixture-Gated / Measured Split (`vfkit` boot/teardown `KNOWN`, `2026-12-15`; remaining items `UNKNOWN`):** `vfkit` boot/teardown timing (`KNOWN`, `2026-12-15`), `virtio-vsock` / `virtio-fs` guest round-trips, raw-TTY (`termios`) restoration timing, Keychain / `.mobileconfig` verification latency, and M4 power draw remain `UNKNOWN` until their dedicated harnesses run.
 - **Remaining Unmeasured Metrics (UNKNOWN):** Idle/active M4 power draw distributions, SPSC p99/p99.9 tail latency across payload sizes and ring layouts, and full-corpus SHA-256/BLAKE3 hashing and SSD read/write profiles beyond the `2026-12-01` runs have not yet been recorded.
 
 - **vfkit v0.6.4 3-Cycle Probe on `golden-debian-trixie-0.1.2.img` (`2026-12-05`, `KNOWN`):**
