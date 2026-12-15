@@ -1,0 +1,15 @@
+=== ts=20261214T160511Z ===
+Darwin Matthews-MacBook-Air.local 27.2.0 Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:07 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T8132 arm64
+16442 /opt/homebrew/opt/syncthing/bin/syncthing --no-browser --no-restart
+16603 /opt/homebrew/opt/syncthing/bin/syncthing --no-browser --no-restart
+82609 /Users/wonderland/go/bin/gvproxy --ssh-port 22222 --listen-vfkit unixgram:///Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vfkit-net.sock --listen unix:///Users/wonderland/Wonderland/sparks/debian-trixie-core/run/gvproxy.sock
+82610 /opt/homebrew/bin/vfkit --cpus 4 --memory 4096 --kernel /Users/wonderland/Wonderland/runtime/kernels/vmlinuz --initrd /Users/wonderland/Wonderland/runtime/kernels/initrd.img --kernel-cmdline console=hvc0 root=/dev/vda rw --device virtio-blk,path=/Users/wonderland/Wonderland/sparks/debian-trixie-core/disk/rootfs-trixie-arm64.raw --device virtio-net,unixSocketPath=/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vfkit-net.sock,mac=52:54:00:64:72:01 --device virtio-serial,logFilePath=/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/console.log --device virtio-fs,sharedDir=/Users/wonderland/wonderland,mountTag=wonderland_ws --device virtio-vsock,port=1024,socketURL=/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock,listen
+total 24
+drwxr-xr-x  8 wonderland  staff  256 Dec 14 07:26 .
+drwxr-xr-x  9 wonderland  staff  288 Dec 13 08:14 ..
+-rw-r--r--  1 wonderland  staff  759 Dec 14 07:30 console.log
+-rw-r--r--  1 wonderland  staff    5 Dec 14 07:26 gvproxy.pid
+srw-------  1 wonderland  staff    0 Dec 14 07:26 gvproxy.sock
+srwxr-xr-x  1 wonderland  staff    0 Dec 14 07:26 vfkit-142b2-cda0.sock
+srw-------  1 wonderland  staff    0 Dec 14 07:26 vfkit-net.sock
+-rw-r--r--  1 wonderland  staff    5 Dec 14 07:26 vfkit.pid

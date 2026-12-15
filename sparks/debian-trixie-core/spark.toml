@@ -30,7 +30,7 @@ agent_port = 1024
 
 [mounts]
 shares = [
-  { tag = "wonderland_ws", host_path = "/Users/wonderland/wonderland", mount_point = "/mnt/wonderland", read_only = false }
+  { tag = "wonderland_ws", host_path = "/Users/wonderland/Wonderland", mount_point = "/mnt/wonderland", read_only = false }
 ]
 
 [container_runtime]

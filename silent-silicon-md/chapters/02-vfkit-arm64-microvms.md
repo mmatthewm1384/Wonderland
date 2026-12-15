@@ -12,6 +12,9 @@ tags:
 
 # Chapter 02 — vfkit & Ephemeral ARM64 Micro-VMs
 
+![Chapter 02 — vfkit and Ephemeral ARM64 Micro-VMs: Host Process, Virtio Transports, and SIGTERM Teardown](../assets/diagram-02-vfkit-arm64-microvms.png)
+
+
 ## Working Thesis
 
 On Apple Silicon, isolated Linux execution is strongest when delivered

@@ -1,0 +1,44 @@
+/* Generated from tokens.json (AURA v1.0.0). Do not edit by hand. */
+:root {
+  --aura-color-surface-canvas: #08090C;
+  --aura-color-surface-elevated: #101218;
+  --aura-color-surface-overlay: #161922;
+  --aura-color-surface-subtle: #1C202C;
+  --aura-color-text-primary: #F2F4F8;
+  --aura-color-text-secondary: #A7B0C0;
+  --aura-color-text-muted: #6E7787;
+  --aura-color-text-inverse: #08090C;
+  --aura-color-border-hairline: #232836;
+  --aura-color-border-strong: #343B4E;
+  --aura-color-border-focus: #B00040;
+  --aura-color-accent-focal: #B00040;
+  --aura-color-accent-focal-hover: #CC004B;
+  --aura-color-accent-focal-subtle: #3A0819;
+  --aura-color-accent-telemetry: #38BDF8;
+  --aura-color-status-pass: #22C55E;
+  --aura-color-status-warn: #F59E0B;
+  --aura-color-status-fail: #EF4444;
+  --aura-color-status-info: #60A5FA;
+  --aura-spacing-xs: 4px;
+  --aura-spacing-sm: 8px;
+  --aura-spacing-md: 12px;
+  --aura-spacing-lg: 16px;
+  --aura-spacing-xl: 24px;
+  --aura-spacing-xxl: 32px;
+  --aura-radius-none: 0px;
+  --aura-radius-sm: 4px;
+  --aura-radius-md: 8px;
+  --aura-radius-lg: 12px;
+  --aura-radius-pill: 9999px;
+  --aura-typography-font-sans: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", sans-serif;
+  --aura-typography-font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --aura-typography-size-xs: 11px;
+  --aura-typography-size-sm: 12px;
+  --aura-typography-size-md: 14px;
+  --aura-typography-size-lg: 16px;
+  --aura-typography-size-xl: 20px;
+  --aura-typography-weight-regular: 400;
+  --aura-typography-weight-medium: 500;
+  --aura-typography-weight-semibold: 600;
+  --aura-typography-weight-bold: 700;
+}

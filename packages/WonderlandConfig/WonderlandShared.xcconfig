@@ -1,0 +1,11 @@
+// WonderlandShared.xcconfig
+// Shared build settings for Wonderland macOS and iOS Xcode targets
+
+// >>> WONDERLAND_SHARED_XCCONFIG >>>
+PRODUCT_BUNDLE_PREFIX = com.wonderland
+WONDERLAND_APP_GROUP_ID = group.com.wonderland.shared
+WONDERLAND_WORKSPACE_ROOT = /Users/wonderland/Wonderland
+
+INFOPLIST_KEY_WonderlandAppGroupID = $(WONDERLAND_APP_GROUP_ID)
+INFOPLIST_KEY_WonderlandWorkspaceRoot = $(WONDERLAND_WORKSPACE_ROOT)
+// <<< WONDERLAND_SHARED_XCCONFIG <<<
