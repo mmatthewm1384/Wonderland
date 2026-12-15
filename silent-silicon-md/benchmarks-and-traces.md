@@ -288,3 +288,9 @@ Tracking sheet for empirical measurements, traces, and benchmark runs on Apple S
 - **Unmeasured / Blocked Probes (`UNKNOWN`, `2026-12-15`):**
   - `nerdctl_probe_ms`: `n=0` (`UNKNOWN`) because `nerdctl_rc=1` across all `10` runs (`12.06–17.30 ms` attempted probe time).
   - `virtio_vsock_active_rtt`: `UNKNOWN` (`vsock-agent.sock` absent on host; `sock_exists=False`).
+
+<!-- vfkit-exit-timeline:a05fc1a2c:2026-12-15T12:28-08:00 -->
+## debian-trixie-core Post-Down Process Exit Timeline (2026-12-15, main @ a05fc1a2c)
+
+- **Observed Exit Cadence (`KNOWN`, `2026-12-15`):** After `wonderland-spark down` (`down_cli_ms=8.59 ms`, `pid=9757` `vfkit`, `pid=9756` `gvproxy`), `gvproxy_alive` became `False` by `1.01s`, whereas `vfkit_alive` remained `True` at `1.01s`, `2.01s`, `3.01s`, and `4.02s` before becoming `False` by `5.02s`.
+- **Probe Caveats (`KNOWN` / `UNKNOWN`):** `sock_exists=False` after `up` prevented host UDS RTT measurement (`vsock_host_uds_rtt_ms=UNKNOWN`, `[Errno 2] No such file or directory`), and `wonderland-spark shell` reported strict guest transport missing (`nerdctl_probe_ms=UNKNOWN`).
