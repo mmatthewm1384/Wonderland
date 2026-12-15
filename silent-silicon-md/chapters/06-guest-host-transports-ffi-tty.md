@@ -12,6 +12,9 @@ tags:
 
 # Chapter 06 — Guest-Host Transports, FFI & Raw TTY Sessions
 
+![Chapter 06 — Guest-Host Transports, FFI, and Raw TTY Sessions: Virtio Channels, Port 1024 Framing, and Termios Restore](../assets/diagram-06-guest-host-transports-ffi-tty.png)
+
+
 ## Working Thesis
 
 Crossing between a macOS host and an ephemeral ARM64 guest micro-VM
