@@ -214,7 +214,7 @@ pub fn spawn_vfkit(
     if cfg.vsock.enabled {
         let _ = fs::remove_file(&paths.vsock_path);
         cmd.arg("--device").arg(format!(
-            "virtio-vsock,port={},socketURL={},listen",
+            "virtio-vsock,port={},socketURL={}",
             cfg.vsock.agent_port,
             paths.vsock_path.display()
         ));
