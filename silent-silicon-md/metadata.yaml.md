@@ -3,9 +3,9 @@ title:
     text: "Silent Silicon: Zero-Daemon Systems on Apple Silicon"
 creator:
   - role: author
-    text: "Matthew Ross Mahaney"
+    text: "Matthew Mahaney"
 lang: en-US
-rights: "© 2026 Matthew Ross Mahaney. All rights reserved."
+rights: "© 2026 Matthew Mahaney. All rights reserved."
 subject:
   - "Zero-Daemon Systems"
   - "Apple Silicon"

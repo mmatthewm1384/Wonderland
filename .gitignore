@@ -100,3 +100,19 @@ nadia-claire-v/
 /apps/BoundaryApp/.swiftpm/
 !/forge/crystals/verify_crystal.sh
 dist/
+
+# Additional secret, key, cert, and variant env protections
+.env.*
+!.env.example
+*.pem
+*.key
+*.mobileprovision
+*secret*
+*SECRET*
+
+# Wonderland build, cache, log, and Drive staging exclusions
+build/
+.venv-docs/
+.ruff_cache/
+*.log
+.tmp.drivedownload/

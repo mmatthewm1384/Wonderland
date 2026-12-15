@@ -78,12 +78,14 @@ final class AuraEngineMonoPlaybackController {
             throw AuraPlaybackPipelineError.unreadableProcessingFormat
         }
 
+        #if os(iOS)
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(.playback, mode: .default, options: [])
         try session.setActive(true)
+        #endif
 
         let targetFormat: AVAudioFormat
-        if verified.sidecar.auraMonoEnforced {
+        if verified.sidecar.dsp?.auraRuntimeOutputMode?.lowercased() == "mono" {
             targetFormat = verified.monoFormat ?? AVAudioFormat(
                 commonFormat: .pcmFormatFloat32,
                 sampleRate: srcFormat.sampleRate,
@@ -126,7 +128,7 @@ final class AuraEngineMonoPlaybackController {
             guard rawBuffer.frameLength > 0 else { break }
 
             let readyBuffer: AVAudioPCMBuffer
-            if verified.sidecar.auraMonoEnforced {
+            if (verified.sidecar.dsp?.auraRuntimeOutputMode?.lowercased() == "mono") {
                 readyBuffer = try validator.enforceMonoIfRequired(
                     buffer: rawBuffer,
                     track: verified,

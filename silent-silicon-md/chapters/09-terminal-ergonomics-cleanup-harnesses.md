@@ -12,6 +12,9 @@ tags:
 
 # Chapter 09 — Terminal Ergonomics, Shell Workflows & Safe Cleanup Harnesses
 
+![Chapter 09 — Terminal Ergonomics and Cleanup Harnesses: Scoped Scratch Staging and Trap-Based Teardown](../assets/diagram-09-terminal-ergonomics-cleanup-harnesses.png)
+
+
 ## Working Thesis
 
 A zero-daemon architecture succeeds in daily engineering when the

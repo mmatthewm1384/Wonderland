@@ -23,16 +23,25 @@ class AURAPalette:
         "text_primary", "#F0F6FC", (240, 246, 252), "--aura-text-primary"
     )
 
+    def _all_tokens(self) -> tuple[ColorToken, ...]:
+        return (
+            self.primary_accent,
+            self.violet,
+            self.green,
+            self.blue,
+            self.dark_base,
+            self.surface_base,
+            self.text_primary,
+        )
+
+    def by_name(self, name: str) -> ColorToken | None:
+        for token in self._all_tokens():
+            if token.name == name:
+                return token
+        return None
+
     def as_dict(self) -> dict[str, str]:
-        return {
-            token.css_var: token.hex
-            for token in [
-                self.primary_accent,
-                self.violet,
-                self.green,
-                self.blue,
-                self.dark_base,
-                self.surface_base,
-                self.text_primary,
-            ]
-        }
+        return {token.css_var: token.hex for token in self._all_tokens()}
+
+    def has_token(self, name: str) -> bool:
+        return self.by_name(name) is not None

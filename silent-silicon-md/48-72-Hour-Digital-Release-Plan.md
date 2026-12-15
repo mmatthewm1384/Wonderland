@@ -75,7 +75,7 @@ Zsh), before committing to paperback layout and final diagrams.
 ### Hours 36–54: EPUB & PDF Compilation + Visual QA
 
 - Assemble chapters in strict numeric sequence (01 through 09) with
-  metadata (title, author: Matthew Ross Mahaney, language: en-US, AURA
+  metadata (title, author: Matthew Mahaney, language: en-US, AURA
   \#B00040 / \#05070A accent styling where supported).
 
 - Export both **EPUB** (flowable digital reading) and **PDF**

@@ -21,14 +21,14 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
           cache: 'pip'
 
       - name: Cache spaCy Model
         id: cache-spacy
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/spacy_models
           key: spacy-model-en_core_web_sm-${{ matrix.python-version }}
@@ -52,7 +52,7 @@ jobs:
           venv/bin/pytest -v --cov=wonderland --cov-report=xml:coverage.xml
 
       - name: Upload Coverage to Codecov
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }} # Required for private repositories
           files: ./coverage.xml
