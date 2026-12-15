@@ -315,3 +315,15 @@ Tracking sheet for empirical measurements, traces, and benchmark runs on Apple S
 - **`virtio-fs` Guest Round-Trip Harness Status (`KNOWN`, `2026-12-15`):** Confirmed that no `virtio-fs` guest round-trip timing benchmark has been executed on `debian-trixie-core` in this run.
 - **M4 Power Draw Distribution (`KNOWN` from prior run; not re-sampled `2026-12-15`):** Idle/active M4 power draw distribution was captured in the prior benchmark run and not re-executed in this `2026-12-15` (`a05fc1a2c`) pass.
 - **SPSC Tail Latency, Corpus Hashing & SSD Profiles (`KNOWN`, `2026-12-15`):** Confirmed that SPSC `p99` / `p99.9` tail latency across payload sizes and ring layouts, plus full-corpus SHA-256/BLAKE3 hashing and SSD read/write profiles beyond `2026-12-01`, were not re-run in this session.
+
+### Remaining UNKNOWN Status Reconciliation (`KNOWN` vs. `UNKNOWN`, `2026-12-15`)
+- **Known Hardware & Probe Facts (`KNOWN`, `2026-12-15`):** `vsock-agent.sock` was absent on the host in connect mode (`sock_exists=False`, `[Errno 2] No such file or directory`), `wonderland-spark shell` reported missing strict guest transport, `nerdctl` probes exited with `nerdctl_rc=1` across 10 attempts (`12.06–17.30 ms` attempted duration), and `vfkit` exited ~`5s` after `wonderland-spark down` (`5010.32 ms` mean) while `gvproxy` exited within ~`1.01s`.
+- **Still Unmeasured (`UNKNOWN`, `2026-12-15`):** `virtio_vsock_active_rtt`, `vsock_host_uds_rtt_ms`, `nerdctl_probe_ms` (`n=0`), `virtio-fs` guest round-trip timing, raw-TTY (`termios`) restoration timing, Keychain / `.mobileconfig` verification latency, SPSC `p99`/`p99.9` tail latency across payload sizes and ring layouts, corpus hashing/SSD profiles beyond `2026-12-01`, and any unrecorded M4 power draw distributions remain `UNKNOWN` until their harnesses run and log results.
+
+### `spsc_sweep` Tail Latency Run (`KNOWN`, `2026-12-15`)
+- **SPSC Sweep (`KNOWN`, `2026-12-15`):** Extracted `spsc_sweep.rs` from `silent-silicon-md/scripts/measure_blake3_spsc_vsock.zsh`, compiled with `rustc -O`, and measured:
+  - `64 B` (`slots=256`, `iters=25000`): `p50_us=0.042`, `p99_us=0.084`, `p999_us=0.125`
+  - `512 B` (`slots=1024`, `iters=25000`): `p50_us=0.084`, `p99_us=0.125`, `p999_us=0.167`
+  - `4096 B` (`slots=1024`, `iters=25000`): `p50_us=0.084`, `p99_us=0.584`, `p999_us=0.875`
+  - `65536 B` (`slots=4096`, `iters=10000`): `p50_us=3.667`, `p99_us=8.500`, `p999_us=18.084`
+- **Still Unmeasured (`UNKNOWN`, `2026-12-15`):** `virtio-fs` guest round-trip timing, `virtio_vsock_active_rtt`, `vsock_host_uds_rtt_ms`, `nerdctl_probe_ms`, corpus hashing/SSD profiles beyond `2026-12-01`, `termios` restoration timing, Keychain / `.mobileconfig` verification latency, and uncaptured M4 power draw distributions remain `UNKNOWN` until executed and logged.
