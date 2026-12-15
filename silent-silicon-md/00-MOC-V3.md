@@ -1,7 +1,7 @@
 ---
 title: "Silent Silicon — V3 Master Map of Content"
 status: v3-compiled
-benchmark_sync: V12+20261205
+benchmark_sync: V12+20261214T222722Z
 ---
 
 # 00 — Master Map of Content (V3)
@@ -28,3 +28,8 @@ benchmark_sync: V12+20261205
 ## Ledger & Audit
 
 - [[claims-and-evidence|Evidence Ledger (KNOWN / INFERRED / PROPOSED / UNKNOWN)]]
+
+## Release & Sync Baseline (`main` @ `14e8cf135`, `2026-12-14`)
+
+- **Chapters & Diagrams:** Chapters `01`–`10` embed `diagram-01` through `diagram-10` from `assets/`.
+- **v1.0.0 Bundle (`KNOWN`):** `releases/v1.0.0/silent-silicon-zero-daemon-v1.0.0.zip` (`345,702` bytes, `67` pages, `sha256: 2fcfdbfc484ff20685eb2373321c13dd91c9fdc59765e44de353b43aeb7d733d`), built via `scripts/build_silent_silicon.zsh` and packaged via `scripts/package_silent_silicon_v1.zsh`.
