@@ -247,3 +247,17 @@ Tracking sheet for empirical measurements, traces, and benchmark runs on Apple S
 
 ## spark.toml rootfs_path Diff Check (2026-12-05 10:28)
 - `git diff sparks/debian-trixie-core/spark.toml` normalized `rootfs_path` to `/Users/wonderland/Wonderland/sparks/debian-trixie-core/disk/rootfs-trixie-arm64.raw`.
+
+<!-- vfkit-bench:a05fc1a2c:2026-12-15T12:12-08:00 -->
+## debian-trixie-core vfkit Lifecycle Benchmark (2026-12-15 12:12 PST, main @ a05fc1a2c)
+
+- **Command & Build:** `/Users/wonderland/Wonderland/target/release/wonderland-spark` (`v0.1.0`, built in `4.23s` on `main` `a05fc1a2c` after squash-merging PR `#47`) against `vfkit v0.6.4` (`4` vCPUs, `4096` MiB, `virtio-vsock,port=1024,socketURL=/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock` without `,listen`).
+- **Iteration Timings (`n=3`):**
+  - `iter=1`: `up_ms=69.63` (`rc=0`), `health_ms=113.89` (`rc=0`), `down_ms=15.11` (`rc=0`)
+  - `iter=2`: `up_ms=35.34` (`rc=0`), `health_ms=112.75` (`rc=0`), `down_ms=14.03` (`rc=0`)
+  - `iter=3`: `up_ms=38.19` (`rc=0`), `health_ms=109.67` (`rc=0`), `down_ms=14.18` (`rc=0`)
+- **Summary (`KNOWN`, `2026-12-15`):**
+  - `up`: `mean=47.72 ms`, `min=35.34 ms`, `max=69.63 ms`
+  - `health`: `mean=112.10 ms`, `min=109.67 ms`, `max=113.89 ms` (`gvproxy_alive=true`, `vfkit_alive=true`, `gvproxy_sock=true`, `net_sock=true`, `vsock_sock=true`)
+  - `down`: `mean=14.44 ms`, `min=14.03 ms`, `max=15.11 ms` (cleans `.pid`/`.sock` files in `sparks/debian-trixie-core/run`; `vfkit` child process may still be unwinding after `down` returns)
+- **Console & Vsock Observations (`KNOWN` / `UNKNOWN`):** `console.log` at `12:12:14-08:00` also logged `failed to remove .../vfkit-1e31-e336.sock: no such file or directory`, `Error: timeout waiting for VM state` (with `vfkit` usage output), and `timeout waiting for VM state`. `virtio_vsock_active_rtt=UNKNOWN` because `vsock-agent.sock` is absent on the host in connect mode.
