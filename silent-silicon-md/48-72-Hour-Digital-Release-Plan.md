@@ -1,5 +1,5 @@
 title: "48-72 Hour Digital Edition Release Plan (EPUB / PDF)"
-epistemic_status: PROPOSED \# KNOWN \| INFERRED \| PROPOSED \| UNKNOWN
+epistemic_status: PARTIAL \# KNOWN \| INFERRED \| PROPOSED \| UNKNOWN
 source_type: spec \# hardware-test \| benchmark \| spec \| code-path \|
 reference tags:
 
@@ -145,3 +145,8 @@ Zsh), before committing to paperback layout and final diagrams.
 
 - \[\[claims-and-evidence\|Evidence Ledger (KNOWN / INFERRED / PROPOSED
   / UNKNOWN)]]
+
+## v1.0.0 Release & 2026-12-14 Alignment Status (`KNOWN`)
+
+- **Shipped v1.0.0 Bundle:** `releases/v1.0.0/silent-silicon-zero-daemon-v1.0.0.zip` (`345,702` bytes, `67` pages, `sha256: 2fcfdbfc484ff20685eb2373321c13dd91c9fdc59765e44de353b43aeb7d733d`) and unpacked `silent-silicon-zero-daemon.epub` / `silent-silicon-zero-daemon.pdf` / `kdp-cover-spec.json` verified via `SHA256SUMS` using `scripts/build_silent_silicon.zsh` and `scripts/package_silent_silicon_v1.zsh`.
+- **Chapters & Today's Sync:** All ten chapters (`01`–`10`) embed `diagram-01` through `diagram-10` and align with `2026-12-14` updates (`scripts/import_from_drive.py`, `cli/wimport.zsh`, `golden-debian-trixie-0.1.3` configs, and `wonderland-spark` / `AURAPalette` changes on `main` @ `14e8cf135`).
