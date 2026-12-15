@@ -275,3 +275,16 @@ Tracking sheet for empirical measurements, traces, and benchmark runs on Apple S
   - `post_down_vfkit_exit_ms`: `mean=5009.16 ms`, `min=5007.73 ms`, `max=5011.11 ms`
   - `total_exit_ms`: `mean=5021.24 ms`, `min=5019.34 ms`, `max=5022.44 ms`
 - **Console & Stop Timeout Findings (`KNOWN` / `INFERRED`):** Each iteration logged `gvproxy exiting: signal caught` and closed `127.0.0.1:22222` / `vfkit-net.sock`, followed ~`5s` later by `failed to wait for VM stop: timeout waiting for VM state, forcing stop` and `failed to remove .../vfkit-<id>.sock: ...: no such file or directory` after `wonderland-spark down` had already unlinked the socket (`INFERRED`: `vfkit` hits a ~`5s` stop wait before forcing stop rather than hanging past `15s`).
+
+<!-- vfkit-n10-bench:a05fc1a2c:2026-12-15T12:23-08:00 -->
+## debian-trixie-core n=10 vfkit Lifecycle & PID Exit Benchmark (2026-12-15, main @ a05fc1a2c)
+
+- **Scope & Build:** Executed a `10`-iteration pass on `debian-trixie-core` using `/Users/wonderland/Wonderland/target/release/wonderland-spark` (`v0.1.0` on `main` `a05fc1a2c`), timing `up`, `health`, `wl_spark_shell` `nerdctl` probe, `down` CLI return, and post-`down` `vfkit` PID exit (`KNOWN`, `2026-12-15`).
+- **Measured Distributions (`n=10`, `KNOWN`):**
+  - `up_ms`: `mean=36.91 ms`, `min=32.35 ms`, `max=52.29 ms` (`up_rc=0` all runs)
+  - `health_ms`: `mean=112.01 ms`, `min=108.71 ms`, `max=113.73 ms` (`hl_rc=0` all runs)
+  - `down_cli_ms`: `mean=8.78 ms`, `min=7.97 ms`, `max=9.61 ms` (`dn_rc=0` all runs)
+  - `post_down_vfkit_exit_ms`: `mean=5010.32 ms`, `min=5006.95 ms`, `max=5014.77 ms` (consistent ~`5s` post-`down` `vfkit` exit window)
+- **Unmeasured / Blocked Probes (`UNKNOWN`, `2026-12-15`):**
+  - `nerdctl_probe_ms`: `n=0` (`UNKNOWN`) because `nerdctl_rc=1` across all `10` runs (`12.06–17.30 ms` attempted probe time).
+  - `virtio_vsock_active_rtt`: `UNKNOWN` (`vsock-agent.sock` absent on host; `sock_exists=False`).
