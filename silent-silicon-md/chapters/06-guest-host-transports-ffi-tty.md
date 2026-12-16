@@ -44,8 +44,7 @@ restoration on exit.
   saved terminal attributes (tcsetattr) even when a session aborts or
   errors.
 
-- **Open Benchmarks (UNKNOWN):** Concrete virtio-vsock round-trip
-  latency, virtio-fs throughput under mixed small/large files, and
+- **Host `virtio-fs` (`KNOWN`) vs. Guest Vsock/Mount Probes (`UNKNOWN`):** Host-side `virtio_fs_host_fsync_rtt_ms` (`0.14 ms` on `20261215T212051Z`, `host_only_write_fsync_read_unlink`) and `/dev/tty` `termios` round-trip (`mean 0.0056 ms` on `2026-12-15`) are `KNOWN`; guest-side `virtio_vsock_active_rtt`, `nerdctl_probe_ms`, and `virtio_fs_guest_rtt_ms` remain `UNKNOWN` (`missing_sock:.../sparks/debian-trixie-core/run/vsock-agent.sock` and absent `/sbin/init` in `rootfs-trixie-arm64.raw`), along with
   raw-TTY attach/detach overhead on macOS 27.0 + M4 hardware remain to
   be measured in dedicated benchmark runs.
 
@@ -265,8 +264,7 @@ Clean session teardown closes socket descriptors, flushes pending state, and res
 
 - Link supporting notes with
   \[\[research/benchmarks-and-traces\|Benchmarks, Traces & Hardware
-  Notes]] once M4 virtio-vsock / virtio-fs latency and throughput
-  figures are recorded (UNKNOWN).
+  Notes]] (`KNOWN` for `virtio_fs_host_fsync_rtt_ms` at `0.14 ms` and `termios` at `0.0056 ms`; guest `virtio-vsock` / `virtio-fs` round-trips `UNKNOWN`).
 
 - Cross-reference \[\[chapters/07-zero-trust-federation-sync\|07 —
   Zero-Trust Federation & Offline-First Sync Boundaries]] for
