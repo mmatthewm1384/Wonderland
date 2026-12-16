@@ -334,3 +334,12 @@ Tracking sheet for empirical measurements, traces, and benchmark runs on Apple S
 - **Native BLAKE3 Throughput (`native_blake3_throughput` — `KNOWN`, `2026-12-15`):** Measured `2754.06 MB/s` over `1024.0 MB` in `371.815 ms` (`20261215T212313Z`, `attempt=1`).
 - **M4 `powermetrics` Sample (`m4_powermetrics_sample_ms` — `KNOWN`, `2026-12-15`):** Measured `432.193 ms` (`20261215T215527Z`, `rc=0,bytes=3779`).
 - **Vsock & Guest `nerdctl` Probes (`UNKNOWN`, `2026-12-15`):** `virtio_vsock_active_rtt`, `nerdctl_probe_ms`, and `virtio_fs_guest_rtt_ms` stayed `UNKNOWN` across those runs because `/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock` was not present (`missing_sock`).
+
+### 2026-12-15 Late Benchmark Run Reconciliation (`212051Z`–`215526Z`, `KNOWN` vs. `UNKNOWN`)
+- **Host-Side `KNOWN` Readings (`2026-12-15`):**
+  - `virtio_fs_host_fsync_rtt_ms`: `0.14 ms` (`20261215T212051Z`, `host_only_write_fsync_read_unlink`)
+  - `keychain_mobileconfig_verify_ms`: `807.702 ms` (`20261215T212052Z`, `profiles_dir=/Users/wonderland/Wonderland/infra/ios-profiles/dist`)
+  - `native_blake3_throughput`: `2754.06 MB/s` over `1024.0 MB` in `371.815 ms` (`20261215T212313Z`, `attempt=1`)
+  - `m4_powermetrics_sample_ms`: `432.193 ms` (`20261215T215527Z`, `rc=0,bytes=3779`)
+- **Guest-Side `UNKNOWN` Readings (`2026-12-15`):** `virtio_vsock_active_rtt` (`0.005–0.193 ms`), `nerdctl_probe_ms` (`0.005–0.023 ms`), and `virtio_fs_guest_rtt_ms` (`0.0–0.508 ms`) remained `UNKNOWN` across `20261215T212051Z`, `20261215T212312Z` (attempts `1–5`), and `20261215T215526Z` due to `missing_sock:/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock` / `guest_mount_roundtrip_not_executed`.
+- **Rootfs Cause (`KNOWN` / `INFERRED`):** `/usr/local/bin/wl-vsock-agent` (`Inode: 477`, `0755`, `609944` B) and `/etc/systemd/system/wl-vsock-agent.service` (linked in `multi-user.target.wants`) are present in `rootfs-trixie-arm64.raw`, but `/sbin/init` (`usr/sbin/init`) and `/usr/lib/systemd/systemd` are absent in the image, preventing guest init/systemd from starting the agent on port `1024`.
