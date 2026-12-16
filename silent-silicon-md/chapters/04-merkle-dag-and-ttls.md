@@ -45,7 +45,7 @@ accumulating silently.
   well-defined mount/unmount boundaries across internal and external
   drives.
 
-- **Measured Hashing (`KNOWN`) & Full-Corpus BLAKE3 (`UNKNOWN`):** Corpus SHA-256 (`sha256_corpus_500x` on `2026-12-05`, `manuscript_corpus_sha256` and `merkle_dag_corpus_lineage` on `2026-12-14`) and `1024.0 MB` `native_blake3_throughput` (`2754.06 MB/s` in `371.815 ms` on `2026-12-15T212313Z`) are `KNOWN`; full-corpus BLAKE3 across the entire workspace corpus remains `UNKNOWN`.
+- **Measured Hashing (`KNOWN`) & Full-Corpus BLAKE3 (`UNKNOWN`):** Corpus SHA-256 (`sha256_corpus_500x` on `2026-12-05`, `manuscript_corpus_sha256` and `merkle_dag_corpus_lineage` on `2026-12-14`) and `1024.0 MB` `native_blake3_throughput` (`2754.06 MB/s` in `371.815 ms` on `2026-12-15T212313Z`) are `KNOWN`; full-corpus chunked `b3sum` across `16,545` files (`17,081,591,662` bytes / `16,290.275 MiB`) is `KNOWN` (`13,655.977 ms`, `1,192.9 MiB/s` / `1,250.85 MB/s`, run `blake3_chunked_20261215_175326`).
   Merkle-DAG verification timings, and external SSD read/write profiles
   across large artifact sets on M4 hardware remain to be recorded in
   dedicated benchmark notes.
