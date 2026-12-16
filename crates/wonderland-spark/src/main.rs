@@ -1,21 +1,49 @@
 mod backend;
 mod config;
 
-use anyhow::{bail, ensure, Context, Result};
+use anyhow::{anyhow, bail, ensure, Context, Result};
 use backend::vfkit::{spawn_gvproxy, spawn_vfkit, RuntimePaths};
 use config::SparkConfig;
+use serde::Deserialize;
+use serde_json::json;
 use std::env;
 use std::fs;
+use std::io::{BufRead, BufReader, Write as _};
+use std::os::unix::net::UnixStream;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::thread;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
-fn parse_args() -> Result<(String, PathBuf, bool)> {
+const DEFAULT_PROBE_TIMEOUT_MS: u64 = 10_000;
+const VSOCK_POLL_INTERVAL_MS: u64 = 25;
+
+struct CliArgs {
+    subcmd: String,
+    spark_dir: PathBuf,
+    interactive: bool,
+    cmd: Option<String>,
+    timeout_ms: u64,
+}
+
+#[derive(Deserialize)]
+struct VsockAgentResponse {
+    ok: bool,
+    exit_code: Option<i32>,
+    timed_out: bool,
+    stdout: String,
+    stderr: String,
+    #[serde(default)]
+    error: Option<String>,
+}
+
+fn parse_args() -> Result<CliArgs> {
     let mut args = env::args().skip(1);
     let subcmd = args.next().unwrap_or_else(|| "status".to_string());
     let mut spark_dir: Option<PathBuf> = None;
     let mut interactive = false;
+    let mut cmd: Option<String> = None;
+    let mut timeout_ms: u64 = DEFAULT_PROBE_TIMEOUT_MS;
 
     while let Some(arg) = args.next() {
         match arg.as_str() {
@@ -26,12 +54,28 @@ fn parse_args() -> Result<(String, PathBuf, bool)> {
             "--interactive" => {
                 interactive = true;
             }
+            "--cmd" => {
+                let val = args.next().context("--cmd requires a command string")?;
+                cmd = Some(val);
+            }
+            "--timeout-ms" => {
+                let val = args.next().context("--timeout-ms requires milliseconds")?;
+                timeout_ms = val
+                    .parse::<u64>()
+                    .with_context(|| format!("invalid --timeout-ms value: {val}"))?;
+            }
             other => bail!("unknown argument: {other}"),
         }
     }
 
     let spark_dir = spark_dir.context("missing required --spark-dir <path>")?;
-    Ok((subcmd, spark_dir, interactive))
+    Ok(CliArgs {
+        subcmd,
+        spark_dir,
+        interactive,
+        cmd,
+        timeout_ms,
+    })
 }
 
 fn read_pid(pid_path: &Path) -> Option<u32> {
@@ -224,19 +268,6 @@ fn cmd_health(spark_dir: &Path) -> Result<()> {
     Ok(())
 }
 
-fn main() -> Result<()> {
-    let (subcmd, spark_dir, interactive) = parse_args()?;
-    match subcmd.as_str() {
-        "validate" => cmd_validate(&spark_dir),
-        "up" => cmd_up(&spark_dir, interactive),
-        "shell" => cmd_shell(&spark_dir),
-        "down" => cmd_down(&spark_dir),
-        "status" => cmd_status(&spark_dir),
-        "health" => cmd_health(&spark_dir),
-        other => bail!("unknown subcommand '{other}'; expected validate|up|down|status|health"),
-    }
-}
-
 fn read_live_pid(pid_path: &Path) -> Option<i32> {
     let raw = fs::read_to_string(pid_path).ok()?;
     let pid: i32 = raw.trim().parse().ok()?;
@@ -257,7 +288,104 @@ fn read_live_pid(pid_path: &Path) -> Option<i32> {
     }
 }
 
+fn wait_for_vsock_socket(
+    spark_name: &str,
+    paths: &RuntimePaths,
+    timeout_ms: u64,
+) -> Result<UnixStream> {
+    let deadline = Instant::now() + Duration::from_millis(timeout_ms.max(1));
+    let poll = Duration::from_millis(VSOCK_POLL_INTERVAL_MS);
+    let mut last_connect_err: Option<std::io::Error> = None;
+
+    loop {
+        let gv_pid = read_live_pid(&paths.gvproxy_pid);
+        let vm_pid = read_live_pid(&paths.vfkit_pid);
+        ensure!(
+            gv_pid.is_some() && vm_pid.is_some(),
+            "spark '{}' stopped while waiting for vsock socket {} (gvproxy_pid={:?}, vfkit_pid={:?})",
+            spark_name,
+            paths.vsock_path.display(),
+            gv_pid,
+            vm_pid
+        );
+
+        if paths.vsock_path.exists() {
+            match UnixStream::connect(&paths.vsock_path) {
+                Ok(stream) => return Ok(stream),
+                Err(err)
+                    if matches!(
+                        err.kind(),
+                        std::io::ErrorKind::NotFound
+                            | std::io::ErrorKind::ConnectionRefused
+                            | std::io::ErrorKind::WouldBlock
+                            | std::io::ErrorKind::Interrupted
+                    ) =>
+                {
+                    last_connect_err = Some(err);
+                }
+                Err(err) => {
+                    return Err(err).with_context(|| {
+                        format!(
+                            "failed connecting to vsock socket {}",
+                            paths.vsock_path.display()
+                        )
+                    });
+                }
+            }
+        }
+
+        if Instant::now() >= deadline {
+            match last_connect_err {
+                Some(err) => bail!(
+                    "timed out after {}ms connecting to vsock socket at {} (last_error={}, gvproxy_pid={:?}, vfkit_pid={:?})",
+                    timeout_ms,
+                    paths.vsock_path.display(),
+                    err,
+                    gv_pid,
+                    vm_pid
+                ),
+                None => bail!(
+                    "timed out after {}ms waiting for vsock socket at {} (gvproxy_pid={:?}, vfkit_pid={:?})",
+                    timeout_ms,
+                    paths.vsock_path.display(),
+                    gv_pid,
+                    vm_pid
+                ),
+            }
+        }
+
+        thread::sleep(poll);
+    }
+}
+
 fn resolve_shell_transport(cfg: &SparkConfig, paths: &RuntimePaths) -> Result<(String, Vec<String>)> {
+    if cfg.vsock.enabled && paths.vsock_path.exists() {
+        let exe = env::current_exe()
+            .unwrap_or_else(|_| PathBuf::from("wonderland-spark"))
+            .display()
+            .to_string();
+        let spark_dir = paths
+            .run_dir
+            .parent()
+            .unwrap_or_else(|| Path::new("."))
+            .display()
+            .to_string();
+        let probe_cmd = format!(
+            "{} --version && {} info",
+            cfg.container_runtime.cli, cfg.container_runtime.cli
+        );
+        return Ok((
+            exe,
+            vec![
+                "probe-vsock".to_string(),
+                "--spark-dir".to_string(),
+                spark_dir,
+                "--cmd".to_string(),
+                probe_cmd,
+            ],
+        ));
+    }
+
     if let Some(fwd) = cfg
         .network
         .port_forwards
@@ -293,6 +421,142 @@ fn resolve_shell_transport(cfg: &SparkConfig, paths: &RuntimePaths) -> Result<(S
     )
 }
 
+fn cmd_probe_vsock(spark_dir: &Path, cmd_opt: Option<String>, timeout_ms: u64) -> Result<()> {
+    let cfg = SparkConfig::load(&spark_dir.join("spark.toml"))?;
+    let paths = RuntimePaths::from_spark_dir(spark_dir);
+
+    let gv_pid = read_live_pid(&paths.gvproxy_pid);
+    let vm_pid = read_live_pid(&paths.vfkit_pid);
+    ensure!(
+        gv_pid.is_some() && vm_pid.is_some(),
+        "spark '{}' is not running (gvproxy_pid={:?}, vfkit_pid={:?}); start it non-blocking first",
+        cfg.spark.name,
+        gv_pid,
+        vm_pid
+    );
+    ensure!(
+        cfg.vsock.enabled,
+        "vsock is disabled in spark '{}' configuration",
+        cfg.spark.name
+    );
+
+    let mut stream = wait_for_vsock_socket(&cfg.spark.name, &paths, timeout_ms)?;
+
+    let probe_cmd = cmd_opt.unwrap_or_else(|| {
+        format!(
+            "{} --version && {} info",
+            cfg.container_runtime.cli, cfg.container_runtime.cli
+        )
+    });
+
+    let start = Instant::now();
+
+    stream
+        .set_read_timeout(Some(Duration::from_millis(timeout_ms.max(100) + 1000)))
+        .context("failed setting vsock socket read timeout")?;
+    stream
+        .set_write_timeout(Some(Duration::from_millis(2000)))
+        .context("failed setting vsock socket write timeout")?;
+
+    let req_line = format!(
+        "{}\n",
+        json!({
+            "cmd": probe_cmd,
+            "timeout_ms": timeout_ms,
+        })
+    );
+    stream
+        .write_all(req_line.as_bytes())
+        .context("failed writing request to vsock socket")?;
+    stream.flush().context("failed flushing vsock socket")?;
+
+    let mut reader = BufReader::new(&stream);
+    let mut resp_line = String::new();
+    let read_bytes = reader
+        .read_line(&mut resp_line)
+        .context("failed reading response from vsock socket")?;
+    let elapsed_ms = start.elapsed().as_secs_f64() * 1000.0;
+    if read_bytes == 0 {
+        bail!(
+            "vsock probe received EOF (0 bytes) from {} after {:.3}ms",
+            paths.vsock_path.display(),
+            elapsed_ms
+        );
+    }
+    println!(
+        "vsock_probe: ok elapsed_ms={:.3} bytes={} raw={}",
+        elapsed_ms,
+        read_bytes,
+        resp_line.trim_end()
+    );
+
+
+    let mut stream = wait_for_vsock_socket(&cfg.spark.name, &paths, timeout_ms)?;
+    stream
+        .set_read_timeout(Some(Duration::from_millis(timeout_ms.max(100) + 1000)))
+        .context("failed setting vsock socket read timeout")?;
+    stream
+        .set_write_timeout(Some(Duration::from_millis(2000)))
+        .context("failed setting vsock socket write timeout")?;
+
+    let req_line = format!(
+        "{}\n",
+        json!({
+            "cmd": probe_cmd,
+            "timeout_ms": timeout_ms,
+        })
+    );
+    stream
+        .write_all(req_line.as_bytes())
+        .context("failed writing request to vsock socket")?;
+    stream.flush().context("failed flushing vsock socket")?;
+
+    let mut reader = BufReader::new(&stream);
+    let mut resp_line = String::new();
+    let read_bytes = reader
+        .read_line(&mut resp_line)
+        .context("failed reading response from vsock socket")?;
+    let elapsed_ms = start.elapsed().as_secs_f64() * 1000.0;
+
+    ensure!(
+        read_bytes > 0,
+        "EOF with empty response from vsock socket {}",
+        paths.vsock_path.display()
+    );
+
+    let resp: VsockAgentResponse = serde_json::from_str(resp_line.trim()).with_context(|| {
+        format!(
+            "failed parsing JSON response from vsock agent: {}",
+            resp_line.trim()
+        )
+    })?;
+
+    println!(
+        "vsock_probe: spark={} port={} elapsed_ms={:.3} ok={} timed_out={} exit_code={:?} error={:?}",
+        cfg.spark.name,
+        cfg.vsock.agent_port,
+        elapsed_ms,
+        resp.ok,
+        resp.timed_out,
+        resp.exit_code,
+        resp.error
+    );
+
+    ensure!(
+        resp.ok && !resp.timed_out,
+        "vsock command failed (exit_code={:?}, timed_out={}, error={:?}, stderr={})",
+        resp.exit_code,
+        resp.timed_out,
+        resp.error,
+        resp.stderr.trim()
+    );
+
+    if !resp.stdout.trim().is_empty() {
+        print!("{}", resp.stdout);
+    }
+    Ok(())
+}
+
 fn cmd_shell(spark_dir: &Path) -> Result<()> {
     let cfg = SparkConfig::load(&spark_dir.join("spark.toml"))?;
     let paths = RuntimePaths::from_spark_dir(spark_dir);
@@ -313,7 +577,7 @@ fn cmd_shell(spark_dir: &Path) -> Result<()> {
     argv.extend(shell_args);
     let (program, args) = argv
         .split_first()
-        .ok_or_else(|| anyhow::anyhow!("empty shell command argv"))?;
+        .ok_or_else(|| anyhow!("empty shell command argv"))?;
 
     let mut child = Command::new(program)
         .args(args)
@@ -324,7 +588,6 @@ fn cmd_shell(spark_dir: &Path) -> Result<()> {
         .with_context(|| format!("failed launching shell client '{}'", program))?;
 
     let status = child.wait().context("failed waiting on shell client")?;
-    use std::io::Write as _;
     std::io::stdout().flush().ok();
     if !status.success() {
         bail!("shell session exited with status {:?}", status.code());
@@ -332,3 +595,20 @@ fn cmd_shell(spark_dir: &Path) -> Result<()> {
     Ok(())
 }
 
+fn main() -> Result<()> {
+    let cli = parse_args()?;
+    match cli.subcmd.as_str() {
+        "validate" => cmd_validate(&cli.spark_dir),
+        "up" => cmd_up(&cli.spark_dir, cli.interactive),
+        "shell" => cmd_shell(&cli.spark_dir),
+        "probe-vsock" => cmd_probe_vsock(&cli.spark_dir, cli.cmd, cli.timeout_ms),
+        "down" => cmd_down(&cli.spark_dir),
+        "status" => cmd_status(&cli.spark_dir),
+        "health" => cmd_health(&cli.spark_dir),
+        other => {
+            bail!(
+                "unknown subcommand '{other}'; expected validate|up|shell|probe-vsock|down|status|health"
+            )
+        }
+    }
+}

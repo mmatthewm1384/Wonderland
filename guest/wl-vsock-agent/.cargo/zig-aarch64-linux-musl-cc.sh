@@ -1,16 +1,12 @@
 #!/usr/bin/env sh
-set -- "$@"
-i=0
-n=$#
-while [ "$i" -lt "$n" ]; do
-  arg="$1"
-  shift
-  i=$((i + 1))
+set -eu
+out=""
+for arg in "$@"; do
   case "$arg" in
-    -Wl,--fix-cortex-a53-843419|--fix-cortex-a53-843419|-no-pie|*/self-contained/crt1.o)
+    -no-pie|--fix-cortex-a53-843419|-Wl,--fix-cortex-a53-843419|*/self-contained/crt1.o)
       continue
       ;;
   esac
-  set -- "$@" "$arg"
+  out="$out $(printf '%s' "$arg" | sed "s/'/'\\\\''/g; s/^/'/; s/$/'/")"
 done
-exec zig cc -target aarch64-linux-musl "$@"
+eval "exec zig cc -target aarch64-linux-musl$out"

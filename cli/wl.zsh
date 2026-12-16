@@ -256,60 +256,63 @@ wgolden() {
   esac
 }
 
-wpodman() {
-  local root="${WONDERLAND_ROOT}"
-  local machine_name="wonderland-podman-0-1-0"
-  local default_ctx="$root/wonderland/forge/images/wonderland-slim"
+wcopy() {
+  if [[ "$1" == "-h" || "$1" == "--help" ]]; then
+    print "wcopy — Copy file (or start[:end] line slice) with '<filename>  <canonical_path>' header to clipboard and print"
+    print "Usage: wcopy <file> [start[:end]]"
+    return 0
+  fi
 
-  if ! (( $+commands[podman] )); then
-    print -u2 "ERROR: 'podman' not found in PATH."
+  local target_arg="${1:-}"
+  if [[ -z "$target_arg" ]]; then
+    print -u2 "Usage: wcopy <file> [start[:end]]"
     return 1
   fi
 
-  case "${1:-status}" in
-    status)
-      podman machine list
-      podman ps -a
-      ;;
-    start|up)
-      shift
-      podman machine start "$machine_name" "$@"
-      ;;
-    build)
-      shift
-      if [[ "$#" -eq 0 ]]; then
-        if [[ ! -d "$default_ctx" ]]; then
-          print -u2 "ERROR: Default build context not found: $default_ctx"
-          return 1
-        fi
-        podman build -t wonderland-slim:dev "$default_ctx"
-      else
-        podman build "$@"
-      fi
-      ;;
-    ps|containers)
-      shift
-      podman ps "$@"
-      ;;
-    images)
-      shift
-      podman images "$@"
-      ;;
-    machine)
-      shift
-      podman machine "${@:-list}"
-      ;;
-    info)
-      podman info
-      ;;
-    run|exec|logs|stop|rm)
-      local cmd="$1"; shift
-      podman "$cmd" "$@"
-      ;;
-    *)
-      podman machine list
-      ;;
-  esac
+  local range_arg="${2:-}"
+  local candidate=""
+  if [[ -f "$target_arg" ]]; then
+    candidate="$target_arg"
+  elif [[ -f "${WONDERLAND_ROOT:-/Users/wonderland/Wonderland}/$target_arg" ]]; then
+    candidate="${WONDERLAND_ROOT:-/Users/wonderland/Wonderland}/$target_arg"
+  else
+    print -u2 "wcopy: file not found: $target_arg"
+    return 1
+  fi
+
+  local canonical_path="${candidate:A}"
+  local file_name="${canonical_path:t}"
+  local body=""
+
+  if [[ -z "$range_arg" ]]; then
+    body="$(<"$canonical_path")" || return 1
+  else
+    local start_line="" end_line=""
+    if [[ "$range_arg" == *:* ]]; then
+      start_line="${range_arg%%:*}"
+      end_line="${range_arg#*:}"
+    else
+      start_line="$range_arg"
+      end_line="$range_arg"
+    fi
+    if [[ ! "$start_line" =~ '^[0-9]+$' || ! "$end_line" =~ '^[0-9]+$' ]] || (( start_line < 1 || end_line < start_line )); then
+      print -u2 "wcopy: invalid line range: $range_arg"
+      return 1
+    fi
+    body="$(sed -n "${start_line},${end_line}p" "$canonical_path")" || return 1
+  fi
+
+  local payload
+  payload="$(printf '%s  %s\n---\n%s\n' "$file_name" "$canonical_path" "$body")"
+
+  if (( $+commands[pbcopy] )); then
+    print -rn -- "$payload" | pbcopy || return 1
+  else
+    print -u2 "wcopy: pbcopy not found in PATH"
+    return 127
+  fi
+
+  print -rn -- "$payload"
 }
 
 # --- Apps Suite (`wapps` / `wl apps`) ---
@@ -792,12 +795,6 @@ RECALL_LEXICON = {
         "summary": "List, verify (pytest golden/manifest checks), or update golden serial and rootfs manifest baselines.",
         "words": {"golden", "goldens", "baseline", "manifest", "serial", "rootfs", "pytest", "check", "verify", "update"},
     },
-    "podman": {
-        "kind": "route",
-        "command": "wl podman [status|start|build|ps|images|machine|info]",
-        "summary": "Manage the Wonderland Podman machine, build container images, or inspect containers and images.",
-        "words": {"podman", "container", "containers", "image", "images", "build", "machine", "oci", "slim"},
-    },
     "registry": {
         "kind": "route",
         "command": "wl registry [--md]",
@@ -953,6 +950,7 @@ wcmd() {
     print -r -- "$entries" | awk -F"	" "{printf \"  %-18s (%s)\n      %s\n\", \$1, \$2, \$3}"
   fi
 }
+
 wseek() {
   local plain_mode="auto"
   local dry_run_mode="auto"
@@ -1078,10 +1076,105 @@ Routes & Definitions:
   wl cmd                              Browse all definitions & routes interactively with fzf
   wl note [list|read|find <kw>|<text>] Notes via fzf (Ctrl-G weeks, Enter edit in micro, Ctrl-D del)
   wl doc [file] | edit <file> | index | find <kw>
-  wl welcome | weave | preserve | rest | flow | golden | podman | registry
+  wl welcome | weave | preserve | rest | flow | golden | registry
   wl apps [list|status [port]|open <target> [port]|serve [port]|smoke [port]|build|test|clean-bak]
   wl restore | hidden | copy | stage
 HELP_EOF
+}
+
+wl_resolve_spark_bin() {
+  local repo_root="${WONDERLAND_ROOT:-/Users/wonderland/Wonderland}"
+  local ws_rel="${repo_root}/target/release/wonderland-spark"
+  local crate_rel="${repo_root}/crates/wonderland-spark/target/release/wonderland-spark"
+  local ws_dbg="${repo_root}/target/debug/wonderland-spark"
+
+  if [[ -n "${WL_SPARK_BIN:-}" && -x "${WL_SPARK_BIN}" ]]; then
+    print -r -- "${WL_SPARK_BIN}"
+    return 0
+  fi
+  if [[ -x "$ws_rel" ]]; then
+    print -r -- "$ws_rel"
+    return 0
+  fi
+  if [[ -x "$crate_rel" ]]; then
+    print -r -- "$crate_rel"
+    return 0
+  fi
+  if [[ -x "$ws_dbg" ]]; then
+    print -r -- "$ws_dbg"
+    return 0
+  fi
+  if (( $+commands[wonderland-spark] )); then
+    command -v wonderland-spark
+    return 0
+  fi
+
+  print -u2 "error: missing executable binary at $ws_rel, $crate_rel, or $ws_dbg (build wonderland-spark first)"
+  return 1
+}
+
+wl_spark_probe_vsock_rtt() {
+  local spark_name="debian-trixie-core"
+  local probe_cmd=""
+  local timeout_ms="10000"
+
+  if [[ -n "${1:-}" && "${1}" != -* && ( -d "${1}" || -d "${WONDERLAND_ROOT:-/Users/wonderland/Wonderland}/sparks/${1}" ) ]]; then
+    spark_name="$1"
+    shift
+  fi
+  if [[ -n "${1:-}" ]]; then
+    probe_cmd="$1"
+    shift
+  fi
+  if [[ -n "${1:-}" ]]; then
+    timeout_ms="$1"
+    shift
+  fi
+
+  local repo_root="${WONDERLAND_ROOT:-/Users/wonderland/Wonderland}"
+  local spark_dir
+  if [[ -d "$spark_name" ]]; then
+    spark_dir="$spark_name"
+    spark_name="${spark_dir:t}"
+  else
+    spark_dir="${repo_root}/sparks/${spark_name}"
+  fi
+
+  if [[ ! -f "${spark_dir}/spark.toml" ]]; then
+    print -u2 "error: missing spark config at ${spark_dir}/spark.toml"
+    return 1
+  fi
+
+  local bin
+  bin="$(wl_resolve_spark_bin)" || return 1
+
+  zmodload -F zsh/datetime p:EPOCHREALTIME 2>/dev/null || zmodload zsh/datetime 2>/dev/null || true
+  local t0="${EPOCHREALTIME:-}"
+  local -a cmd_args=("probe-vsock" "--spark-dir" "$spark_dir" "--timeout-ms" "$timeout_ms")
+  if [[ -n "$probe_cmd" ]]; then
+    cmd_args+=("--cmd" "$probe_cmd")
+  fi
+
+  local output=""
+  local rc=0
+  output="$("$bin" "${cmd_args[@]}" 2>&1)" || rc=$?
+
+  local elapsed_ms="UNKNOWN"
+  if [[ -n "$t0" && -n "${EPOCHREALTIME:-}" ]]; then
+    elapsed_ms="$(awk -v s="$t0" -v e="$EPOCHREALTIME" 'BEGIN { printf "%.3f", (e - s) * 1000.0 }')"
+  fi
+
+  if [[ -n "$output" ]]; then
+    print -r -- "$output"
+  fi
+
+  if (( rc != 0 )); then
+    print -r -- "wl_spark_probe_vsock_rtt: spark=${spark_name} status=UNKNOWN wrapper_elapsed_ms=${elapsed_ms} rc=${rc}"
+    return "$rc"
+  fi
+
+  print -r -- "wl_spark_probe_vsock_rtt: spark=${spark_name} status=KNOWN wrapper_elapsed_ms=${elapsed_ms} rc=0"
+  return 0
 }
 
 # >>> wonderland-spark-fn >>>
@@ -1093,6 +1186,8 @@ wl_spark() {
 
   local spark_name=""
   local interactive=1
+  local probe_cmd=""
+  local timeout_ms="10000"
   local arg
   for arg in "$@"; do
     case "$arg" in
@@ -1101,6 +1196,12 @@ wl_spark() {
         ;;
       --no-interactive)
         interactive=0
+        ;;
+      --cmd=*)
+        probe_cmd="${arg#--cmd=}"
+        ;;
+      --timeout-ms=*)
+        timeout_ms="${arg#--timeout-ms=}"
         ;;
       -*)
         print -u2 "unknown wl spark option: $arg"
@@ -1119,17 +1220,10 @@ wl_spark() {
   spark_name="${spark_name:-debian-trixie-core}"
 
   local spark_dir="${WONDERLAND_ROOT}/sparks/${spark_name}"
-  local ws_bin="${WONDERLAND_ROOT}/target/release/wonderland-spark"
-  local crate_bin="${WONDERLAND_ROOT}/crates/wonderland-spark/target/release/wonderland-spark"
   local bin=""
 
-  if [[ -x "$ws_bin" ]]; then
-    bin="$ws_bin"
-  elif [[ -x "$crate_bin" ]]; then
-    bin="$crate_bin"
-  else
-    print -u2 "error: missing executable binary at $ws_bin or $crate_bin (build wonderland-spark first)"
-    return 1
+  if [[ "$action" != "probe-vsock" && "$action" != "probe" ]]; then
+    bin="$(wl_resolve_spark_bin)" || return 1
   fi
 
   case "$action" in
@@ -1143,13 +1237,16 @@ wl_spark() {
         "$bin" up --spark-dir "$spark_dir"
       fi
       ;;
+    probe-vsock|probe)
+      wl_spark_probe_vsock_rtt "$spark_name" "$probe_cmd" "$timeout_ms"
+      ;;
     *)
-      print -u2 "usage: wl spark <validate|up|down|status|health> [spark-name] [--interactive|--no-interactive]"
+      print -u2 "usage: wl spark <validate|up|down|status|health|probe-vsock> [spark-name] [--interactive|--no-interactive]"
       return 2
       ;;
   esac
 }
-# <<< wonderland-spark-fn <<<
+# <<< wonderland-spark-arm <<<
 
 wl() {
   local -a seek_flags=()
@@ -1268,9 +1365,6 @@ wl() {
       ;;
     golden|goldens)
       wgolden "${rest_args[@]}"
-      ;;
-    podman)
-      wpodman "${rest_args[@]}"
       ;;
     registry|artifacts|ledger)
       local ledger="${WONDERLAND_ROOT}/images/manifest-ledger.json"
@@ -1432,39 +1526,6 @@ wl_shared_links() {
     "$root/apps/governance/artifacts|$root/artifacts"
 }
 # <<< WONDERLAND_SHARED_PATHS <<<
-
-wl_spark_probe_vsock_rtt() {
-  local sock="${1:-/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock}"
-  if [[ ! -S "$sock" ]]; then
-    print "vsock-agent.sock not present; virtio_vsock_active_rtt=UNKNOWN"
-    return 0
-  fi
-
-  python3 - "$sock" <<'PY'
-import socket, sys, time
-
-path = sys.argv[1]
-t0 = time.perf_counter()
-try:
-    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
-        s.settimeout(3.0)
-        s.connect(path)
-        s.sendall(b'{"cmd":"nerdctl version"}\n')
-        data = b""
-        while not data.endswith(b"\n"):
-            chunk = s.recv(4096)
-            if not chunk:
-                break
-            data += chunk
-    dt_ms = (time.perf_counter() - t0) * 1000.0
-    if not data:
-        print("empty probe response; virtio_vsock_active_rtt=UNKNOWN")
-    else:
-        print(f"virtio_vsock_active_rtt={dt_ms:.3f}ms response={data.decode('utf-8', errors='replace')!r}")
-except OSError as e:
-    print(f"probe failed: errno={e.errno} ({e.strerror}); virtio_vsock_active_rtt=UNKNOWN")
-PY
-}
 
 wl_spark_shell() {
   local repo="/Users/wonderland/Wonderland"
