@@ -159,6 +159,7 @@ PYEOF
 
 # --- Optional Metadata & AURA CSS ---
 PANDOC_COMMON_ARGS=(
+  -f markdown-tex_math_dollars
   "$STAGED_MD"
   --resource-path="$BOOK_ROOT:$BOOK_ROOT/chapters:$BOOK_ROOT/assets:$BUILD_DIR"
   --toc
