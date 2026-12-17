@@ -11,7 +11,7 @@ f68a5c423dc335c4e652f41c3a45916dcd96f026e50c57b7a418017a496ab772  02-covers/fron
 628c4b05c76cc427de9b2f3d4b640a521823f7eafb188bea4d55cbff5dcfd876  02-covers/front/mf-01-cover-front-type.svg
 7c7176b415ae03457839a7c74fec4d6ce133c17fc8822405ad488da3e9c02407  02-covers/front/mf-01-cover-variant-a.png
 2ef1285e8c7efc4200b3292dc3ab3239128d85e5274f0799d322476ef80fa3df  02-covers/spine/mf-01-spine-squarebound.svg
-6ff9338797e65d662b79a5a62ddddd1694c247d1c3958afe443d300b9972ae53  03-transit-atlas/mf-01-map-annotations.svg
+d50d3a2968aa2d2de9b8057f203d1956498ccf4715f4ef4035c73acc198ae7f8  03-transit-atlas/mf-01-map-annotations.svg
 2ed3a148697f0bd66a2b29320ac6ce58a4c54d71f0dcd1fb68198cf54411e563  03-transit-atlas/mf-01-map-base-river.png
 22d3a8bed7884f6b3ae044b069561ced46913ccf2b077f8296f3cc1376080ade  03-transit-atlas/mf-01-map-vectors.svg
 4ae02863fb714cf47775bcb6f04ea15981f2815e83ceac5a628b1f9240f2eab4  04-pages/01-old-town/p01-splash-art.png
@@ -38,8 +38,8 @@ cd0741c17146dc28513e0cb75148a69a387be4f1b009e4289eeb079bd0aacdd2  05-lettering-l
 f606a937d4a1a2f3b8918e216c009f4fdb610d6387e153c4cb3bdf87bb978380  05-lettering-layers/p11-lettering.svg
 d6dc177723a1bf41ef66c7405f6aa3f85d80f1678d58e2224b022c4be87e9e9f  05-lettering-layers/p12-lettering.svg
 b876625800b5ff870cb2cf4e82b457be5b971d6496f0dc8ccd98a0aa4b594838  06-layout-masters/mf-01-transit-spread.svg
-f7c573716e784b61fc77d36f2e536054cb810384a3b0a936556a9be2b6b122ca  07-exports/digital/mf-01-contact-sheet-4x4.png
-33d30f1f33da567123cb1ed33b91463b18e42cb06762ba51a8775cc3c232a544  07-exports/digital/mf-01-previews-proof.pdf
+4185914e9a552a570fcb13eec0b1e6b8317838b105ed8f763e164d712cd6e059  07-exports/digital/mf-01-contact-sheet-4x4.png
+52fd86ad5848a5143cee18a23eb44f523396f67d151fbf6502e046053914f04d  07-exports/digital/mf-01-previews-proof.pdf
 5606a60782550359fb362a212862356757516bc934e06ec30c0ca594b61da805  07-exports/digital/previews/mf-01-preview-cover-back.png
 869ba8a8e067e978808a2314b6ed130d031248fcd5cad8cec1a2064d0bf33ff0  07-exports/digital/previews/mf-01-preview-cover-front.png
 21e9601f8e58e7487e8b06bc72b3c571034d3e00167c209cff768fba49ce4079  07-exports/digital/previews/mf-01-preview-cover-variant-a.png
@@ -55,10 +55,10 @@ ac57a9ec04eeb04ec1d5f45e3e68fbe26cdcbe10fd56f581f2226c2936affd54  07-exports/dig
 e9e147ba7555e77f756cd33bffb2c058923c02c2789f859dca4729087a158957  07-exports/digital/previews/mf-01-preview-p10.png
 58eadb71c064dc7f5bd96f1743a060d371fdb6426e9cd391a59612f82b5691b6  07-exports/digital/previews/mf-01-preview-p11.png
 9802204376f663c127657b66059abf6cb07dbc892e7a858d4a76fa340f43f983  07-exports/digital/previews/mf-01-preview-p12.png
-f0b4c132b39a84616974e9c5a6688a256cbfe6b39346f315047aa2b40b34b1be  07-exports/digital/previews/mf-01-preview-transit-atlas.png
+123829666ff4a7092221d915a81abaa67296ca6def2a93cc4747d3fa988ae994  07-exports/digital/previews/mf-01-preview-transit-atlas.png
 653a4530e7501b511be76571b59d448305109f9ec901f297cf5ded099d51d3b4  tmp/build_mf_contact_sheet.py
 a2bdc7f8b61048b43ca56e5bfe1c3f8be9d4375f340f3f67bd9274b5d321aac2  tmp/build_mf_preview_pdf.py
-8500e15602af4aaca6cbca5fd6cf4a2dfbaa0131daa89eabf5c4d42f92cf779d  tmp/composite_mf_previews.py
 11c3fb71a352ad94e5e9f3c9ae8b686441acdb8a7ef027d5b8b83553442f90d7  tmp/composite_mf_previews_pil.py
+8500e15602af4aaca6cbca5fd6cf4a2dfbaa0131daa89eabf5c4d42f92cf779d  tmp/composite_mf_previews.py
 d3268ae68f88c6a40aca41b219777b282ac3c5b0547f88ffc6856b9095498d5d  tmp/normalize_mf_pngs.py
 364a8fc815473b88c94686b8c48ee0992dfbfc7ddf18a67bf295924e6921cbb5  tmp/preflight_mf_pngs.py

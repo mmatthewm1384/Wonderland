@@ -3,7 +3,7 @@
   <g id="map-labels" font-family="JetBrains Mono, monospace" font-size="28" fill="#F2F3F7" letter-spacing="2">
     <text x="1500" y="1540">BURNSIDE-SKIDMORE NODE [MAG-L2 / HYDRO-W1]</text>
     <text x="520" y="1910">LOVEJOY SKY-DECK [MAG-L2 / LIFT-01]</text>
-    <text x="1720" y="1570">HAWTHORNE-39TH [TUBE-E]</text>
+    <text x="1720" y="1604">HAWTHORNE-39TH [TUBE-E]</text>
     <text x="320" y="710">WILDWOOD CANOPY [GOND-N]</text>
   </g>
   <g id="legend-rail" font-family="JetBrains Mono, monospace">
