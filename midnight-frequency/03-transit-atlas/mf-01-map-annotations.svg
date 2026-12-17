@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3975" height="3075" viewBox="0 0 3975 3075">
+  <title>Midnight Frequency — Transit Atlas Annotations</title>
+  <g id="map-labels" font-family="JetBrains Mono, monospace" font-size="28" fill="#F2F3F7" letter-spacing="2">
+    <text x="1500" y="1540">BURNSIDE-SKIDMORE NODE [MAG-L2 / HYDRO-W1]</text>
+    <text x="520" y="1910">LOVEJOY SKY-DECK [MAG-L2 / LIFT-01]</text>
+    <text x="1720" y="1570">HAWTHORNE-39TH [TUBE-E]</text>
+    <text x="320" y="710">WILDWOOD CANOPY [GOND-N]</text>
+  </g>
+  <g id="legend-rail" font-family="JetBrains Mono, monospace">
+    <text x="2800" y="190" font-size="44" font-weight="700" fill="#F2F3F7" letter-spacing="4">PDX TRANSIT ATLAS</text>
+    <text x="2800" y="242" font-size="24" fill="#B00040" letter-spacing="3">EDITION 01 // 00:00–01:40 PST</text>
+    <line x1="2800" y1="280" x2="3840" y2="280" stroke="#6E7485" stroke-width="2" />
+
+    <rect x="2800" y="340" width="56" height="12" fill="#B00040" />
+    <text x="2880" y="355" font-size="28" fill="#F2F3F7">MAG-L2 — SKY-RAIL MAX (04m)</text>
+
+    <rect x="2800" y="420" width="56" height="12" fill="#00F0FF" />
+    <text x="2880" y="435" font-size="28" fill="#F2F3F7">HYDRO-W1 — RIVER SHUTTLE (07m)</text>
+
+    <rect x="2800" y="500" width="56" height="10" fill="#FF8A00" />
+    <text x="2880" y="515" font-size="28" fill="#F2F3F7">TUBE-E — ENCLOSED E-TUBE</text>
+
+    <rect x="2800" y="580" width="56" height="10" fill="#2ECC71" />
+    <text x="2880" y="595" font-size="28" fill="#F2F3F7">GOND-N — WILDWOOD GONDOLA</text>
+
+    <text x="2800" y="2855" font-size="22" fill="#A6ABB8">FIELD NOTE:</text>
+    <text x="2800" y="2895" font-size="20" fill="#6E7485">River surge +1.4M active. Night-shift headways</text>
+    <text x="2800" y="2927" font-size="20" fill="#6E7485">synchronized across Burnside Span-B trusses.</text>
+  </g>
+</svg>

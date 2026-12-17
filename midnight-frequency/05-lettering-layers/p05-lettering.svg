@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1988" height="3075" viewBox="0 0 1988 3075">
+  <title>Midnight Frequency — P05 Lettering Layer</title>
+  <g id="safe-zone" fill="none" stroke="#6E7485" stroke-width="2" stroke-dasharray="10 10" opacity="0.28">
+    <rect x="112" y="112" width="1764" height="2851"/>
+  </g>
+  <g id="diegetic-signage" font-family="JetBrains Mono, monospace" font-size="26">
+    <text x="160" y="320" fill="#00F0FF" opacity="0.95" letter-spacing="2">HYDRO-W1 // AUTO</text>
+    <text x="160" y="372" fill="#00F0FF" opacity="0.95" letter-spacing="2">E-TUBE // 35 MPH MAX</text>
+  </g>
+  <g id="sfx" font-family="Space Grotesk, sans-serif" font-size="40" font-style="italic" font-weight="700">
+    <text x="1808" y="2715" fill="#F2F3F7" opacity="0.82" text-anchor="end">shrrrr—</text>
+    <text x="1808" y="2781" fill="#F2F3F7" opacity="0.82" text-anchor="end">zwoom—</text>
+  </g>
+</svg>

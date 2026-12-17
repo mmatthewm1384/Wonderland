@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 3075" width="160" height="3075">
+  <rect x="0" y="0" width="160" height="3075" fill="#07080B"/>
+  <line x1="20" y1="140" x2="20" y2="2935" stroke="#B00040" stroke-width="2" opacity="0.75"/>
+  <line x1="140" y1="140" x2="140" y2="2935" stroke="#00F0FF" stroke-width="1.5" opacity="0.55"/>
+  <g transform="translate(80, 1537.5) rotate(-90)">
+    <text x="0" y="-12" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="34" font-weight="700" letter-spacing="6" fill="#F2F3F7">MIDNIGHT FREQUENCY</text>
+    <text x="0" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" letter-spacing="3" fill="#00F0FF">ISSUE 01 // PDX-CORRIDOR</text>
+  </g>
+  <text x="80" y="2990" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" fill="#B00040">MF-01</text>
+</svg>

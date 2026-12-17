@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3975 3075" width="3975" height="3075">
+  <g fill="none">
+    <rect x="0" y="0" width="3975" height="3075" stroke="#6E7485" stroke-width="2" stroke-dasharray="12 8" opacity="0.45"/>
+    <rect x="112" y="112" width="3751" height="2851" stroke="#00F0FF" stroke-width="2" stroke-dasharray="16 10" opacity="0.5"/>
+    <line x1="1987.5" y1="0" x2="1987.5" y2="3075" stroke="#B00040" stroke-width="3" stroke-dasharray="18 10" opacity="0.75"/>
+    <rect x="1912.5" y="112" width="150" height="2851" stroke="#B00040" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.4"/>
+    <line x1="2740" y1="112" x2="2740" y2="2963" stroke="#00F0FF" stroke-width="1.5" stroke-dasharray="8 8" opacity="0.4"/>
+  </g>
+  <g font-family="JetBrains Mono, monospace" font-size="20">
+    <text x="132" y="146" fill="#00F0FF">MASTER // TRANSIT ATLAS SPREAD (3975x3075)</text>
+    <text x="2005" y="146" fill="#B00040">CENTER GUTTER (X=1987.5)</text>
+    <text x="2760" y="146" fill="#F2F3F7">TELEMETRY RAIL (X=2740..3863)</text>
+  </g>
+</svg>
