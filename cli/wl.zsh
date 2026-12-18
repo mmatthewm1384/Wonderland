@@ -1538,3 +1538,86 @@ wl_spark_shell() {
     return 1
   fi
 }
+
+# >>> aura_sim_deploy (managed)
+aura_sim_deploy() {
+  local udid="${AURA_SIM_UDID:-B36E5F97-89B7-4D2A-A11A-865E38E2D965}"
+  local proj="/Users/wonderland/Wonderland/apps/aura-player/AuraPlayer.xcodeproj"
+  local scheme="AuraPlayer"
+  local bundle_id="com.wonderland.AuraPlayer"
+  local dd="/tmp/AuraPlayerSimDerivedData"
+  local stream_logs=0
+  local shutdown_after=0
+  local log_window="30s"
+  local predicate=""
+
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      -l|--logs) stream_logs=1; shift ;;
+      -s|--shutdown) shutdown_after=1; shift ;;
+      --log-window) log_window="${2:?missing value for --log-window}"; shift 2 ;;
+      --predicate) predicate="${2:?missing value for --predicate}"; shift 2 ;;
+      --udid) udid="${2:?missing value for --udid}"; shift 2 ;;
+      -h|--help)
+        print -u2 "usage: aura_sim_deploy [-l|--logs] [-s|--shutdown] [--log-window 30s] [--predicate EXPR] [--udid UDID]"
+        return 0
+        ;;
+      *)
+        print -u2 "aura_sim_deploy: unknown option: $1"
+        return 2
+        ;;
+    esac
+  done
+
+  [[ -n "$predicate" ]] || predicate="subsystem == \"$bundle_id\""
+
+  cleanup_aura_sim_deploy() {
+    local rc=$?
+    rm -rf "$dd"
+    if (( shutdown_after )); then
+      xcrun simctl shutdown "$udid" >/dev/null 2>&1 || true
+    fi
+    return "$rc"
+  }
+  trap cleanup_aura_sim_deploy EXIT INT TERM
+
+  local sim_state
+  sim_state="$(xcrun simctl list devices available 2>/dev/null | awk -v id="$udid" '$0 ~ id { if ($0 ~ /\(Booted\)/) print "Booted"; else if ($0 ~ /\(Shutdown\)/) print "Shutdown"; }')"
+  if [[ "$sim_state" == "Shutdown" ]]; then
+    xcrun simctl boot "$udid" || return $?
+    xcrun simctl bootstatus "$udid" -b >/dev/null 2>&1 || true
+  elif [[ -z "$sim_state" ]]; then
+    print -u2 "aura_sim_deploy: simulator UDID not found in available devices: $udid"
+    return 1
+  fi
+
+  xcodebuild -project "$proj" \
+    -scheme "$scheme" \
+    -configuration Debug \
+    -destination "platform=iOS Simulator,id=$udid" \
+    -derivedDataPath "$dd" \
+    CODE_SIGNING_ALLOWED=NO \
+    build || return $?
+
+  xcrun simctl install "$udid" "$dd/Build/Products/Debug-iphonesimulator/AuraPlayer.app" || return $?
+  xcrun simctl launch "$udid" "$bundle_id" || return $?
+
+  if (( stream_logs )); then
+    xcrun simctl spawn "$udid" log stream \
+      --level debug \
+      --predicate "$predicate" \
+      --style compact
+  elif (( shutdown_after )); then
+    sleep 2
+    xcrun simctl spawn "$udid" log show \
+      --last "$log_window" \
+      --info \
+      --debug \
+      --predicate "$predicate" \
+      --style compact || true
+  fi
+
+  trap - EXIT INT TERM
+  cleanup_aura_sim_deploy
+}
+# <<< aura_sim_deploy (managed)
