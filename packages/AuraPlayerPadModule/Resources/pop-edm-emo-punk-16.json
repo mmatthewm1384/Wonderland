@@ -1,0 +1,27 @@
+{
+  "kitID": "pop-edm-emo-punk-16",
+  "name": "Pop / EDM / Emo-Punk 16",
+  "targetLUFS": -16.0,
+  "scale": {
+    "rootMidiNote": 57,
+    "intervals": [0, 2, 3, 5, 7, 8, 10]
+  },
+  "pads": [
+    { "id": 0, "label": "Kick Sub", "midiNote": 36, "trimDB": -6.0, "chokeGroup": { "group": 1 }, "source": { "stemURL": "kits/pop-edm-emo-punk-16/pad_00_kick_sub.caf" } },
+    { "id": 1, "label": "808 Boom", "midiNote": 37, "trimDB": -6.5, "chokeGroup": { "group": 1 }, "source": { "proceduralFallback": { "frequencyHz": 55.0, "waveform": "sine" } } },
+    { "id": 2, "label": "Punk Snare", "midiNote": 38, "trimDB": -5.5, "chokeGroup": { "group": 2 }, "source": { "stemURL": "kits/pop-edm-emo-punk-16/pad_02_punk_snare.caf" } },
+    { "id": 3, "label": "Clap Stack", "midiNote": 39, "trimDB": -7.0, "chokeGroup": { "group": 2 }, "source": { "proceduralFallback": { "frequencyHz": 1200.0, "waveform": "noiseBurst" } } },
+    { "id": 4, "label": "Closed Hat", "midiNote": 42, "trimDB": -8.5, "chokeGroup": { "group": 3 }, "source": { "stemURL": "kits/pop-edm-emo-punk-16/pad_04_hat_closed.caf" } },
+    { "id": 5, "label": "Open Hat", "midiNote": 46, "trimDB": -8.0, "chokeGroup": { "group": 3 }, "source": { "proceduralFallback": { "frequencyHz": 6400.0, "waveform": "noiseBurst" } } },
+    { "id": 6, "label": "Crash Wash", "midiNote": 49, "trimDB": -9.0, "chokeGroup": "none", "source": { "stemURL": "kits/pop-edm-emo-punk-16/pad_06_crash.caf" } },
+    { "id": 7, "label": "Rim Click", "midiNote": 40, "trimDB": -7.5, "chokeGroup": "none", "source": { "proceduralFallback": { "frequencyHz": 880.0, "waveform": "triangle" } } },
+    { "id": 8, "label": "A2 Bass", "midiNote": 45, "trimDB": -6.0, "chokeGroup": { "group": 4 }, "source": { "stemURL": "kits/pop-edm-emo-punk-16/pad_08_bass_a2.caf" } },
+    { "id": 9, "label": "C3 Bass", "midiNote": 48, "trimDB": -6.5, "chokeGroup": { "group": 4 }, "source": { "proceduralFallback": { "frequencyHz": 130.81, "waveform": "saw" } } },
+    { "id": 10, "label": "E3 Chord", "midiNote": 52, "trimDB": -7.0, "chokeGroup": "none", "source": { "stemURL": "kits/pop-edm-emo-punk-16/pad_10_chord_e3.caf" } },
+    { "id": 11, "label": "G3 Stab", "midiNote": 55, "trimDB": -7.5, "chokeGroup": "none", "source": { "proceduralFallback": { "frequencyHz": 196.0, "waveform": "saw" } } },
+    { "id": 12, "label": "Am Pluck", "midiNote": 57, "trimDB": -5.0, "chokeGroup": "none", "source": { "stemURL": "kits/pop-edm-emo-punk-16/pad_12_pluck_a3.caf" } },
+    { "id": 13, "label": "C4 Lead", "midiNote": 60, "trimDB": -4.5, "chokeGroup": "none", "source": { "proceduralFallback": { "frequencyHz": 261.63, "waveform": "triangle" } } },
+    { "id": 14, "label": "Emo Octave", "midiNote": 64, "trimDB": -4.0, "chokeGroup": "none", "source": { "stemURL": "kits/pop-edm-emo-punk-16/pad_14_octave_e4.caf" } },
+    { "id": 15, "label": "Riser Tone", "midiNote": 67, "trimDB": -8.5, "chokeGroup": "none", "source": { "proceduralFallback": { "frequencyHz": 392.0, "waveform": "sine" } } }
+  ]
+}
