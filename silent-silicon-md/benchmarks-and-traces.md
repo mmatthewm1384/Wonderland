@@ -344,3 +344,76 @@ Tracking sheet for empirical measurements, traces, and benchmark runs on Apple S
 - **Guest-Side `UNKNOWN` Readings (`2026-12-15`):** `virtio_vsock_active_rtt` (`0.005–0.193 ms`), `nerdctl_probe_ms` (`0.005–0.023 ms`), and `virtio_fs_guest_rtt_ms` (`0.0–0.508 ms`) remained `UNKNOWN` across `20261215T212051Z`, `20261215T212312Z` (attempts `1–5`), and `20261215T215526Z` due to `missing_sock:/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock` / `guest_mount_roundtrip_not_executed`.
 - **Rootfs Cause (`KNOWN` / `INFERRED`):** `/usr/local/bin/wl-vsock-agent` (`Inode: 477`, `0755`, `609944` B) and `/etc/systemd/system/wl-vsock-agent.service` (linked in `multi-user.target.wants`) are present in `rootfs-trixie-arm64.raw`, but `/sbin/init` (`usr/sbin/init`) and `/usr/lib/systemd/systemd` are absent in the image, preventing guest init/systemd from starting the agent on port `1024`.
 - **`blake3_chunked_20261215_175326` (`2026-12-15`, `KNOWN`):** Full-corpus chunked `b3sum` (`33` chunks x `512` files) over `16,545` files (`17,081,591,662` bytes / `16,290.275 MiB`, `16,545` digests) completed in `13,655.977 ms` (`1,192.9 MiB/s` / `1,250.85 MB/s`); `/Volumes/T7_ARCHIVE_COLD` (`disk5s3`) remounted in `426.862 ms` and read `256.0 MiB` (`268,435,456` bytes) in `6,788.81 ms` (`37.71 MiB/s`).
+
+### Session Benchmark & Export Reconciliation (`20261218T011123Z` / `Dec 17, 2026`)
+
+#### KNOWN
+
+- **Host Benchmark Collector (`20261218T011123Z`, `/Users/wonderland/Wonderland/silent-silicon-build/benchmarks/20261218T011123Z/results.jsonl`):**
+  - `zsh_startup_1` through `zsh_startup_5`: `239 ms`, `186 ms`, `193 ms`, `189 ms`, `186 ms` (`exit_status=0`).
+  - `fzf_filter_10k`: `50 ms` (`exit_status=0`).
+  - `cargo_workspace_test`: `4226 ms` (`exit_status=0`).
+  - `sha256_256mib`: `643 ms` (`exit_status=0`).
+  - `blake3_256mib`: `60 ms` (`exit_status=0`).
+  - `keychain_list`: `37 ms` (`exit_status=0`).
+  - `profiles_list`: `66 ms` (`exit_status=0`).
+  - `build_silent_silicon` (default path arguments): `33 ms` (`exit_status=1`, `ERROR: Missing chapter file: /Users/wonderland/wonderland/silent-silicon-md/01-zero-daemon-premise.md`).
+- **Explicit-Path `build_silent_silicon.zsh` Audit & Build (`/Users/wonderland/Wonderland/silent-silicon-build` + `/Users/wonderland/Wonderland/silent-silicon-md/chapters`):**
+  - Audited Chapters `01–09` via `wordcount_audit.py`: **20,390** total words (**19,943** prose, **447** code/diff): `01-zero-daemon-premise.md` (`2199`/`2164`/`35`), `02-vfkit-arm64-microvms.md` (`2309`/`2231`/`78`), `03-spsc-arm64-barriers.md` (`2565`/`2514`/`51`), `04-merkle-dag-and-ttls.md` (`2369`/`2311`/`58`), `05-verification-and-recovery.md` (`2248`/`2198`/`50`), `06-guest-host-transports-ffi-tty.md` (`2262`/`2179`/`83`), `07-zero-trust-federation-sync.md` (`2105`/`2082`/`23`), `08-secret-hygiene-keychain-profiles.md` (`2064`/`2039`/`25`), `09-terminal-ergonomics-cleanup-harnesses.md` (`2269`/`2225`/`44`). `10-shared-table-zero-daemon-restraint.md` was also present in `chapters/`.
+  - Generated `Dec 17 17:14` EPUB and PDF exports with nine `PandocResourceNotFound` warnings for `../assets/diagram-01-*.png` through `../assets/diagram-09-*.png` (all nine PNGs exist under `/Users/wonderland/Wonderland/silent-silicon-md/assets/`).
+- **Verified Export SHA-256 Checksums:**
+  - `/Users/wonderland/Wonderland/silent-silicon-build/exports/` (`Dec 17 17:14` artifacts; `SHA256SUMS` `195` bytes, `Dec 17 17:16` — `OK` against local `SHA256SUMS`):
+    - `silent-silicon-zero-daemon.epub` (`75,526` bytes): `e95a1fb0d9a121cf30dcca2b20badcc8a4a51db59468f3f69efb1e01499d76dc`
+    - `silent-silicon-zero-daemon.pdf` (`303,643` bytes): `4c6dd3747a6b9f9e932b05db6cccc4c7746b9bf2c7296c3d647ff3ff01f4cd91`
+  - `/Users/wonderland/Wonderland/silent-silicon-md/exports/SHA256SUMS` (`OK` against local `SHA256SUMS`):
+    - `silent-silicon-zero-daemon.epub`: `885456d4cd889c16186329aa665809203bd8d2004ffe08eac68558765032385f`
+    - `silent-silicon-zero-daemon.pdf`: `2973057d2b45699247bad185fe98c8964118afcc4b6a2ae022c128cc4470268d`
+  - `/Users/wonderland/Wonderland/silent-silicon-md/exports/SHA256SUMS.txt` (earlier snapshot hashes on record):
+    - `/Users/wonderland/Wonderland/silent-silicon-md/exports/silent-silicon-zero-daemon.epub`: `dd3fd164e757452ee8c82a233e867dd10708570ec040fbc3163a9da1751180ea`
+    - `/Users/wonderland/Wonderland/silent-silicon-md/exports/silent-silicon-zero-daemon.pdf`: `24e6a3f5be9e3ba7e76832d3624ee10f701f2ffaf8e44504433c09c47059ef04`
+- **Host Process & Socket State:** `gvproxy` (PID `91683`) and `vfkit` (PID `91685`) observed running (`ELAPSED 01:36:37`, `STAT S`), while `/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock` remained absent.
+
+#### UNKNOWN
+
+- **Guest-Side & Vsock Round-Trip Probes:** `virtio_vsock_active_rtt`, `vsock_host_uds_rtt_ms`, `nerdctl_probe_ms`, and `virtio_fs_guest_rtt_ms` remain unmeasured in this run (`missing_sock:/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock`), and whether `/usr/local/bin/wl-vsock-agent` is active inside the `91685` guest is unconfirmed.
+- **Other Unmeasured Harness Metrics:** `vfkit` boot/teardown timing (skipped in `20261218T011123Z` because `VFKIT_KERNEL`, `VFKIT_INITRD`, and `VFKIT_DISK` were unset), raw-TTY (`termios`) restoration timing, Keychain / `.mobileconfig` verification latency, SPSC `p99`/`p99.9` tail latency across payload sizes and ring layouts, corpus hashing/SSD profiles beyond `2026-12-01`, and M4 power draw distributions remain unrecorded in this run.
+- **Diagram Embedding in `silent-silicon-build` Exports:** Whether embedding `diagram-01-*.png` through `diagram-09-*.png` via `--resource-path` into `/Users/wonderland/Wonderland/silent-silicon-build/exports/silent-silicon-zero-daemon.{epub,pdf}` is required for release.
+
+### Trace Log — `20261218T011123Z` & Verified Exports
+
+- **Run `20261218T011123Z` (`results.jsonl`):**
+  - Zsh startup (`zsh_startup_1..5`): `239 ms`, `186 ms`, `193 ms`, `189 ms`, `186 ms` (`rc=0`)
+  - `fzf_filter_10k`: `50 ms` (`rc=0`) | `cargo_workspace_test`: `4226 ms` (`rc=0`)
+  - `sha256_256mib`: `643 ms` (`rc=0`) | `blake3_256mib`: `60 ms` (`rc=0`)
+  - `keychain_list`: `37 ms` (`rc=0`) | `profiles_list`: `66 ms` (`rc=0`)
+  - `build_silent_silicon` (default args): `33 ms` (`rc=1`, `ERROR: Missing chapter file: /Users/wonderland/wonderland/silent-silicon-md/01-zero-daemon-premise.md`)
+  - `vfkit` boot/teardown: skipped (`VFKIT_KERNEL`, `VFKIT_INITRD`, `VFKIT_DISK` unset)
+- **Explicit-Path Build & Wordcount (`2026-12-17` `17:14` exports):**
+  - Chapters `01–09` wordcount (`wordcount_audit.py`): **20,390** total (**19,943** prose, **447** code/diff); `10-shared-table-zero-daemon-restraint.md` present in `chapters/`.
+  - Pandoc logged 9 `PandocResourceNotFound` warnings for `../assets/diagram-01-*.png`..`diagram-09-*.png` (files exist in `/Users/wonderland/Wonderland/silent-silicon-md/assets/`).
+- **Verified Export SHA-256 Digests:**
+  - `/Users/wonderland/Wonderland/silent-silicon-build/exports/SHA256SUMS` (`195 B`, `Dec 17 17:16` — `OK`):
+    - `silent-silicon-zero-daemon.epub` (`75,526 B`): `e95a1fb0d9a121cf30dcca2b20badcc8a4a51db59468f3f69efb1e01499d76dc`
+    - `silent-silicon-zero-daemon.pdf` (`303,643 B`): `4c6dd3747a6b9f9e932b05db6cccc4c7746b9bf2c7296c3d647ff3ff01f4cd91`
+  - `/Users/wonderland/Wonderland/silent-silicon-md/exports/SHA256SUMS` (`OK`):
+    - `silent-silicon-zero-daemon.epub`: `885456d4cd889c16186329aa665809203bd8d2004ffe08eac68558765032385f`
+    - `silent-silicon-zero-daemon.pdf`: `2973057d2b45699247bad185fe98c8964118afcc4b6a2ae022c128cc4470268d`
+- **Unmeasured / Blocked (`UNKNOWN`):** `virtio_vsock_active_rtt`, `vsock_host_uds_rtt_ms`, `nerdctl_probe_ms`, and `virtio_fs_guest_rtt_ms` (`missing_sock:/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock` while `gvproxy` `91683` and `vfkit` `91685` run).
+
+### Trace Log — Export Re-Renders (`weasyprint` & `tectonic`, `Dec 17, 2026`)
+
+* **EPUB & PDF Re-Renders (`--resource-path`):**
+  * `/Users/wonderland/Wonderland/silent-silicon-build/exports/silent-silicon-zero-daemon.epub` (`13,582,469` B, `Dec 17 17:26`) and `silent-silicon-zero-daemon.pdf` verified `OK` against `/Users/wonderland/Wonderland/silent-silicon-build/exports/SHA256SUMS` after both `--pdf-engine=weasyprint` and `--pdf-engine=tectonic` runs.
+  * `weasyprint` logged CSS warnings (`text-rendering: optimizeLegibility`, `@media (max-width: 600px)`, `overflow-x: auto`) and verified `OK`.
+  * `tectonic` embedded 9 extracted PNGs under `/private/var/folders/sy/ph7_034x7qb1xbwjkfbrk37w0000gn/T/media-f0227464f7173118/*.png` (flagging `accessing absolute path ... build may not be reproducible in other environments`), emitted TeX `Underfull \hbox` and `Overfull \hbox` warnings—including `Overfull \hbox (203.5789pt too wide)` at lines `2447--2459` and `Overfull \hbox (73.8789pt too wide)` at lines `3730--3736`—and verified `OK`.
+* **Host VM & Socket State (`UNKNOWN` guest listener):** `gvproxy` (`91683`) and `vfkit` (`91685`) running (`ELAPSED 01:46:44`); `run/` holds `vfkit-16625-9b77.sock`, `gvproxy.sock`, and `vfkit-net.sock` (`Dec 17 15:42`), while `/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock` and guest `wl-vsock-agent` port `1024` listener state remain unconfirmed.
+
+### Trace Log — Verified Exports & `vfkit` PID `91685` Launch (`Dec 17, 2026`)
+
+* **Verified Export Digests (`/Users/wonderland/Wonderland/silent-silicon-build/exports/SHA256SUMS`, `195 B`, `Dec 17 17:29`):**
+  * `silent-silicon-zero-daemon.epub` (`13M` / `13,582,469` B, `Dec 17 17:26`): `14da6a4347646cbcc796c1c26c4f5dd3c3c5b979e29e0c30a04c10405deb6949`
+  * `silent-silicon-zero-daemon.pdf` (`10M`, `Dec 17 17:29`): `57a524663200c2b1182a8217c42f2525974bbb702fe07cf85138c81074611bf0`
+  * *Check note:* Running `shasum -a 256 -c SHA256SUMS` from `/Users/wonderland/Wonderland` fails (`No such file or directory`) unless executed inside `/Users/wonderland/Wonderland/silent-silicon-build/exports`.
+* **Active `vfkit` PID `91685` Command Line (`ELAPSED 01:47:58`, `STAT S`):**
+  * `/opt/homebrew/bin/vfkit --cpus 4 --memory 4096 --kernel /Users/wonderland/Wonderland/runtime/kernels/vmlinuz --initrd /Users/wonderland/Wonderland/runtime/kernels/initrd.img --kernel-cmdline console=hvc0 root=/dev/vda rw --device virtio-blk,path=/Users/wonderland/Wonderland/sparks/debian-trixie-core/disk/rootfs-trixie-arm64.raw --device virtio-net,unixSocketPath=/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vfkit-net.sock,mac=52:54:00:64:72:01 --device virtio-serial,logFilePath=/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/console.log --device virtio-fs,sharedDir=/Users/wonderland/Wonderland,mountTag=wonderland_ws --device virtio-vsock,port=1024,socketURL=/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock`
+  * *Socket/state note:* `run/` still shows `vfkit-16625-9b77.sock`, `gvproxy.sock`, and `vfkit-net.sock` (`Dec 17 15:42`) alongside `gvproxy` (`91683`) and `vfkit` (`91685`), while `vsock-agent.sock` and guest `wl-vsock-agent` port `1024` status remain to be verified.
