@@ -159,7 +159,9 @@ PYEOF
 
 # --- Optional Metadata & AURA CSS ---
 PANDOC_COMMON_ARGS=(
+  -f markdown-tex_math_dollars
   "$STAGED_MD"
+  --resource-path="$BOOK_ROOT:$BOOK_ROOT/chapters:$BOOK_ROOT/assets:$BUILD_DIR"
   --toc
   --toc-depth=3
   --syntax-highlighting=idiomatic
@@ -172,7 +174,7 @@ for meta_candidate in "$BOOK_ROOT/metadata.yaml" "$BOOK_ROOT/metadata.yaml.md" "
   fi
 done
 
-for css_candidate in "$BOOK_ROOT/aura-epub.css" "$BOOK_ROOT/aura-epub.css.md" "$BUILD_DIR/aura-epub.css"; do
+for css_candidate in "$BOOK_ROOT/aura-epub.css" "$BUILD_DIR/aura-epub.css"; do
   if [[ -f "$css_candidate" ]]; then
     PANDOC_COMMON_ARGS+=(--css="$css_candidate")
     break

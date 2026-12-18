@@ -42,7 +42,7 @@ Tracking sheet for empirical measurements, traces, and benchmark runs on Apple S
     - `zsh_interactive_startup_10x`: `exit_status: 0`, `mean_ms: 206.802`, `median_ms: 202.371`
     - `sha256_corpus_500x`: `exit_status: 0`, `elapsed_ms: 31.523`, `mib_per_sec: 2215.47` (`146460` bytes x `500`)
     - `spsc_ring_50k_microbench`: `exit_status: 0`, `elapsed_ms: 17.314`, `p50_us: 0.25`, `p99_us: 0.292`, `p999_us: 1.334`
-  - **Unmeasured / Fixture-Gated Items (UNKNOWN):** `vfkit` boot/teardown timing, `virtio-vsock` / `virtio-fs` guest round-trips, raw-TTY (`termios`) restoration timing, Keychain / `.mobileconfig` verification latency, and M4 power draw remain `UNKNOWN` until their dedicated harnesses run.
+  - **Fixture-Gated / Measured Split (`vfkit` boot/teardown `KNOWN`, `2026-12-15`; remaining items `UNKNOWN`):** `vfkit` boot/teardown timing (`KNOWN`, `2026-12-15`), `virtio-vsock` / `virtio-fs` guest round-trips, raw-TTY (`termios`) restoration timing, Keychain / `.mobileconfig` verification latency, and M4 power draw remain `UNKNOWN` until their dedicated harnesses run.
 - **Remaining Unmeasured Metrics (UNKNOWN):** Idle/active M4 power draw distributions, SPSC p99/p99.9 tail latency across payload sizes and ring layouts, and full-corpus SHA-256/BLAKE3 hashing and SSD read/write profiles beyond the `2026-12-01` runs have not yet been recorded.
 
 - **vfkit v0.6.4 3-Cycle Probe on `golden-debian-trixie-0.1.2.img` (`2026-12-05`, `KNOWN`):**
@@ -247,3 +247,100 @@ Tracking sheet for empirical measurements, traces, and benchmark runs on Apple S
 
 ## spark.toml rootfs_path Diff Check (2026-12-05 10:28)
 - `git diff sparks/debian-trixie-core/spark.toml` normalized `rootfs_path` to `/Users/wonderland/Wonderland/sparks/debian-trixie-core/disk/rootfs-trixie-arm64.raw`.
+
+<!-- vfkit-bench:a05fc1a2c:2026-12-15T12:12-08:00 -->
+## debian-trixie-core vfkit Lifecycle Benchmark (2026-12-15 12:12 PST, main @ a05fc1a2c)
+
+- **Command & Build:** `/Users/wonderland/Wonderland/target/release/wonderland-spark` (`v0.1.0`, built in `4.23s` on `main` `a05fc1a2c` after squash-merging PR `#47`) against `vfkit v0.6.4` (`4` vCPUs, `4096` MiB, `virtio-vsock,port=1024,socketURL=/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock` without `,listen`).
+- **Iteration Timings (`n=3`):**
+  - `iter=1`: `up_ms=69.63` (`rc=0`), `health_ms=113.89` (`rc=0`), `down_ms=15.11` (`rc=0`)
+  - `iter=2`: `up_ms=35.34` (`rc=0`), `health_ms=112.75` (`rc=0`), `down_ms=14.03` (`rc=0`)
+  - `iter=3`: `up_ms=38.19` (`rc=0`), `health_ms=109.67` (`rc=0`), `down_ms=14.18` (`rc=0`)
+- **Summary (`KNOWN`, `2026-12-15`):**
+  - `up`: `mean=47.72 ms`, `min=35.34 ms`, `max=69.63 ms`
+  - `health`: `mean=112.10 ms`, `min=109.67 ms`, `max=113.89 ms` (`gvproxy_alive=true`, `vfkit_alive=true`, `gvproxy_sock=true`, `net_sock=true`, `vsock_sock=true`)
+  - `down`: `mean=14.44 ms`, `min=14.03 ms`, `max=15.11 ms` (cleans `.pid`/`.sock` files in `sparks/debian-trixie-core/run`; `vfkit` child process may still be unwinding after `down` returns)
+- **Console & Vsock Observations (`KNOWN` / `UNKNOWN`):** `console.log` at `12:12:14-08:00` also logged `failed to remove .../vfkit-1e31-e336.sock: no such file or directory`, `Error: timeout waiting for VM state` (with `vfkit` usage output), and `timeout waiting for VM state`. `virtio_vsock_active_rtt=UNKNOWN` because `vsock-agent.sock` is absent on the host in connect mode.
+
+<!-- vfkit-exit-bench:a05fc1a2c:2026-12-15T12:20-08:00 -->
+## debian-trixie-core True vfkit PID Exit & Stop Timeout Benchmark (2026-12-15 12:20 PST, main @ a05fc1a2c)
+
+- **Scope & Build:** Measured true `vfkit` process exit after `wonderland-spark down` (`v0.1.0` release binary on `main` `a05fc1a2c`) across `3` runs on `debian-trixie-core`, polling `vfkit` PID liveness until exit (`timed_out_waits=0` against a `15s` cap; `clean_exit=True` all runs).
+- **Iteration Timings (`n=3`):**
+  - `iter=1` (`pid=8597`): `down_cli_ms=13.79`, `post_down_vfkit_exit_ms=5008.65`, `total_exit_ms=5022.44`
+  - `iter=2` (`pid=8620`): `down_cli_ms=11.61`, `post_down_vfkit_exit_ms=5007.73`, `total_exit_ms=5019.34`
+  - `iter=3` (`pid=8645`): `down_cli_ms=10.81`, `post_down_vfkit_exit_ms=5011.11`, `total_exit_ms=5021.92`
+- **Summary (`KNOWN`, `2026-12-15`):**
+  - `down_cli_ms`: `mean=12.07 ms`, `min=10.81 ms`, `max=13.79 ms`
+  - `post_down_vfkit_exit_ms`: `mean=5009.16 ms`, `min=5007.73 ms`, `max=5011.11 ms`
+  - `total_exit_ms`: `mean=5021.24 ms`, `min=5019.34 ms`, `max=5022.44 ms`
+- **Console & Stop Timeout Findings (`KNOWN` / `INFERRED`):** Each iteration logged `gvproxy exiting: signal caught` and closed `127.0.0.1:22222` / `vfkit-net.sock`, followed ~`5s` later by `failed to wait for VM stop: timeout waiting for VM state, forcing stop` and `failed to remove .../vfkit-<id>.sock: ...: no such file or directory` after `wonderland-spark down` had already unlinked the socket (`INFERRED`: `vfkit` hits a ~`5s` stop wait before forcing stop rather than hanging past `15s`).
+
+<!-- vfkit-n10-bench:a05fc1a2c:2026-12-15T12:23-08:00 -->
+## debian-trixie-core n=10 vfkit Lifecycle & PID Exit Benchmark (2026-12-15, main @ a05fc1a2c)
+
+- **Scope & Build:** Executed a `10`-iteration pass on `debian-trixie-core` using `/Users/wonderland/Wonderland/target/release/wonderland-spark` (`v0.1.0` on `main` `a05fc1a2c`), timing `up`, `health`, `wl_spark_shell` `nerdctl` probe, `down` CLI return, and post-`down` `vfkit` PID exit (`KNOWN`, `2026-12-15`).
+- **Measured Distributions (`n=10`, `KNOWN`):**
+  - `up_ms`: `mean=36.91 ms`, `min=32.35 ms`, `max=52.29 ms` (`up_rc=0` all runs)
+  - `health_ms`: `mean=112.01 ms`, `min=108.71 ms`, `max=113.73 ms` (`hl_rc=0` all runs)
+  - `down_cli_ms`: `mean=8.78 ms`, `min=7.97 ms`, `max=9.61 ms` (`dn_rc=0` all runs)
+  - `post_down_vfkit_exit_ms`: `mean=5010.32 ms`, `min=5006.95 ms`, `max=5014.77 ms` (consistent ~`5s` post-`down` `vfkit` exit window)
+- **Unmeasured / Blocked Probes (`UNKNOWN`, `2026-12-15`):**
+  - `nerdctl_probe_ms`: `n=0` (`UNKNOWN`) because `nerdctl_rc=1` across all `10` runs (`12.06–17.30 ms` attempted probe time).
+  - `virtio_vsock_active_rtt`: `UNKNOWN` (`vsock-agent.sock` absent on host; `sock_exists=False`).
+
+<!-- vfkit-exit-timeline:a05fc1a2c:2026-12-15T12:28-08:00 -->
+## debian-trixie-core Post-Down Process Exit Timeline (2026-12-15, main @ a05fc1a2c)
+
+- **Observed Exit Cadence (`KNOWN`, `2026-12-15`):** After `wonderland-spark down` (`down_cli_ms=8.59 ms`, `pid=9757` `vfkit`, `pid=9756` `gvproxy`), `gvproxy_alive` became `False` by `1.01s`, whereas `vfkit_alive` remained `True` at `1.01s`, `2.01s`, `3.01s`, and `4.02s` before becoming `False` by `5.02s`.
+- **Probe Caveats (`KNOWN` / `UNKNOWN`):** `sock_exists=False` after `up` prevented host UDS RTT measurement (`vsock_host_uds_rtt_ms=UNKNOWN`, `[Errno 2] No such file or directory`), and `wonderland-spark shell` reported strict guest transport missing (`nerdctl_probe_ms=UNKNOWN`).
+
+<!-- vfkit-known-gaps:a05fc1a2c:2026-12-15T12:30-08:00 -->
+## debian-trixie-core Known Benchmark Conditions & Probe Gaps (2026-12-15, main @ a05fc1a2c)
+
+- **Active Vsock RTT (`virtio_vsock_active_rtt` socket absence — `KNOWN`, `2026-12-15`):** Confirmed via `sock_exists=False` after `wonderland-spark up` (`up_rc=0`) and `[Errno 2] No such file or directory` across 10 host socket probe attempts on `/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock` (`a05fc1a2c`).
+- **Guest `nerdctl` Probe Transport Gate (`nerdctl_probe_ms` — `KNOWN`, `2026-12-15`):** Confirmed via `wonderland-spark shell` exiting with `rc=1` (`6.67 ms`) due to missing guest transport (`no guest SSH forward (port 22 / 22222) configured and vsock socket is /Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock`).
+- **Sequential `n=10` Distribution (`up_ms` / `health_ms` — `KNOWN`, `2026-12-15`):** Confirmed across 10 sequential runs (`up_ms`: `mean=36.91 ms`, `min=32.35 ms`, `max=52.29 ms`, `up_rc=0` all runs; `health_ms`: `mean=112.01 ms`, `min=108.71 ms`, `max=113.73 ms`, `hl_rc=0` all runs) without separate cold-first-run vs. warm-run stratification.
+
+<!-- host-tty-keychain-profiles-bench:2026-12-15T12:41-08:00 -->
+## Host /dev/tty termios, Keychain & Profiles Probes (2026-12-15, main @ a05fc1a2c)
+
+- **Raw-TTY `termios` Round-Trip (`KNOWN`, `2026-12-15`):** `/dev/tty` `tcgetattr` + `tcsetattr` (`TCSANOW`) restoration probe across `n=20` iterations measured `mean=0.0056 ms`, `min=0.0050 ms`, `max=0.0100 ms`.
+- **Keychain & Profiles Probes (`KNOWN`, `2026-12-15`):** `security find-generic-password` non-existent check (`n=5`, `rc=44`) measured `mean=10.74 ms` (`min=9.80 ms`, `max=12.24 ms`); `profiles list` (`rc=0`) measured `41.16 ms`.
+
+<!-- remaining-probe-and-hardware-known-state:2026-12-15T12:44-08:00 -->
+## Remaining Probe, Guest & Hardware Benchmark State (2026-12-15, main @ a05fc1a2c)
+
+- **Active Vsock & Guest `nerdctl` Transport Block (`KNOWN`, `2026-12-15`):** Confirmed that `vsock-agent.sock` is absent after `wonderland-spark up` (`sock_exists=False`) and `wonderland-spark shell` exits `rc=1` when no guest SSH forward (`port 22 / 22222`) or bound vsock socket is present; live host-to-guest `virtio_vsock_active_rtt` and `nerdctl_probe_ms` were not executed in this run.
+- **`virtio-fs` Guest Round-Trip Harness Status (`KNOWN`, `2026-12-15`):** Confirmed that no `virtio-fs` guest round-trip timing benchmark has been executed on `debian-trixie-core` in this run.
+- **M4 Power Draw Distribution (`KNOWN` from prior run; not re-sampled `2026-12-15`):** Idle/active M4 power draw distribution was captured in the prior benchmark run and not re-executed in this `2026-12-15` (`a05fc1a2c`) pass.
+- **SPSC Tail Latency, Corpus Hashing & SSD Profiles (`KNOWN`, `2026-12-15`):** Confirmed that SPSC `p99` / `p99.9` tail latency across payload sizes and ring layouts, plus full-corpus SHA-256/BLAKE3 hashing and SSD read/write profiles beyond `2026-12-01`, were not re-run in this session.
+
+### Remaining UNKNOWN Status Reconciliation (`KNOWN` vs. `UNKNOWN`, `2026-12-15`)
+- **Known Hardware & Probe Facts (`KNOWN`, `2026-12-15`):** `vsock-agent.sock` was absent on the host in connect mode (`sock_exists=False`, `[Errno 2] No such file or directory`), `wonderland-spark shell` reported missing strict guest transport, `nerdctl` probes exited with `nerdctl_rc=1` across 10 attempts (`12.06–17.30 ms` attempted duration), and `vfkit` exited ~`5s` after `wonderland-spark down` (`5010.32 ms` mean) while `gvproxy` exited within ~`1.01s`.
+- **Still Unmeasured (`UNKNOWN`, `2026-12-15`):** `virtio_vsock_active_rtt`, `vsock_host_uds_rtt_ms`, `nerdctl_probe_ms` (`n=0`), `virtio-fs` guest round-trip timing, raw-TTY (`termios`) restoration timing, Keychain / `.mobileconfig` verification latency, SPSC `p99`/`p99.9` tail latency across payload sizes and ring layouts, corpus hashing/SSD profiles beyond `2026-12-01`, and any unrecorded M4 power draw distributions remain `UNKNOWN` until their harnesses run and log results.
+
+### `spsc_sweep` Tail Latency Run (`KNOWN`, `2026-12-15`)
+- **SPSC Sweep (`KNOWN`, `2026-12-15`):** Extracted `spsc_sweep.rs` from `silent-silicon-md/scripts/measure_blake3_spsc_vsock.zsh`, compiled with `rustc -O`, and measured:
+  - `64 B` (`slots=256`, `iters=25000`): `p50_us=0.042`, `p99_us=0.084`, `p999_us=0.125`
+  - `512 B` (`slots=1024`, `iters=25000`): `p50_us=0.084`, `p99_us=0.125`, `p999_us=0.167`
+  - `4096 B` (`slots=1024`, `iters=25000`): `p50_us=0.084`, `p99_us=0.584`, `p999_us=0.875`
+  - `65536 B` (`slots=4096`, `iters=10000`): `p50_us=3.667`, `p99_us=8.500`, `p999_us=18.084`
+- **Still Unmeasured (`UNKNOWN`, `2026-12-15`):** `virtio-fs` guest round-trip timing, `virtio_vsock_active_rtt`, `vsock_host_uds_rtt_ms`, `nerdctl_probe_ms`, corpus hashing/SSD profiles beyond `2026-12-01`, `termios` restoration timing, Keychain / `.mobileconfig` verification latency, and uncaptured M4 power draw distributions remain `UNKNOWN` until executed and logged.
+
+### Additional 2026-12-15 JSONL Benchmark Readings (`KNOWN` vs. `UNKNOWN`)
+- **Host `virtio-fs` File Round-Trip (`virtio_fs_host_fsync_rtt_ms` — `KNOWN`, `2026-12-15`):** Measured `0.14 ms` (`20261215T212051Z`, `host_only_write_fsync_read_unlink`); guest round-trip (`virtio_fs_guest_rtt_ms`) remained `UNKNOWN` (`guest_mount_roundtrip_not_executed` / `missing_sock:.../run/vsock-agent.sock`).
+- **Keychain & `.mobileconfig` Verification (`keychain_mobileconfig_verify_ms` — `KNOWN`, `2026-12-15`):** Measured `807.702 ms` (`20261215T212052Z`, `profiles_dir=/Users/wonderland/Wonderland/infra/ios-profiles/dist`).
+- **Native BLAKE3 Throughput (`native_blake3_throughput` — `KNOWN`, `2026-12-15`):** Measured `2754.06 MB/s` over `1024.0 MB` in `371.815 ms` (`20261215T212313Z`, `attempt=1`).
+- **M4 `powermetrics` Sample (`m4_powermetrics_sample_ms` — `KNOWN`, `2026-12-15`):** Measured `432.193 ms` (`20261215T215527Z`, `rc=0,bytes=3779`).
+- **Vsock & Guest `nerdctl` Probes (`UNKNOWN`, `2026-12-15`):** `virtio_vsock_active_rtt`, `nerdctl_probe_ms`, and `virtio_fs_guest_rtt_ms` stayed `UNKNOWN` across those runs because `/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock` was not present (`missing_sock`).
+
+### 2026-12-15 Late Benchmark Run Reconciliation (`212051Z`–`215526Z`, `KNOWN` vs. `UNKNOWN`)
+- **Host-Side `KNOWN` Readings (`2026-12-15`):**
+  - `virtio_fs_host_fsync_rtt_ms`: `0.14 ms` (`20261215T212051Z`, `host_only_write_fsync_read_unlink`)
+  - `keychain_mobileconfig_verify_ms`: `807.702 ms` (`20261215T212052Z`, `profiles_dir=/Users/wonderland/Wonderland/infra/ios-profiles/dist`)
+  - `native_blake3_throughput`: `2754.06 MB/s` over `1024.0 MB` in `371.815 ms` (`20261215T212313Z`, `attempt=1`)
+  - `m4_powermetrics_sample_ms`: `432.193 ms` (`20261215T215527Z`, `rc=0,bytes=3779`)
+- **Guest-Side `UNKNOWN` Readings (`2026-12-15`):** `virtio_vsock_active_rtt` (`0.005–0.193 ms`), `nerdctl_probe_ms` (`0.005–0.023 ms`), and `virtio_fs_guest_rtt_ms` (`0.0–0.508 ms`) remained `UNKNOWN` across `20261215T212051Z`, `20261215T212312Z` (attempts `1–5`), and `20261215T215526Z` due to `missing_sock:/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock` / `guest_mount_roundtrip_not_executed`.
+- **Rootfs Cause (`KNOWN` / `INFERRED`):** `/usr/local/bin/wl-vsock-agent` (`Inode: 477`, `0755`, `609944` B) and `/etc/systemd/system/wl-vsock-agent.service` (linked in `multi-user.target.wants`) are present in `rootfs-trixie-arm64.raw`, but `/sbin/init` (`usr/sbin/init`) and `/usr/lib/systemd/systemd` are absent in the image, preventing guest init/systemd from starting the agent on port `1024`.
+- **`blake3_chunked_20261215_175326` (`2026-12-15`, `KNOWN`):** Full-corpus chunked `b3sum` (`33` chunks x `512` files) over `16,545` files (`17,081,591,662` bytes / `16,290.275 MiB`, `16,545` digests) completed in `13,655.977 ms` (`1,192.9 MiB/s` / `1,250.85 MB/s`); `/Volumes/T7_ARCHIVE_COLD` (`disk5s3`) remounted in `426.862 ms` and read `256.0 MiB` (`268,435,456` bytes) in `6,788.81 ms` (`37.71 MiB/s`).

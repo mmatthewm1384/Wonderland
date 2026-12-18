@@ -43,7 +43,7 @@ secret agents.
   behavior across macOS/iOS—requiring read-only inspection before
   applying or changing profiles.
 
-- **Open Benchmarks (UNKNOWN):** Profile installation/verification
+- **Measured Keychain/Profile Checks (`KNOWN`) & Interactive Install (`UNKNOWN`):** Read-only Keychain listing (`32–34 ms` on `2026-12-05`) and `keychain_mobileconfig_verify_ms` (`807.702 ms` on `2026-12-15T212052Z`) are `KNOWN`; interactive iOS `.mobileconfig` installation/unlock latency remains `UNKNOWN`.
   timings and Keychain lookup latencies under repeated on-demand
   invocations on macOS 27.0 remain to be measured in dedicated runs.
 
@@ -257,7 +257,7 @@ When testing configuration profiles or temporary credentials, remove test items 
 
 - Link supporting notes with
   \[\[research/benchmarks-and-traces\|Benchmarks, Traces & Hardware
-  Notes]] once profile/Keychain timings are measured (UNKNOWN).
+  Notes]] (`KNOWN` for non-interactive `keychain_mobileconfig_verify_ms` at `807.702 ms`; interactive iOS profile install/unlock remains `UNKNOWN`).
 
 - Cross-reference
   \[\[chapters/09-terminal-ergonomics-cleanup-harnesses\|09 — Terminal

@@ -14,7 +14,7 @@ tags:
 - **Target Hardware & Toolchain (KNOWN):** Apple M4 MacBook Air (macOS 27.0), Zsh, `python3`, `pandoc`, optional PDF engines (`weasyprint` or `tectonic`), and Drive folder `Wonderland / Silent Silicon - Zero-Daemon Systems on Apple Silicon`.
 - **Current Chapter Word Counts (KNOWN):** Normalized body word counts across Chapters 01–09 are `2,115, 2,282, 2,552, 2,350, 2,237, 2,262, 2,117, 2,070, 2,154` (`20,139` total chapter body words).
 - **Promoted Benchmark Baseline (KNOWN):** V4/V5 runs (`20261201T231403Z` and `20261201T231232Z`) and `/Volumes/T7_VAULT_HOT` 256 MiB cold remount read (`6893 ms`) are logged in `benchmarks-and-traces.md` and `claims-and-evidence.md`.
-- **Open Measurements (UNKNOWN):** Post-normalization prose vs. code/diff word counts across the updated Chapters 01–09, Pandoc EPUB/PDF compile durations on M4 hardware, and remaining tail-latency / power / full-corpus throughput measurements remain `UNKNOWN` until executed locally.
+- **Measured vs. Remaining Open Items (`KNOWN` / `UNKNOWN`, `2026-12-15`):** Host-side `virtio_fs_host_fsync_rtt_ms` (`0.14 ms`), `keychain_mobileconfig_verify_ms` (`807.702 ms`), `1024.0 MB` `native_blake3_throughput` (`2754.06 MB/s` in `371.815 ms`), `m4_powermetrics_sample_ms` (`432.193 ms` on `20261215T215527Z`, alongside `2026-12-14` `80–136 mW` idle / `8696–9585 mW` active bands), and SPSC `p50`/`p99`/`p99.9` sweeps (`spsc_arm64_tail_scaling` and `spsc_sweep`) are `KNOWN`; guest-side `virtio_vsock_active_rtt`, `nerdctl_probe_ms`, and `virtio_fs_guest_rtt_ms` remain `UNKNOWN` (`missing_sock:.../run/vsock-agent.sock` and absent `/sbin/init` in `rootfs-trixie-arm64.raw`), along with end-to-end peer sync and interactive iOS profile install/unlock.
 
 ## 1. Link & MOC Audit Checklist (PROPOSED)
 
@@ -31,9 +31,9 @@ tags:
 ## 3. Open M4 Benchmark Queue (UNKNOWN -> KNOWN)
 
 - `vfkit` micro-VM boot-to-ready and clean teardown timing across Debian `trixie-slim` / `bookworm-slim` ARM64 configurations.
-- `virtio-vsock` round-trip latency and `virtio-fs` transfer throughput on M4 (macOS 27.0).
+- Guest-side `virtio-vsock` (`virtio_vsock_active_rtt`) and `virtio-fs` (`virtio_fs_guest_rtt_ms`) round-trips on M4 (remain `UNKNOWN` while `vsock-agent.sock` is missing and `/sbin/init` is absent in `rootfs-trixie-arm64.raw`; host-side `virtio_fs_host_fsync_rtt_ms` is `KNOWN` at `0.14 ms`).
 - Raw-TTY (`termios`) session attach/detach behavior and restoration on normal exit, interrupt, and error paths.
-- Offline/online peer sync reconciliation timing and Keychain lookup / `.mobileconfig` profile verification latency.
+- Offline/online peer sync reconciliation timing and interactive iOS `.mobileconfig` install/unlock latency (remain `UNKNOWN`; non-interactive `keychain_mobileconfig_verify_ms` is `KNOWN` at `807.702 ms` on `20261215T212052Z`).
 - Full 9-chapter Pandoc EPUB/PDF build duration on the M4 MacBook Air.
 
 ## V3 Export & Normalized Word-Count Ledger

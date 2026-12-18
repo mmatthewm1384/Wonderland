@@ -42,7 +42,7 @@ Silicon remain recoverable even under unexpected faults.
   metric remains UNKNOWN until executed and recorded. Rollback must
   avoid clobbering diagnostic evidence before inspecting failure state.
 
-- **Open Benchmarks (UNKNOWN):** End-to-end verification suite runtime,
+- **Measured Verification & Recovery Timings (`KNOWN`) vs. Full Suite (`UNKNOWN`):** `cargo test --workspace` (`1926.632 ms` in `20261214T160511Z`; `7/7` unit tests in `1.175s` on `2026-12-14`), `SHA256SUMS` checks (`37.427–68.464 ms`), `64 MiB` corrupt-artifact detect/rollback (`351 ms` on `2026-12-01`), and `run_manifest_sha256` (`1.500 ms` on `2026-12-14`) are `KNOWN`; full end-to-end multi-component suite runtime remains `UNKNOWN`.
   test-harness isolation overhead, and rollback recovery times across
   full micro-VM, SPSC ring, and Merkle-DAG scenarios on M4 hardware
   remain to be measured in dedicated benchmark runs.
@@ -267,6 +267,6 @@ When a change or build fails verification, stop immediately, keep source files s
 - Link supporting notes with
   \[\[research/benchmarks-and-traces\|Benchmarks, Traces & Hardware
   Notes]] once verification suite and rollback timings are measured
-  (UNKNOWN).
+  (`KNOWN` for workspace tests, checksum/rollback/manifest timings; full end-to-end suite runtime `UNKNOWN`).
 
 - Revisit \[\[00-MOC\|00-MOC]] to update chapter statuses from planned

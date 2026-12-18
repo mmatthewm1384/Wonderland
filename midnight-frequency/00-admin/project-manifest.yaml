@@ -1,0 +1,12 @@
+title: "Midnight Frequency"
+issue: "01"
+corridor: "PDX (Old Town -> Burnside Span -> Hawthorne -> The Pearl -> Forest Park)"
+page_count: 12
+binding: "saddle-stitch"
+trim_inches:
+  width: 6.625
+  height: 10.25
+bleed_inches: 0.125
+safe_zone_inches: 0.375
+print_profile: "PDF/X-4 (CMYK, 300 DPI)"
+digital_profile: "sRGB / Display P3"

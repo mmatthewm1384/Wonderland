@@ -305,6 +305,7 @@ dependencies = [
  "anyhow",
  "libc",
  "serde",
+ "serde_json",
  "toml",
 ]
 

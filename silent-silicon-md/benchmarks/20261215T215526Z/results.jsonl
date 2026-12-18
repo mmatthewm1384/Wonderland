@@ -1,0 +1,4 @@
+{"ts": "20261215T215526Z", "metric": "virtio_vsock_active_rtt", "status": "UNKNOWN", "elapsed_ms": 0.008, "detail": "missing_sock:/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock"}
+{"ts": "20261215T215526Z", "metric": "nerdctl_probe_ms", "status": "UNKNOWN", "elapsed_ms": 0.005, "detail": "missing_sock:/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock"}
+{"ts": "20261215T215526Z", "metric": "virtio_fs_guest_rtt_ms", "status": "UNKNOWN", "elapsed_ms": 0.003, "detail": "missing_sock:/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock;resp="}
+{"ts": "20261215T215527Z", "metric": "m4_powermetrics_sample_ms", "status": "KNOWN", "elapsed_ms": 432.193, "detail": "rc=0,bytes=3779"}
