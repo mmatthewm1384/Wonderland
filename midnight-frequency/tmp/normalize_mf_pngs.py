@@ -7,6 +7,7 @@ import argparse
 import shutil
 from dataclasses import dataclass
 from pathlib import Path
+
 from PIL import Image, ImageOps
 
 DEFAULT_ROOT = Path("/Users/wonderland/Wonderland/midnight-frequency")

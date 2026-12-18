@@ -7,6 +7,7 @@ import argparse
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+
 from PIL import Image, UnidentifiedImageError
 
 DEFAULT_ROOT = Path("/Users/wonderland/Wonderland/midnight-frequency")
