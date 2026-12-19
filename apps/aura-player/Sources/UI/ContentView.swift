@@ -35,7 +35,7 @@ public var body: some View {
                     vaultBrowserCard
                     playbackConsoleCard
                     padClearBar
-                    AuraSoundboardView(engine: audioEngine)
+                    AuraPush3SoundboardView()
                         .frame(minHeight: 460)
                     statusFooter
                 }

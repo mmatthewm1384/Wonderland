@@ -1,0 +1,4 @@
+// Folder-specific overrides (add above #include so they match first)
+// Example: !important-note.log
+
+#include ../.stignore-common

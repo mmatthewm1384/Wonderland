@@ -1393,6 +1393,10 @@ wl() {
       wl_push_schumanndrift_stage "${seek_flags[@]}" "${rest_args[@]}"
       return $?
       ;;
+    health-net)
+      wl_health_net "${rest_args[@]}"
+      return $?
+      ;;
     *)
       if (( ${#rest_args[@]} == 0 )) && _wl_lexicon_py slug "$subcmd" >/dev/null 2>&1; then
         _wl_lexicon_py slug "$subcmd"
@@ -1401,6 +1405,7 @@ wl() {
         wseek "${seek_flags[@]}" "$combined_query"
       fi
       ;;
+
   esac
 }
 wl_launch_schumanndrift() {
@@ -1621,3 +1626,12 @@ aura_sim_deploy() {
   cleanup_aura_sim_deploy
 }
 # <<< aura_sim_deploy (managed)
+
+wl_health_net() {
+  local script="/Users/wonderland/Wonderland/scripts/wonderland/health_tailscale_syncthing.zsh"
+  if [[ ! -x "$script" ]]; then
+    print -u2 "ERROR: missing or non-executable $script"
+    return 127
+  fi
+  "$script" "$@"
+}
