@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		560A2E0C304D65D768036BF8 /* AuraPush3SoundboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64D559ABEA4794FCBB125F95 /* AuraPush3SoundboardView.swift */; };
+		C5B6824A0C5301F6F2012BB6 /* AuraPadAudioController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7B3699768BE0BED2CF17C0F /* AuraPadAudioController.swift */; };
+		BE268416E45B7560EA773628 /* Prod16 in Resources */ = {isa = PBXBuildFile; fileRef = 52B27A909C90754D8A9F0F51 /* Prod16 */; };
 		DF5FEDAFE6154284887A7403 /* AuraRoundPadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F56B469257945FAB47CA136 /* AuraRoundPadView.swift */; };
 		F4F70F6612E34DCBB38B94CC /* AuraVaultAndSoundboardSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = E61891603BAF4B7689C5D16D /* AuraVaultAndSoundboardSections.swift */; };
 		5DE088B7E25546E7B7BC96FC /* AuraAudioEngineTransportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7DEABCDC88C46FDAEB3C8CB /* AuraAudioEngineTransportTests.swift */; };
@@ -49,6 +52,9 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		64D559ABEA4794FCBB125F95 /* AuraPush3SoundboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AuraPush3SoundboardView.swift; path = Sources/UI/AuraPush3SoundboardView.swift; sourceTree = SOURCE_ROOT; };
+		B7B3699768BE0BED2CF17C0F /* AuraPadAudioController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AuraPadAudioController.swift; path = Sources/Audio/AuraPadAudioController.swift; sourceTree = SOURCE_ROOT; };
+		52B27A909C90754D8A9F0F51 /* Prod16 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Prod16; path = ../../Resources/Pads/Prod16; sourceTree = "<group>"; };
 		6F56B469257945FAB47CA136 /* AuraRoundPadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/UI/AuraRoundPadView.swift"; sourceTree = "<group>"; };
 		E61891603BAF4B7689C5D16D /* AuraVaultAndSoundboardSections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/UI/AuraVaultAndSoundboardSections.swift"; sourceTree = "<group>"; };
 		D7DEABCDC88C46FDAEB3C8CB /* AuraAudioEngineTransportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Tests/AuraPlayerTests/AuraAudioEngineTransportTests.swift"; sourceTree = "<group>"; };
@@ -85,6 +91,7 @@
 		318BE359A89F5E80E49AC307 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				52B27A909C90754D8A9F0F51 /* Prod16 */,
 				A6396BA4A36E8F9E796A08FA /* AudioLibraryModels.swift */,
 			);
 			path = Models;
@@ -266,6 +273,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BE268416E45B7560EA773628 /* Prod16 in Resources */,
 				3AB5266628FAF6EC107A6861 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -309,6 +317,8 @@
 				CF58074B4AD0BB40091EAABE /* ContentView.swift in Sources */,
 				F4F70F6612E34DCBB38B94CC /* AuraVaultAndSoundboardSections.swift in Sources */,
 				DF5FEDAFE6154284887A7403 /* AuraRoundPadView.swift in Sources */,
+				C5B6824A0C5301F6F2012BB6 /* AuraPadAudioController.swift in Sources */,
+				560A2E0C304D65D768036BF8 /* AuraPush3SoundboardView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

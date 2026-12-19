@@ -1,0 +1,136 @@
+{
+  "bank": "Pop / EDM / Emo-Punk (Am/C)",
+  "sampleRate": 44100,
+  "channels": 1,
+  "targetLUFS": -16.0,
+  "pads": [
+    {
+      "index": 0,
+      "title": "Kick",
+      "file": "Pads/Prod16/pad_01_kick.wav",
+      "trimDb": -4.5,
+      "chokeGroup": "drums",
+      "sha256": "4d5c2bc7156f1b776c8865266a1718a32dd0c53c7b6a034692c59bc8867b2e06"
+    },
+    {
+      "index": 1,
+      "title": "Snare",
+      "file": "Pads/Prod16/pad_02_snare.wav",
+      "trimDb": -5.5,
+      "chokeGroup": "drums",
+      "sha256": "0a32bb551699ef63b59544a81225e774d8f6786645d7df128bd80ec1184087fc"
+    },
+    {
+      "index": 2,
+      "title": "Clap",
+      "file": "Pads/Prod16/pad_03_clap.wav",
+      "trimDb": -6.5,
+      "chokeGroup": "drums",
+      "sha256": "a668d688076e583dc1e27fd7126fe1e78ae7892a38b9095723676c2b05f83a2e"
+    },
+    {
+      "index": 3,
+      "title": "Rim",
+      "file": "Pads/Prod16/pad_04_rim.wav",
+      "trimDb": -7.5,
+      "chokeGroup": "drums",
+      "sha256": "46031a2b26b14f0c8aa7be26aea288aa71268368341b5aaaad28bcd3a453c669"
+    },
+    {
+      "index": 4,
+      "title": "Closed Hat",
+      "file": "Pads/Prod16/pad_05_hat_closed.wav",
+      "trimDb": -8.5,
+      "chokeGroup": "hats",
+      "sha256": "6a5b1cedf575283fad29250529623d97496d07cefce5115e36802bcfc34c20c1"
+    },
+    {
+      "index": 5,
+      "title": "Open Hat",
+      "file": "Pads/Prod16/pad_06_hat_open.wav",
+      "trimDb": -8.0,
+      "chokeGroup": "hats",
+      "sha256": "f6ade63db0d7fa0154566cad0fead2c2163112c0797112c4bffac2e08540178e"
+    },
+    {
+      "index": 6,
+      "title": "Crash",
+      "file": "Pads/Prod16/pad_07_crash.wav",
+      "trimDb": -7.0,
+      "chokeGroup": "cymbals",
+      "sha256": "b4a08c42bce3d4bbb25a5acb4510117fd69664d71abb5894b7510daa2316bca1"
+    },
+    {
+      "index": 7,
+      "title": "Riser",
+      "file": "Pads/Prod16/pad_08_riser.wav",
+      "trimDb": -7.5,
+      "chokeGroup": "fx",
+      "sha256": "d0cc86fbe3575103cef7d2ab450e96b96070ab2780c2776bf170771370fe7185"
+    },
+    {
+      "index": 8,
+      "title": "Sub A1",
+      "file": "Pads/Prod16/pad_09_sub_a1.wav",
+      "trimDb": -5.0,
+      "chokeGroup": "bass",
+      "sha256": "c84603f80b3f8a475e109e10ed11c3dd33477036f0cf23b89755d9e669c80100"
+    },
+    {
+      "index": 9,
+      "title": "Reese C2",
+      "file": "Pads/Prod16/pad_10_bass_c2.wav",
+      "trimDb": -6.5,
+      "chokeGroup": "bass",
+      "sha256": "594a296c3a596b507f5e084fe694b3536a3fb38a111f56cbd37ca34d67e49091"
+    },
+    {
+      "index": 10,
+      "title": "Am Chord",
+      "file": "Pads/Prod16/pad_11_chord_am.wav",
+      "trimDb": -7.5,
+      "chokeGroup": "chords",
+      "sha256": "f8d09d69cec873dece3a9028f043bd40e61754675dacc39726409f0e30f57323"
+    },
+    {
+      "index": 11,
+      "title": "Fmaj7",
+      "file": "Pads/Prod16/pad_12_chord_f.wav",
+      "trimDb": -7.5,
+      "chokeGroup": "chords",
+      "sha256": "f360506d085098a571ace642639a89390e8347ba75c9203be3aeb2eea3780121"
+    },
+    {
+      "index": 12,
+      "title": "G6 Chord",
+      "file": "Pads/Prod16/pad_13_chord_g.wav",
+      "trimDb": -7.5,
+      "chokeGroup": "chords",
+      "sha256": "fe6c84668cbd581a6f3459ab2d2b4007c2200256cc11240c3a889c6fc92e236d"
+    },
+    {
+      "index": 13,
+      "title": "C Chord",
+      "file": "Pads/Prod16/pad_14_chord_c.wav",
+      "trimDb": -7.5,
+      "chokeGroup": "chords",
+      "sha256": "9c81b44a46879b721b0f0268c9bf617e3456d57f578499ca7b91c16cb034a7cc"
+    },
+    {
+      "index": 14,
+      "title": "Lead E5",
+      "file": "Pads/Prod16/pad_15_pluck_e5.wav",
+      "trimDb": -7.0,
+      "chokeGroup": "lead",
+      "sha256": "c01997b148980880ea7fd470e308f93d70fc3ef1f5456d6c74229ec8e3ef2f3c"
+    },
+    {
+      "index": 15,
+      "title": "Down",
+      "file": "Pads/Prod16/pad_16_downlifter.wav",
+      "trimDb": -8.0,
+      "chokeGroup": "fx",
+      "sha256": "a01310406713257054c22aea9ff44a19dae41d7b709d991a87f784921402da41"
+    }
+  ]
+}

@@ -126,13 +126,24 @@ public final class AuraDSPController {
         engine.attach(timePitch)
         engine.attach(eq)
         engine.attach(soundboardMixer)
-
-        padPlayers = (0..<Self.totalPads).map { _ in
-            let node = AVAudioPlayerNode()
-            engine.attach(node)
-            try? engine.connectNode(node, to: soundboardMixer, fromBus: 0, toBus: 0, format: format)
-            return node
+        let mixFmt = engine.mainMixerNode.inputFormat(forBus: 0)
+        let connectFmt = (mixFmt.sampleRate > 0 && mixFmt.channelCount > 0)
+            ? mixFmt
+            : (format.sampleRate > 0 && format.channelCount > 0 ? format : AVAudioFormat(standardFormatWithSampleRate: 44100, channels: 2)!)
+        if padPlayers.count < Self.totalPads {
+            padPlayers.append(contentsOf: (padPlayers.count..<Self.totalPads).map { _ in AVAudioPlayerNode() })
         }
+        for idx in 0..<Self.totalPads {
+            let p = padPlayers[idx]
+            if p.engine !== engine {
+                if let prev = p.engine { prev.detach(p) }
+                engine.attach(p)
+            }
+            if engine.outputConnectionPoints(for: p, outputBus: 0).isEmpty {
+                _ = startPlayerIfConnected(p, on: engine, format: connectFmt)
+            }
+        }
+
         try? engine.connectNode(soundboardMixer, to: eq, fromBus: 0, toBus: 0, format: format)
         synthesizePresetBuffers(format: format)
         loadCustomPadFiles()
@@ -175,8 +186,31 @@ public final class AuraDSPController {
                     self?.playingPadIDs.remove(id)
                 }
             }
+            guard let attachedEngine = player.engine else {
+            padLogger.error("triggerPad skipped disconnected player id=\(id, privacy: .public)")
+            return
+        }
+        if !attachedEngine.isRunning {
+            attachedEngine.prepare()
+            try? attachedEngine.start()
+        }
+        let hasOutputRoute = player.engine.map { eng in
+                !eng.outputConnectionPoints(for: player, outputBus: 0).isEmpty
+            } ?? false
+            if !hasOutputRoute {
+                padLogger.error("triggerPad no output connection points id=\(id, privacy: .public) eng=\(player.engine != nil, privacy: .public)")
+                return
+            }
             padLogger.info("triggerPad calling player.play() id=\(id, privacy: .public)")
-            try? player.playAudio()
+            do {
+            guard player.engine != nil else {
+            logPadDiag("playAudio skipped disconnected id=\(id)")
+            return
+        }
+        try player.playAudio()
+        } catch {
+            padLogger.error("playAudio failed id=\(id, privacy: .public) err=\(error.localizedDescription, privacy: .public)")
+        }
             padLogger.info("triggerPad after player.play() id=\(id, privacy: .public)")
     }
 
@@ -1092,7 +1126,13 @@ public func recordOrStopBlankPad(_ id: Int, engine: AVAudioEngine) {
 
     do {
         ensurePadConnected(id, engine: engine, preferredFormat: nodeFormat)
-try player.playAudio()
+    let activePlayer = padPlayers.indices.contains(id) ? padPlayers[id] : player
+    guard activePlayer.engine === engine,
+          !engine.outputConnectionPoints(for: activePlayer, outputBus: 0).isEmpty else {
+        logPadDiag("playAudio skipped disconnected id=\(id) engMatch=\(activePlayer.engine === engine)")
+        return
+    }
+    try activePlayer.playAudio()
         logPadDiag("playAudio ok id=\(id) isPlaying=\(player.isPlaying)")
     } catch {
         logPadDiag("playAudio threw id=\(id) err=\(error.localizedDescription)")
