@@ -1,0 +1,43 @@
+// macOS & OS metadata
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+.fseventsd
+Thumbs.db
+desktop.ini
+
+// Scratch, captures, logs, and editor swap files
+.tmp/**
+tmp/**
+scratch/**
+*.tmp
+*.bak
+*.swp
+*.swo
+*.orig
+*.pcap
+*.log
+
+// Build artifacts, packages, and language caches
+.build/**
+DerivedData/**
+target/**
+dist/**
+build/**
+__pycache__/**
+*.pyc
+*.pyo
+.pytest_cache/**
+.venv/**
+venv/**
+node_modules/**
+*.o
+*.a
+*.dylib
+
+// Version control & Syncthing versioning
+.git/**
+.stversions/**

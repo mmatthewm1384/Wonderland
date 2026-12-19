@@ -1401,6 +1401,8 @@ wl() {
         wseek "${seek_flags[@]}" "$combined_query"
       fi
       ;;
+    health-net) wl_health_net "$@" ;;
+
   esac
 }
 wl_launch_schumanndrift() {
@@ -1621,3 +1623,12 @@ aura_sim_deploy() {
   cleanup_aura_sim_deploy
 }
 # <<< aura_sim_deploy (managed)
+
+wl_health_net() {
+  local script="/Users/wonderland/Wonderland/scripts/wonderland/health_tailscale_syncthing.zsh"
+  if [[ ! -x "$script" ]]; then
+    print -u2 "ERROR: missing or non-executable $script"
+    return 127
+  fi
+  "$script" "$@"
+}
