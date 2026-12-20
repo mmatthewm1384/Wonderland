@@ -94,6 +94,8 @@ t0="$(now_ns)"
 vfkit_bin="$(command -v vfkit || true)"
 guest_img=""
 for candidate in \
+  "${ROOT_DIR}/images/debian-golden/out/golden-debian-trixie-0.1.4.img" \
+  "${ROOT_DIR}/images/debian-golden/out/golden-debian-trixie-0.1.3.img" \
   "${ROOT_DIR}/images/debian-golden/out/golden-debian-trixie-0.1.2.img" \
   "${ROOT_DIR}/images/debian-golden/out/golden-debian-trixie-0.1.1.img" \
   "${ROOT_DIR}/images/debian-golden/out/golden-debian-trixie-0.1.0.img"; do

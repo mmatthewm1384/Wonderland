@@ -249,7 +249,16 @@ t0="$(now_ns)"
 vfkit_bin="$(command -v vfkit || true)"
 kernel_img="${ROOT_DIR}/assets/Image"
 initrd_img="${ROOT_DIR}/assets/initramfs-virt.img"
-guest_img="${ROOT_DIR}/images/debian-golden/out/golden-debian-trixie-0.1.2.img"
+guest_img=""
+for _img_cand in \
+  "${ROOT_DIR}/images/debian-golden/out/golden-debian-trixie-0.1.4.img" \
+  "${ROOT_DIR}/images/debian-golden/out/golden-debian-trixie-0.1.3.img" \
+  "${ROOT_DIR}/images/debian-golden/out/golden-debian-trixie-0.1.2.img"; do
+  if [[ -f "${_img_cand}" ]]; then
+    guest_img="${_img_cand}"
+    break
+  fi
+done
 vsock_sock="${TMP_DIR}/wl_probe.vsock"
 share_dir="${TMP_DIR}/wl_virtiofs"
 mkdir -p "${share_dir}"
