@@ -1406,6 +1406,64 @@ wl() {
       fi
       ;;
 
+# --- wl-book-handler (managed) ---
+book)
+  local wt="${WL_BOOK_WORKTREE:-/private/tmp/wonderland-7ch-rebuild}"
+  local book_dir="$wt/book-wonderland-7ch"
+  local diag_dir="$book_dir/assets/diagrams"
+  local exp_dir="$book_dir/exports"
+  local stage_dir="$wt/.staging/wonderland-7ch"
+  local py_diag="$wt/tools/python/wl_diagrams.py"
+  local forge_toml="$wt/tools/rust/wl-forge-core/Cargo.toml"
+  local sums_file="$exp_dir/SHA256SUMS"
+  local receipt_file="$exp_dir/release-receipt.json"
+  local sub="${1:-help}"
+  shift 2>/dev/null || true
+
+  case "$sub" in
+    synthesize)
+      mkdir -p "$diag_dir"
+      python3 "$py_diag" --out-dir "$diag_dir" "$@"
+      (cd "$diag_dir" && shasum -a 256 -c MANIFEST.sha256)
+      ;;
+    audit)
+      python3 "$py_diag" --out-dir "$diag_dir" --check
+      (cd "$diag_dir" && shasum -a 256 -c MANIFEST.sha256)
+      if grep -rnE '0\.1\.[23]' "$book_dir/chapters" 2>/dev/null; then
+        echo "FAIL: stale seed references found" >&2
+        return 1
+      fi
+      cargo test --manifest-path "$forge_toml"
+      ;;
+    stage)
+      mkdir -p "$stage_dir"
+      cp -R "$book_dir/chapters" "$stage_dir/" 2>/dev/null || true
+      cp -R "$diag_dir" "$stage_dir/diagrams" 2>/dev/null || true
+      ;;
+    forge)
+      cargo build --manifest-path "$forge_toml" "$@"
+      ;;
+    press)
+      mkdir -p "$exp_dir"
+      [[ -n "$1" ]] && "$@"
+      ;;
+    bundle)
+      local -a targets
+      targets=("$exp_dir"/*.epub(N) "$exp_dir"/*.pdf(N))
+      (( ${#targets[@]} > 0 )) || { echo "FAIL: no .epub/.pdf in $exp_dir" >&2; return 1; }
+      (cd "$exp_dir" && shasum -a 256 "${targets[@]:t}" > SHA256SUMS && shasum -a 256 -c SHA256SUMS)
+      ;;
+    receipt)
+      [[ -s "$sums_file" ]] || { echo "FAIL: missing $sums_file" >&2; return 1; }
+      cargo run --manifest-path "$forge_toml" -- --root "$wt" --receipt "book-wonderland-7ch/exports/release-receipt.json"
+      ;;
+    *)
+      echo "Usage: wl book <synthesize|audit|stage|forge|press|bundle|receipt>"
+      ;;
+  esac
+  ;;
+# --- /wl-book-handler ---
+
   esac
 }
 wl_launch_schumanndrift() {
