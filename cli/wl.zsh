@@ -1433,6 +1433,10 @@ book)
         echo "FAIL: stale seed references found" >&2
         return 1
       fi
+      local budget_py="$wt/tools/python/audit_book_budget.py"
+      if [[ -f "$budget_py" ]]; then
+        python3 "$budget_py" --root "$wt" "$@" || return $?
+      fi
       cargo test --manifest-path "$forge_toml"
       ;;
     stage)
@@ -1446,6 +1450,30 @@ book)
     press)
       mkdir -p "$exp_dir"
       [[ -n "$1" ]] && "$@"
+      # --- wl-book-pdfinfo-gate (managed) ---
+      local pdf_file="$exp_dir/wonderland-7ch.pdf"
+      local min_pages=151
+      local max_pages=199
+      if ! command -v pdfinfo >/dev/null 2>&1; then
+        echo "FAIL: pdfinfo not found — install poppler to enforce page-count gate." >&2
+        return 1
+      fi
+      if [[ ! -s "$pdf_file" ]]; then
+        echo "FAIL: missing or empty PDF at $pdf_file" >&2
+        return 1
+      fi
+      local pages
+      pages="$(pdfinfo "$pdf_file" 2>/dev/null | awk '/^Pages:[[:space:]]*/ {print $2; exit}')"
+      if [[ -z "$pages" || ! "$pages" =~ '^[0-9]+$' ]]; then
+        echo "FAIL: unable to parse page count from $pdf_file" >&2
+        return 1
+      fi
+      if (( pages < min_pages || pages > max_pages )); then
+        echo "FAIL: $pdf_file has $pages pages (must be ${min_pages}-${max_pages}p)." >&2
+        return 1
+      fi
+      echo "OK: $pdf_file page count is $pages (${min_pages}-${max_pages}p target ~176p)."
+      # --- /wl-book-pdfinfo-gate ---
       ;;
     bundle)
       local -a targets
