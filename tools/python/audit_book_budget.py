@@ -10,13 +10,13 @@ from pathlib import Path
 
 WORD_TARGETS: dict[str, tuple[str, int, int]] = {
     "00-front-matter": ("Front Matter & Epistemic Key", 8, 1600),
-    "01-baseline-voice": ("Ch. 1 — Baseline & Voice", 18, 5000),
-    "02-node-cli": ("Ch. 2 — Node & CLI", 22, 6000),
-    "03-seed-spark": ("Ch. 3 — Seed & Spark", 28, 7600),
+    "01-baseline-and-voice": ("Ch. 1 — Baseline & Voice", 18, 5000),
+    "02-node-and-cli": ("Ch. 2 — Node & CLI", 22, 6000),
+    "03-seed-and-spark": ("Ch. 3 — Seed & Spark", 28, 7600),
     "04-crystal-gem-prism": ("Ch. 4 — Crystal, Gem & PRISM", 26, 7200),
     "05-the-veil": ("Ch. 5 — The Veil", 22, 6000),
     "06-crystal-mesh": ("Ch. 6 — Crystal Mesh", 24, 6500),
-    "07-build-receipts": ("Ch. 7 — Build & Release Receipts", 20, 5400),
+    "07-build-and-release-receipts": ("Ch. 7 — Build & Release Receipts", 20, 5400),
     "99-appendices": ("Appendices & Index", 8, 1800),
 }
 
