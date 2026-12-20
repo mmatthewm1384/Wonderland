@@ -4,29 +4,44 @@ set -euo pipefail
 BOOK_DIR="/Users/wonderland/Wonderland/book-wonderland-7ch"
 SRC_DIR="/Users/wonderland/Wonderland/silent-silicon-md"
 OUT_DIR="${BOOK_DIR}/exports"
+CHAPTERS_DIR="${BOOK_DIR}/chapters"
+CSS_FILE="${BOOK_DIR}/aura-epub.css"
 
 mkdir -p "${OUT_DIR}"
 
-# Pre-flight: check diagram links in mapped chapters if present
-if ls "${BOOK_DIR}"/chapters/*.md >/dev/null 2>&1; then
-  grep -rnE '!\[.*\]\(.*\)' "${BOOK_DIR}/chapters" || true
+chapters=("${CHAPTERS_DIR}"/*.md(N))
+if (( ${#chapters[@]} == 0 )); then
+  print -u2 "ERROR: no chapter markdown files found in ${CHAPTERS_DIR}"
+  exit 1
 fi
 
-# Compile EPUB and PDF using the book-wonderland-7ch metadata and CSS
+grep -rnE '!\[.*\]\(.*\)' "${CHAPTERS_DIR}" || true
+
+STAGE_DIR="$(mktemp -d)"
+trap 'rm -rf "${STAGE_DIR}"' EXIT
+mkdir -p "${STAGE_DIR}/chapters"
+ln -sfn "${BOOK_DIR}/assets" "${STAGE_DIR}/assets"
+
+staged_chapters=()
+for ch in "${chapters[@]}"; do
+  staged="${STAGE_DIR}/chapters/${ch:t}"
+  sed 's|../assets/|assets/|g' "${ch}" > "${staged}"
+  staged_chapters+=("${staged}")
+done
+
 pandoc \
   "${BOOK_DIR}/metadata.yaml.md" \
-  "${BOOK_DIR}"/chapters/*.md \
-  --css="${BOOK_DIR}/aura-epub.css.md" \
-  --resource-path="${SRC_DIR}:${BOOK_DIR}" \
+  "${staged_chapters[@]}" \
+  --css="${CSS_FILE}" \
+  --resource-path="${STAGE_DIR}:${BOOK_DIR}:${SRC_DIR}" \
   -o "${OUT_DIR}/wonderland-zero-daemon.epub"
 
 pandoc \
   "${BOOK_DIR}/metadata.yaml.md" \
-  "${BOOK_DIR}"/chapters/*.md \
-  --resource-path="${SRC_DIR}:${BOOK_DIR}" \
-  -V geometry:paperwidth=6in \
-  -V geometry:paperheight=9in \
-  -V geometry:margin=0.75in \
+  "${staged_chapters[@]}" \
+  --css="${CSS_FILE}" \
+  --resource-path="${STAGE_DIR}:${BOOK_DIR}:${SRC_DIR}" \
+  --pdf-engine=weasyprint \
   -o "${OUT_DIR}/wonderland-zero-daemon.pdf"
 
 (
