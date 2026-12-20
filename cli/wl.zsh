@@ -1440,7 +1440,9 @@ book)
       ;;
     press)
       mkdir -p "$exp_dir"
-      [[ -n "$1" ]] && "$@"
+      if [[ -n "$1" ]]; then
+        "$@" || return $?
+      fi
       # --- wl-book-pdfinfo-gate (managed) ---
       local pdf_file="$exp_dir/wonderland-7ch.pdf"
       local min_pages=151
