@@ -7,7 +7,7 @@ BENCH_ROOT="${BOOK_DIR}/silent-silicon-build/benchmarks"
 RUN_TS="$(date -u +%Y%m%dT%H%M%SZ)"
 RUN_DIR="${BENCH_ROOT}/${RUN_TS}"
 RESULTS_FILE="${RUN_DIR}/results.jsonl"
-TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/wl_unknown_suite_XXXXXX")"
+tmp_base="${TMPDIR:-/tmp}"; tmp_base="${tmp_base%/}"; TMP_DIR="$(mktemp -d "${tmp_base}/wl_unknown_suite_XXXXXX")"
 
 mkdir -p "${RUN_DIR}"
 : > "${RESULTS_FILE}"
@@ -271,44 +271,95 @@ if [[ -n "${vfkit_bin}" && -f "${kernel_img}" && -f "${initrd_img}" && -f "${gue
     --bootloader "linux,kernel=${kernel_img},initrd=${initrd_img},cmdline=console=hvc0 quiet" \
     --device "virtio-blk,path=${guest_img}" \
     --device "virtio-fs,sharedDir=${share_dir},mountTag=wlshare" \
-    --device "virtio-vsock,port=1024,socketURL=${vsock_sock}" \
+    --device "virtio-vsock,port=1024,socketURL=${vsock_sock},listen" \
     >"${RUN_DIR}/vfkit_transport.out" 2>"${RUN_DIR}/vfkit_transport.err" &
   VM_PID=$!
 
   sock_ready=false
-  for _ in {1..40}; do
+  sock_poll_t0="$(now_ns)"
+  sock_ready_elapsed_ms=0
+  for _ in {1..100}; do
     if [[ -S "${vsock_sock}" ]]; then
       sock_ready=true
       break
     fi
     sleep 0.1
   done
+  sock_ready_elapsed_ms="$(( ($(now_ns) - sock_poll_t0) / 1000000 ))"
+
+  vfkit_pid_alive=false
+  if [[ -n "${VM_PID:-}" ]] && kill -0 "${VM_PID}" 2>/dev/null; then
+    vfkit_pid_alive=true
+  fi
 
   rtt_rc=1
   rtt_json='"reason":"vsock_socket_not_bound_or_guest_listener_inactive"'
-  if [[ "${sock_ready}" == "true" ]]; then
+  if [[ "${sock_ready}" == "true" || "${vfkit_pid_alive}" == "true" ]]; then
     set +e
-    rtt_out="$(python3 - "${vsock_sock}" <<'PY'
-import json, socket, sys, time
-sock_path = sys.argv[1]
+    rtt_out="$(python3 - "${vsock_sock}" "${vfkit_pid_alive}" "${sock_ready}" "${sock_ready_elapsed_ms}" <<'PY'
+import json, os, socket, sys, time
+sock_path, pid_raw, sock_ready_raw, elapsed_raw = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
+pid_alive = pid_raw == "true"
+sock_ready = sock_ready_raw == "true"
+sock_ready_elapsed_ms = int(elapsed_raw) if elapsed_raw.isdigit() else 0
+payload = {
+    "sock_ready": sock_ready,
+    "sock_ready_elapsed_ms": sock_ready_elapsed_ms,
+    "vfkit_pid_alive": pid_alive,
+}
 s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
 s.settimeout(1.5)
 t0 = time.monotonic_ns()
-s.connect(sock_path)
-s.sendall(b"CONNECT 1024\n")
-ack = s.recv(64)
-s.sendall(b"PING_WL_PROBE\n")
-pong = s.recv(64)
-dt_ms = (time.monotonic_ns() - t0) / 1_000_000.0
-s.close()
-print(json.dumps({"ack": ack.decode("utf-8", "replace").strip(), "pong": pong.decode("utf-8", "replace").strip(), "rtt_ms": round(dt_ms, 3)})[1:-1])
+try:
+    s.connect(sock_path)
+    s.sendall(b"CONNECT 1024\n")
+    ack = s.recv(64)
+    s.sendall(b"PING_WL_PROBE\n")
+    pong = s.recv(64)
+    dt_ms = (time.monotonic_ns() - t0) / 1_000_000.0
+    payload.update({
+        "ack": ack.decode("utf-8", "replace").strip(),
+        "pong": pong.decode("utf-8", "replace").strip(),
+        "rtt_ms": round(dt_ms, 3),
+    })
+    print(json.dumps(payload)[1:-1])
+except OSError as exc:
+    reason = "missing_host_unix_inode" if exc.errno == 2 else "socket_error"
+    payload.update({
+        "reason": reason,
+        "error_class": type(exc).__name__,
+        "errno": exc.errno,
+        "error": str(exc),
+    })
+    print(json.dumps(payload)[1:-1])
+    sys.exit(1)
+finally:
+    s.close()
 PY
 )"
     rtt_rc=$?
     set -e
-    if [[ "${rtt_rc}" -eq 0 ]]; then
+    if [[ -n "${rtt_out}" ]]; then
       rtt_json="${rtt_out}"
     fi
+  else
+    vfkit_pid_alive=false
+    if [[ -n "${VM_PID:-}" ]] && kill -0 "${VM_PID}" 2>/dev/null; then
+      vfkit_pid_alive=true
+    fi
+    err_tail="$(tail -n 5 "${RUN_DIR}/vfkit_transport.err" 2>/dev/null | tr '\r\n' '  ' | sed -E 's/[[:space:]]+/ /g; s/^ //; s/ $//')"
+    rtt_json="$(python3 - "${vfkit_pid_alive}" "${err_tail}" "${sock_ready_elapsed_ms}" <<'PY'
+import json, sys
+payload = {
+    "reason": "vsock_socket_not_bound_or_guest_listener_inactive",
+    "sock_ready": False,
+    "sock_ready_elapsed_ms": int(sys.argv[3]) if sys.argv[3].isdigit() else 0,
+    "vfkit_pid_alive": sys.argv[1] == "true",
+    "vfkit_err_tail": sys.argv[2],
+}
+print(json.dumps(payload)[1:-1])
+PY
+)"
   fi
 
   kill -TERM "${VM_PID}" 2>/dev/null || true
