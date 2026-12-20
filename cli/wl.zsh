@@ -1397,6 +1397,95 @@ wl() {
       wl_health_net "${rest_args[@]}"
       return $?
       ;;
+# --- wl-book-handler (managed) ---
+book)
+  local wt="${WL_BOOK_WORKTREE:-/private/tmp/wonderland-7ch-rebuild}"
+  local book_dir="$wt/book-wonderland-7ch"
+  local diag_dir="$book_dir/assets/diagrams"
+  local exp_dir="$book_dir/exports"
+  local stage_dir="$wt/.staging/wonderland-7ch"
+  local py_diag="$wt/tools/python/wl_diagrams.py"
+  local forge_toml="$wt/tools/rust/wl-forge-core/Cargo.toml"
+  local sums_file="$exp_dir/SHA256SUMS"
+  local receipt_file="$exp_dir/release-receipt.json"
+  local sub="${1:-help}"
+  shift 2>/dev/null || true
+
+  case "$sub" in
+    synthesize)
+      mkdir -p "$diag_dir"
+      python3 "$py_diag" --out-dir "$diag_dir" "$@"
+      (cd "$diag_dir" && shasum -a 256 -c MANIFEST.sha256)
+      ;;
+    audit)
+      python3 "$py_diag" --out-dir "$diag_dir" --check
+      (cd "$diag_dir" && shasum -a 256 -c MANIFEST.sha256)
+      if grep -rnE '0\.1\.[23]' "$book_dir/chapters" 2>/dev/null; then
+        echo "FAIL: stale seed references found" >&2
+        return 1
+      fi
+      local budget_py="$wt/tools/python/audit_book_budget.py"
+      if [[ -f "$budget_py" ]]; then
+        python3 "$budget_py" --root "$wt" "$@" || return $?
+      fi
+      cargo test --manifest-path "$forge_toml"
+      ;;
+    stage)
+      mkdir -p "$stage_dir"
+      cp -R "$book_dir/chapters" "$stage_dir/" 2>/dev/null || true
+      cp -R "$diag_dir" "$stage_dir/diagrams" 2>/dev/null || true
+      ;;
+    forge)
+      cargo build --manifest-path "$forge_toml" "$@"
+      ;;
+    press)
+      mkdir -p "$exp_dir"
+      if [[ -n "$1" ]]; then
+        "$@" || return $?
+      fi
+      # --- wl-book-pdfinfo-gate (managed) ---
+      local pdf_file="$exp_dir/wonderland-7ch.pdf"
+      local min_pages=151
+      local max_pages=199
+      if ! command -v pdfinfo >/dev/null 2>&1; then
+        echo "FAIL: pdfinfo not found — install poppler to enforce page-count gate." >&2
+        return 1
+      fi
+      if [[ ! -s "$pdf_file" ]]; then
+        echo "FAIL: missing or empty PDF at $pdf_file" >&2
+        return 1
+      fi
+      local pages
+      pages="$(pdfinfo "$pdf_file" 2>/dev/null | awk '/^Pages:[[:space:]]*/ {print $2; exit}')"
+      if [[ -z "$pages" || ! "$pages" =~ '^[0-9]+$' ]]; then
+        echo "FAIL: unable to parse page count from $pdf_file" >&2
+        return 1
+      fi
+      if (( pages < min_pages || pages > max_pages )); then
+        echo "FAIL: $pdf_file has $pages pages (must be ${min_pages}-${max_pages}p)." >&2
+        return 1
+      fi
+      echo "OK: $pdf_file page count is $pages (${min_pages}-${max_pages}p target ~176p)."
+      # --- /wl-book-pdfinfo-gate ---
+      ;;
+    bundle)
+      local -a targets
+      targets=("$exp_dir"/*.epub(N) "$exp_dir"/*.pdf(N))
+      (( ${#targets[@]} > 0 )) || { echo "FAIL: no .epub/.pdf in $exp_dir" >&2; return 1; }
+      (cd "$exp_dir" && shasum -a 256 "${targets[@]:t}" > SHA256SUMS && shasum -a 256 -c SHA256SUMS)
+      ;;
+    receipt)
+      [[ -s "$sums_file" ]] || { echo "FAIL: missing $sums_file" >&2; return 1; }
+      local receipt_rel="${receipt_file#${wt%/}/}"
+      cargo run --manifest-path "$forge_toml" -- --root "$wt" --receipt "$receipt_rel"
+      ;;
+    *)
+      echo "Usage: wl book <synthesize|audit|stage|forge|press|bundle|receipt>"
+      ;;
+  esac
+  ;;
+# --- /wl-book-handler ---
+
     *)
       if (( ${#rest_args[@]} == 0 )) && _wl_lexicon_py slug "$subcmd" >/dev/null 2>&1; then
         _wl_lexicon_py slug "$subcmd"
@@ -1405,7 +1494,6 @@ wl() {
         wseek "${seek_flags[@]}" "$combined_query"
       fi
       ;;
-
   esac
 }
 wl_launch_schumanndrift() {
