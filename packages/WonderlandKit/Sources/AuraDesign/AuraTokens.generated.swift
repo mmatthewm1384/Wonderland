@@ -18,6 +18,7 @@ public enum AuraTokens {
     public static let accentFocalHover = Color(red: 0.8, green: 0.0, blue: 0.2941) // #CC004B
     public static let accentFocalSubtle = Color(red: 0.2275, green: 0.0314, blue: 0.098) // #3A0819
     public static let accentTelemetry = Color(red: 0.2196, green: 0.7412, blue: 0.9725) // #38BDF8
+    public static let accentViolet = Color(red: 0.6667, green: 0.0, blue: 1.0) // #AA00FF
     public static let statusPass = Color(red: 0.1333, green: 0.7725, blue: 0.3686) // #22C55E
     public static let statusWarn = Color(red: 0.9608, green: 0.6196, blue: 0.0431) // #F59E0B
     public static let statusFail = Color(red: 0.9373, green: 0.2667, blue: 0.2667) // #EF4444

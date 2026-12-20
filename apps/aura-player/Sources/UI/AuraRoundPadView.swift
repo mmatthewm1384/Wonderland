@@ -31,7 +31,7 @@ public enum AuraPalette {
     public static let surfaceElevated = AuraTokens.ColorToken.surfaceElevated
     public static let focalCrimson = AuraTokens.ColorToken.accentFocal
     public static let neonCyan = AuraTokens.ColorToken.accentTelemetry
-    public static let violetPulse = AuraTokens.ColorToken.accentFocalSubtle
+    public static let violetPulse = AuraTokens.ColorToken.accentViolet
     public static let emeraldActive = AuraTokens.ColorToken.statusPass
 }
 
