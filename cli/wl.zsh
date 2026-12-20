@@ -1,5 +1,11 @@
 #!/usr/bin/env zsh
 
+# Bare `wonderland` is reserved for directory navigation via Zsh AUTO_CD.
+if typeset -f wonderland >/dev/null 2>&1; then
+  unfunction wonderland
+fi
+unalias wonderland 2>/dev/null || true
+
 # Wonderland CLI (`wl`) — Word-Driven Recall, Evergreen Command Tree, `wnote` (`fzf`) & Apps Suite
 
 WONDERLAND_ROOT="${WONDERLAND_ROOT:-/Users/wonderland/Wonderland}"
