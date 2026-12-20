@@ -8,7 +8,7 @@ use serde::Deserialize;
 use serde_json::json;
 use std::env;
 use std::fs;
-use std::io::{BufRead, BufReader, Write as _};
+use std::io::{BufRead, BufReader, Read as _, Write as _};
 use std::os::unix::net::UnixStream;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
@@ -17,6 +17,7 @@ use std::time::{Duration, Instant};
 
 const DEFAULT_PROBE_TIMEOUT_MS: u64 = 10_000;
 const VSOCK_POLL_INTERVAL_MS: u64 = 25;
+const MAX_VSOCK_FRAME_BYTES: usize = 1024 * 1024; // 1 MiB fail-closed cap
 
 struct CliArgs {
     subcmd: String,
@@ -26,7 +27,7 @@ struct CliArgs {
     timeout_ms: u64,
 }
 
-#[derive(Deserialize)]
+#[derive(Debug, Deserialize)]
 struct VsockAgentResponse {
     ok: bool,
     exit_code: Option<i32>,
@@ -35,6 +36,84 @@ struct VsockAgentResponse {
     stderr: String,
     #[serde(default)]
     error: Option<String>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum ProvenanceClass {
+    VsockAttested,
+    NonProvenanceFallback,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct SessionContext {
+    transport: &'static str,
+    provenance: ProvenanceClass,
+    can_write_crystal: bool,
+}
+
+impl SessionContext {
+    fn vsock_probe() -> Self {
+        Self {
+            transport: "vsock",
+            provenance: ProvenanceClass::VsockAttested,
+            can_write_crystal: false, // Crystal writes always require Veil promotion gates
+        }
+    }
+
+    fn ssh_fallback() -> Self {
+        Self {
+            transport: "ssh_fallback",
+            provenance: ProvenanceClass::NonProvenanceFallback,
+            can_write_crystal: false,
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct ProbeReport {
+    transport_up: bool,
+    agent_attested: bool,
+    rtt_status: &'static str,
+}
+
+impl ProbeReport {
+    fn from_probe(transport_up: bool, response_ok: bool, rtt_ms: Option<u64>) -> Self {
+        match (transport_up, response_ok, rtt_ms) {
+            (true, true, Some(_)) => Self {
+                transport_up: true,
+                agent_attested: true,
+                rtt_status: "KNOWN",
+            },
+            _ => Self {
+                transport_up,
+                agent_attested: false,
+                rtt_status: "UNKNOWN",
+            },
+        }
+    }
+}
+
+fn validate_frame_bytes(len: usize, max_bytes: usize) -> Result<()> {
+    ensure!(
+        len <= max_bytes,
+        "FRAME_TOO_LARGE: vsock response {} bytes exceeds cap {} bytes",
+        len,
+        max_bytes
+    );
+    Ok(())
+}
+
+fn read_bounded_line<R: BufRead>(reader: &mut R, max_bytes: usize) -> Result<String> {
+    let mut limited = reader.take((max_bytes + 1) as u64);
+    let mut buf = String::new();
+    let n = limited
+        .read_line(&mut buf)
+        .context("failed reading bounded response from vsock socket")?;
+    if n == 0 {
+        return Ok(String::new());
+    }
+    validate_frame_bytes(buf.len(), max_bytes)?;
+    Ok(buf)
 }
 
 fn parse_args() -> Result<CliArgs> {
@@ -101,6 +180,14 @@ fn stop_pid_file(pid_path: &Path) {
                 .stdout(Stdio::null())
                 .stderr(Stdio::null())
                 .status();
+            thread::sleep(Duration::from_millis(150));
+            if is_pid_alive(pid) {
+                let _ = Command::new("kill")
+                    .args(["-KILL", &pid.to_string()])
+                    .stdout(Stdio::null())
+                    .stderr(Stdio::null())
+                    .status();
+            }
         }
     }
     let _ = fs::remove_file(pid_path);
@@ -193,7 +280,12 @@ fn cmd_status(spark_dir: &Path) -> Result<()> {
         Some(pid) => format!("stale(pid={pid})"),
         None => "stopped".to_string(),
     };
-    println!("spark_dir={}\ngvproxy={}\nvfkit={}", spark_dir.display(), gv_state, vm_state);
+    println!(
+        "spark_dir={}\ngvproxy={}\nvfkit={}",
+        spark_dir.display(),
+        gv_state,
+        vm_state
+    );
     Ok(())
 }
 
@@ -358,7 +450,7 @@ fn wait_for_vsock_socket(
     }
 }
 
-fn resolve_shell_transport(cfg: &SparkConfig, paths: &RuntimePaths) -> Result<(String, Vec<String>)> {
+fn resolve_shell_transport(cfg: &SparkConfig, paths: &RuntimePaths) -> Result<(String, Vec<String>, SessionContext)> {
     if cfg.vsock.enabled && paths.vsock_path.exists() {
         let exe = env::current_exe()
             .unwrap_or_else(|_| PathBuf::from("wonderland-spark"))
@@ -383,6 +475,7 @@ fn resolve_shell_transport(cfg: &SparkConfig, paths: &RuntimePaths) -> Result<(S
                 "--cmd".to_string(),
                 probe_cmd,
             ],
+            SessionContext::vsock_probe(),
         ));
     }
 
@@ -407,10 +500,11 @@ fn resolve_shell_transport(cfg: &SparkConfig, paths: &RuntimePaths) -> Result<(S
                 fwd.host_port.to_string(),
                 format!("root@{}", fwd.host_ip),
                 format!(
-                    "export WL_SPARK_NAME=\"{name}\"; if [ -r /etc/profile.d/wonderland-prompt.sh ]; then . /etc/profile.d/wonderland-prompt.sh; fi; exec sh -l",
+                    "export WL_SPARK_NAME=\"{name}\" WL_PROVENANCE=NON_PROVENANCE; if [ -r /etc/profile.d/wonderland-prompt.sh ]; then . /etc/profile.d/wonderland-prompt.sh; fi; exec sh -l",
                     name = cfg.spark.name.replace('"', "")
                 ),
             ],
+            SessionContext::ssh_fallback(),
         ));
     }
 
@@ -449,77 +543,33 @@ fn cmd_probe_vsock(spark_dir: &Path, cmd_opt: Option<String>, timeout_ms: u64) -
         )
     });
 
+    stream
+        .set_read_timeout(Some(Duration::from_millis(timeout_ms.max(100) + 1000)))
+        .context("failed setting vsock socket read timeout")?;
+    stream
+        .set_write_timeout(Some(Duration::from_millis(2000)))
+        .context("failed setting vsock socket write timeout")?;
+
+    let req_line = format!(
+        "{}\n",
+        json!({
+            "cmd": probe_cmd,
+            "timeout_ms": timeout_ms,
+        })
+    );
+
     let start = Instant::now();
-
-    stream
-        .set_read_timeout(Some(Duration::from_millis(timeout_ms.max(100) + 1000)))
-        .context("failed setting vsock socket read timeout")?;
-    stream
-        .set_write_timeout(Some(Duration::from_millis(2000)))
-        .context("failed setting vsock socket write timeout")?;
-
-    let req_line = format!(
-        "{}\n",
-        json!({
-            "cmd": probe_cmd,
-            "timeout_ms": timeout_ms,
-        })
-    );
     stream
         .write_all(req_line.as_bytes())
         .context("failed writing request to vsock socket")?;
     stream.flush().context("failed flushing vsock socket")?;
 
     let mut reader = BufReader::new(&stream);
-    let mut resp_line = String::new();
-    let read_bytes = reader
-        .read_line(&mut resp_line)
-        .context("failed reading response from vsock socket")?;
-    let elapsed_ms = start.elapsed().as_secs_f64() * 1000.0;
-    if read_bytes == 0 {
-        bail!(
-            "vsock probe received EOF (0 bytes) from {} after {:.3}ms",
-            paths.vsock_path.display(),
-            elapsed_ms
-        );
-    }
-    println!(
-        "vsock_probe: ok elapsed_ms={:.3} bytes={} raw={}",
-        elapsed_ms,
-        read_bytes,
-        resp_line.trim_end()
-    );
-
-
-    let mut stream = wait_for_vsock_socket(&cfg.spark.name, &paths, timeout_ms)?;
-    stream
-        .set_read_timeout(Some(Duration::from_millis(timeout_ms.max(100) + 1000)))
-        .context("failed setting vsock socket read timeout")?;
-    stream
-        .set_write_timeout(Some(Duration::from_millis(2000)))
-        .context("failed setting vsock socket write timeout")?;
-
-    let req_line = format!(
-        "{}\n",
-        json!({
-            "cmd": probe_cmd,
-            "timeout_ms": timeout_ms,
-        })
-    );
-    stream
-        .write_all(req_line.as_bytes())
-        .context("failed writing request to vsock socket")?;
-    stream.flush().context("failed flushing vsock socket")?;
-
-    let mut reader = BufReader::new(&stream);
-    let mut resp_line = String::new();
-    let read_bytes = reader
-        .read_line(&mut resp_line)
-        .context("failed reading response from vsock socket")?;
+    let resp_line = read_bounded_line(&mut reader, MAX_VSOCK_FRAME_BYTES)?;
     let elapsed_ms = start.elapsed().as_secs_f64() * 1000.0;
 
     ensure!(
-        read_bytes > 0,
+        !resp_line.is_empty(),
         "EOF with empty response from vsock socket {}",
         paths.vsock_path.display()
     );
@@ -531,11 +581,15 @@ fn cmd_probe_vsock(spark_dir: &Path, cmd_opt: Option<String>, timeout_ms: u64) -
         )
     })?;
 
+    let report = ProbeReport::from_probe(true, resp.ok && !resp.timed_out, Some(elapsed_ms as u64));
+
     println!(
-        "vsock_probe: spark={} port={} elapsed_ms={:.3} ok={} timed_out={} exit_code={:?} error={:?}",
+        "vsock_probe: spark={} port={} elapsed_ms={:.3} rtt_status={} agent_attested={} ok={} timed_out={} exit_code={:?} error={:?}",
         cfg.spark.name,
         cfg.vsock.agent_port,
         elapsed_ms,
+        report.rtt_status,
+        report.agent_attested,
         resp.ok,
         resp.timed_out,
         resp.exit_code,
@@ -571,7 +625,14 @@ fn cmd_shell(spark_dir: &Path) -> Result<()> {
         vm_pid
     );
 
-    let (shell_program, shell_args) = resolve_shell_transport(&cfg, &paths)?;
+    let (shell_program, shell_args, ctx) = resolve_shell_transport(&cfg, &paths)?;
+    if ctx.provenance == ProvenanceClass::NonProvenanceFallback {
+        eprintln!(
+            "WARNING: spark={} session provenance=NON_PROVENANCE transport={} crystal_write=false",
+            cfg.spark.name, ctx.transport
+        );
+    }
+
     let mut argv = Vec::with_capacity(1 + shell_args.len());
     argv.push(shell_program);
     argv.extend(shell_args);
@@ -610,5 +671,44 @@ fn main() -> Result<()> {
                 "unknown subcommand '{other}'; expected validate|up|shell|probe-vsock|down|status|health"
             )
         }
+    }
+}
+
+#[cfg(test)]
+mod trust_boundary_tests {
+    use super::*;
+    use std::io::Cursor;
+
+    #[test]
+    fn probe_timeout_preserves_unknown_rtt() {
+        let report = ProbeReport::from_probe(true, false, None);
+        assert!(!report.agent_attested);
+        assert_eq!(report.rtt_status, "UNKNOWN");
+    }
+
+    #[test]
+    fn bounded_reader_rejects_oversized_frame() {
+        let oversized = format!("{}\n", "x".repeat(MAX_VSOCK_FRAME_BYTES + 1));
+        let mut reader = BufReader::new(Cursor::new(oversized.into_bytes()));
+        let err = read_bounded_line(&mut reader, MAX_VSOCK_FRAME_BYTES)
+            .expect_err("oversized frame must fail closed");
+        assert!(err.to_string().contains("FRAME_TOO_LARGE"));
+    }
+
+    #[test]
+    fn bounded_reader_accepts_valid_json_frame() {
+        let line = "{\"ok\":true,\"exit_code\":0,\"timed_out\":false,\"stdout\":\"ok\\n\",\"stderr\":\"\"}\n";
+        let mut reader = BufReader::new(Cursor::new(line.as_bytes()));
+        let got = read_bounded_line(&mut reader, MAX_VSOCK_FRAME_BYTES).expect("valid frame");
+        let parsed: VsockAgentResponse = serde_json::from_str(got.trim()).expect("valid JSON");
+        assert!(parsed.ok);
+        assert_eq!(parsed.exit_code, Some(0));
+    }
+
+    #[test]
+    fn ssh_fallback_is_non_provenance_and_read_only_for_crystal() {
+        let ctx = SessionContext::ssh_fallback();
+        assert_eq!(ctx.provenance, ProvenanceClass::NonProvenanceFallback);
+        assert!(!ctx.can_write_crystal);
     }
 }
