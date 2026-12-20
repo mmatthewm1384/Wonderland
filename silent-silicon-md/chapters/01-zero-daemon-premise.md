@@ -42,7 +42,7 @@ execution intentional, observable, and cleanly recoverable.
   On-demand invocation must never silently leave orphan processes, stale
   sockets, or unmounted volumes behind when a command finishes or fails.
 
-- **Open Benchmarks (UNKNOWN):** Exact wall-clock latency deltas and
+- **Measured Deltas (`KNOWN`) & Remaining Open Comparisons (`UNKNOWN`):** One-shot vs. transient UDS latency (`zero_daemon_oneshot_50x`: `146 ms` vs. `resident_daemon_uds_50x`: `42 ms` on `2026-12-01`) and `Mac16,12` idle (`80–136 mW`) vs. active (`8696–9585 mW`) `powermetrics` bands (`2026-12-14`) are `KNOWN`; remaining unmeasured per-workflow deltas remain `UNKNOWN`.
   energy draw comparisons between persistent daemonized workers and
   cold/warm vfkit micro-VM invocations across specific workloads on M4
   hardware remain to be measured in dedicated benchmark runs.
@@ -262,6 +262,6 @@ Visual motifs from `silent-silicone-artwork.png` depict a quiet subterranean cor
   \[\[research/benchmarks-and-traces\|Benchmarks, Traces & Hardware
   Notes]].
 
-- Record open timing/power comparisons as UNKNOWN in
+- Keep any unmeasured timing/power comparisons marked `UNKNOWN` in
   \[\[research/claims-and-evidence\|Evidence Ledger (KNOWN / INFERRED /
   PROPOSED / UNKNOWN)]] until measured on M4 hardware.

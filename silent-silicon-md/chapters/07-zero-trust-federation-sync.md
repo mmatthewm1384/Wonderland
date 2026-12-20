@@ -44,7 +44,7 @@ continuous connectivity.
   pass through clear boundary checks before mutating sensitive or
   authoritative local state.
 
-- **Open Benchmarks (UNKNOWN):** Real-world peer sync transfer speeds,
+- **Measured Mesh Probe (`KNOWN`) vs. Peer Sync Reconciliation (`UNKNOWN`):** Direct `tailscale ping` RTT (`14 ms` from `matthews-macbook-air` `100.88.221.89` to `iphone171` `100.88.17.32` on `2026-12-14`) is `KNOWN`; real-world peer sync transfer speeds and end-to-end Syncthing reconciliation timing remain `UNKNOWN`.
   reconciliation times after extended offline periods, and mesh
   connection overhead across macOS 27.0 and iOS 27.0 devices remain to
   be measured in dedicated runs.
@@ -249,7 +249,7 @@ Incoming bundles and peer transfers should land in a dedicated quarantine stagin
 
 - Link supporting notes with
   \[\[research/benchmarks-and-traces\|Benchmarks, Traces & Hardware
-  Notes]] once offline/online sync timings are measured (UNKNOWN).
+  Notes]] (`KNOWN` for `14 ms` Tailscale ping RTT; end-to-end offline/online peer sync timings `UNKNOWN`).
 
 - Cross-reference \[\[chapters/08-secret-hygiene-keychain-profiles\|08 —
   Secret Hygiene, Keychain Isolation & Configuration Profiles]] for

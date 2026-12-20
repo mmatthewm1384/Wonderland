@@ -1,0 +1,7 @@
+{"ts": "20261215T212051Z", "metric": "virtio_vsock_active_rtt", "status": "UNKNOWN", "elapsed_ms": 0.005, "detail": "missing_sock:/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock"}
+{"ts": "20261215T212051Z", "metric": "nerdctl_probe_ms", "status": "UNKNOWN", "elapsed_ms": 0.006, "detail": "missing_sock:/Users/wonderland/Wonderland/sparks/debian-trixie-core/run/vsock-agent.sock"}
+{"ts": "20261215T212051Z", "metric": "virtio_fs_host_fsync_rtt_ms", "status": "KNOWN", "elapsed_ms": 0.14, "detail": "host_only_write_fsync_read_unlink"}
+{"ts": "20261215T212051Z", "metric": "virtio_fs_guest_rtt_ms", "status": "UNKNOWN", "elapsed_ms": 0.0, "detail": "guest_mount_roundtrip_not_executed"}
+{"ts": "20261215T212051Z", "metric": "m4_powermetrics_sample_ms", "status": "UNKNOWN", "elapsed_ms": 18.6, "detail": "rc=1:sudo_or_pm_unavailable"}
+{"ts": "20261215T212051Z", "metric": "native_blake3_throughput", "status": "UNKNOWN", "elapsed_ms": 0.109, "detail": "b3sum=None,img_exists=True"}
+{"ts": "20261215T212052Z", "metric": "keychain_mobileconfig_verify_ms", "status": "KNOWN", "elapsed_ms": 807.702, "detail": "profiles_dir=/Users/wonderland/Wonderland/infra/ios-profiles/dist"}

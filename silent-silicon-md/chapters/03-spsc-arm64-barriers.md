@@ -45,7 +45,7 @@ barrier elision.
   host-guest shared memory also requires explicit mapping, lifetime, and
   alignment invariants.
 
-- **Open Benchmarks (UNKNOWN):** Concrete throughput, p99/p99.9 latency,
+- **Measured Tail Latency (`KNOWN`, `2026-12-14`–`2026-12-15`) & Open Sweep (`UNKNOWN`):** SPSC `p50`/`p99`/`p99.9` tail latency across `64 B`–`65536 B` was measured in `spsc_arm64_tail_scaling` (`2026-12-14`) and `spsc_sweep` (`2026-12-15`, `p50` `0.042–3.667 µs`, `p99` `0.084–8.500 µs`, `p999` `0.125–18.084 µs`); broader multi-layout/multi-payload sweeps remain `UNKNOWN` until executed.
   and false-sharing / cache-line alignment impact across payload sizes
   and thread/boundary placements on the M4 remain to be measured in
   dedicated benchmark runs.
@@ -285,7 +285,7 @@ In a Single-Producer Single-Consumer ring buffer, placing write and read indices
 - Link supporting notes with
   \[\[research/benchmarks-and-traces\|Benchmarks, Traces & Hardware
   Notes]] once M4 ring latency and cache-line measurements are
-  recorded (UNKNOWN).
+  recorded (`KNOWN` for `spsc_arm64_tail_scaling` and `spsc_sweep`; broader sweeps `UNKNOWN`).
 
 - Cross-reference \[\[chapters/04-merkle-dag-and-ttls\|04 — Merkle-DAG
   Ledgers, TTLs & Sovereign Vaults]] for how ephemeral streams

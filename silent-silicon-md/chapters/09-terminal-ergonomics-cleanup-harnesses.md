@@ -42,7 +42,7 @@ recover.
   when purging temporary/scratch state or cycling micro-VM/storage
   resources.
 
-- **Open Benchmarks (UNKNOWN):** Shell startup latency, fzf/Zsh workflow
+- **Measured Shell & Cleanup Probes (`KNOWN`) vs. Widget Cycle (`UNKNOWN`):** Interactive Zsh startup (`mean 206.802 ms`, `median 202.371 ms` on `2026-12-05`) and `flow_free_purge.cpython-315.pyc --dry-run` (`0.043s` total on `2026-12-14`) are `KNOWN`; `flow_free_purge.py` / `Ctrl+X f` live widget cycle latency and unmeasured
   responsiveness, and on-demand cleanup harness execution times on macOS
   27.0 + M4 hardware remain to be measured in dedicated benchmark runs.
 
@@ -267,6 +267,6 @@ At the end of the day, the measure of a zero-daemon architecture is how little o
 
 - Link supporting notes with
   \[\[research/benchmarks-and-traces\|Benchmarks, Traces & Hardware
-  Notes]] once Zsh/cleanup harness timings are measured (UNKNOWN).
+  Notes]] (`KNOWN` for interactive Zsh startup and dry-run purge timing; live `Ctrl+X f` widget cycle latency `UNKNOWN`).
 
 - Revisit \[\[00-MOC-V3\|00-MOC-V3]] to track all nine chapters

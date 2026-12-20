@@ -1,4 +1,5 @@
 import SwiftUI
+import AuraDesign
 
 public struct AuraRoundPadModel: Identifiable, Equatable {
     public let id: Int
@@ -26,12 +27,12 @@ public struct AuraRoundPadModel: Identifiable, Equatable {
 }
 
 public enum AuraPalette {
-    public static let obsidianBase = Color(red: 0x05 / 255.0, green: 0x07 / 255.0, blue: 0x0A / 255.0)
-    public static let surfaceElevated = Color(red: 0x0B / 255.0, green: 0x0F / 255.0, blue: 0x16 / 255.0)
-    public static let focalCrimson = Color(red: 0xB0 / 255.0, green: 0x00 / 255.0, blue: 0x40 / 255.0)
-    public static let neonCyan = Color(red: 0x00 / 255.0, green: 0xF0 / 255.0, blue: 0xFF / 255.0)
-    public static let violetPulse = Color(red: 0xAA / 255.0, green: 0x00 / 255.0, blue: 0xFF / 255.0)
-    public static let emeraldActive = Color(red: 0x00 / 255.0, green: 0xFF / 255.0, blue: 0x66 / 255.0)
+    public static let obsidianBase = AuraTokens.ColorToken.surfaceCanvas
+    public static let surfaceElevated = AuraTokens.ColorToken.surfaceElevated
+    public static let focalCrimson = AuraTokens.ColorToken.accentFocal
+    public static let neonCyan = AuraTokens.ColorToken.accentTelemetry
+    public static let violetPulse = AuraTokens.ColorToken.accentViolet
+    public static let emeraldActive = AuraTokens.ColorToken.statusPass
 }
 
 public struct AuraRoundPadView: View {

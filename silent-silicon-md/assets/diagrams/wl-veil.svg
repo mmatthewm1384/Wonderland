@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="VEIL ISOLATION BOUNDARY">
+  <defs>
+    <pattern id="aura-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1B2130" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B00040"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#0B0D12"/>
+  <rect width="1200" height="675" fill="url(#aura-grid)" opacity="0.65"/>
+  <rect x="36" y="36" width="1128" height="603" rx="14" fill="none" stroke="#2A3142" stroke-width="1.5"/>
+  <rect x="36" y="36" width="10" height="603" rx="4" fill="#B00040"/>
+  <rect x="76" y="72" width="110" height="32" rx="6" fill="#3A0A1D" stroke="#B00040" stroke-width="1.2"/>
+  <text x="131" y="94" fill="#F3F5F8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle">CH. 05</text>
+  <rect x="202" y="72" width="250" height="32" rx="6" fill="#131722" stroke="#2E8B57" stroke-width="1.2"/>
+  <text x="327" y="94" fill="#F3F5F8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" text-anchor="middle">KNOWN</text>
+  <text x="76" y="152" fill="#F3F5F8" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" letter-spacing="0.5">VEIL ISOLATION BOUNDARY</text>
+  <text x="76" y="190" fill="#9AA4B8" font-family="system-ui, -apple-system, sans-serif" font-size="18">Containment &amp; recovery without mutating parent Seed or host main</text>
+  <line x1="426" y1="327" x2="772" y2="327" stroke="#B00040" stroke-width="2.5" marker-end="url(#arrow-crimson)"/>
+  <text x="600.0" y="313" fill="#9AA4B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" text-anchor="middle">isolated</text>
+  <line x1="1096" y1="327" x2="437" y2="327" stroke="#B00040" stroke-width="2.5" marker-end="url(#arrow-crimson)"/>
+  <text x="767.5" y="313" fill="#9AA4B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" text-anchor="middle">containment</text>
+  <rect x="110" y="250" width="310" height="155" rx="12" fill="#131722" stroke="#2A3142" stroke-width="1.5"/>
+  <rect x="110" y="250" width="310" height="8" rx="4" fill="#B00040"/>
+  <text x="132" y="306" fill="#F3F5F8" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">Parent Seed</text>
+  <text x="132" y="352" fill="#9AA4B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">Read-only baseline</text>
+  <rect x="445" y="250" width="310" height="155" rx="12" fill="#131722" stroke="#B00040" stroke-width="2.5"/>
+  <rect x="445" y="250" width="310" height="8" rx="4" fill="#B00040"/>
+  <text x="467" y="306" fill="#F3F5F8" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">Veil Fence</text>
+  <text x="467" y="352" fill="#9AA4B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">No secret bleed / trap teardown</text>
+  <rect x="780" y="250" width="310" height="155" rx="12" fill="#131722" stroke="#2A3142" stroke-width="1.5"/>
+  <rect x="780" y="250" width="310" height="8" rx="4" fill="#B00040"/>
+  <text x="802" y="306" fill="#F3F5F8" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">Scratch Spark</text>
+  <text x="802" y="352" fill="#9AA4B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">Disposable worktree</text>
+  <line x1="76" y1="565" x2="1124" y2="565" stroke="#2A3142" stroke-width="1"/>
+  <text x="76" y="603" fill="#9AA4B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">main pinned at silent-silicon-v1.0.0-r2; worktrees stay isolated</text>
+  <text x="1124" y="603" fill="#B00040" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" text-anchor="end">AURA #B00040</text>
+</svg>

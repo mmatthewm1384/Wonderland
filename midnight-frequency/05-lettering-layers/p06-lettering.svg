@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1988" height="3075" viewBox="0 0 1988 3075">
+  <title>Midnight Frequency — P06 Lettering Layer</title>
+  <g id="safe-zone" fill="none" stroke="#6E7485" stroke-width="2" stroke-dasharray="10 10" opacity="0.28">
+    <rect x="112" y="112" width="1764" height="2851"/>
+  </g>
+  <g id="caption">
+    <rect x="140" y="150" width="460" height="74" fill="#07080B" fill-opacity="0.9" stroke="#B00040" stroke-width="3"/>
+    <text x="174" y="198" font-family="JetBrains Mono, monospace" font-size="30" fill="#F2F3F7" letter-spacing="1.5">EASTSIDE.</text>
+  </g>
+  <g id="diegetic-signage" font-family="JetBrains Mono, monospace" font-size="26">
+    <text x="160" y="320" fill="#B00040" opacity="0.95" letter-spacing="2">0.2 MI — BEARING 092°</text>
+    <text x="160" y="372" fill="#B00040" opacity="0.95" letter-spacing="2">HAWTHORNE / 39TH -&gt;</text>
+  </g>
+  <g id="sfx" font-family="Space Grotesk, sans-serif" font-size="40" font-style="italic" font-weight="700">
+    <text x="1808" y="2715" fill="#F2F3F7" opacity="0.82" text-anchor="end">tck.</text>
+    <text x="1808" y="2781" fill="#F2F3F7" opacity="0.82" text-anchor="end">WHOOSH—</text>
+  </g>
+</svg>

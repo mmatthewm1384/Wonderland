@@ -45,7 +45,7 @@ accumulating silently.
   well-defined mount/unmount boundaries across internal and external
   drives.
 
-- **Open Measurements (UNKNOWN):** Full-corpus hashing throughput,
+- **Measured Hashing (`KNOWN`) & Full-Corpus BLAKE3 (`UNKNOWN`):** Corpus SHA-256 (`sha256_corpus_500x` on `2026-12-05`, `manuscript_corpus_sha256` and `merkle_dag_corpus_lineage` on `2026-12-14`) and `1024.0 MB` `native_blake3_throughput` (`2754.06 MB/s` in `371.815 ms` on `2026-12-15T212313Z`) are `KNOWN`; full-corpus chunked `b3sum` across `16,545` files (`17,081,591,662` bytes / `16,290.275 MiB`) is `KNOWN` (`13,655.977 ms`, `1,192.9 MiB/s` / `1,250.85 MB/s`, run `blake3_chunked_20261215_175326`).
   Merkle-DAG verification timings, and external SSD read/write profiles
   across large artifact sets on M4 hardware remain to be recorded in
   dedicated benchmark notes.
@@ -279,7 +279,7 @@ SHA-256 suits broad interoperability and standardized verification across tools,
 - Link supporting notes with
   \[\[research/benchmarks-and-traces\|Benchmarks, Traces & Hardware
   Notes]] once M4 SHA-256/BLAKE3 and external SSD throughput numbers
-  are recorded (UNKNOWN).
+  are recorded (`KNOWN` for corpus SHA-256 and `1024.0 MB` `native_blake3_throughput`; full-corpus BLAKE3 remains `UNKNOWN`).
 
 - Cross-reference \[\[chapters/05-verification-and-recovery\|05 —
   Reproducible Verification & Clean Rollback]] for end-to-end

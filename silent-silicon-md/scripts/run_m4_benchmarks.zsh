@@ -24,7 +24,7 @@ text = p.read_text(encoding="utf-8")
 bad_links = [
     f"  line {i}: {line}"
     for i, line in enumerate(text.splitlines(), 1)
-    if re.search(r"[[|]]|\\\[\vert{}\\\]", line)
+    if re.search(r"\[|\]|\|\\\[|\\\]|\{|\}", line)
 ]
 if bad_links:
     raise SystemExit("Stray wikilink/escape markers found:\n" + "\n".join(bad_links))

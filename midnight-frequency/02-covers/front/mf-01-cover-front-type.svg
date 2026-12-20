@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1988" height="3075" viewBox="0 0 1988 3075">
+  <title>Midnight Frequency — Front Cover Typography</title>
+  <g id="safe-zone" fill="none" stroke="#6E7485" stroke-width="2" stroke-dasharray="10 10" opacity="0.35">
+    <rect x="112" y="112" width="1764" height="2851"/>
+  </g>
+  <g id="issue-badge">
+    <rect x="140" y="150" width="320" height="58" rx="4" fill="#B00040"/>
+    <text x="300" y="190" font-family="JetBrains Mono, monospace" font-size="28" font-weight="600"
+          fill="#F2F3F7" text-anchor="middle" letter-spacing="3">ISSUE 01 // PDX</text>
+  </g>
+  <g id="title-lockup">
+    <!-- Subtle crimson chromatic offset -->
+    <text x="144" y="424" font-family="Space Grotesk, sans-serif" font-size="168" font-weight="800"
+          fill="#B00040" opacity="0.85" letter-spacing="10">MIDNIGHT</text>
+    <text x="140" y="420" font-family="Space Grotesk, sans-serif" font-size="168" font-weight="800"
+          fill="#F2F3F7" letter-spacing="10">MIDNIGHT</text>
+    <rect x="140" y="454" width="1708" height="6" fill="#B00040"/>
+    <text x="144" y="604" font-family="Space Grotesk, sans-serif" font-size="136" font-weight="800"
+          fill="#B00040" opacity="0.85" letter-spacing="14">FREQUENCY</text>
+    <text x="140" y="600" font-family="Space Grotesk, sans-serif" font-size="136" font-weight="800"
+          fill="#F2F3F7" letter-spacing="14">FREQUENCY</text>
+    <text x="142" y="660" font-family="JetBrains Mono, monospace" font-size="28"
+          fill="#A6ABB8" letter-spacing="4">OLD TOWN -&gt; FOREST PARK // 00:00 PST</text>
+  </g>
+  <g id="corner-telemetry">
+    <circle cx="1348" cy="2915" r="8" fill="#B00040"/>
+    <text x="1368" y="2924" font-family="JetBrains Mono, monospace" font-size="22"
+          fill="#6E7485" letter-spacing="2">SPAN-B // SURGE +1.4M // OFF-NET</text>
+  </g>
+</svg>

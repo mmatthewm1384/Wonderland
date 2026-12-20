@@ -40,7 +40,7 @@ disposable without leaving stray background services behind.
   and SanDisk Extreme), supporting copy-on-write cloning, explicit
   mounts, and clean teardown when a micro-VM exits.
 
-- **Open Measurements (UNKNOWN):** Exact cold-boot and warm-cache
+- **Measured Lifecycle & Boot Timings (`KNOWN`) vs. Guest Init/Socket (`UNKNOWN`):** `vfkit` boot/teardown timings (`6035–6040 ms` on `2026-12-01`; `6051 ms` `virtio-fs` / `6040 ms` `virtio-vsock` on `2026-12-01`; `6046 ms` on `golden-debian-trixie-0.1.2.img` on `2026-12-14`) and `10`-run `up_ms` (`mean 36.91 ms`) / `health_ms` (`mean 112.01 ms`) on `2026-12-15` are `KNOWN`; guest-side `virtio_vsock_active_rtt`, `nerdctl_probe_ms`, and `virtio_fs_guest_rtt_ms` remain `UNKNOWN` (`missing_sock:.../run/vsock-agent.sock` and absent `/sbin/init` in `rootfs-trixie-arm64.raw`).
   startup latency distributions for vfkit Debian trixie micro-VMs under
   varying vCPU/memory allocations and disk image layouts on M4 hardware
   remain to be recorded in dedicated benchmark notes.
@@ -260,7 +260,7 @@ Structured control messages and point-to-point streams fit `virtio-vsock` cleanl
 - Link supporting notes with
   \[\[research/benchmarks-and-traces\|Benchmarks, Traces & Hardware
   Notes]] once M4 vfkit boot and teardown timings are measured
-  (UNKNOWN).
+  (`KNOWN` for `vfkit` boot/teardown and `up_ms`/`health_ms`; guest `vsock-agent.sock` / init readiness `UNKNOWN`).
 
 - Cross-reference \[\[chapters/03-spsc-arm64-barriers\|03 — SPSC Rings &
   ARM64 Acquire/Release Barriers]] for low-overhead data movement

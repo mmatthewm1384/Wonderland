@@ -1,0 +1,13 @@
+{
+  "apiVersion": "wonderland.dev/v1",
+  "kind": "EnvironmentRules",
+  "metadata": {
+    "id": "golden-debian-trixie-0.1.4-rules"
+  },
+  "runtime": {
+    "hypervisor": "vfkit",
+    "goldenImageTag": "wonderland/golden-debian:0.1.4",
+    "goldenRootfsPath": "images/debian-golden/out/golden-debian-trixie-0.1.4.img",
+    "goldenRootfsSha256": "1a77f249432aecda9317e152f463333c7c67dd4fc9de34e5da529f6434bb6efe"
+  }
+}

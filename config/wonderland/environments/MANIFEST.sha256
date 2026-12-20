@@ -1,3 +1,9 @@
 95c2e00353206c5aaebcd81ecf64a632c160f5a80ecf539442d1c313415fef9d  candidates/golden-debian-trixie-spark.json
 001746b5b0b763d5c47e392726276af0dfb64940dd7903a2fca00a236951b272  provenance/golden-debian-trixie-0.1.0.provenance.json
 a8781d43063d914cc273d5b57e39ec92cd52f92140e6814f23bcfb59056aab2c  rules/golden-debian-trixie-0.1.0.rules.json
+dbdf78e21262482d5719849f49712803d05b43424bc51369ca2f91ce5da1e1ae  candidates/golden-debian-trixie-0.1.3-spark.json
+fc11f0b4fe0e629adcd9a1974bce4086601aac69a84d4cf1c3f764893a3b4528  provenance/golden-debian-trixie-0.1.3.provenance.json
+6d5ffb27fc0cb477714ec676aedd8261a62cc7d228aeca0beafd80bc8dd4f4a7  rules/golden-debian-trixie-0.1.3.rules.json
+9c5dd3f998201ff862b8fe4f7c43e756dec4f3fd6959c3254c310400351972bc  candidates/golden-debian-trixie-0.1.4-spark.json
+b4f3d451ff34db6ba61c3c9b89be9b5de7b345e9abdb1e84051d2c6d563a7d8d  provenance/golden-debian-trixie-0.1.4.provenance.json
+2ea5b5fc3ec5ad69b6f771b9a098e105baa4c3308cd42a67e5a176b8115aa4e2  rules/golden-debian-trixie-0.1.4.rules.json

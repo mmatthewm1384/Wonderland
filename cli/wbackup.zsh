@@ -278,7 +278,7 @@ PY_INNER
         GEMINI.md|AGENTS.md|CLAUDE.md|.cursorrules|*.md)
           category="notes"
           ;;
-        .gitconfig|.gitignore_global|.gitattributes|.npmrc|.yarnrc|.yarnrc.yml|.pypirc|.uv.toml|.claude.json|.env|.env.*|.gitignore|.dockerignore|.editorconfig|.flake8|.pylintrc|.ruff.toml|ruff.toml|rustfmt.toml|clippy.toml|.pre-commit-config.yaml|Cargo.toml|pyproject.toml|Makefile|*.mk|requirements.txt|buildkitd.toml|config.toml|podman-connections.json|bindings.json|settings.json)
+        .gitconfig|.gitignore_global|.gitattributes|.npmrc|.yarnrc|.yarnrc.yml|.pypirc|.uv.toml|.claude.json|.env|.env.*|.gitignore|.dockerignore|.editorconfig|.flake8|.pylintrc|.ruff.toml|ruff.toml|rustfmt.toml|clippy.toml|.pre-commit-config.yaml|Cargo.toml|pyproject.toml|Makefile|*.mk|requirements.txt|buildkitd.toml|config.toml|bindings.json|settings.json)
           category="cli"
           ;;
         *)
@@ -410,7 +410,6 @@ PY_INNER
     "/Users/wonderland/Wonderland/.config/gh/hosts.yml"
     "/Users/wonderland/Wonderland/.config/buildkit/buildkitd.toml"
     "/Users/wonderland/Wonderland/.config/containerd/config.toml"
-    "/Users/wonderland/Wonderland/.config/containers/podman-connections.json"
     "/Users/wonderland/Wonderland/.config/micro/bindings.json"
     "/Users/wonderland/Wonderland/.config/micro/settings.json"
     "/Users/wonderland/Wonderland/.npmrc"

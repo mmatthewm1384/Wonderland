@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3975" height="3075" viewBox="0 0 3975 3075">
+  <title>Midnight Frequency — Transit Atlas Vectors</title>
+  <g id="gutter-guide" fill="none" stroke="#6E7485" stroke-width="2" stroke-dasharray="14 10" opacity="0.35">
+    <rect x="1917" y="0" width="140" height="3075"/>
+  </g>
+  <g id="right-rail-bg">
+    <rect x="2720" y="0" width="1255" height="3075" fill="#14161D" opacity="0.88"/>
+    <line x1="2720" y1="0" x2="2720" y2="3075" stroke="#B00040" stroke-width="4"/>
+  </g>
+  <g id="hydro-shuttle-w1" fill="none" stroke="#00F0FF" stroke-width="10" stroke-linecap="round" opacity="0.9">
+    <path d="M 1180 2850 C 1220 2200, 1280 1750, 1340 1200 C 1380 820, 1460 500, 1520 180"/>
+  </g>
+  <g id="sky-rail-max-l2" fill="none" stroke="#B00040" stroke-width="14" stroke-linecap="round">
+    <path d="M 480 2350 L 980 1850 L 1460 1560 L 2180 1620 L 2540 1320"/>
+    <path d="M 980 1850 L 820 1200 L 620 760"/>
+  </g>
+  <g id="micro-mobility-tube-e" fill="none" stroke="#FF8A00" stroke-width="6" stroke-dasharray="16 10">
+    <path d="M 1460 1560 L 1980 1820 L 2480 2020"/>
+  </g>
+  <g id="hubs">
+    <circle cx="1460" cy="1560" r="24" fill="#07080B" stroke="#F2F3F7" stroke-width="6"/>
+    <circle cx="980" cy="1850" r="20" fill="#07080B" stroke="#B00040" stroke-width="6"/>
+    <circle cx="2180" cy="1620" r="20" fill="#07080B" stroke="#FF8A00" stroke-width="6"/>
+    <circle cx="620" cy="760" r="20" fill="#07080B" stroke="#2ECC71" stroke-width="6"/>
+  </g>
+</svg>
