@@ -1,0 +1,28 @@
+{
+  "diagrams": [
+    {
+      "file": "wl-crystals.svg",
+      "chapter": "CH. 04",
+      "status": "KNOWN",
+      "sha256": "ee0b7f9208f82b2671ec442ed2e8412aa75599a874df77ddbb6649f668ea4590"
+    },
+    {
+      "file": "wl-mesh.svg",
+      "chapter": "CH. 06",
+      "status": "PROPOSED / UNKNOWN",
+      "sha256": "c5d0689633beab8513f7c8328f2d7323e7b24dddff8f5737cbe934fb3dd9ee3d"
+    },
+    {
+      "file": "wl-sparks.svg",
+      "chapter": "CH. 03",
+      "status": "PARTIAL / UNKNOWN SOCKET",
+      "sha256": "708f051c2b3c2f595146d4b9752d26214bcb039ba91be3b0ea6c65ee68f13d16"
+    },
+    {
+      "file": "wl-veil.svg",
+      "chapter": "CH. 05",
+      "status": "KNOWN",
+      "sha256": "d330375e856b07fac057b336e804285282beab97026b0b754e493a0f120cb36f"
+    }
+  ]
+}

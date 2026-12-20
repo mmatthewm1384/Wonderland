@@ -6,7 +6,7 @@ status: revising
 target_words: 2500
 word_count: 2554
 tags:
-  - book/silent-silicon
+  - book/wonderland-7ch
   - book/chapter
 ---
 

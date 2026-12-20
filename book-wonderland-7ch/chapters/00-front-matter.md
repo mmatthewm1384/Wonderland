@@ -1,7 +1,7 @@
 # Colophon, Epistemic Key & AURA Legend
 
 > Edition Target: 6" × 9" monograph · 151–199 pages (~176p nominal, ~47,100 words, 22 SVGs)  
-> Baseline Lock: `main` pinned at `silent-silicon-v1.0.0-r2` (`69d6587b3`); worktree `/private/tmp/wonderland-7ch-rebuild` (`chore/ch02-supersede-0.1.2`)
+> Baseline Lock: detached Wonderland 7-chapter worktree `/private/tmp/wonderland-7ch-rebuild` (`chore/wonderland-7ch-rebuild`)
 
 ## Front-Matter Scope & Budget (~1,600 Words)
 <!-- Diagram: ../assets/diagrams/fig-00-aura-tokens.svg -->

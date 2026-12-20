@@ -1,8 +1,8 @@
 #!/usr/bin/env zsh
 set -euo pipefail
 
-BOOK_DIR="/Users/wonderland/Wonderland/book-wonderland-7ch"
-SRC_DIR="/Users/wonderland/Wonderland/silent-silicon-md"
+SCRIPT_DIR="${0:A:h}"
+BOOK_DIR="${WL_BOOK_DIR:-${SCRIPT_DIR}}"
 OUT_DIR="${BOOK_DIR}/exports"
 CHAPTERS_DIR="${BOOK_DIR}/chapters"
 CSS_FILE="${BOOK_DIR}/aura-epub.css"
@@ -20,7 +20,7 @@ grep -rnE '!\[.*\]\(.*\)' "${CHAPTERS_DIR}" || true
 STAGE_DIR="$(mktemp -d)"
 trap 'rm -rf "${STAGE_DIR}"' EXIT
 mkdir -p "${STAGE_DIR}/chapters"
-ln -sfn "${BOOK_DIR}/assets" "${STAGE_DIR}/assets"
+cp -RL "${BOOK_DIR}/assets" "${STAGE_DIR}/assets"
 
 staged_chapters=()
 for ch in "${chapters[@]}"; do
@@ -33,14 +33,14 @@ pandoc \
   "${BOOK_DIR}/metadata.yaml.md" \
   "${staged_chapters[@]}" \
   --css="${CSS_FILE}" \
-  --resource-path="${STAGE_DIR}:${BOOK_DIR}:${SRC_DIR}" \
+  --resource-path="${STAGE_DIR}:${BOOK_DIR}" \
   -o "${OUT_DIR}/wonderland-zero-daemon.epub"
 
 pandoc \
   "${BOOK_DIR}/metadata.yaml.md" \
   "${staged_chapters[@]}" \
   --css="${CSS_FILE}" \
-  --resource-path="${STAGE_DIR}:${BOOK_DIR}:${SRC_DIR}" \
+  --resource-path="${STAGE_DIR}:${BOOK_DIR}" \
   --pdf-engine=weasyprint \
   -o "${OUT_DIR}/wonderland-zero-daemon.pdf"
 

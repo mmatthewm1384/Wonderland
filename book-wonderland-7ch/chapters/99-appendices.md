@@ -14,7 +14,7 @@
 - `wl book receipt`: Emits and verifies `release-receipt.json` using a path relative to `$wt`.
 
 ## Appendix B — Receipt & Worktree Invariants (~600 Words)
-- Keep `main` unmutated at `silent-silicon-v1.0.0-r2` (`69d6587b3`).
+- Keep `main` unmutated and keep `/private/tmp/wonderland-7ch-rebuild` isolated.
 - Keep `/private/tmp/wonderland-rebuild` isolated from `/private/tmp/wonderland-7ch-rebuild`.
 - Verify `golden-debian-trixie-0.1.4.img` (`1a77f249432aecda9317e152f463333c7c67dd4fc9de34e5da529f6434bb6efe`) before trusting seed-derived claims. (KNOWN digest)
 

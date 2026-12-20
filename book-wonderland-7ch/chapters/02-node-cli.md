@@ -4,7 +4,7 @@
 
 ## 2.1 Why the Rabbit Hole Uses Worktrees (~750 words)
 <!-- Diagram: ../assets/diagrams/fig-02-worktree-map.svg -->
-- Pinned `main` at `silent-silicon-v1.0.0-r2` (`69d6587b3`).
+- Branch isolation: `chore/wonderland-7ch-rebuild` decoupled from `silent-silicon-v1.0.0-r2`.
 - Isolating `/private/tmp/wonderland-rebuild` and `/private/tmp/wonderland-7ch-rebuild`.
 - `AUTO_CD` ergonomics (`cd wonderland` -> `/Users/wonderland/Wonderland`).
 
