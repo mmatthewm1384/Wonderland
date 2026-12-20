@@ -1455,7 +1455,8 @@ book)
       ;;
     receipt)
       [[ -s "$sums_file" ]] || { echo "FAIL: missing $sums_file" >&2; return 1; }
-      cargo run --manifest-path "$forge_toml" -- --root "$wt" --receipt "book-wonderland-7ch/exports/release-receipt.json"
+      local receipt_rel="${receipt_file#${wt%/}/}"
+      cargo run --manifest-path "$forge_toml" -- --root "$wt" --receipt "$receipt_rel"
       ;;
     *)
       echo "Usage: wl book <synthesize|audit|stage|forge|press|bundle|receipt>"
