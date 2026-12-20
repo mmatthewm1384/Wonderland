@@ -29,8 +29,8 @@ printf '{"timestamp":"%s","probe":"%s","epistemic_status":"%s","exit_status":%s,
 
 # 1. Read-Only Pre-Flight Inspection
 t0="$(now_ms)"
-active_vfkit="$(pgrep -fl '[/]vfkit' | wc -l | tr -d ' ')"
-active_gvproxy="$(pgrep -fl '[/]gvproxy' | wc -l | tr -d ' ')"
+active_vfkit="$({ pgrep -fl '[/]vfkit' || true; } | wc -l | tr -d ' ')"
+active_gvproxy="$({ pgrep -fl '[/]gvproxy' || true; } | wc -l | tr -d ' ')"
 mount_count="$(mount | wc -l | tr -d ' ')"
 t1="$(now_ms)"
 append_record "readonly_host_preflight" "KNOWN" 0 "$(( t1 - t0 ))" "\"active_vfkit_procs\":${active_vfkit},\"active_gvproxy_procs\":${active_gvproxy},\"mount_entries\":${mount_count}"
@@ -40,6 +40,8 @@ t0="$(now_ms)"
 vfkit_path="$(command -v vfkit || true)"
 guest_img=""
 for cand in \
+"/Users/wonderland/Wonderland/images/debian-golden/out/golden-debian-trixie-0.1.4.img" \
+"/Users/wonderland/Wonderland/images/debian-golden/out/golden-debian-trixie-0.1.3.img" \
 "/Users/wonderland/Wonderland/images/debian-golden/out/golden-debian-trixie-0.1.2.img" \
 "/Users/wonderland/Wonderland/images/debian-golden/out/golden-debian-trixie-0.1.1.img" \
 "/Users/wonderland/Wonderland/images/debian-golden/out/golden-debian-trixie-0.1.0.img" \

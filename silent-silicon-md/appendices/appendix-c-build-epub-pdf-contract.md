@@ -31,3 +31,4 @@ set -euo pipefail
 BOOK_ROOT="${1:-/Users/Wonderland/wonderland/silent-silicon-md}"
 ls -lh "$BOOK_ROOT/exports"
 shasum -a 256 "$BOOK_ROOT/exports/silent-silicon-zero-daemon.epub" "$BOOK_ROOT/exports/silent-silicon-zero-daemon.pdf"
+```
