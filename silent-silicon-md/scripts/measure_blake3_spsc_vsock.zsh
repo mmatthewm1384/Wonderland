@@ -297,7 +297,7 @@ if [[ -n "${vfkit_bin}" && -f "${kernel_img}" && -f "${initrd_img}" && -f "${gue
   if [[ "${sock_ready}" == "true" || "${vfkit_pid_alive}" == "true" ]]; then
     set +e
     rtt_out="$(python3 - "${vsock_sock}" "${vfkit_pid_alive}" "${sock_ready}" "${sock_ready_elapsed_ms}" <<'PY'
-import json, os, socket, sys, time
+import json, socket, sys, time
 sock_path, pid_raw, sock_ready_raw, elapsed_raw = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 pid_alive = pid_raw == "true"
 sock_ready = sock_ready_raw == "true"
@@ -343,10 +343,6 @@ PY
       rtt_json="${rtt_out}"
     fi
   else
-    vfkit_pid_alive=false
-    if [[ -n "${VM_PID:-}" ]] && kill -0 "${VM_PID}" 2>/dev/null; then
-      vfkit_pid_alive=true
-    fi
     err_tail="$(tail -n 5 "${RUN_DIR}/vfkit_transport.err" 2>/dev/null | tr '\r\n' '  ' | sed -E 's/[[:space:]]+/ /g; s/^ //; s/ $//')"
     rtt_json="$(python3 - "${vfkit_pid_alive}" "${err_tail}" "${sock_ready_elapsed_ms}" <<'PY'
 import json, sys
