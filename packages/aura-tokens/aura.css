@@ -1,13 +1,13 @@
 /* Generated from tokens.json (AURA v1.0.0). Do not edit by hand. */
 :root {
-  --aura-color-surface-canvas: #08090C;
+  --aura-color-surface-canvas: #05070A;
   --aura-color-surface-elevated: #101218;
   --aura-color-surface-overlay: #161922;
   --aura-color-surface-subtle: #1C202C;
   --aura-color-text-primary: #F2F4F8;
   --aura-color-text-secondary: #A7B0C0;
   --aura-color-text-muted: #6E7787;
-  --aura-color-text-inverse: #08090C;
+  --aura-color-text-inverse: #05070A;
   --aura-color-border-hairline: #232836;
   --aura-color-border-strong: #343B4E;
   --aura-color-border-focus: #B00040;

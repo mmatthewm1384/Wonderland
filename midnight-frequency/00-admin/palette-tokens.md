@@ -1,7 +1,7 @@
 # Palette Tokens — Midnight Frequency (Issue 01)
 
-- **Obsidian Ground:** `#07080B`
-- **Smoked Charcoal:** `#14161D`
+- **Obsidian Ground:** `#05070A`
+- **Smoked Charcoal:** `#05070A`
 - **AURA Focal Crimson:** `#B00040`
 - **Electric Cyan:** `#00F0FF`
 - **Hawthorne Warm:** Magenta, burnt amber, retro tube-glow teal
