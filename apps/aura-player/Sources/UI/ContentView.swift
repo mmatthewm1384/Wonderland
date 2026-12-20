@@ -1,12 +1,13 @@
 import SwiftUI
+import AuraDesign
 import UniformTypeIdentifiers
 
 private extension Color {
-    static let auraPlayerSurfaceBg = Color(red: 0.02, green: 0.027, blue: 0.04)     // #05070A
-    static let auraPlayerFocalRed = Color(red: 0.69, green: 0.0, blue: 0.251)        // #B00040
-    static let auraPlayerVioletAccent = Color(red: 0.667, green: 0.0, blue: 1.0)      // #AA00FF
-    static let auraPlayerCyanAccent = Color(red: 0.0, green: 0.941, blue: 1.0)        // #00F0FF
-    static let auraPlayerEmeraldAccent = Color(red: 0.0, green: 1.0, blue: 0.4)        // #00FF66
+    static let auraPlayerSurfaceBg = AuraTokens.ColorToken.surfaceCanvas
+    static let auraPlayerFocalRed = AuraTokens.ColorToken.accentFocal
+    static let auraPlayerVioletAccent = AuraTokens.ColorToken.accentFocalSubtle
+    static let auraPlayerCyanAccent = AuraTokens.ColorToken.accentTelemetry
+    static let auraPlayerEmeraldAccent = AuraTokens.ColorToken.statusPass
 }
 
 public struct ContentView: View {
@@ -416,7 +417,7 @@ struct AuraVaultRowSwipeModifier: ViewModifier {
                 } label: {
                     Label("Delete", systemImage: "trash")
                 }
-                .tint(Color(red: 0.690, green: 0.000, blue: 0.251)) // #B00040
+                .tint(AuraTokens.ColorToken.accentFocal)
             }
     }
 }
@@ -485,7 +486,7 @@ private struct AuraObsidianCardStyle: ViewModifier {
     func body(content: Content) -> some View {
         content
             .padding(12)
-            .background(Color(red: 0.02, green: 0.027, blue: 0.04))
+            .background(AuraTokens.ColorToken.surfaceCanvas)
             .overlay(
                 RoundedRectangle(cornerRadius: 12)
                     .stroke(Color.white.opacity(0.08), lineWidth: 1)

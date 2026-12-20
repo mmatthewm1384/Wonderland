@@ -1,11 +1,12 @@
 import SwiftUI
+import AuraDesign
 
 extension Color {
-    static let auraVoid = Color(red: 0.02, green: 0.027, blue: 0.04)
-    static let auraCrimson = Color(red: 0.69, green: 0.0, blue: 0.251)
-    static let auraPurple = Color(red: 0.667, green: 0.0, blue: 1.0)
-    static let auraCyan = Color(red: 0.0, green: 0.941, blue: 1.0)
-    static let auraNeonGreen = Color(red: 0.0, green: 1.0, blue: 0.4)
+    static let auraVoid = AuraTokens.ColorToken.surfaceCanvas
+    static let auraCrimson = AuraTokens.ColorToken.accentFocal
+    static let auraPurple = AuraTokens.ColorToken.accentFocalSubtle
+    static let auraCyan = AuraTokens.ColorToken.accentTelemetry
+    static let auraNeonGreen = AuraTokens.ColorToken.statusPass
 }
 
 public struct AuraSoundboardView: View {
