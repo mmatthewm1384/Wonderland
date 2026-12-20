@@ -40,7 +40,7 @@ disposable without leaving stray background services behind.
   and SanDisk Extreme), supporting copy-on-write cloning, explicit
   mounts, and clean teardown when a micro-VM exits.
 
-- **Measured Lifecycle & Boot Timings (`KNOWN`) vs. Guest Init/Socket (`UNKNOWN`):** `vfkit` boot/teardown timings (`6035–6040 ms` on `2026-12-01`; `6051 ms` `virtio-fs` / `6040 ms` `virtio-vsock` on `2026-12-01`; `6046 ms` on `golden-debian-trixie-0.1.2.img` on `2026-12-14`) and `10`-run `up_ms` (`mean 36.91 ms`) / `health_ms` (`mean 112.01 ms`) on `2026-12-15` are `KNOWN`; guest-side `virtio_vsock_active_rtt`, `nerdctl_probe_ms`, and `virtio_fs_guest_rtt_ms` remain `UNKNOWN` (`missing_sock:.../run/vsock-agent.sock` and absent `/sbin/init` in `rootfs-trixie-arm64.raw`).
+- **Measured Lifecycle & Boot Timings (`KNOWN`) vs. Guest Init/Socket (`UNKNOWN`):** `vfkit` boot/teardown timings (`6035–6040 ms` on `2026-12-01`; `6051 ms` `virtio-fs` / `6040 ms` `virtio-vsock` on `2026-12-01`; `6046 ms` on `golden-debian-trixie-0.1.2.img` historical run on `2026-12-14`) and `0.1.4` disk parity (`1a77f249432aecda9317e152f463333c7c67dd4fc9de34e5da529f6434bb6efe`) plus `run/console.log` confirmation of vsock port `1024` listening on `vsock-agent.sock` (`2026-12-19`) are `KNOWN`; active `virtio_vsock_active_rtt`, `nerdctl_probe_ms`, and `virtio_fs_guest_rtt_ms` remain `UNKNOWN` pending a live probe, and `wl spark down` required manual reap of orphan `vfkit` PID `67755`.
   startup latency distributions for vfkit Debian trixie micro-VMs under
   varying vCPU/memory allocations and disk image layouts on M4 hardware
   remain to be recorded in dedicated benchmark notes.
