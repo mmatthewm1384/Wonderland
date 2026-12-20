@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		16F2A6D6B15852ACDAD29828 /* SpeechGateCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23C21109F95179F74763240B /* SpeechGateCoordinator.swift */; };
 		241A62A8BC43FC20A09A31D9 /* CrystalVaultStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11AC8DB7686403E5415ABAE /* CrystalVaultStore.swift */; };
+		548863AD2F39CD95DE8C6DEB /* AuraDesign in Frameworks */ = {isa = PBXBuildFile; productRef = CAEEA1D6FF60D76F0950D2CB /* AuraDesign */; };
 		8BC8688023A1ECB8E58A0016 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 326E2A744CCEEDFF781A6A9A /* Assets.xcassets */; };
 		A248CB37F9BFD9CCBECDA7B6 /* AuraTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15AE7DBCC73591BCEF9E78C2 /* AuraTheme.swift */; };
 		A8E8A960364B739FC46C28F3 /* AudioVeilEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AA7465A2BAB8F7C6AF8333E /* AudioVeilEngine.swift */; };
@@ -26,9 +27,21 @@
 		895024EE3135FE259A5305E7 /* VeilDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VeilDashboardView.swift; sourceTree = "<group>"; };
 		9B45F797442789AA00D87060 /* AcousticVeil.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = AcousticVeil.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A11AC8DB7686403E5415ABAE /* CrystalVaultStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrystalVaultStore.swift; sourceTree = "<group>"; };
+		AE8B3E74661D1407807E364C /* WonderlandKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = WonderlandKit; path = ../../packages/WonderlandKit; sourceTree = SOURCE_ROOT; };
 		BBB66DA1B5F814140D911E22 /* AttenuationPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttenuationPolicy.swift; sourceTree = "<group>"; };
 		F5138770F03EF9227F3CF5D1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		DE8BC184210CE3C9BD078F38 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				548863AD2F39CD95DE8C6DEB /* AuraDesign in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		029A0479383A5D05B4DE1075 /* Core */ = {
@@ -56,6 +69,7 @@
 				326E2A744CCEEDFF781A6A9A /* Assets.xcassets */,
 				F5138770F03EF9227F3CF5D1 /* Info.plist */,
 				029A0479383A5D05B4DE1075 /* Core */,
+				FAA99E512BDC8CBEB05946C4 /* Packages */,
 				BE5EC6B1E8FA7FF516C4F43A /* UI */,
 				098C13BAC98A000D4CEACF0C /* Products */,
 			);
@@ -71,6 +85,14 @@
 			path = UI;
 			sourceTree = "<group>";
 		};
+		FAA99E512BDC8CBEB05946C4 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				AE8B3E74661D1407807E364C /* WonderlandKit */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -80,6 +102,7 @@
 			buildPhases = (
 				40B548864729BB982B4FB803 /* Sources */,
 				3F571F1F0EAD269DD176F4EC /* Resources */,
+				DE8BC184210CE3C9BD078F38 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -87,6 +110,7 @@
 			);
 			name = AcousticVeil;
 			packageProductDependencies = (
+				CAEEA1D6FF60D76F0950D2CB /* AuraDesign */,
 			);
 			productName = AcousticVeil;
 			productReference = 9B45F797442789AA00D87060 /* AcousticVeil.app */;
@@ -99,7 +123,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					3D900C7870EB8A547D6E157D = {
 						DevelopmentTeam = Z6U62PS86A;
@@ -116,6 +140,9 @@
 			);
 			mainGroup = 9A394A220DC76ABB104C93B4;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				DAD03E0459BF7E56D2A00C70 /* XCLocalSwiftPackageReference "../../packages/WonderlandKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 098C13BAC98A000D4CEACF0C /* Products */;
 			projectDirPath = "";
@@ -336,6 +363,20 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		DAD03E0459BF7E56D2A00C70 /* XCLocalSwiftPackageReference "../../packages/WonderlandKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../packages/WonderlandKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		CAEEA1D6FF60D76F0950D2CB /* AuraDesign */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AuraDesign;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 0A5DEC586D5747F04D4FEC21 /* Project object */;
 }

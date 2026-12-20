@@ -8,7 +8,7 @@ enum AuraTheme {
     static let crimson  = AuraTokens.ColorToken.accentFocal
     static let cyan     = AuraTokens.ColorToken.accentTelemetry
     static let green    = AuraTokens.ColorToken.statusPass
-    static let violet   = AuraTokens.ColorToken.accentFocalSubtle // verify signal mapping
+    static let violet   = AuraTokens.ColorToken.accentViolet
 }
 
 typealias AuraPalette = AuraTheme

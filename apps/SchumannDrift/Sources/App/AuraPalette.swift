@@ -7,7 +7,7 @@ public enum AuraPalette {
     public static let borderline = AuraTokens.ColorToken.borderHairline
     public static let crimson    = AuraTokens.ColorToken.accentFocal
     public static let cyan       = AuraTokens.ColorToken.accentTelemetry
-    public static let violet     = AuraTokens.ColorToken.accentFocalSubtle // verify signal mapping
+    public static let violet     = AuraTokens.ColorToken.accentViolet
     public static let emerald    = AuraTokens.ColorToken.statusPass
     public static let amber      = AuraTokens.ColorToken.statusWarn
 }
