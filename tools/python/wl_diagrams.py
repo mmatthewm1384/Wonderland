@@ -9,13 +9,13 @@ import html
 from pathlib import Path
 
 AURA_BG = "#05070A"
-AURA_PANEL = "#0C1018"
+AURA_PANEL = "#05070A"
 AURA_CRIMSON = "#B00040"
 AURA_CYAN = "#00F0FF"
 AURA_VIOLET = "#AA00FF"
 AURA_EMERALD = "#00FF66"
 AURA_TEXT = "#F5F0E6"
-AURA_MUTED = "#8A94A6"
+AURA_MUTED = "#B00040"
 
 EXISTING_MANIFEST_FILES = {
     "wl-crystals.svg",
@@ -66,7 +66,7 @@ def render_svg(filename: str, section: str, title: str, accent: str) -> str:
         f'font-size="20" letter-spacing="2">{sec_esc}</text>\n'
         f'  <text x="76" y="156" fill="{AURA_TEXT}" font-family="ui-sans-serif,system-ui,sans-serif" '
         f'font-size="40" font-weight="700">{title_esc}</text>\n'
-        f'  <line x1="76" y1="192" x2="1124" y2="192" stroke="#243044" stroke-width="1.5"/>\n'
+        f'  <line x1="76" y1="192" x2="1124" y2="192" stroke="{AURA_CRIMSON}" stroke-width="1.5"/>\n'
         f'  <rect x="76" y="236" width="320" height="260" rx="8" fill="{AURA_BG}" '
         f'stroke="{AURA_CYAN}" stroke-width="1.5"/>\n'
         f'  <rect x="440" y="236" width="320" height="260" rx="8" fill="{AURA_BG}" '
