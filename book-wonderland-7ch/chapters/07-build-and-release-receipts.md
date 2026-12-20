@@ -270,3 +270,6 @@ At the end of the day, the measure of a zero-daemon architecture is how little o
   Notes]] (`KNOWN` for interactive Zsh startup and dry-run purge timing; live `Ctrl+X f` widget cycle latency `UNKNOWN`).
 
 - Revisit \[\[00-MOC-V3\|00-MOC-V3]] to track all nine chapters
+
+## Figure Anchors
+![fig 07 forge receipt flow](../assets/diagrams/fig-07-forge-receipt-flow.svg)

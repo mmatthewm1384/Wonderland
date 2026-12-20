@@ -290,3 +290,7 @@ In a Single-Producer Single-Consumer ring buffer, placing write and read indices
 - Cross-reference \[\[chapters/04-merkle-dag-and-ttls\|04 — Merkle-DAG
   Ledgers, TTLs & Sovereign Vaults]] for how ephemeral streams
   transition into durable, verifiable state.
+
+
+## Figure Anchors
+![wl sparks](../assets/diagrams/wl-sparks.svg)

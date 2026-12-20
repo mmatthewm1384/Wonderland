@@ -265,3 +265,7 @@ Visual motifs from `silent-silicone-artwork.png` depict a quiet subterranean cor
 - Keep any unmeasured timing/power comparisons marked `UNKNOWN` in
   \[\[research/claims-and-evidence\|Evidence Ledger (KNOWN / INFERRED /
   PROPOSED / UNKNOWN)]] until measured on M4 hardware.
+
+## Figure Anchors
+![fig 01 mirror table](../assets/diagrams/fig-01-mirror-table.svg)
+![fig 01 claim lifecycle](../assets/diagrams/fig-01-claim-lifecycle.svg)
