@@ -265,3 +265,38 @@ Structured control messages and point-to-point streams fit `virtio-vsock` cleanl
 - Cross-reference \[\[chapters/03-spsc-arm64-barriers\|03 — SPSC Rings &
   ARM64 Acquire/Release Barriers]] for low-overhead data movement
   across boundaries.
+
+## Confirmed `cli/wl.zsh` Dispatch & Proposed Book Verbs
+
+| Subcommand / Branch | `cli/wl.zsh` Line(s) | Backing Handler / Guard | Status | Notes & Guards |
+| :--- | :--- | :--- | :--- | :--- |
+| `help`, `--help`, `-h`, `tree` | `1290–1292` | `whelp` | `KNOWN` | Prints Evergreen Command Tree & routes |
+| `pillars` | `1293–1295` | `_wl_lexicon_py list` | `KNOWN` | Lexicon index; primary recall entry |
+| `cmd`, `search`, `fzf` | `1296–1297` | `wseek` | `KNOWN` | Word-driven recall / interactive picker |
+| `note` | `1299–1306` | `wnote` (guarded) | `KNOWN` | Fails closed if module is unloaded |
+| `restore` | `1307–1314` | `wrestore` (`cli/wbackup.zsh`) | `KNOWN` | Guarded restore helper |
+| `hidden` | `1315–1322` | `whidden` (`cli/whidden.zsh`) | `KNOWN` | Guarded hidden-path helper |
+| `copy` | `1323–1330` | `wcopy` (`cli/wcopy.zsh`) | `KNOWN` | Guarded copy helper |
+| `stage` | `1331–1338` | `wstage` (`cli/wstage.zsh`) | `KNOWN` | Collision guard: keep `book stage` scoped under `book` |
+| `doc`, `edit`, `index` | `1339–1347` | `wdoc` / `wdoc edit` / `wdoc index` | `KNOWN` | Documentation inspection & indexing |
+| `find` | `1348–1350` | `wfind` | `KNOWN` | File/doc search |
+| `welcome`, `mount` | `1351–1353` | `wmount` | `KNOWN` | Mount/entry workflow |
+| `weave`, `sync` | `1354–1356` | `wdoc-sync` | `KNOWN` | Doc synchronization |
+| `preserve`, `keep`, `backup` | `1357–1359` | `wbackup-ext` | `KNOWN` | External backup flow |
+| `rest`, `eject` | `1360–1362` | `weject` | `KNOWN` | Safe eject / teardown |
+| `flow`, `sync-all` | `1363–1365` | `wsync-all` | `KNOWN` | Full sync workflow |
+| `golden`, `goldens` | `1366–1368` | `wgolden` | `KNOWN` | Seed/golden image helper (`0.1.4` anchor) |
+| `registry`, `artifacts`, `ledger` | `1369–1379` | `images/manifest-ledger.json` / `--md` | `KNOWN` | Separate from `book-wonderland-7ch/exports/SHA256SUMS` |
+| `drive` | `1380–1382` | `wl-drive` | `KNOWN` | Drive workflow dispatch |
+| `apps` | `1383–1385` | `wapps` | `KNOWN` | App lifecycle (`list`, `status`, `build`, `test`) |
+| `spark` | `1387–1390` | `wl_spark` | `KNOWN` | On-demand `vfkit` micro-VM lifecycle |
+| `push-schumanndrift-stage` | `1392–1395` | `wl_push_schumanndrift_stage` | `KNOWN` | Staged app push helper |
+| `health-net` | `1396–1399` | `wl_health_net` | `KNOWN` | Network health check |
+| `*` (slug / fallback) | `1400–1406` | `_wl_lexicon_py slug` / `wseek` | `KNOWN` | Fallback only; not a build runner |
+| `book synthesize` | Unwired | `tools/python/wl_diagrams.py` | `PROPOSED` | Generates `wl-*.svg` & manifest |
+| `book audit` | Unwired | `tools/ruby/wl-audit.rb` | `PROPOSED` | Static YAML/CSS/tag check |
+| `book stage` | Unwired | `tools/go/wl-stage-go` | `PROPOSED` | Ephemeral non-symlink tree |
+| `book forge` | Unwired | `wl-forge-core` + `build_wonderland_7ch.zsh` | `PROPOSED` | Synchronous build & verify |
+| `book press` | Unwired | `tools/swift/AuraPressCheck` | `PROPOSED` | `6.0in x 9.0in` press check |
+| `book bundle` | Unwired | `SHA256SUMS` + EPUB/PDF | `PROPOSED` | Release artifact set |
+| `book receipt` | Unwired | `wl-forge-core` + schema | `PROPOSED` | `release-receipt.json` gate |
