@@ -116,3 +116,4 @@ build/
 .ruff_cache/
 *.log
 .tmp.drivedownload/
+book-wonderland-7ch/exports/
