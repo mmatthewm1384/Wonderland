@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="CH. 02: Worktree &amp; Baseline Isolation">
+  <rect width="1200" height="675" fill="#05070A"/>
+  <rect x="36" y="36" width="1128" height="603" rx="12" fill="#0C1018" stroke="#00FF66" stroke-width="2"/>
+  <rect x="36" y="36" width="1128" height="8" rx="4" fill="#00FF66"/>
+  <text x="76" y="102" fill="#00F0FF" font-family="ui-monospace,Menlo,monospace" font-size="20" letter-spacing="2">CH. 02</text>
+  <text x="76" y="156" fill="#F5F0E6" font-family="ui-sans-serif,system-ui,sans-serif" font-size="40" font-weight="700">Worktree &amp; Baseline Isolation</text>
+  <line x1="76" y1="192" x2="1124" y2="192" stroke="#243044" stroke-width="1.5"/>
+  <rect x="76" y="236" width="320" height="260" rx="8" fill="#05070A" stroke="#00F0FF" stroke-width="1.5"/>
+  <rect x="440" y="236" width="320" height="260" rx="8" fill="#05070A" stroke="#00FF66" stroke-width="1.5"/>
+  <rect x="804" y="236" width="320" height="260" rx="8" fill="#05070A" stroke="#00FF66" stroke-width="1.5"/>
+  <text x="104" y="282" fill="#00F0FF" font-family="ui-monospace,Menlo,monospace" font-size="18">INPUT / INVARIANT</text>
+  <text x="468" y="282" fill="#00FF66" font-family="ui-monospace,Menlo,monospace" font-size="18">GATE / BOUNDARY</text>
+  <text x="832" y="282" fill="#00FF66" font-family="ui-monospace,Menlo,monospace" font-size="18">RECEIPT / STATE</text>
+  <line x1="396" y1="366" x2="440" y2="366" stroke="#F5F0E6" stroke-width="2.5"/>
+  <line x1="760" y1="366" x2="804" y2="366" stroke="#F5F0E6" stroke-width="2.5"/>
+  <text x="76" y="586" fill="#8A94A6" font-family="ui-monospace,Menlo,monospace" font-size="18">id=fig-02-worktree-map  seed=ec8fc1e116c7  palette=AURA-P3</text>
+</svg>

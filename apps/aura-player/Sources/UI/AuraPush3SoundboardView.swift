@@ -1,4 +1,5 @@
 import SwiftUI
+import AuraDesign
 
 struct Push3PadSpec: Identifiable {
     let id: Int
@@ -17,27 +18,27 @@ struct AuraPush3SoundboardView: View {
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 10), count: 4)
 
     private let pads: [Push3PadSpec] = [
-        .init(id: 0,  title: "KICK",       accent: Color(hex: 0x00F0FF), level: 0.78),
-        .init(id: 1,  title: "SNARE",      accent: Color(hex: 0xB00040), level: 0.65),
-        .init(id: 2,  title: "CLAP",       accent: Color(hex: 0xFFB84D), level: 0.72),
-        .init(id: 3,  title: "RIM",        accent: Color(hex: 0xAA00FF), level: 0.48),
-        .init(id: 4,  title: "CLOSED HAT", accent: Color(hex: 0x00FF66), level: 0.52),
-        .init(id: 5,  title: "OPEN HAT",   accent: Color(hex: 0x00FF66), level: 0.60),
-        .init(id: 6,  title: "CRASH",      accent: Color(hex: 0x00F0FF), level: 0.80),
-        .init(id: 7,  title: "RISER",      accent: Color(hex: 0xFF3366), level: 0.70),
-        .init(id: 8,  title: "SUB A1",     accent: Color(hex: 0xFFB84D), level: 0.85),
-        .init(id: 9,  title: "REESE C2",   accent: Color(hex: 0xAA00FF), level: 0.68),
-        .init(id: 10, title: "AM CHORD",   accent: Color(hex: 0x00F0FF), level: 0.74),
-        .init(id: 11, title: "FMAJ7",      accent: Color(hex: 0xB00040), level: 0.66),
-        .init(id: 12, title: "G6 CHORD",   accent: Color(hex: 0xFFB84D), level: 0.70),
-        .init(id: 13, title: "C CHORD",    accent: Color(hex: 0xFFB84D), level: 0.75),
-        .init(id: 14, title: "LEAD E5",    accent: Color(hex: 0x00FF66), level: 0.62),
-        .init(id: 15, title: "DOWN",       accent: Color(hex: 0xAA00FF), level: 0.55),
+        .init(id: 0,  title: "KICK",       accent: AuraTokens.ColorToken.accentTelemetry, level: 0.78),
+        .init(id: 1,  title: "SNARE",      accent: AuraTokens.ColorToken.accentFocal, level: 0.65),
+        .init(id: 2,  title: "CLAP",       accent: AuraTokens.ColorToken.statusWarn, level: 0.72),
+        .init(id: 3,  title: "RIM",        accent: AuraTokens.ColorToken.accentFocalSubtle, level: 0.48),
+        .init(id: 4,  title: "CLOSED HAT", accent: AuraTokens.ColorToken.statusPass, level: 0.52),
+        .init(id: 5,  title: "OPEN HAT",   accent: AuraTokens.ColorToken.statusPass, level: 0.60),
+        .init(id: 6,  title: "CRASH",      accent: AuraTokens.ColorToken.accentTelemetry, level: 0.80),
+        .init(id: 7,  title: "RISER",      accent: AuraTokens.ColorToken.accentFocal, level: 0.70),
+        .init(id: 8,  title: "SUB A1",     accent: AuraTokens.ColorToken.statusWarn, level: 0.85),
+        .init(id: 9,  title: "REESE C2",   accent: AuraTokens.ColorToken.accentFocalSubtle, level: 0.68),
+        .init(id: 10, title: "AM CHORD",   accent: AuraTokens.ColorToken.accentTelemetry, level: 0.74),
+        .init(id: 11, title: "FMAJ7",      accent: AuraTokens.ColorToken.accentFocal, level: 0.66),
+        .init(id: 12, title: "G6 CHORD",   accent: AuraTokens.ColorToken.statusWarn, level: 0.70),
+        .init(id: 13, title: "C CHORD",    accent: AuraTokens.ColorToken.statusWarn, level: 0.75),
+        .init(id: 14, title: "LEAD E5",    accent: AuraTokens.ColorToken.statusPass, level: 0.62),
+        .init(id: 15, title: "DOWN",       accent: AuraTokens.ColorToken.accentFocalSubtle, level: 0.55),
     ]
 
     var body: some View {
         ZStack {
-            Color(hex: 0x05070A).ignoresSafeArea()
+            AuraTokens.ColorToken.surfaceCanvas.ignoresSafeArea()
 
             VStack(spacing: 14) {
                 headerBar
@@ -62,7 +63,7 @@ struct AuraPush3SoundboardView: View {
                     .foregroundStyle(.white)
                 HStack(spacing: 6) {
                     Circle()
-                        .fill(audio.isEngineRunning ? Color(hex: 0x00FF66) : .orange)
+                        .fill(audio.isEngineRunning ? AuraTokens.ColorToken.statusPass : .orange)
                         .frame(width: 6, height: 6)
                     Text("Main Mixer • 44.1 kHz")
                         .font(.caption)
@@ -72,7 +73,7 @@ struct AuraPush3SoundboardView: View {
             Spacer()
             HStack(spacing: 10) {
                 Image(systemName: "waveform")
-                    .foregroundStyle(Color(hex: 0xFFB84D))
+                    .foregroundStyle(AuraTokens.ColorToken.statusWarn)
                 Image(systemName: "speaker.wave.2.fill")
                     .foregroundStyle(.white.opacity(0.8))
                 Image(systemName: "headphones")
@@ -98,7 +99,7 @@ struct AuraPush3SoundboardView: View {
             }
             .padding(.horizontal, 12)
             .frame(height: 38)
-            .background(Color(hex: 0x11151C))
+            .background(AuraTokens.ColorToken.surfaceElevated)
             .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 10).stroke(.white.opacity(0.12), lineWidth: 1))
         }
@@ -154,9 +155,9 @@ struct AuraPush3SoundboardView: View {
             } label: {
                 Image(systemName: isPlaying ? "play.fill" : "pause.fill")
                     .font(.headline)
-                    .foregroundStyle(Color(hex: 0x00FF66))
+                    .foregroundStyle(AuraTokens.ColorToken.statusPass)
                     .frame(width: 44, height: 36)
-                    .background(Color(hex: 0x11151C))
+                    .background(AuraTokens.ColorToken.surfaceElevated)
                     .clipShape(RoundedRectangle(cornerRadius: 8))
             }
             Button {
@@ -176,7 +177,7 @@ struct AuraPush3SoundboardView: View {
             .font(.subheadline)
             .foregroundStyle(.white.opacity(0.75))
             .frame(width: 36, height: 36)
-            .background(Color(hex: 0x11151C))
+            .background(AuraTokens.ColorToken.surfaceElevated)
             .clipShape(RoundedRectangle(cornerRadius: 8))
     }
 
@@ -198,7 +199,7 @@ private struct Push3PadCell: View {
             GeometryReader { geo in
                 ZStack(alignment: .topLeading) {
                     RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .fill(Color(hex: 0x0E1218))
+                        .fill(AuraTokens.ColorToken.surfaceElevated)
 
                     RadialGradient(
                         colors: [

@@ -7,19 +7,18 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		05DD8B6A00595258A371F04B /* SchumannAudioEngine.swift.bak.20261205-132838 in Resources */ = {isa = PBXBuildFile; fileRef = A2CD59696AFE67959ABA8127 /* SchumannAudioEngine.swift.bak.20261205-132838 */; };
 		08C4371BA2729BEF57C4EA7A /* MixerAndTrajectoryCards.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58377DACC5A35382DFDF4D0C /* MixerAndTrajectoryCards.swift */; };
 		3B13F8085491403FB1C86C68 /* AuraPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 966060B62F7486652DEE476F /* AuraPalette.swift */; };
 		46F95872A65F3A27673945E6 /* SchumannDriftView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2389CFAEE1281ECF9EC2A3BA /* SchumannDriftView.swift */; };
 		4D067D5188B29FC60358FFBC /* TelemetryCards.swift in Sources */ = {isa = PBXBuildFile; fileRef = 742EBCCC1BED595B9A32D0B8 /* TelemetryCards.swift */; };
 		878C8482561A91621E2FF525 /* GlossarySectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16D375193E8E2644CB0F833B /* GlossarySectionView.swift */; };
-		8D0DE17BC37AE93D284AB9BB /* SchumannDriftTests.swift.bak.20261205-132838 in Resources */ = {isa = PBXBuildFile; fileRef = E0AD2B04865AF049CA21F429 /* SchumannDriftTests.swift.bak.20261205-132838 */; };
 		924CAB50D6FA0C8ECAA74262 /* SchumannDriftApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F276542A178875A4B1404B7 /* SchumannDriftApp.swift */; };
 		A0846304444A8B9BABCADF98 /* SchumannDriftTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DBA19D14D18EA3F08586658 /* SchumannDriftTests.swift */; };
 		BC2BCEBC6323F3B71B6C5A9C /* SchumannModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 686096198EB1915D33B6D6DB /* SchumannModels.swift */; };
 		C74308160F95CCE597C178A1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9BF7958829AE231F910D33FE /* Assets.xcassets */; };
 		DD9036C1D8D4F518BA6FA597 /* VisualizerCanvases.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F3D32B9D486B7C03994179E /* VisualizerCanvases.swift */; };
 		E67AE5974CCED239EF3925E8 /* SchumannAudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EE55269827C12460D11CF2A /* SchumannAudioEngine.swift */; };
+		A1B2C3D4E5F60718293A4B5C /* AuraDesign in Frameworks */ = {isa = PBXBuildFile; productRef = D4E5F60718293A4B5C6D7E8F /* AuraDesign */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -46,8 +45,6 @@
 		8F3D32B9D486B7C03994179E /* VisualizerCanvases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisualizerCanvases.swift; sourceTree = "<group>"; };
 		966060B62F7486652DEE476F /* AuraPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuraPalette.swift; sourceTree = "<group>"; };
 		9BF7958829AE231F910D33FE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		A2CD59696AFE67959ABA8127 /* SchumannAudioEngine.swift.bak.20261205-132838 */ = {isa = PBXFileReference; path = "SchumannAudioEngine.swift.bak.20261205-132838"; sourceTree = "<group>"; };
-		E0AD2B04865AF049CA21F429 /* SchumannDriftTests.swift.bak.20261205-132838 */ = {isa = PBXFileReference; path = "SchumannDriftTests.swift.bak.20261205-132838"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -55,7 +52,6 @@
 			isa = PBXGroup;
 			children = (
 				4DBA19D14D18EA3F08586658 /* SchumannDriftTests.swift */,
-				E0AD2B04865AF049CA21F429 /* SchumannDriftTests.swift.bak.20261205-132838 */,
 			);
 			path = SchumannDriftTests;
 			sourceTree = "<group>";
@@ -104,7 +100,6 @@
 			isa = PBXGroup;
 			children = (
 				8EE55269827C12460D11CF2A /* SchumannAudioEngine.swift */,
-				A2CD59696AFE67959ABA8127 /* SchumannAudioEngine.swift.bak.20261205-132838 */,
 				686096198EB1915D33B6D6DB /* SchumannModels.swift */,
 			);
 			path = DSP;
@@ -163,6 +158,7 @@
 			);
 			name = SchumannDrift;
 			packageProductDependencies = (
+				D4E5F60718293A4B5C6D7E8F /* AuraDesign */,
 			);
 			productName = SchumannDrift;
 			productReference = 7C24481AED4F70C312EA76F2 /* SchumannDrift.app */;
@@ -179,6 +175,10 @@
 				TargetAttributes = {
 				};
 			};
+				packageReferences = (
+					C3D4E5F60718293A4B5C6D7E /* XCLocalSwiftPackageReference "../../packages/WonderlandKit" */,
+				);
+
 			buildConfigurationList = 89CBE1F356D64FA4D6DA930D /* Build configuration list for PBXProject "SchumannDrift" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -204,7 +204,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8D0DE17BC37AE93D284AB9BB /* SchumannDriftTests.swift.bak.20261205-132838 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -213,7 +212,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				C74308160F95CCE597C178A1 /* Assets.xcassets in Resources */,
-				05DD8B6A00595258A371F04B /* SchumannAudioEngine.swift.bak.20261205-132838 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -245,6 +243,33 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+
+/* Begin PBXFrameworksBuildPhase section */
+		B2C3D4E5F60718293A4B5C6D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D4E5F60718293A4B5C /* AuraDesign in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		C3D4E5F60718293A4B5C6D7E /* XCLocalSwiftPackageReference "../../packages/WonderlandKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../packages/WonderlandKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D4E5F60718293A4B5C6D7E8F /* AuraDesign */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C3D4E5F60718293A4B5C6D7E /* XCLocalSwiftPackageReference "../../packages/WonderlandKit" */;
+			productName = AuraDesign;
+		};
+/* End XCSwiftPackageProductDependency section */
 
 /* Begin PBXTargetDependency section */
 		9B4D812CBDCEB8A6D3626D8A /* PBXTargetDependency */ = {
