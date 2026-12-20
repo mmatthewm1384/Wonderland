@@ -1397,15 +1397,6 @@ wl() {
       wl_health_net "${rest_args[@]}"
       return $?
       ;;
-    *)
-      if (( ${#rest_args[@]} == 0 )) && _wl_lexicon_py slug "$subcmd" >/dev/null 2>&1; then
-        _wl_lexicon_py slug "$subcmd"
-      else
-        local combined_query="${subcmd}${rest_args[*]:+ ${rest_args[*]}}"
-        wseek "${seek_flags[@]}" "$combined_query"
-      fi
-      ;;
-
 # --- wl-book-handler (managed) ---
 book)
   local wt="${WL_BOOK_WORKTREE:-/private/tmp/wonderland-7ch-rebuild}"
@@ -1493,6 +1484,14 @@ book)
   ;;
 # --- /wl-book-handler ---
 
+    *)
+      if (( ${#rest_args[@]} == 0 )) && _wl_lexicon_py slug "$subcmd" >/dev/null 2>&1; then
+        _wl_lexicon_py slug "$subcmd"
+      else
+        local combined_query="${subcmd}${rest_args[*]:+ ${rest_args[*]}}"
+        wseek "${seek_flags[@]}" "$combined_query"
+      fi
+      ;;
   esac
 }
 wl_launch_schumanndrift() {
