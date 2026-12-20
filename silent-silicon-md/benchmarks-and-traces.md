@@ -1,3 +1,6 @@
+<!-- vsock-supersede:691f76c92 -->
+> **Superseding Note (`main` @ `691f76c92`, PRs #58–#59):** Earlier `2026-12-14`/`2026-12-15` `missing_sock` notes remain as historical records, but `vfkit_vsock_ab_KLuvvD` and `vfkit_vsock_lsof_PZNJff` establish that `vfkit v0.6.4` emits `(listening)` with zero host `AF_UNIX` inodes or FDs (`errno: 2`), keeping `virtio_vsock_active_rtt` as `UNKNOWN` without blocking publication.
+
 ---
 title: "Benchmarks, Traces & Hardware Notes"
 epistemic_status: KNOWN
