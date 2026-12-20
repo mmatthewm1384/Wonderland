@@ -18,7 +18,7 @@ class AURAPalette:
     green: ColorToken = ColorToken("green", "#00FF66", (0, 255, 102), "--aura-green")
     blue: ColorToken = ColorToken("blue", "#00F0FF", (0, 240, 255), "--aura-blue")
     dark_base: ColorToken = ColorToken("dark_base", "#05070A", (5, 7, 10), "--aura-dark-base")
-    surface_base: ColorToken = ColorToken("surface_base", "#0D1117", (13, 17, 23), "--aura-surface")
+    surface_base: ColorToken = ColorToken("surface_base", "#05070A", (13, 17, 23), "--aura-surface")
     text_primary: ColorToken = ColorToken(
         "text_primary", "#F0F6FC", (240, 246, 252), "--aura-text-primary"
     )
