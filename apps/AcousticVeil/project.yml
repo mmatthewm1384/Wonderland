@@ -4,6 +4,9 @@ options:
   deploymentTarget:
     iOS: "26.0"
   createIntermediateGroups: true
+packages:
+  WonderlandKit:
+    path: ../../packages/WonderlandKit
 settings:
   base:
     DEVELOPMENT_TEAM: "Z6U62PS86A"
@@ -21,6 +24,9 @@ targets:
       - path: Assets.xcassets
       - path: Info.plist
         buildPhase: none
+    dependencies:
+      - package: WonderlandKit
+        product: AuraDesign
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.wonderland.AcousticVeil

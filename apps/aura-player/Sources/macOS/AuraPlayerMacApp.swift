@@ -1,16 +1,17 @@
 import AppKit
 import SwiftUI
+import AuraDesign
 import UniformTypeIdentifiers
 
 enum AuraMacPalette {
-    static let obsidianBase = Color(red: 0.020, green: 0.027, blue: 0.041) // #05070A
-    static let elevatedSurface = Color(red: 0.055, green: 0.071, blue: 0.102)
+    static let obsidianBase = AuraTokens.ColorToken.surfaceCanvas
+    static let elevatedSurface = AuraTokens.ColorToken.surfaceElevated
     static let panelBorder = Color.white.opacity(0.08)
-    static let crimsonAccent = Color(red: 0.690, green: 0.000, blue: 0.251) // #B00040
+    static let crimsonAccent = AuraTokens.ColorToken.accentFocal
     static let textPrimary = Color.white.opacity(0.94)
     static let textSecondary = Color.white.opacity(0.66)
-    static let okGreen = Color(red: 0.16, green: 0.72, blue: 0.45)
-    static let warnAmber = Color(red: 0.90, green: 0.62, blue: 0.14)
+    static let okGreen = AuraTokens.ColorToken.statusPass
+    static let warnAmber = AuraTokens.ColorToken.statusWarn
 }
 
 @MainActor
