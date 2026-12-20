@@ -109,6 +109,7 @@ def main() -> int:
                 existing_lines.add(parts[-1])
 
     appended: list[str] = []
+    written = 0
     for filename, section, title, accent in REMAINING_DIAGRAMS:
         if filename in EXISTING_MANIFEST_FILES:
             continue
@@ -116,6 +117,7 @@ def main() -> int:
         svg_bytes = render_svg(filename, section, title, accent).encode("utf-8")
         target.write_bytes(svg_bytes)
         digest = hashlib.sha256(svg_bytes).hexdigest()
+        written += 1
         if args.append_manifest and filename not in existing_lines:
             appended.append(f"{digest}  {filename}")
 
@@ -126,7 +128,8 @@ def main() -> int:
         with manifest_path.open("a", encoding="utf-8") as fh:
             fh.write(prefix + "\n".join(appended) + "\n")
 
-    print(f"Generated {len(REMAINING_DIAGRAMS)} deterministic SVGs in {out_dir}")
+    skipped = len(REMAINING_DIAGRAMS) - written
+    print(f"Generated {written} deterministic SVGs in {out_dir} (skipped={skipped})")
     if args.append_manifest:
         print(f"Appended {len(appended)} entries to {manifest_path}")
     return 0
