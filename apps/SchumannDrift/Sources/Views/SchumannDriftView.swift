@@ -80,6 +80,7 @@ public struct SchumannDriftView: View {
                     .foregroundStyle(.gray)
             }
             Spacer()
+            baselineResetButton
             Button(action: {
                 SchumannAudioEngine.shared.runCalibrationTone()
             }) {
@@ -139,5 +140,89 @@ public struct SchumannDriftView: View {
                 )
             }
         }
+    }
+
+    // MARK: - Baseline Auto-Align
+
+    private let baseline = SchumannBaseline.standard
+
+    private var currentBaselineSnapshot: SchumannBaseline {
+        SchumannBaseline(
+            modeIndex: config.mode == .downshiftReverse ? 0 : (config.mode == .downshiftOnly ? 1 : 2),
+            startBeatHz: config.startBeatHz,
+            targetSchumannHz: config.targetBeatHz,
+            carrierFreqHz: config.carrierHz,
+            descentMinutes: config.downshiftMinutes,
+            anchorMinutes: config.anchorMinutes,
+            reverseMinutes: config.reverseMinutes,
+            binauralCarrier: Double(config.binauralGain),
+            dyadicDrones: Double(config.droneGain),
+            pinkNoiseFloor: Double(config.noiseGain),
+            isochronicPulse: Double(config.isochronicGain)
+        )
+    }
+
+    private var isDriftedFromBaseline: Bool {
+        let cur = currentBaselineSnapshot
+        let eps = 1e-4
+        let trajectoryDrifted = cur.modeIndex != baseline.modeIndex
+            || abs(cur.startBeatHz - baseline.startBeatHz) > eps
+            || abs(cur.targetSchumannHz - baseline.targetSchumannHz) > eps
+            || abs(cur.carrierFreqHz - baseline.carrierFreqHz) > eps
+            || abs(cur.descentMinutes - baseline.descentMinutes) > eps
+            || abs(cur.anchorMinutes - baseline.anchorMinutes) > eps
+            || abs(cur.reverseMinutes - baseline.reverseMinutes) > eps
+        let mixerDrifted = abs(cur.binauralCarrier - baseline.binauralCarrier) > eps
+            || abs(cur.dyadicDrones - baseline.dyadicDrones) > eps
+            || abs(cur.pinkNoiseFloor - baseline.pinkNoiseFloor) > eps
+            || abs(cur.isochronicPulse - baseline.isochronicPulse) > eps
+        return trajectoryDrifted || mixerDrifted
+    }
+
+    private func applyBaselineValues() {
+        config.mode = .downshiftReverse
+        config.startBeatHz = baseline.startBeatHz
+        config.targetBeatHz = baseline.targetSchumannHz
+        config.carrierHz = baseline.carrierFreqHz
+        config.downshiftMinutes = baseline.descentMinutes
+        config.anchorMinutes = baseline.anchorMinutes
+        config.reverseMinutes = baseline.reverseMinutes
+        config.binauralGain = Float(baseline.binauralCarrier)
+        config.droneGain = Float(baseline.dyadicDrones)
+        config.noiseGain = Float(baseline.pinkNoiseFloor)
+        config.isochronicGain = Float(baseline.isochronicPulse)
+    }
+
+    private func alignToBaseline(animated: Bool = true) {
+        if animated {
+            withAnimation(.easeInOut(duration: 0.35)) {
+                applyBaselineValues()
+            }
+        } else {
+            applyBaselineValues()
+        }
+        ConfigStore.shared.save(config)
+    }
+
+    private var baselinePillFill: Color {
+        isDriftedFromBaseline ? Color.red.opacity(0.22) : Color.white.opacity(0.06)
+    }
+
+    private var baselinePillStroke: Color {
+        isDriftedFromBaseline ? Color.red : Color.white.opacity(0.16)
+    }
+
+    private var baselineResetButton: some View {
+        Button(action: { alignToBaseline(animated: true) }) {
+            Label("BASELINE", systemImage: "arrow.counterclockwise")
+                .font(.caption.weight(.semibold))
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(baselinePillFill, in: Capsule())
+                .overlay(Capsule().stroke(baselinePillStroke, lineWidth: 1))
+                .foregroundStyle(isDriftedFromBaseline ? Color.white : Color.white.opacity(0.45))
+        }
+        .disabled(!isDriftedFromBaseline)
+        .accessibilityLabel("Reset trajectory and mixer to baseline")
     }
 }
