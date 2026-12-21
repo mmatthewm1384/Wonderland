@@ -118,3 +118,9 @@ build/
 .tmp.drivedownload/
 book-wonderland-7ch/exports/
 mesh/nodes/
+
+# WireGuard & mTLS mesh secrets/rendered runtime state
+mesh/ca/*.key
+mesh/ca/certs/*.key
+mesh/peers.json
+var/mesh/wg/*.conf
