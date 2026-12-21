@@ -1261,6 +1261,10 @@ done
 unset _wl_mod
 
 wl() {
+  case "${1:-}" in
+    wg)   shift; wl_wg "$@"; return $? ;;
+    cert) shift; wl_cert "$@"; return $? ;;
+  esac
   local -a seek_flags=()
   local -a rest_args=()
   local arg
@@ -1431,6 +1435,12 @@ wl() {
       wl_push_schumanndrift_stage "${seek_flags[@]}" "${rest_args[@]}"
       return $?
       ;;
+    wg)
+    	wl_wg "${rest_args[@]}"
+    	return $? ;;
+    cert)
+    	wl_cert "${rest_args[@]}"
+    	return $? ;;
     health-net)
       wl_health_net "${rest_args[@]}"
       return $?
@@ -1754,10 +1764,90 @@ aura_sim_deploy() {
 # <<< aura_sim_deploy (managed)
 
 wl_health_net() {
-  local script="/Users/wonderland/Wonderland/scripts/wonderland/health_tailscale_syncthing.zsh"
-  if [[ ! -x "$script" ]]; then
-    print -u2 "ERROR: missing or non-executable $script"
-    return 127
+  local iface="${WL_WG_IFACE:-utun9}"
+  local wg_bin="${WL_WG_BIN:-/opt/homebrew/bin/wg}"
+  local syn_addr="${WL_SYNCTHING_ADDR:-127.0.0.1:8384}"
+  local syn_host="${syn_addr%:*}"
+  local syn_port="${syn_addr##*:}"
+  local rc=0
+
+  if "$wg_bin" show "$iface" >/dev/null 2>&1 || sudo -n "$wg_bin" show "$iface" >/dev/null 2>&1; then
+    echo "OK: WireGuard interface '$iface' active"
+  elif ifconfig "$iface" 2>/dev/null | grep -q 'UP,'; then
+    echo "WARN: WireGuard interface '$iface' is UP (sudo required for wg control socket)"
+  else
+    echo "FAIL: WireGuard interface '$iface' not active"
+    rc=1
   fi
-  "$script" "$@"
+
+  if lsof -nP -iTCP:"${syn_port}" -sTCP:LISTEN 2>/dev/null | grep -qE "syncthing.*${syn_host}:${syn_port}|${syn_addr}"; then
+    local code
+    code="$(curl -skS --connect-timeout 2 -o /dev/null -w '%{http_code}' "https://${syn_addr}/rest/system/ping" 2>/dev/null || true)"
+    if [[ "$code" == "200" || "$code" == "401" || "$code" == "403" ]]; then
+      echo "OK: Syncthing listening and responding at https://${syn_addr} (HTTP ${code})"
+    else
+      echo "WARN: Syncthing listening on ${syn_addr}, HTTPS probe returned HTTP ${code:-000}"
+    fi
+  else
+    echo "WARN: Syncthing not listening on ${syn_addr}"
+  fi
+
+  return "$rc"
+}
+
+_wl_py_mesh() {
+  local wl_root="${WL_ROOT:-/Users/wonderland/Wonderland}"
+  export PYTHONPATH="${wl_root}/src${PYTHONPATH:+:${PYTHONPATH}}"
+  if command -v uv >/dev/null 2>&1 && [[ -f "${wl_root}/pyproject.toml" ]]; then
+    uv run --project "${wl_root}" --no-sync python -m wonderland_cli.wg_cert_mesh "$@"
+  else
+    python3 -m wonderland_cli.wg_cert_mesh "$@"
+  fi
+}
+
+wl_wg() {
+  local sub="${1:-status}"; shift || true
+  local iface="${WL_WG_IFACE:-utun9}"
+  local wg_bin="${WL_WG_BIN:-/opt/homebrew/bin/wg}"
+  local wg_go_bin="${WL_WG_GO_BIN:-/opt/homebrew/bin/wireguard-go}"
+  local conf="${WL_WG_CONF:-${WL_ROOT:-/Users/wonderland/Wonderland}/var/mesh/wg/${iface}.conf}"
+
+  case "$sub" in
+        status)
+      if "$wg_bin" show "$iface" >/dev/null 2>&1; then
+        "$wg_bin" show "$iface"
+      elif sudo -n "$wg_bin" show "$iface" >/dev/null 2>&1; then
+        sudo -n "$wg_bin" show "$iface"
+      elif ifconfig "$iface" >/dev/null 2>&1; then
+        print -u2 "WARN: control socket for '$iface' requires sudo; showing interface state"
+        ifconfig "$iface" | sed -n '1,8p'
+        return 0
+      else
+        print -u2 "FAIL: WireGuard interface '$iface' not active"
+        return 1
+      fi
+      ;;
+    render) _wl_py_mesh wg-render --iface "$iface" --out "$conf" "$@" ;;
+    up)
+      [[ -f "$conf" ]] || { print -u2 "ERROR: missing WireGuard config $conf"; return 1; }
+      command -v "$wg_go_bin" >/dev/null 2>&1 || { print -u2 "ERROR: wireguard-go not found"; return 127; }
+      "$wg_go_bin" "$iface"
+      "$wg_bin" setconf "$iface" "$conf"
+      ;;
+    down)
+      "$wg_bin" show "$iface" >/dev/null 2>&1 || return 0
+      pkill -f "${wg_go_bin}.*${iface}" 2>/dev/null || true
+      ;;
+    *) print -u2 "usage: wl wg <status|render|up|down> [args]"; return 2 ;;
+  esac
+}
+
+wl_cert() {
+  local sub="${1:-verify}"; shift || true
+  local ca_dir="${WL_CA_DIR:-/Users/wonderland/Wonderland/mesh/ca}"
+
+  case "$sub" in
+    issue|verify|rotate|crl) _wl_py_mesh "cert-${sub}" --ca-dir "$ca_dir" "$@" ;;
+    *) print -u2 "usage: wl cert <issue|verify|rotate|crl> [args]"; return 2 ;;
+  esac
 }
