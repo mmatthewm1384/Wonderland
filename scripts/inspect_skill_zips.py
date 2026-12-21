@@ -182,7 +182,7 @@ def main() -> None:
 
     print(f"Archives inspected: {report['archives_found_count']}")
     print(f"Missing expected zips: {report['missing_expected_count']}")
-    print(f"Duplicate frontmatter names: {len(report['duplicate_frontmatter_names'])}")
+    print(f"Duplicate frontmatter names: {len(cast(dict[str, Any], report["duplicate_frontmatter_names"]))}")
     print(f"Report written to: {args.out}")
 
 
