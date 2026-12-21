@@ -48,7 +48,7 @@ jobs:
       - name: Run Tests with XML Coverage
         run: |
           # Ensure mock assets are generated and pytest-cov generates coverage.xml
-          make mock-assets
+          zsh -c 'source cli/wl.zsh && wl assets mock'
           venv/bin/pytest -v --cov=wonderland --cov-report=xml:coverage.xml
 
       - name: Upload Coverage to Codecov

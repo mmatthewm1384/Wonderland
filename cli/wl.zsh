@@ -1255,7 +1255,7 @@ wl_spark() {
 # <<< wonderland-spark-arm <<<
 
 typeset -g _WL_LIB_DIR="${${(%):-%x}:A:h}/lib"
-for _wl_mod in quality.zsh docs.zsh; do
+for _wl_mod in quality.zsh docs.zsh assets.zsh; do
   [[ -r "$_WL_LIB_DIR/$_wl_mod" ]] && source "$_WL_LIB_DIR/$_wl_mod"
 done
 unset _wl_mod
@@ -1299,6 +1299,14 @@ wl() {
   shift 1 rest_args
 
   case "$subcmd" in
+    assets)
+      if [[ "${rest_args[1]:-}" == "mock" ]]; then
+        wl_assets_mock "${rest_args[@]:1}"
+      else
+        print -u2 "usage: wl assets mock"
+        return 2
+      fi
+      ;;
     lint)      wl_lint "$@" ;;
     typecheck) wl_typecheck "$@" ;;
     ci)        wl_ci "$@" ;;
