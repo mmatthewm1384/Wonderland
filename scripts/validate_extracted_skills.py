@@ -214,7 +214,7 @@ def main() -> None:
         f"PASS: {report['passed']} | FAIL: {report['failed']} | "
         f"Report: {args.out}"
     )
-    for item in report["results"]:
+    for item in cast(list[dict[str, Any]], report["results"]):
         if item["status"] != "PASS":
             print(f"  [FAIL] {item['id']} {item['name']}")
             for f in cast(list[dict[str, Any]], item.get("files", [])):
