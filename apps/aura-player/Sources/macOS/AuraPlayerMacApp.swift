@@ -283,15 +283,29 @@ private struct AuraMacContentView: View {
         .frame(minWidth: 1120, idealWidth: 1280, minHeight: 780, idealHeight: 880)
         .background(AuraMacPalette.obsidianBase)
         .preferredColorScheme(.dark)
-        .onAppear { model.startIfNeeded() }
-        .onDisappear { model.stop() }
+        .onAppear { try? model.audioEngine.startIfNeeded() }
+        .onDisappear { model.audioEngine.stop() }
     }
 
     private var headerCard: some View {
         HStack(spacing: 10) {
-            Button(action: { model.togglePlay() }) {
-                Label(model.isPlaying ? "Pause" : "Play", systemImage: model.isPlaying ? "pause.fill" : "play.fill")
-                    .font(.system(.callout, design: .monospaced).weight(.semibold))
+            Button(action: {
+                if model.isPlaying {
+                    model.togglePlayback()
+                } else if let url = model.selectedURL {
+                    try? model.audioEngine.startIfNeeded()
+                    model.setRate(model.playbackRate)
+                    try? model.audioEngine.play(fileURL: url)
+                    model.isPlaying = true
+                } else {
+                    model.togglePlayback()
+                }
+            }) {
+                Label(
+                    model.isPlaying ? "Pause" : "Play",
+                    systemImage: model.isPlaying ? "pause.fill" : "play.fill"
+                )
+                .font(.system(.callout, design: .monospaced).weight(.semibold))
             }
             .buttonStyle(.borderedProminent)
             .tint(AuraMacPalette.crimsonAccent)
@@ -303,8 +317,8 @@ private struct AuraMacContentView: View {
 
             Spacer()
 
-            Button("Open File") { model.pickAudioFile() }
-            Button("Open Vault") { model.pickVaultDirectory() }
+            Button("Open File") { model.openAudioFile() }
+            Button("Open Vault") { model.openVaultDirectory() }
 
             StatusPill(
                 isActive: model.isPlaying,
