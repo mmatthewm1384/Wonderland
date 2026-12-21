@@ -15,6 +15,23 @@ public enum TrajectoryMode: String, CaseIterable, Codable, Sendable {
     }
 }
 
+public struct SchumannBaseline: Equatable, Sendable {
+    var modeIndex: Int = 0
+    var startBeatHz: Double = 16.1
+    var targetSchumannHz: Double = 7.83
+    var carrierFreqHz: Double = 174.0
+    var descentMinutes: Double = 12.0
+    var anchorMinutes: Double = 24.0
+    var reverseMinutes: Double = 12.0
+
+    var binauralCarrier: Double = 0.65
+    var dyadicDrones: Double = 0.35
+    var pinkNoiseFloor: Double = 0.20
+    var isochronicPulse: Double = 0.25
+
+    static let standard = SchumannBaseline()
+}
+
 public struct SchumannPresetConfig: Codable, Sendable, Equatable {
     public var startBeatHz: Double
     public var targetBeatHz: Double
