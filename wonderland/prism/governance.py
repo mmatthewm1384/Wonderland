@@ -20,14 +20,19 @@ class GovernedPrismRegistry(PrismRegistry):
             "contentHash": artifact.content_hash,
             "state": artifact.state.value,
         }
-        node = self.ledger.commit(payload)
+        commit_hash = self.ledger.commit_spark_lifecycle(
+            artifact.artifact_id,
+            "ARTIFACT_REGISTERED",
+            payload,
+            message=f"Register artifact {artifact.artifact_id}@{artifact.version}",
+        )
 
         # 2. Bind the Crystal hash as cryptographic provenance
-        artifact.provenance_crystal_hash = node.hash
+        artifact.provenance_crystal_hash = commit_hash
 
         # 3. Persist the artifact manifest in PRISM
         self.register(artifact)
-        return node.hash
+        return commit_hash
 
     def transition_with_provenance(self, artifact_id: str, new_state: ArtifactState) -> Artifact:
         """Transition artifact state and commit a new cryptographic lineage node to Crystal."""
@@ -46,9 +51,14 @@ class GovernedPrismRegistry(PrismRegistry):
             "newState": new_state.value,
             "contentHash": artifact.content_hash,
         }
-        node = self.ledger.commit(payload)
+        commit_hash = self.ledger.commit_spark_lifecycle(
+            artifact.artifact_id,
+            "ARTIFACT_STATE_TRANSITION",
+            payload,
+            message=f"Transition {artifact.artifact_id} to {new_state.value}",
+        )
 
         # Update provenance pointer
-        artifact.provenance_crystal_hash = node.hash
+        artifact.provenance_crystal_hash = commit_hash
         self._save(artifact)
         return artifact
