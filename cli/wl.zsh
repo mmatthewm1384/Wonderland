@@ -1228,7 +1228,7 @@ wl_spark() {
   local spark_dir="${WONDERLAND_ROOT}/sparks/${spark_name}"
   local bin=""
 
-  if [[ "$action" != "probe-vsock" && "$action" != "probe" ]]; then
+  if [[ "$action" != "probe-vsock" && "$action" != "probe" && "$action" != "shell" ]]; then
     bin="$(wl_resolve_spark_bin)" || return 1
   fi
 
@@ -1243,11 +1243,15 @@ wl_spark() {
         "$bin" up --spark-dir "$spark_dir"
       fi
       ;;
+    shell)
+      shift 0
+      wl_spark_shell "$@"
+      ;;
     probe-vsock|probe)
       wl_spark_probe_vsock_rtt "$spark_name" "$probe_cmd" "$timeout_ms"
       ;;
     *)
-      print -u2 "usage: wl spark <validate|up|down|status|health|probe-vsock> [spark-name] [--interactive|--no-interactive]"
+      print -u2 "usage: wl spark <validate|up|shell|down|status|health|probe-vsock> [spark-name] [--interactive|--no-interactive]"
       return 2
       ;;
   esac
