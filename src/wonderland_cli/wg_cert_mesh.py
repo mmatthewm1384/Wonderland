@@ -43,7 +43,11 @@ def _load_peers(wl_root: Path) -> tuple[list[dict[str, Any]], list[str]]:
             if not isinstance(peers, list):
                 findings.append(f"malformed peer table in {path}")
                 return [], findings
-            return peers, findings
+            valid_peers = [item for item in peers if isinstance(item, dict)]
+            dropped = len(peers) - len(valid_peers)
+            if dropped:
+                findings.append(f"malformed peer entries dropped in {path}: {dropped}")
+            return valid_peers, findings
     findings.append("no peers.json found under mesh/ or var/mesh/; rendering empty peer set")
     return [], findings
 
@@ -153,15 +157,15 @@ def cmd_cert_verify(args: argparse.Namespace) -> Envelope:
             findings.append(f"{leaf.name}: missing expected WireGuard SAN IP {args.expected_ip}")
 
     expected_map: dict[str, str] = {}
-    for item in args.peer_ip or []:
-        if "=" in item:
+    for item in args.peer_ip or []:  # type: ignore[operator]
+        if "=" in item:  # type: ignore[operator]
             node_name, ip_addr = item.split("=", 1)
             expected_map[node_name.strip()] = ip_addr.strip()
 
-    for entry in checked:
-        cert_node = Path(entry["cert"]).stem
+    for entry in checked:  # type: ignore[operator]
+        cert_node = Path(str(entry["cert"])).stem
         target_ip = expected_map.get(cert_node) or (args.expected_ip if len(checked) == 1 else "")
-        if target_ip and f"IP Address:{target_ip}" not in entry["san"]:
+        if target_ip and f"IP Address:{target_ip}" not in entry["san"]:  # type: ignore[operator]
             findings.append(f"{entry['cert']}: missing expected WireGuard SAN IP {target_ip}")
 
     ok = len(findings) == 0
