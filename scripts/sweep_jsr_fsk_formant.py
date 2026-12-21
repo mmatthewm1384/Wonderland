@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import csv
 from pathlib import Path
+from typing import cast
 
 import numpy as np
 
@@ -69,7 +70,7 @@ def run_jsr_sweep(
                     reference_bits=payload,
                     baseline_signal=raw_baseline,
                 )
-                pre_det_rates.append(float(pre_report["jam_fraction"]))
+                pre_det_rates.append(float(cast(float, pre_report["jam_fraction"])))
 
                 rx_baseline = raw_baseline
                 engaged = False
@@ -117,7 +118,7 @@ def run_jsr_sweep(
                 ber_val = report["ber"]
                 assert isinstance(ber_val, float)
                 bers.append(ber_val)
-                det_rates.append(float(report["jam_fraction"]))
+                det_rates.append(float(cast(float, report["jam_fraction"])))
 
             results.append(
                 {

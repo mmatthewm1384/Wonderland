@@ -8,6 +8,7 @@ import hashlib
 import shutil
 import zipfile
 from pathlib import Path
+from typing import Any, cast
 
 ARCHIVE_TEMPLATES: dict[str, tuple[str, ...]] = {
     "wonderland-runtime-operations.zip": (
@@ -122,9 +123,9 @@ def main() -> None:
     args = parser.parse_args()
 
     result = copy_templates(args.zip_dir, args.templates_dir, args.flat)
-    for item in result["copied"]:
+    for item in cast(list[dict[str, Any]], result["copied"]):
         print(f"COPIED: {item['archive']}:{item['member']} -> {item['destination']} ({item['sha256'][:12]}...)")
-    for err in result["errors"]:
+    for err in cast(list[str], result["errors"]):
         print(f"ERROR: {err}")
 
     print(f"Copied: {result['copied_count']} | Errors: {result['errors_count']}")

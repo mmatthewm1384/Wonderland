@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from typing import Any
 
 FULL_DIGEST_FIELDS: tuple[str, ...] = (
     "id",
@@ -45,8 +46,10 @@ def render_skill_md(skill: dict, id_to_name: dict[str, str]) -> str:
     prov = str(skill.get("provenance_class", "PROPOSED_NOT_YET_AUTHORED"))
     transfer = str(skill.get("transfer_status", "NOT_APPLICABLE"))
 
-    boundaries = skill.get("boundaries") if isinstance(skill.get("boundaries"), dict) else {}
-    peers = boundaries.get("non_overlapping_peers") or []
+    raw_boundaries = skill.get("boundaries")
+    boundaries: dict[str, Any] = raw_boundaries if isinstance(raw_boundaries, dict) else {}
+    raw_peers = boundaries.get("non_overlapping_peers")
+    peers: list[dict[str, Any]] = [x for x in raw_peers if isinstance(x, dict)] if isinstance(raw_peers, list) else []
 
     if peers:
         peer_lines = "\n".join(

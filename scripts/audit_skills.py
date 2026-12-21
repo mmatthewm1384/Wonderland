@@ -11,6 +11,7 @@ import re
 import sys
 import zipfile
 from pathlib import Path
+from typing import Any, cast
 
 FIXED_ZIP_MTIME = (2026, 11, 26, 0, 0, 0)
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -186,9 +187,10 @@ def main() -> int:
     results = [audit_skill_dir(d, args.expected_count) for d in skill_dirs]
 
     count_mismatch = len(skill_dirs) != args.expected_count
-    error_count = sum(1 for r in results for f in r["findings"] if f["level"] == "ERROR")  # type: ignore[index]
-    warn_count = sum(1 for r in results for f in r["findings"] if f["level"] == "WARN")  # type: ignore[index]
-    info_count = sum(1 for r in results for f in r["findings"] if f["level"] == "INFO")  # type: ignore[index]
+    typed_results = cast(list[dict[str, Any]], results)
+    error_count = sum(1 for r in typed_results for f in r.get("findings", []) if isinstance(f, dict) and f.get("level") == "ERROR")
+    warn_count = sum(1 for r in typed_results for f in r.get("findings", []) if isinstance(f, dict) and f.get("level") == "WARN")
+    info_count = sum(1 for r in typed_results for f in r.get("findings", []) if isinstance(f, dict) and f.get("level") == "INFO")
 
     zip_records: list[dict[str, str]] = []
     if args.build_zips:
@@ -219,14 +221,15 @@ def main() -> int:
         print(f"Skills directory: {args.skills_dir}")
         print(f"Directories found: {len(skill_dirs)} (expected: {args.expected_count})")
         print(f"Errors: {error_count} | Warnings: {warn_count} | Info: {info_count}")
-        for r in results:
-            r_findings = r["findings"]  # type: ignore[index]
+        for r in cast(list[dict[str, Any]], results):
+            raw_findings = r.get("findings", [])
+            r_findings = [f for f in raw_findings if isinstance(f, dict)] if isinstance(raw_findings, list) else []
             if r_findings:
                 print(
-                    f"- {r['skill']} (lines={r.get('lines', -1)}, aux={r.get('aux_count', 0)}, refs={r.get('referenced_count', 0)}):"
+                    f"- {r.get('skill', '')} (lines={r.get('lines', -1)}, aux={r.get('aux_count', 0)}, refs={r.get('referenced_count', 0)}):"
                 )
                 for f in r_findings:
-                    print(f"    [{f['level']}] {f['code']}: {f['msg']}")
+                    print(f"    [{f.get('level', '')}] {f.get('code', '')}: {f.get('msg', '')}")
         if zip_records:
             print(f"\nBuilt {len(zip_records)} deterministic ZIPs in {args.dist_dir}")
             print(f"Checksum manifest: {args.dist_dir / 'SHA256SUMS.txt'}")

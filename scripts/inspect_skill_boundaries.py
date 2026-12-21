@@ -7,6 +7,7 @@ import argparse
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
+from typing import Any, cast
 
 
 def normalize_id(raw_id: object, fallback_idx: int) -> str:
@@ -170,7 +171,7 @@ def main() -> None:
         f"Asymmetric edges: {report['asymmetric_peer_edges_count']} | "
         f"Unknown peer refs: {report['unknown_peer_refs_count']}"
     )
-    for asym in report["asymmetric_peer_edges"]:
+    for asym in cast(list[dict[str, Any]], report["asymmetric_peer_edges"]):
         print(
             f"  [ASYMMETRIC] {asym['from_id']} ({asym['from_name']}) -> "
             f"{asym['to_id']} ({asym['to_name']}) lacks reverse link"

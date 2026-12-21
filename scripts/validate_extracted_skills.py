@@ -7,6 +7,7 @@ import argparse
 import json
 import re
 from pathlib import Path
+from typing import Any, cast
 
 FRONTMATTER_RE = re.compile(r"\A---\s*\r?\n(.*?)\r?\n---\s*(?:\r?\n|\Z)", re.DOTALL)
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
@@ -216,7 +217,7 @@ def main() -> None:
     for item in report["results"]:
         if item["status"] != "PASS":
             print(f"  [FAIL] {item['id']} {item['name']}")
-            for f in item.get("files", []):
+            for f in cast(list[dict[str, Any]], item.get("files", [])):
                 if f.get("issues"):
                     print(f"    - {f['path']}: {f['issues']}")
             if not item.get("files") and item.get("issues"):
