@@ -15,10 +15,43 @@ public enum TrajectoryMode: String, CaseIterable, Codable, Sendable {
     }
 }
 
+public enum SchumannMode: Int, CaseIterable, Identifiable, Sendable {
+    case mode1 = 1
+    case mode2 = 2
+    case mode3 = 3
+    case mode4 = 4
+    case mode5 = 5
+
+    public var id: Int { rawValue }
+
+    public var frequencyHz: Double {
+        switch self {
+        case .mode1: return 7.83
+        case .mode2: return 14.1
+        case .mode3: return 20.3
+        case .mode4: return 26.4
+        case .mode5: return 32.5
+        }
+    }
+
+    public var label: String {
+        switch self {
+        case .mode1: return "M1 · 7.83 Hz (Fundamental)"
+        case .mode2: return "M2 · 14.1 Hz"
+        case .mode3: return "M3 · 20.3 Hz"
+        case .mode4: return "M4 · 26.4 Hz (Reference)"
+        case .mode5: return "M5 · 32.5 Hz (Reference)"
+        }
+    }
+
+    /// Higher-order ELF modes best kept as reference presets or glossary entries.
+    public static let referencePresets: [SchumannMode] = [.mode4, .mode5]
+}
+
 public struct SchumannBaseline: Equatable, Sendable {
     var modeIndex: Int = 0
-    var startBeatHz: Double = 16.1
-    var targetSchumannHz: Double = 7.83
+    var startBeatHz: Double = 14.1
+    var targetSchumannHz: Double = SchumannMode.mode1.frequencyHz
     var carrierFreqHz: Double = 174.0
     var descentMinutes: Double = 12.0
     var anchorMinutes: Double = 24.0
