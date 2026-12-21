@@ -4,8 +4,8 @@ set -euo pipefail
 wl_assets_mock() {
   local root asset_dir log_file
   root="$(_wl_root)"
-  asset_dir="${ASSET_DIR:-$root/artifacts/mock-assets}"
-  log_file="${LOG_FILE:-$asset_dir/serial-console.log}"
+  asset_dir="${ASSET_DIR:-$root/assets}"
+  log_file="${LOG_FILE:-/tmp/vfkit_serial.log}"
 
   print -u2 "==> Generating mock kernel and initrd stubs for CI..."
   mkdir -p "$asset_dir" "$(dirname "$log_file")"
