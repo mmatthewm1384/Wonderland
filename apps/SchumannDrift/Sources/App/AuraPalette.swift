@@ -2,14 +2,14 @@ import SwiftUI
 import AuraDesign
 
 public enum AuraPalette {
-    public static let obsidian   = AuraTokens.ColorToken.surfaceCanvas
-    public static let glass      = AuraTokens.ColorToken.surfaceElevated
-    public static let borderline = AuraTokens.ColorToken.borderHairline
-    public static let crimson    = AuraTokens.ColorToken.accentFocal
-    public static let cyan       = AuraTokens.ColorToken.accentTelemetry
-    public static let violet     = AuraTokens.ColorToken.accentViolet
-    public static let emerald    = AuraTokens.ColorToken.statusPass
-    public static let amber      = AuraTokens.ColorToken.statusWarn
+    public static var obsidian: Color   { AuraTokens.ColorToken.surfaceCanvas }
+    public static var glass: Color      { AuraTokens.ColorToken.surfaceElevated }
+    public static var borderline: Color { AuraTokens.ColorToken.borderHairline }
+    public static var crimson: Color    { AuraTokens.ColorToken.accentFocal }
+    public static var cyan: Color       { AuraTokens.ColorToken.accentTelemetry }
+    public static var violet: Color     { AuraTokens.ColorToken.accentViolet }
+    public static var emerald: Color    { AuraTokens.ColorToken.statusPass }
+    public static var amber: Color      { AuraTokens.ColorToken.statusWarn }
 }
 
 public typealias Aura = AuraPalette
