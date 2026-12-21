@@ -274,6 +274,12 @@ public final class SchumannAudioEngine: @unchecked Sendable {
             }
 
             let params = conduitRef.snapshot()
+            let gainTauSeconds: Double = 0.025
+            let gainAlpha: Double = 1.0 - exp(-1.0 / (sampleRate * gainTauSeconds))
+            var smoothBinGain: Double = Double(params.binauralGain)
+            var smoothDroneGain: Double = Double(params.droneGain)
+            var smoothNoiseGain: Double = Double(params.noiseGain)
+            var smoothIsoGain: Double = Double(params.isochronicGain)
             let fcClamped = max(108.0, min(params.carrierHz, 256.0))
             let carrierLoudnessCorrection = Float(pow(108.0 / fcClamped, 0.42))
 
@@ -299,8 +305,9 @@ public final class SchumannAudioEngine: @unchecked Sendable {
                 let jitterL = 1.0 + (Double((frame % 3) - 1) * params.microJitterAmp * 0.3)
                 let jitterR = 1.0 + (Double(((frame + 1) % 3) - 1) * params.microJitterAmp * 0.3)
 
-                let sL_bin = sin(phi_L) * Double(params.binauralGain * carrierLoudnessCorrection)
-                let sR_bin = sin(phi_R) * Double(params.binauralGain * carrierLoudnessCorrection)
+                smoothBinGain += (Double(params.binauralGain) - smoothBinGain) * gainAlpha
+                let sL_bin = sin(phi_L) * (smoothBinGain * Double(carrierLoudnessCorrection))
+                let sR_bin = sin(phi_R) * (smoothBinGain * Double(carrierLoudnessCorrection))
 
                 phi_L += (twoPi * f_L * jitterL) * dt
                 if phi_L >= twoPi { phi_L -= twoPi }
@@ -327,20 +334,23 @@ public final class SchumannAudioEngine: @unchecked Sendable {
                 phi_drone4 += (twoPi * droneF4) * dt
                 if phi_drone4 >= twoPi { phi_drone4 -= twoPi }
 
-                let droneTotalL = (d1 + d2 + d3 + d4_L) * Double(params.droneGain)
-                let droneTotalR = (d1 + d2 + d3 + d4_R) * Double(params.droneGain)
+                smoothDroneGain += (Double(params.droneGain) - smoothDroneGain) * gainAlpha
+                let droneTotalL = (d1 + d2 + d3 + d4_L) * smoothDroneGain
+                let droneTotalR = (d1 + d2 + d3 + d4_R) * smoothDroneGain
 
                 let rawPink = pinkGen.tick()
                 let (notchedL, notchedR) = notchFilter.process(left: rawPink, right: rawPink)
 
                 let isochronicWindow = 0.5 * (1.0 - cos(phi_iso))
-                let isochronicMod = (1.0 - Double(params.isochronicGain)) + (isochronicWindow * Double(params.isochronicGain))
+                smoothIsoGain += (Double(params.isochronicGain) - smoothIsoGain) * gainAlpha
+                let isochronicMod = (1.0 - smoothIsoGain) + (isochronicWindow * smoothIsoGain)
 
                 phi_iso += (twoPi * f_beat) * dt
                 if phi_iso >= twoPi { phi_iso -= twoPi }
 
-                let finalNoiseL = notchedL * Double(params.noiseGain) * isochronicMod
-                let finalNoiseR = notchedR * Double(params.noiseGain) * isochronicMod
+                smoothNoiseGain += (Double(params.noiseGain) - smoothNoiseGain) * gainAlpha
+                let finalNoiseL = notchedL * smoothNoiseGain * isochronicMod
+                let finalNoiseR = notchedR * smoothNoiseGain * isochronicMod
 
                 let breathMod = 1.0 + 0.11 * sin(phi_breath)
                 phi_breath += (twoPi * params.breathPaceHz) * dt
