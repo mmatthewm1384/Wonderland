@@ -14,9 +14,13 @@ enum AuraMacPalette {
     static let warnAmber = AuraTokens.ColorToken.statusWarn
 }
 
+
 @MainActor
 final class AuraMacWorkspaceModel: ObservableObject {
     let audioEngine = AuraAudioEngine()
+    private let pad64Synth = AuraPad64Synth()
+    private var midiBridge: AuraMidiBridge?
+    var triggerSoundboardSlotsOnPad64: Bool = false { didSet { objectWillChange.send() } }
     var selectedURL: URL? {
         didSet { objectWillChange.send() }
     }
@@ -133,7 +137,6 @@ final class AuraMacWorkspaceModel: ObservableObject {
         statusMessage = String(format: "Rate: %.2fx", rate)
     }
 
-
     func padTitle(for id: Int, bank: SoundboardPresetBank) -> String {
         let clamped = max(0, min(15, id))
         let setIndex = clamped < 8 ? 0 : 1
@@ -149,6 +152,46 @@ final class AuraMacWorkspaceModel: ObservableObject {
         audioEngine.triggerPad(id: id)
         let title = padTitle(for: id, bank: selectedBank)
         statusMessage = "Pad #\(id + 1) (\(title)) triggered on \(selectedBank.rawValue)"
+    }
+
+    func bindMIDIIfNeeded() {
+        guard midiBridge == nil else { return }
+        midiBridge = AuraMidiBridge(
+            onNoteOn: { [weak self] note, vel in
+                Task { @MainActor in
+                    self?.triggerPad64NoteOn(midiNote: note, velocity: vel)
+                }
+            },
+            onNoteOff: { [weak self] note in
+                Task { @MainActor in
+                    self?.triggerPad64NoteOff(midiNote: note)
+                }
+            }
+        )
+    }
+
+    func triggerPad64NoteOn(midiNote: UInt8, velocity: Float) {
+        pad64Synth.noteOn(midiNote: midiNote, velocity: velocity)
+        let slot = Int(midiNote) % 16
+        if triggerSoundboardSlotsOnPad64 {
+            audioEngine.triggerPad(id: slot)
+        }
+        let title = padTitle(for: slot, bank: selectedBank)
+        statusMessage = String(
+            format: "Pad 64 MIDI %d -> Slot %02d (%@) vel %.2f",
+            midiNote,
+            slot + 1,
+            title,
+            velocity
+        )
+    }
+
+    func triggerPad64NoteOff(midiNote: UInt8) {
+        pad64Synth.noteOff(midiNote: midiNote)
+        let slot = Int(midiNote) % 16
+        if triggerSoundboardSlotsOnPad64 {
+            audioEngine.clearPad(id: slot)
+        }
     }
 
     func inspectSidecar(for audioURL: URL) {
@@ -178,7 +221,7 @@ struct AuraPlayerMacApp: App {
     var body: some Scene {
         WindowGroup("AuraPlayer") {
             AuraMacContentView(model: model)
-                .frame(minWidth: 900, minHeight: 620)
+                .frame(minWidth: 960, minHeight: 640)
                 .background(AuraMacPalette.obsidianBase)
                 .preferredColorScheme(.dark)
         }
@@ -204,53 +247,78 @@ private struct AuraMacContentView: View {
 
     private let padColumns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 4)
 
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                headerCard
-                transportAndSidecarCard
-                dspControlsCard
-                HStack(alignment: .top, spacing: 16) {
-                    vaultTrackListCard
-                        .frame(maxWidth: 290)
-                    soundboardCard
+    @MainActor
+    private func applyAuraSegmentedTint() {
+        let crimsonCG = NSColor(red: 0xB0 / 255.0, green: 0x00 / 255.0, blue: 0x40 / 255.0, alpha: 1.0).cgColor
+        let borderCG = NSColor(red: 0xB0 / 255.0, green: 0x00 / 255.0, blue: 0x40 / 255.0, alpha: 0.55).cgColor
+        func walk(_ view: NSView) {
+            if let seg = view as? NSSegmentedControl {
+                seg.wantsLayer = true
+                seg.layer?.cornerRadius = 6
+                seg.layer?.borderWidth = 1
+                seg.layer?.borderColor = borderCG
+                if seg.selectedSegment >= 0 {
+                    seg.layer?.backgroundColor = crimsonCG
                 }
-                statusBar
             }
-            .padding(22)
+            for subview in view.subviews {
+                walk(subview)
+            }
         }
+        for window in NSApp.windows {
+            if let contentView = window.contentView {
+                walk(contentView)
+            }
+        }
+    }
+
+    var body: some View {
+        VStack(spacing: 10) {
+            headerCard
+            soundboardCard
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            statusBar
+        }
+        .padding(12)
+        .frame(minWidth: 1120, idealWidth: 1280, minHeight: 780, idealHeight: 880)
         .background(AuraMacPalette.obsidianBase)
+        .preferredColorScheme(.dark)
+        .onAppear { model.startIfNeeded() }
+        .onDisappear { model.stop() }
     }
 
     private var headerCard: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("AURAPLAYER // MACOS")
-                    .font(.system(.caption, design: .monospaced).weight(.semibold))
-                    .foregroundStyle(AuraMacPalette.crimsonAccent)
-                Text(model.selectedURL?.lastPathComponent ?? "No Track Selected")
-                    .font(.title2.weight(.semibold))
-                    .foregroundStyle(AuraMacPalette.textPrimary)
+        HStack(spacing: 10) {
+            Button(action: { model.togglePlay() }) {
+                Label(model.isPlaying ? "Pause" : "Play", systemImage: model.isPlaying ? "pause.fill" : "play.fill")
+                    .font(.system(.callout, design: .monospaced).weight(.semibold))
             }
+            .buttonStyle(.borderedProminent)
+            .tint(AuraMacPalette.crimsonAccent)
+
+            Text(model.selectedURL?.lastPathComponent ?? "No Track Selected")
+                .font(.system(.callout, design: .monospaced).weight(.medium))
+                .foregroundStyle(AuraMacPalette.textPrimary)
+                .lineLimit(1)
+
             Spacer()
-            HStack(spacing: 10) {
-                Button("Open File") { model.openAudioFile() }
-                    .buttonStyle(.bordered)
-                Button("Open Vault") { model.openVaultDirectory() }
-                    .buttonStyle(.bordered)
-                StatusPill(
-                    isActive: model.isPlaying,
-                    label: model.isPlaying ? "ACTIVE" : "STANDBY"
-                )
-            }
+
+            Button("Open File") { model.pickAudioFile() }
+            Button("Open Vault") { model.pickVaultDirectory() }
+
+            StatusPill(
+                isActive: model.isPlaying,
+                label: model.isPlaying ? "ACTIVE" : "STANDBY"
+            )
         }
-        .padding(16)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
         .background(AuraMacPalette.elevatedSurface)
         .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
                 .stroke(AuraMacPalette.panelBorder, lineWidth: 1)
         )
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
     }
 
     private var transportAndSidecarCard: some View {
@@ -323,8 +391,6 @@ private struct AuraMacContentView: View {
                     .font(.system(.caption, design: .monospaced))
                     .foregroundStyle(AuraMacPalette.textSecondary)
                     .fixedSize(horizontal: true, vertical: false)
-                    .font(.system(.caption, design: .monospaced))
-                    .foregroundStyle(AuraMacPalette.textSecondary)
                 Slider(
                     value: Binding(
                         get: { model.playbackRate },
@@ -403,56 +469,22 @@ private struct AuraMacContentView: View {
 
     private var soundboardCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text("SOUNDBOARD PADS")
+            HStack(spacing: 12) {
+                Text("64-PAD PRODUCTION")
                     .font(.system(.caption, design: .monospaced).weight(.semibold))
                     .foregroundStyle(AuraMacPalette.crimsonAccent)
                 Spacer()
-                Picker("Bank", selection: Binding(
-                    get: { model.selectedBank },
-                    set: { model.selectBank($0) }
-                )) {
-                    ForEach(SoundboardPresetBank.allCases) { bank in
-                        Text(bank.rawValue).tag(bank)
-                    }
-                }
-                .labelsHidden()
-                .frame(maxWidth: 230)
             }
 
-            LazyVGrid(columns: padColumns, spacing: 8) {
-                ForEach(0..<16, id: \.self) { padID in
-                    Button(action: { model.triggerPad(padID) }) {
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(String(format: "%02d", padID + 1))
-                                .font(.system(.caption2, design: .monospaced).weight(.bold))
-                                .foregroundStyle(AuraMacPalette.crimsonAccent)
-                            Text(model.padTitle(for: padID, bank: model.selectedBank))
-                                .font(.system(.caption, design: .monospaced))
-                                .foregroundStyle(AuraMacPalette.textPrimary)
-                                .lineLimit(1)
-                                .truncationMode(.tail)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(10)
-                        .background(AuraMacPalette.obsidianBase)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 7, style: .continuous)
-                                .stroke(AuraMacPalette.panelBorder, lineWidth: 1)
-                        )
-                        .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
-                    }
-                    .buttonStyle(.plain)
+            AuraPad64View(
+                onNoteOn: { note, vel in
+                    model.triggerPad64NoteOn(midiNote: note, velocity: Float(vel) / 127.0)
+                },
+                onNoteOff: { note in
+                    model.triggerPad64NoteOff(midiNote: note)
                 }
-            }
+            )
         }
-        .padding(14)
-        .background(AuraMacPalette.elevatedSurface)
-        .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .stroke(AuraMacPalette.panelBorder, lineWidth: 1)
-        )
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
     }
 
     private var statusBar: some View {
@@ -476,35 +508,5 @@ private struct StatusPill: View {
             .padding(.vertical, 5)
             .background(isActive ? AuraMacPalette.crimsonAccent : AuraMacPalette.obsidianBase)
             .clipShape(Capsule())
-    }
-}
-
-private struct SoundboardPadCell: View {
-    let padID: Int
-    let title: String
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            VStack(alignment: .leading, spacing: 3) {
-                Text(String(format: "%02d", padID + 1))
-                    .font(.system(.caption2, design: .monospaced).weight(.bold))
-                    .foregroundStyle(AuraMacPalette.crimsonAccent)
-                Text(title)
-                    .font(.system(.caption, design: .monospaced))
-                    .foregroundStyle(AuraMacPalette.textPrimary)
-                    .lineLimit(1)
-                    .truncationMode(.tail)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(10)
-            .background(AuraMacPalette.obsidianBase)
-            .overlay(
-                RoundedRectangle(cornerRadius: 7, style: .continuous)
-                    .stroke(AuraMacPalette.panelBorder, lineWidth: 1)
-            )
-            .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
-        }
-        .buttonStyle(.plain)
     }
 }

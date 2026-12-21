@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A64MIDIB0000000000000002 /* AuraMidiBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A64MIDIB0000000000000001 /* AuraMidiBridge.swift */; };
+		A64SYNTH0000000000000002 /* AuraPad64Synth.swift in Sources */ = {isa = PBXBuildFile; fileRef = A64SYNTH0000000000000001 /* AuraPad64Synth.swift */; };
 		560A2E0C304D65D768036BF8 /* AuraPush3SoundboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64D559ABEA4794FCBB125F95 /* AuraPush3SoundboardView.swift */; };
 		C5B6824A0C5301F6F2012BB6 /* AuraPadAudioController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7B3699768BE0BED2CF17C0F /* AuraPadAudioController.swift */; };
 		BE268416E45B7560EA773628 /* Prod16 in Resources */ = {isa = PBXBuildFile; fileRef = 52B27A909C90754D8A9F0F51 /* Prod16 */; };
@@ -39,6 +41,8 @@
 		57F0C597676102572A4B916E /* WillametteRiverOfflineRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D5D85F6305B0C1E74B66EAB /* WillametteRiverOfflineRenderer.swift */; };
 		C102F98D3538724400A561BF /* AuraSidecarV15.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6950D96FCB33167B38D94386 /* AuraSidecarV15.swift */; };
 		06ED906E75A43BA6BD889E19 /* AuraPlayerMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22D85CA65EC7C6603B5A1B63 /* AuraPlayerMacApp.swift */; };
+		96C542FD865BB6906F4CE1E4 /* AuraDesign in Frameworks */ = {isa = PBXBuildFile; productRef = 350F4F9D960EBB11234AFDB2 /* AuraDesign */; };
+		6DCBFAE1D65B352E94264040 /* AuraPad64View.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0E1059378BB2C470F09B3B6 /* AuraPad64View.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -52,6 +56,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		A64MIDIB0000000000000001 /* AuraMidiBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/macOS/AuraMidiBridge.swift; sourceTree = "<group>"; };
+		A64SYNTH0000000000000001 /* AuraPad64Synth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/macOS/AuraPad64Synth.swift; sourceTree = "<group>"; };
 		64D559ABEA4794FCBB125F95 /* AuraPush3SoundboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AuraPush3SoundboardView.swift; path = Sources/UI/AuraPush3SoundboardView.swift; sourceTree = SOURCE_ROOT; };
 		B7B3699768BE0BED2CF17C0F /* AuraPadAudioController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AuraPadAudioController.swift; path = Sources/Audio/AuraPadAudioController.swift; sourceTree = SOURCE_ROOT; };
 		52B27A909C90754D8A9F0F51 /* Prod16 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Prod16; path = ../../Resources/Pads/Prod16; sourceTree = "<group>"; };
@@ -85,7 +91,19 @@
 		0D5D85F6305B0C1E74B66EAB /* WillametteRiverOfflineRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Audio/WillametteRiverOfflineRenderer.swift"; sourceTree = "<group>"; };
 		6950D96FCB33167B38D94386 /* AuraSidecarV15.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Models/AuraSidecarV15.swift"; sourceTree = "<group>"; };
 		22D85CA65EC7C6603B5A1B63 /* AuraPlayerMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/macOS/AuraPlayerMacApp.swift"; sourceTree = "<group>"; };
+		F0E1059378BB2C470F09B3B6 /* AuraPad64View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/macOS/AuraPad64View.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		60B5DA99A3E8911D47C2AB8E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				96C542FD865BB6906F4CE1E4 /* AuraDesign in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		318BE359A89F5E80E49AC307 /* Models */ = {
@@ -227,8 +245,26 @@
 			name = AuraPlayerMac;
 			productName = AuraPlayerMac;
 			productType = "com.apple.product-type.application";
+			packageProductDependencies = (
+				350F4F9D960EBB11234AFDB2 /* AuraDesign */,
+			);
 		};
 /* End PBXNativeTarget section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		E11918ED71078B3AC1AEE053 /* XCLocalSwiftPackageReference "../../packages/WonderlandKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../packages/WonderlandKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		350F4F9D960EBB11234AFDB2 /* AuraDesign */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E11918ED71078B3AC1AEE053 /* XCLocalSwiftPackageReference "../../packages/WonderlandKit" */;
+			productName = AuraDesign;
+		};
+/* End XCSwiftPackageProductDependency section */
 
 /* Begin PBXProject section */
 		05998845B1657E1C7055D64A /* Project object */ = {
@@ -264,6 +300,9 @@
 				
 				F994000BC91EDFF4117B7988 /* AuraPlayerMac */,DFD402E175EC1FD29204C5DA /* AuraPlayer */,
 				D6D5DD4F76647919D4174206 /* AuraPlayerTests */,
+			);
+			packageReferences = (
+				E11918ED71078B3AC1AEE053 /* XCLocalSwiftPackageReference "../../packages/WonderlandKit" */,
 			);
 		};
 /* End PBXProject section */
@@ -336,6 +375,10 @@
 				57F0C597676102572A4B916E /* WillametteRiverOfflineRenderer.swift in Sources */,
 				C102F98D3538724400A561BF /* AuraSidecarV15.swift in Sources */,
 				06ED906E75A43BA6BD889E19 /* AuraPlayerMacApp.swift in Sources */,
+			
+				6DCBFAE1D65B352E94264040 /* AuraPad64View.swift in Sources */,
+				A64SYNTH0000000000000002 /* AuraPad64Synth.swift in Sources */,
+				A64MIDIB0000000000000002 /* AuraMidiBridge.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
