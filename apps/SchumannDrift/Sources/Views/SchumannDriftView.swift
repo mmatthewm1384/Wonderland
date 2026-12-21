@@ -80,6 +80,7 @@ public struct SchumannDriftView: View {
                     .foregroundStyle(.gray)
             }
             Spacer()
+            baselineResetButton
             Button(action: {
                 SchumannAudioEngine.shared.runCalibrationTone()
             }) {
