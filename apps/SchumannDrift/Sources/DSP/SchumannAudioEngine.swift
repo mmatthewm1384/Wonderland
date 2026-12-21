@@ -159,6 +159,8 @@ public final class SchumannAudioEngine: @unchecked Sendable {
     private var currentConfig: SchumannPresetConfig = .factoryDefault
     private var sessionStartTime: Date?
     private var elapsedTimer: Timer?
+    private var priorSegmentDurationSeconds: Double = 0.0
+    private var trajectoryResetCount: Int = 0
     private var calibrationTimer: Timer?
 
     private init() {
@@ -244,6 +246,9 @@ public final class SchumannAudioEngine: @unchecked Sendable {
     public func resetTrajectoryClock() {
         guard engine.isRunning else { return }
         let now = Date()
+        let completedSegment = sessionStartTime.map { max(0.0, now.timeIntervalSince($0)) } ?? 0.0
+        priorSegmentDurationSeconds += completedSegment
+        trajectoryResetCount += 1
         sessionStartTime = now
         setTelemetry { t in
             t.sessionElapsedSeconds = 0.0
@@ -412,6 +417,8 @@ public final class SchumannAudioEngine: @unchecked Sendable {
             engine.attach(node)
             engine.connect(node, to: engine.mainMixerNode, format: format)
             try engine.start()
+            priorSegmentDurationSeconds = 0.0
+            trajectoryResetCount = 0
             sessionStartTime = Date()
             startTrajectoryTracker()
         }
@@ -428,16 +435,20 @@ public final class SchumannAudioEngine: @unchecked Sendable {
         calibrationTimer?.invalidate()
         calibrationTimer = nil
 
-        let elapsed = sessionStartTime.map { Date().timeIntervalSince($0) } ?? 0.0
+        let activeSegment = sessionStartTime.map { max(0.0, Date().timeIntervalSince($0)) } ?? 0.0
+        let totalDuration = priorSegmentDurationSeconds + activeSegment
         let record = LoggedSessionRecord(
-            durationSeconds: elapsed,
+            durationSeconds: totalDuration,
             targetBeatHz: currentConfig.targetBeatHz,
             carrierHz: currentConfig.carrierHz,
             recipeHash: currentConfig.computeRecipeHash(),
-            completionStatus: completed ? "COMPLETED" : "INTERRUPTED"
+            completionStatus: completed ? "COMPLETED" : "INTERRUPTED",
+            segmentResetCount: trajectoryResetCount
         )
         SessionLedgerStore.shared.appendRecord(record)
         sessionStartTime = nil
+        priorSegmentDurationSeconds = 0.0
+        trajectoryResetCount = 0
         setTelemetry { t in
             t.isPlaying = false
         }
