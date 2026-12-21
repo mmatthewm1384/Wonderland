@@ -121,4 +121,26 @@ final class SchumannDriftTests: XCTestCase {
         XCTAssertEqual(snap.currentBeatHz, 7.83, accuracy: 1e-6)
         XCTAssertEqual(snap.carrierHz, 216.0, accuracy: 1e-6)
     }
+
+    func testSchumannModeReferenceFrequencies() {
+        XCTAssertEqual(SchumannMode.mode1.frequencyHz, 7.83, accuracy: 0.0001)
+        XCTAssertEqual(SchumannMode.mode2.frequencyHz, 14.1, accuracy: 0.0001)
+        XCTAssertEqual(SchumannMode.mode3.frequencyHz, 20.3, accuracy: 0.0001)
+        XCTAssertEqual(SchumannMode.mode4.frequencyHz, 26.4, accuracy: 0.0001)
+        XCTAssertEqual(SchumannMode.mode5.frequencyHz, 32.5, accuracy: 0.0001)
+        XCTAssertEqual(SchumannMode.referencePresets, [.mode4, .mode5])
+    }
+
+    func testBaselineStandardMatchesSchumannModes() {
+        let baseline = SchumannBaseline.standard
+        XCTAssertEqual(baseline.startBeatHz, SchumannMode.mode2.frequencyHz, accuracy: 0.0001)
+        XCTAssertEqual(baseline.targetSchumannHz, SchumannMode.mode1.frequencyHz, accuracy: 0.0001)
+    }
+
+    func testFactoryDefaultPresetMatchesSchumannModes() {
+        let preset = SchumannPresetConfig.factoryDefault
+        XCTAssertEqual(preset.startBeatHz, SchumannMode.mode2.frequencyHz, accuracy: 0.0001)
+        XCTAssertEqual(preset.targetBeatHz, SchumannMode.mode1.frequencyHz, accuracy: 0.0001)
+        XCTAssertEqual(preset.reverseBeatHz, SchumannMode.mode3.frequencyHz, accuracy: 0.0001)
+    }
 }
