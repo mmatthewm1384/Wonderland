@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-from pathlib import Path
 import argparse
+from pathlib import Path
 
 DEFAULT_CHAPTER_IMAGES = {
     "01-baseline-and-voice.md": [

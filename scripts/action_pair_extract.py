@@ -2,41 +2,49 @@
 Wonderland Platform — Dependency & Action Pair Extractor
 """
 
+from __future__ import annotations
 
-import spacy
+import re
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    spacy: Any
+else:
+    try:
+        import spacy  # type: ignore[import-not-found]
+    except ImportError:  # pragma: no cover
+        spacy = None
+
+ACTION_PATTERNS: list[dict[str, Any]] = [
+    {"label": "COMMIT_HASH", "pattern": [{"TEXT": {"REGEX": "^[0-9a-f]{7,40}$"}}]},
+    {"label": "SERVICE_NAME", "pattern": [{"LOWER": {"REGEX": "^[a-z0-9-]+service$"}}]},
+]
 
 
-def create_dependency_extractor():
+def create_dependency_extractor() -> Any:
     """Factory function for the dependency extractor pipeline with custom EntityRuler."""
+    if spacy is None:
+        raise RuntimeError("spacy is required to build the dependency extractor pipeline")
+
     try:
         nlp = spacy.load("en_core_web_sm")
     except OSError:
         nlp = spacy.blank("en")
 
-    # Configure EntityRuler with correct precedence
+    # Configure EntityRuler with correct precedence.
     if "entity_ruler" not in nlp.pipe_names:
         if "ner" in nlp.pipe_names:
             ruler = nlp.add_pipe("entity_ruler", before="ner")
         else:
             ruler = nlp.add_pipe("entity_ruler", last=True)
-
-        patterns = [
-            {"label": "COMMIT_HASH", "pattern": [{"TEXT": {"REGEX": "^[0-9a-f]{7,40}$"}}]},
-            {"label": "SERVICE_NAME", "pattern": [{"LOWER": {"REGEX": "^[a-z0-9-]+service$"}}]},
-        ]
-        ruler.add_patterns(patterns)
     else:
         ruler = nlp.get_pipe("entity_ruler")
-        patterns = [
-            {"label": "COMMIT_HASH", "pattern": [{"TEXT": {"REGEX": "^[0-9a-f]{7,40}$"}}]},
-            {"label": "SERVICE_NAME", "pattern": [{"LOWER": {"REGEX": "^[a-z0-9-]+service$"}}]},
-        ]
-        ruler.add_patterns(patterns)
 
+    ruler.add_patterns(ACTION_PATTERNS)
     return nlp
 
 
-def extract_action_pairs(text: str) -> list:
+def extract_action_pairs(text: str) -> list[dict[str, str]]:
     """Extract action pairs as dictionaries from dependency inputs or log streams."""
     if not text or not isinstance(text, str):
         return []
@@ -44,13 +52,10 @@ def extract_action_pairs(text: str) -> list:
     nlp = create_dependency_extractor()
     doc = nlp(text)
 
-    pairs = []
+    pairs: list[dict[str, str]] = []
     commit_entities = [ent.text for ent in doc.ents if ent.label_ == "COMMIT_HASH"]
     if not commit_entities:
-        import re
-
-        matches = re.findall(r"\b[0-9a-f]{7,40}\b", text)
-        commit_entities = matches
+        commit_entities = re.findall(r"\b[0-9a-f]{7,40}\b", text)
 
     for token in doc:
         if token.pos_ == "VERB" or token.lemma_ in ("compile", "compiling", "detect"):
@@ -65,7 +70,7 @@ def extract_action_pairs(text: str) -> list:
     return pairs
 
 
-def action_pair_extract():
+def action_pair_extract() -> None:
     print("[Runtime] Extracting action pairs from audit trail...")
 
 
