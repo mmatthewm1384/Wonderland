@@ -416,3 +416,98 @@ def test_cert_issue_and_rotate_mint_ed25519_leaf_and_cleanup_temp_files(
         text=True,
     ).strip()
     assert second_serial != first_serial
+
+
+def test_load_peers_missing_file_returns_empty_and_finding(tmp_path: Path) -> None:
+    peers, findings = wg_cert_mesh._load_peers(tmp_path)
+    assert peers == []
+    assert any("peers.json" in item or "missing" in item.lower() for item in findings)
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"peers": "not-a-list"},
+        {"peers": {"name": "spark-guest-1"}},
+        {"peers": [123, "bad-entry"]},
+        "raw-string-not-object",
+    ],
+)
+def test_load_peers_malformed_payload_handles_gracefully(
+    tmp_path: Path, payload: object
+) -> None:
+    mesh_dir = tmp_path / "mesh"
+    mesh_dir.mkdir(parents=True, exist_ok=True)
+    (mesh_dir / "peers.json").write_text(json.dumps(payload), encoding="utf-8")
+
+    peers, findings = wg_cert_mesh._load_peers(tmp_path)
+    assert isinstance(peers, list)
+    if isinstance(payload, dict) and isinstance(payload.get("peers"), list):
+        assert all(isinstance(item, dict) for item in peers)
+    else:
+        assert peers == []
+    assert findings
+
+
+def test_cert_verify_missing_ca_dir_returns_nonzero(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    missing_ca = tmp_path / "mesh" / "ca-missing"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "wg_cert_mesh.py",
+            "--root",
+            str(tmp_path),
+            "--json",
+            "cert-verify",
+            "--ca-dir",
+            str(missing_ca),
+        ],
+    )
+    rc = wg_cert_mesh.main()
+    captured = capsys.readouterr()
+    assert rc != 0
+    envelope = json.loads(captured.out)
+    assert envelope["ok"] is False
+    assert envelope["findings"]
+
+
+def test_cert_verify_handles_failed_openssl_subprocess(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    ca_dir = tmp_path / "mesh" / "ca"
+    certs_dir = ca_dir / "certs"
+    certs_dir.mkdir(parents=True, exist_ok=True)
+    (ca_dir / "root-ca.crt").write_text("DUMMY CA", encoding="utf-8")
+    (certs_dir / "m4-host.crt").write_text("DUMMY LEAF", encoding="utf-8")
+
+    def fake_run(cmd: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
+        if "verify" in cmd:
+            return subprocess.CompletedProcess(
+                cmd, 2, stdout="", stderr="error 20 at 0 depth lookup: unable to get local issuer certificate"
+            )
+        return subprocess.CompletedProcess(cmd, 0, stdout="X509v3 Subject Alternative Name: \n    DNS:m4-host.wl.internal\n", stderr="")
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "wg_cert_mesh.py",
+            "--root",
+            str(tmp_path),
+            "--json",
+            "cert-verify",
+            "--ca-dir",
+            str(ca_dir),
+            "--peer-ip",
+            "m4-host=10.77.0.1",
+        ],
+    )
+    rc = wg_cert_mesh.main()
+    captured = capsys.readouterr()
+    envelope = json.loads(captured.out)
+    assert rc != 0 or envelope["ok"] is False
+    assert any(not entry.get("valid", True) for entry in envelope["data"].get("certs", []))
