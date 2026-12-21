@@ -221,12 +221,16 @@ fn cmd_health(spark_dir: &Path) -> Result<()> {
     let vm_alive = read_pid(&paths.vfkit_pid).map(is_pid_alive).unwrap_or(false);
     let mut gv_sock_ok = paths.gvproxy_sock.exists();
     let mut net_sock_ok = paths.vfkit_net_sock.exists();
-    let mut vsock_ok = !cfg.vsock.enabled || has_vsock_socket(&paths);
+    let mut vsock_agent_sock = paths.vsock_path.exists();
+    let mut vsock_fallback_sock = has_vsock_socket(&paths) && !vsock_agent_sock;
+    let mut vsock_ok = !cfg.vsock.enabled || vsock_agent_sock || vsock_fallback_sock;
 
     for _ in 0..50 {
         gv_sock_ok = paths.gvproxy_sock.exists();
         net_sock_ok = paths.vfkit_net_sock.exists();
-        vsock_ok = !cfg.vsock.enabled || has_vsock_socket(&paths);
+        vsock_agent_sock = paths.vsock_path.exists();
+        vsock_fallback_sock = has_vsock_socket(&paths) && !vsock_agent_sock;
+        vsock_ok = !cfg.vsock.enabled || vsock_agent_sock || vsock_fallback_sock;
         if gv_sock_ok && net_sock_ok && vsock_ok {
             break;
         }
@@ -234,7 +238,7 @@ fn cmd_health(spark_dir: &Path) -> Result<()> {
     }
 
     println!(
-        "health: spark={} engine={} cli={} gvproxy_alive={} vfkit_alive={} gvproxy_sock={} net_sock={} vsock_sock={}",
+        "health: spark={} engine={} cli={} gvproxy_alive={} vfkit_alive={} gvproxy_sock={} net_sock={} vsock_sock={} vsock_agent_sock={} vsock_vfkit_fallback={}",
         cfg.spark.name,
         cfg.container_runtime.engine,
         cfg.container_runtime.cli,
@@ -242,18 +246,22 @@ fn cmd_health(spark_dir: &Path) -> Result<()> {
         vm_alive,
         gv_sock_ok,
         net_sock_ok,
-        vsock_ok
+        vsock_ok,
+        vsock_agent_sock,
+        vsock_fallback_sock
     );
 
     if !gv_alive || !vm_alive || !gv_sock_ok || !net_sock_ok || !vsock_ok {
         bail!(
-            "spark '{}' unhealthy (gvproxy_alive={}, vfkit_alive={}, gvproxy_sock={}, net_sock={}, vsock_sock={})",
+            "spark '{}' unhealthy (gvproxy_alive={}, vfkit_alive={}, gvproxy_sock={}, net_sock={}, vsock_sock={}, vsock_agent_sock={}, vsock_vfkit_fallback={})",
             cfg.spark.name,
             gv_alive,
             vm_alive,
             gv_sock_ok,
             net_sock_ok,
-            vsock_ok
+            vsock_ok,
+            vsock_agent_sock,
+            vsock_fallback_sock
         );
     }
 
@@ -476,52 +484,19 @@ fn cmd_probe_vsock(spark_dir: &Path, cmd_opt: Option<String>, timeout_ms: u64) -
         .read_line(&mut resp_line)
         .context("failed reading response from vsock socket")?;
     let elapsed_ms = start.elapsed().as_secs_f64() * 1000.0;
-    if read_bytes == 0 {
-        bail!(
-            "vsock probe received EOF (0 bytes) from {} after {:.3}ms",
-            paths.vsock_path.display(),
-            elapsed_ms
-        );
-    }
+
+    ensure!(
+        read_bytes > 0,
+        "vsock probe received EOF (0 bytes) from {} after {:.3}ms",
+        paths.vsock_path.display(),
+        elapsed_ms
+    );
+
     println!(
         "vsock_probe: ok elapsed_ms={:.3} bytes={} raw={}",
         elapsed_ms,
         read_bytes,
         resp_line.trim_end()
-    );
-
-
-    let mut stream = wait_for_vsock_socket(&cfg.spark.name, &paths, timeout_ms)?;
-    stream
-        .set_read_timeout(Some(Duration::from_millis(timeout_ms.max(100) + 1000)))
-        .context("failed setting vsock socket read timeout")?;
-    stream
-        .set_write_timeout(Some(Duration::from_millis(2000)))
-        .context("failed setting vsock socket write timeout")?;
-
-    let req_line = format!(
-        "{}\n",
-        json!({
-            "cmd": probe_cmd,
-            "timeout_ms": timeout_ms,
-        })
-    );
-    stream
-        .write_all(req_line.as_bytes())
-        .context("failed writing request to vsock socket")?;
-    stream.flush().context("failed flushing vsock socket")?;
-
-    let mut reader = BufReader::new(&stream);
-    let mut resp_line = String::new();
-    let read_bytes = reader
-        .read_line(&mut resp_line)
-        .context("failed reading response from vsock socket")?;
-    let elapsed_ms = start.elapsed().as_secs_f64() * 1000.0;
-
-    ensure!(
-        read_bytes > 0,
-        "EOF with empty response from vsock socket {}",
-        paths.vsock_path.display()
     );
 
     let resp: VsockAgentResponse = serde_json::from_str(resp_line.trim()).with_context(|| {
