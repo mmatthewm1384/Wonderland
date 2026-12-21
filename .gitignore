@@ -117,3 +117,4 @@ build/
 *.log
 .tmp.drivedownload/
 book-wonderland-7ch/exports/
+mesh/nodes/
