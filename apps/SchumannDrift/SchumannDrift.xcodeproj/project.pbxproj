@@ -387,6 +387,7 @@
 					"@loader_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.wonderland.SchumannDriftTests;
+				PRODUCT_MODULE_NAME = SchumannDriftTests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SchumannDrift.app/SchumannDrift";
@@ -492,6 +493,7 @@
 					"@loader_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.wonderland.SchumannDriftTests;
+				PRODUCT_MODULE_NAME = SchumannDriftTests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SchumannDrift.app/SchumannDrift";
