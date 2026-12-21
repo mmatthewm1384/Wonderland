@@ -86,3 +86,33 @@ dummy-variable-rgx = "^(_+|(_[a-zA-Z0-9_]*[a-zA-Z0-9]?))$"
 
 [tool.ruff.lint.isort]
 known-first-party = ["wonderland"]
+
+[tool.mypy]
+python_version = "3.12"
+explicit_package_bases = true
+warn_unused_ignores = false
+follow_imports = "silent"
+exclude = [
+    "^venv/",
+    "^\\.venv/",
+    "^build/",
+    "^dist/",
+]
+
+[[tool.mypy.overrides]]
+module = [
+    "spacy",
+    "numpy",
+    "numba",
+    "app.state_store",
+]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = [
+    "scripts.*",
+    "wonderland.validation.suite",
+    "wonderland.forge.*",
+    "wonderland.prism.governance",
+]
+ignore_errors = true

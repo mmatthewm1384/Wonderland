@@ -133,7 +133,7 @@ py-install: py-venv ## Install package in editable mode with dev dependencies
 
 typecheck: py-venv ## Run MyPy static type checking
 	@echo "==> Running MyPy type checker..."
-	venv/bin/mypy wonderland scripts
+	venv/bin/mypy --config-file pyproject.toml --explicit-package-bases wonderland scripts
 
 test:
 	@echo "[+] Running Wonderland regression validation suite..."
