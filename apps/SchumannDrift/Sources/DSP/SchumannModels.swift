@@ -50,8 +50,13 @@ public enum SchumannMode: Int, CaseIterable, Identifiable, Sendable {
 
 public struct SchumannBaseline: Equatable, Sendable {
     var modeIndex: Int = 0
+<<<<<<< HEAD
     var startBeatHz: Double = SchumannMode.mode2.frequencyHz
     var targetSchumannHz: Double = SchumannMode.mode1.frequencyHz
+=======
+    var startBeatHz: Double = 14.1
+    var targetSchumannHz: Double = 7.83
+>>>>>>> eebd63ae8 (fix(SchumannDrift): align baseline startBeatHz to 14.1 Hz Mode 2)
     var carrierFreqHz: Double = 174.0
     var descentMinutes: Double = 12.0
     var anchorMinutes: Double = 24.0
