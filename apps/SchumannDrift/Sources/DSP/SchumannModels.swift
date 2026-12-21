@@ -50,7 +50,7 @@ public enum SchumannMode: Int, CaseIterable, Identifiable, Sendable {
 
 public struct SchumannBaseline: Equatable, Sendable {
     var modeIndex: Int = 0
-    var startBeatHz: Double = 14.1
+    var startBeatHz: Double = SchumannMode.mode2.frequencyHz
     var targetSchumannHz: Double = SchumannMode.mode1.frequencyHz
     var carrierFreqHz: Double = 174.0
     var descentMinutes: Double = 12.0
@@ -84,7 +84,7 @@ public struct SchumannPresetConfig: Codable, Sendable, Equatable {
     public static let factoryDefault = SchumannPresetConfig(
         startBeatHz: 14.1,
         targetBeatHz: 7.83,
-        reverseBeatHz: 12.0,
+        reverseBeatHz: SchumannMode.mode3.frequencyHz,
         carrierHz: 174.0,
         downshiftMinutes: 12.0,
         anchorMinutes: 24.0,
