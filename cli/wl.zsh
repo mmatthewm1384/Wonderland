@@ -1783,10 +1783,10 @@ wl_health_net() {
   if lsof -nP -iTCP:"${syn_port}" -sTCP:LISTEN 2>/dev/null | grep -qE "syncthing.*${syn_host}:${syn_port}|${syn_addr}"; then
     local code
     code="$(curl -skS --connect-timeout 2 -o /dev/null -w '%{http_code}' "https://${syn_addr}/rest/system/ping" 2>/dev/null || true)"
-    if [[ "$code" == "200" || "$code" == "401" ]]; then
+    if [[ "$code" == "200" || "$code" == "401" || "$code" == "403" ]]; then
       echo "OK: Syncthing listening and responding at https://${syn_addr} (HTTP ${code})"
     else
-      echo "WARN: Syncthing listening on ${syn_addr}, HTTPS probe timed out/unreachable (macOS utun self-route)"
+      echo "WARN: Syncthing listening on ${syn_addr}, HTTPS probe returned HTTP ${code:-000}"
     fi
   else
     echo "WARN: Syncthing not listening on ${syn_addr}"
