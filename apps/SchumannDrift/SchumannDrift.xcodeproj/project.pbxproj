@@ -150,7 +150,8 @@
 			buildConfigurationList = 176EF381A3F00629B6F86132 /* Build configuration list for PBXNativeTarget "SchumannDrift" */;
 			buildPhases = (
 				4F6610A7A356D80DB9A5A01A /* Sources */,
-				C298314ADAA4E14B9354A128 /* Resources */,
+					B2C3D4E5F60718293A4B5C6D /* Frameworks */,
+					C298314ADAA4E14B9354A128 /* Resources */,
 			);
 			buildRules = (
 			);
