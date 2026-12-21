@@ -9,7 +9,7 @@ on:
 jobs:
   validate:
     name: Python ${{ matrix.python-version }} CI
-    runs-on: macos-latest  # Apple Silicon runner environment
+    runs-on: ubuntu-latest
 
     strategy:
       fail-fast: false
