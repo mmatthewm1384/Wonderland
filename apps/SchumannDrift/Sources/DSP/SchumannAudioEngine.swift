@@ -241,6 +241,20 @@ public final class SchumannAudioEngine: @unchecked Sendable {
         }
     }
 
+    public func resetTrajectoryClock() {
+        guard engine.isRunning else { return }
+        let now = Date()
+        sessionStartTime = now
+        setTelemetry { t in
+            t.sessionElapsedSeconds = 0.0
+        }
+        conduit.update { p in
+            p.currentBeatHz = currentConfig.startBeatHz
+            p.sleepTaperMultiplier = 1.0
+        }
+        evaluateTrajectory(elapsedSeconds: 0.0)
+    }
+
     public func start() throws {
         configureAudioSession()
         if engine.isRunning { return }
