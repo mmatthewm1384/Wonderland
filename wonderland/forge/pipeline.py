@@ -4,13 +4,20 @@ Located at: wonderland/forge/pipeline.py
 """
 import logging
 import subprocess
+from dataclasses import dataclass, field
 from pathlib import Path
 
 logging.basicConfig(level=logging.INFO, format="[ForgePipeline] %(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 
+@dataclass
+class ForgeContext:
+    workspace_root: Path
+    artifacts_produced: list[str] = field(default_factory=list)
+
+
 class ForgePipeline:
-    def __init__(self, rootfs_dir: Path):
+    def __init__(self, rootfs_dir: Path | None = None):
         self.rootfs_dir = rootfs_dir
 
     def run_chroot(self, cmd: str) -> None:
@@ -19,6 +26,8 @@ class ForgePipeline:
         subprocess.run(full_cmd, check=True)
 
     def provision_guest_services(self) -> None:
+        if self.rootfs_dir is None:
+            raise ValueError("ForgePipeline.rootfs_dir must be set before provisioning guest services.")
         logger.info("Provisioning guest system services and SSH daemon...")
 
         # 1. Install openssh-server, systemd, and networking utilities

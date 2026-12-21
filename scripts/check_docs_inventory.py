@@ -9,6 +9,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from typing import Any, cast
 
 WORKSPACE_ROOT = Path("/Users/wonderland/Wonderland").resolve()
 DEFAULT_DOCS_ROOT = WORKSPACE_ROOT / "docs"
@@ -209,7 +210,7 @@ def main() -> int:
         for item in broken_links:
             print(f"  - BROKEN_REF in {item['doc']}: '{item['target']}' -> {item['resolved']}")
         print(f"Docs missing recommended metadata ({', '.join(RECOMMENDED_META)}): {len(missing_meta_docs)}")
-        for item in missing_meta_docs:
+        for item in cast(list[dict[str, Any]], missing_meta_docs):
             print(f"  - META_WARN {item['doc']}: missing {item['missing']}")
         print(f"Unreferenced docs (informational): {len(unreferenced_docs)}")
         for p in unreferenced_docs:

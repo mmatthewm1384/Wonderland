@@ -8,6 +8,7 @@ import hashlib
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
+from typing import Any, cast
 
 FULL_DIGEST_FIELDS: tuple[str, ...] = (
     "id",
@@ -135,9 +136,9 @@ def main() -> None:
     )
     print(f"Approval counts: {report['approval_counts']} | non-UNAPPROVED: {report['non_unapproved_count']}")
     print(f"Persistence counts: {report['persistence_counts']} | MISSING: {report['missing_total']}")
-    for prov, ids in report["missing_by_provenance_ids"].items():
+    for prov, ids in cast(dict[str, list[str]], report["missing_by_provenance_ids"]).items():
         print(f"  {prov} ({len(ids)}): {ids}")
-    for mm in report["checksum_mismatches"]:
+    for mm in cast(list[dict[str, Any]], report["checksum_mismatches"]):
         print(f"  [MISMATCH] {mm['id']} {mm['name']}")
     print(f"Report written to: {args.out}")
 

@@ -10,7 +10,7 @@ on:
 
 jobs:
   security-audit:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       security-events: write

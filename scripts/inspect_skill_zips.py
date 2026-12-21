@@ -10,6 +10,7 @@ import re
 import zipfile
 from collections import defaultdict
 from pathlib import Path
+from typing import Any, cast
 
 EXPECTED_ZIPS: list[str] = [
     "wonderland-architecture.zip",
@@ -126,7 +127,7 @@ def inspect_zips(zip_dir: Path) -> dict[str, object]:
                     if fm_name:
                         name_to_sources[fm_name].append(f"{zip_path.name}:{info.filename}")
 
-                    record["skill_mds"].append({
+                    cast(list[dict[str, Any]], record["skill_mds"]).append({
                         "member_path": info.filename,
                         "member_sha256": entry_digest,
                         "frontmatter": fm,
@@ -134,7 +135,7 @@ def inspect_zips(zip_dir: Path) -> dict[str, object]:
                         "headings": headings,
                     })
         except (zipfile.BadZipFile, OSError) as exc:
-            record["errors"].append(f"{type(exc).__name__}: {exc}")
+            cast(list[str], record["errors"]).append(f"{type(exc).__name__}: {exc}")
 
         archives.append(record)
 
@@ -181,7 +182,7 @@ def main() -> None:
 
     print(f"Archives inspected: {report['archives_found_count']}")
     print(f"Missing expected zips: {report['missing_expected_count']}")
-    print(f"Duplicate frontmatter names: {len(report['duplicate_frontmatter_names'])}")
+    print(f"Duplicate frontmatter names: {len(cast(dict[str, Any], report["duplicate_frontmatter_names"]))}")
     print(f"Report written to: {args.out}")
 
 

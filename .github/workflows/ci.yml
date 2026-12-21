@@ -9,7 +9,7 @@ on:
 jobs:
   validate:
     name: Python ${{ matrix.python-version }} CI
-    runs-on: macos-latest  # Apple Silicon runner environment
+    runs-on: ubuntu-latest
 
     strategy:
       fail-fast: false
@@ -45,10 +45,15 @@ jobs:
             venv/bin/pip install ~/spacy_models/en_core_web_sm
           fi
 
+      - name: Install Zsh for wl CLI
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zsh
+
       - name: Run Tests with XML Coverage
         run: |
           # Ensure mock assets are generated and pytest-cov generates coverage.xml
-          make mock-assets
+          zsh -c 'source cli/wl.zsh && wl assets mock'
           venv/bin/pytest -v --cov=wonderland --cov-report=xml:coverage.xml
 
       - name: Upload Coverage to Codecov
