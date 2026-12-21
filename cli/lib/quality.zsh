@@ -37,7 +37,7 @@ wl_typecheck() {
   (
     cd "$root" &&
     MYPY_CACHE_DIR="$root/.mypy_cache" \
-      "$mypy_bin" --config-file pyproject.toml --explicit-package-bases wonderland scripts
+      "$mypy_bin" --config-file pyproject.toml --explicit-package-bases wonderland scripts src/audio
   )
 }
 

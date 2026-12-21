@@ -86,3 +86,15 @@ dummy-variable-rgx = "^(_+|(_[a-zA-Z0-9_]*[a-zA-Z0-9]?))$"
 
 [tool.ruff.lint.isort]
 known-first-party = ["wonderland"]
+
+[tool.mypy]
+# >>> wonderland-mypy-missing-imports >>>
+[[tool.mypy.overrides]]
+module = [
+  "numpy",
+  "numba",
+  "spacy",
+  "app.state_store",
+]
+ignore_missing_imports = true
+# <<< wonderland-mypy-missing-imports <<<
