@@ -190,4 +190,6 @@ _wnote_complete() {
 }
 
 alias wn='wnote'
-(( $+functions[compdef] )) && compdef _wnote_complete wnote wn
+if (( $+functions[compdef] )); then
+  compdef _wnote_complete wnote wn
+fi
