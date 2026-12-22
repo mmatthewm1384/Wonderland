@@ -646,3 +646,143 @@ def test_main_unknown_subcommand_exits_nonzero(
         wg_cert_mesh.main()
     assert exc.value.code not in (0, None)
     _ = capsys.readouterr()
+
+
+def test_wg_render_omits_endpoint_when_absent(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    mesh_dir = tmp_path / "mesh"
+    mesh_dir.mkdir(parents=True, exist_ok=True)
+    (mesh_dir / "peers.json").write_text(
+        json.dumps(
+            {
+                "peers": [
+                    {
+                        "name": "relay-only",
+                        "public_key": "PUBKEY_RELAY=",
+                        "allowed_ips": "10.77.0.8/32",
+                        "persistent_keepalive": 25,
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    out_conf = tmp_path / "wl0.conf"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "wg_cert_mesh.py",
+            "--root",
+            str(tmp_path),
+            "--json",
+            "wg-render",
+            "--iface",
+            "wl0",
+            "--out",
+            str(out_conf),
+        ],
+    )
+    rc = wg_cert_mesh.main()
+    envelope = json.loads(capsys.readouterr().out)
+    assert rc == 0
+    assert envelope["ok"] is True
+    rendered = out_conf.read_text(encoding="utf-8")
+    assert "[Peer]" in rendered
+    assert "Endpoint =" not in rendered
+
+
+def test_cert_verify_ignores_malformed_peer_ip_entry(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    ca_dir = tmp_path / "mesh" / "ca"
+    certs_dir = ca_dir / "certs"
+    certs_dir.mkdir(parents=True, exist_ok=True)
+    (ca_dir / "root-ca.crt").write_text("DUMMY CA", encoding="utf-8")
+    (certs_dir / "m4-host.crt").write_text("DUMMY LEAF", encoding="utf-8")
+
+    def fake_run(cmd: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
+        if "verify" in cmd:
+            return subprocess.CompletedProcess(cmd, 0, stdout="OK\n", stderr="")
+        return subprocess.CompletedProcess(
+            cmd,
+            0,
+            stdout="X509v3 Subject Alternative Name: \n    DNS:m4-host.wl.internal, IP Address:10.77.0.1\n",
+            stderr="",
+        )
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "wg_cert_mesh.py",
+            "--root",
+            str(tmp_path),
+            "--json",
+            "cert-verify",
+            "--ca-dir",
+            str(ca_dir),
+            "--peer-ip",
+            "malformed-no-equals",
+            "--peer-ip",
+            "m4-host=10.77.0.1",
+        ],
+    )
+    rc = wg_cert_mesh.main()
+    envelope = json.loads(capsys.readouterr().out)
+    assert rc == 0
+    assert envelope["ok"] is True
+
+
+def test_cert_crl_reads_existing_revoked_and_appends(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    ca_dir = tmp_path / "mesh" / "ca"
+    ca_dir.mkdir(parents=True, exist_ok=True)
+    revoked_path = ca_dir / "revoked.json"
+    revoked_path.write_text(json.dumps({"revoked": ["old-serial"]}), encoding="utf-8")
+
+    monkeypatch.setattr(
+        subprocess,
+        "run",
+        lambda cmd, **kwargs: subprocess.CompletedProcess(cmd, 0, stdout="", stderr=""),
+    )
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "wg_cert_mesh.py",
+            "--root",
+            str(tmp_path),
+            "--json",
+            "cert-crl",
+            "--ca-dir",
+            str(ca_dir),
+            "--revoke",
+            "new-serial",
+        ],
+    )
+    rc = wg_cert_mesh.main()
+    envelope = json.loads(capsys.readouterr().out)
+    assert rc == 0
+    assert envelope["ok"] is True
+    updated = json.loads(revoked_path.read_text(encoding="utf-8"))
+    assert updated["revoked"] == ["old-serial", "new-serial"]
+
+
+def test_dunder_main_invokes_cli_exit(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    import runpy
+
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["wg_cert_mesh.py", "--root", str(tmp_path), "--json", "unknown-cmd"],
+    )
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_module("wonderland_cli.wg_cert_mesh", run_name="__main__")
+    assert exc.value.code not in (0, None)
+    _ = capsys.readouterr()
