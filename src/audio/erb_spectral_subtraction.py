@@ -1,16 +1,32 @@
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
+from typing import TYPE_CHECKING, Any, TypeVar
 
 import numpy as np
 
-try:
-    from numba import njit
-except ImportError:  # pragma: no cover
-    def njit(*_args, **_kwargs):
-        def _decorator(func):
-            return func
-        return _decorator
+_F = TypeVar("_F", bound=Callable[..., Any])
+
+if TYPE_CHECKING:
+
+    def njit(*args: Any, **kwargs: Any) -> Callable[[_F], _F]: ...
+
+else:
+    try:
+        from numba import njit as _njit
+    except ImportError:
+
+        def _njit(*args: Any, **kwargs: Any) -> Callable[[_F], _F]:
+            if args and callable(args[0]) and not kwargs:
+                return args[0]  # type: ignore[return-value]
+
+            def _decorator(fn: _F) -> _F:
+                return fn
+
+            return _decorator
+
+    njit = _njit
 
 
 def hz_to_erb(freq_hz: np.ndarray | float) -> np.ndarray:
@@ -226,7 +242,7 @@ def process_erb_spectral_subtraction(
 
     out_buf = np.zeros(pad_len, dtype=np.float64)
     win_sq_sum = np.zeros(pad_len, dtype=np.float64)
-    win_sq = win ** 2
+    win_sq = win**2
 
     for t in range(n_frames):
         start = t * cfg.hop_length
