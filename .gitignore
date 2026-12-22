@@ -117,7 +117,6 @@ build/
 *.log
 .tmp.drivedownload/
 book-wonderland-7ch/exports/
-<<<<<<< HEAD
 mesh/nodes/
 
 # WireGuard & mTLS mesh secrets/rendered runtime state
@@ -125,7 +124,6 @@ mesh/ca/*.key
 mesh/ca/certs/*.key
 mesh/peers.json
 var/mesh/wg/*.conf
-=======
 
 # Wonderland mesh CA, leaf credentials, and runtime overlay configs
 mesh/ca/root/
@@ -133,9 +131,3 @@ mesh/nodes/*/mtls/*.key
 mesh/nodes/*/mtls/*.crt
 mesh/nodes/*/wg0.conf
 
-# Wonderland mesh CA, leaf credentials, and runtime overlay configs
-mesh/ca/root/
-mesh/nodes/*/mtls/*.key
-mesh/nodes/*/mtls/*.crt
-mesh/nodes/*/wg0.conf
->>>>>>> b68abffc9 (feat(mesh): add offline CA mint script, Seed/Gem/Vein spec, and MESH-SYNC contract)
