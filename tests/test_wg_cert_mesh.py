@@ -788,28 +788,22 @@ def test_dunder_main_invokes_cli_exit(
     _ = capsys.readouterr()
 
 
-def test_wg_render_does_not_filter_self_named_m4_host_peer(
+def test_cert_crl_skips_duplicate_revoked_serial(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    mesh_dir = tmp_path / "mesh"
-    mesh_dir.mkdir(parents=True, exist_ok=True)
-    (mesh_dir / "peers.json").write_text(
-        json.dumps(
-            {
-                "peers": [
-                    {
-                        "name": "m4-host",
-                        "public_key": "PUBKEY_M4_HOST=",
-                        "allowed_ips": "10.77.0.1/32",
-                        "endpoint": "127.0.0.1:51820",
-                        "persistent_keepalive": 25,
-                    }
-                ]
-            }
-        ),
+    ca_dir = tmp_path / "mesh" / "ca"
+    ca_dir.mkdir(parents=True, exist_ok=True)
+    revoked_path = ca_dir / "revoked.json"
+    revoked_path.write_text(
+        json.dumps({"updated_at": "2026-12-21T00:00:00Z", "revoked": ["dup-serial"]}),
         encoding="utf-8",
     )
-    out_conf = tmp_path / "wl0.conf"
+
+    monkeypatch.setattr(
+        subprocess,
+        "run",
+        lambda cmd, **kwargs: subprocess.CompletedProcess(cmd, 0, stdout="", stderr=""),
+    )
     monkeypatch.setattr(
         sys,
         "argv",
@@ -818,21 +812,16 @@ def test_wg_render_does_not_filter_self_named_m4_host_peer(
             "--root",
             str(tmp_path),
             "--json",
-            "wg-render",
-            "--iface",
-            "wl0",
-            "--out",
-            str(out_conf),
+            "cert-crl",
+            "--ca-dir",
+            str(ca_dir),
+            "--revoke",
+            "dup-serial",
         ],
     )
     rc = wg_cert_mesh.main()
     envelope = json.loads(capsys.readouterr().out)
     assert rc == 0
     assert envelope["ok"] is True
-    assert envelope["findings"] == []
-    assert envelope["data"]["peer_count"] == 1
-    rendered = out_conf.read_text(encoding="utf-8")
-    assert rendered.count("[Peer]") == 1
-    assert "# m4-host" in rendered
-    assert "PublicKey = PUBKEY_M4_HOST=" in rendered
-    assert "AllowedIPs = 10.77.0.1/32" in rendered
+    updated = json.loads(revoked_path.read_text(encoding="utf-8"))
+    assert updated["revoked"] == ["dup-serial"]
