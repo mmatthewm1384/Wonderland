@@ -164,6 +164,7 @@ public struct LoggedSessionRecord: Codable, Identifiable, Sendable {
     public let carrierHz: Double
     public let recipeHash: String
     public let completionStatus: String
+    public let segmentResetCount: Int
 
     public init(
         id: UUID = UUID(),
@@ -172,7 +173,8 @@ public struct LoggedSessionRecord: Codable, Identifiable, Sendable {
         targetBeatHz: Double,
         carrierHz: Double,
         recipeHash: String,
-        completionStatus: String
+        completionStatus: String,
+        segmentResetCount: Int = 0
     ) {
         self.id = id
         self.timestamp = timestamp
@@ -181,6 +183,23 @@ public struct LoggedSessionRecord: Codable, Identifiable, Sendable {
         self.carrierHz = carrierHz
         self.recipeHash = recipeHash
         self.completionStatus = completionStatus
+        self.segmentResetCount = segmentResetCount
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, timestamp, durationSeconds, targetBeatHz, carrierHz, recipeHash, completionStatus, segmentResetCount
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(UUID.self, forKey: .id)
+        timestamp = try c.decode(Date.self, forKey: .timestamp)
+        durationSeconds = try c.decode(Double.self, forKey: .durationSeconds)
+        targetBeatHz = try c.decode(Double.self, forKey: .targetBeatHz)
+        carrierHz = try c.decode(Double.self, forKey: .carrierHz)
+        recipeHash = try c.decode(String.self, forKey: .recipeHash)
+        completionStatus = try c.decode(String.self, forKey: .completionStatus)
+        segmentResetCount = try c.decodeIfPresent(Int.self, forKey: .segmentResetCount) ?? 0
     }
 }
 

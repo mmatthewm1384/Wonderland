@@ -121,6 +121,7 @@ public struct SchumannDriftView: View {
                 } else {
                     ConfigStore.shared.save(config)
                     SchumannAudioEngine.shared.configure(with: config)
+        SchumannAudioEngine.shared.resetTrajectoryClock()
                     try? SchumannAudioEngine.shared.start()
                 }
             }) {
