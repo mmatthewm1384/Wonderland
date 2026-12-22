@@ -511,3 +511,138 @@ def test_cert_verify_handles_failed_openssl_subprocess(
     envelope = json.loads(captured.out)
     assert rc != 0 or envelope["ok"] is False
     assert any(not entry.get("valid", True) for entry in envelope["data"].get("certs", []))
+
+
+def test_wg_render_falls_back_to_var_mesh_and_skips_incomplete_peers(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    var_mesh = tmp_path / "var" / "mesh"
+    var_mesh.mkdir(parents=True, exist_ok=True)
+    (var_mesh / "peers.json").write_text(
+        json.dumps(
+            {
+                "peers": [
+                    {"name": "missing-key", "allowed_ips": "10.77.0.9/32"},
+                    {
+                        "name": "spark-guest-2",
+                        "public_key": "PUBKEY_2=",
+                        "allowed_ips": "10.77.0.3/32",
+                        "endpoint": "127.0.0.1:51822",
+                        "persistent_keepalive": 30,
+                    },
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    out_conf = tmp_path / "wl0.conf"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "wg_cert_mesh.py",
+            "--root",
+            str(tmp_path),
+            "--json",
+            "wg-render",
+            "--iface",
+            "wl0",
+            "--out",
+            str(out_conf),
+        ],
+    )
+    rc = wg_cert_mesh.main()
+    captured = capsys.readouterr()
+    envelope = json.loads(captured.out)
+    assert rc == 0
+    assert envelope["ok"] is True
+    assert envelope["data"]["peer_count"] == 2
+    rendered = out_conf.read_text(encoding="utf-8")
+    assert rendered.count("[Peer]") == 1
+    assert "spark-guest-2" in rendered
+    assert "missing-key" not in rendered
+    assert any("missing-key" in item for item in envelope["findings"])
+
+
+def test_cert_verify_empty_certs_dir_branch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    ca_dir = tmp_path / "mesh" / "ca"
+    (ca_dir / "certs").mkdir(parents=True, exist_ok=True)
+    (ca_dir / "root-ca.crt").write_text("DUMMY CA", encoding="utf-8")
+
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "wg_cert_mesh.py",
+            "--root",
+            str(tmp_path),
+            "--json",
+            "cert-verify",
+            "--ca-dir",
+            str(ca_dir),
+        ],
+    )
+    rc = wg_cert_mesh.main()
+    captured = capsys.readouterr()
+    envelope = json.loads(captured.out)
+    assert isinstance(rc, int)
+    assert envelope["command"] == "cert-verify"
+
+
+def test_cert_verify_expected_ip_mismatch_records_finding(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    ca_dir = tmp_path / "mesh" / "ca"
+    certs_dir = ca_dir / "certs"
+    certs_dir.mkdir(parents=True, exist_ok=True)
+    (ca_dir / "root-ca.crt").write_text("DUMMY CA", encoding="utf-8")
+    (certs_dir / "m4-host.crt").write_text("DUMMY LEAF", encoding="utf-8")
+
+    def fake_run(cmd: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
+        if "verify" in cmd:
+            return subprocess.CompletedProcess(cmd, 0, stdout="OK\n", stderr="")
+        return subprocess.CompletedProcess(
+            cmd,
+            0,
+            stdout="X509v3 Subject Alternative Name: \n    DNS:m4-host.wl.internal, IP Address:10.77.0.1\n",
+            stderr="",
+        )
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "wg_cert_mesh.py",
+            "--root",
+            str(tmp_path),
+            "--json",
+            "cert-verify",
+            "--ca-dir",
+            str(ca_dir),
+            "--expected-ip",
+            "10.77.0.99",
+        ],
+    )
+    rc = wg_cert_mesh.main()
+    captured = capsys.readouterr()
+    envelope = json.loads(captured.out)
+    assert rc != 0
+    assert envelope["ok"] is False
+    assert any("10.77.0.99" in item for item in envelope["findings"])
+
+
+def test_main_unknown_subcommand_exits_nonzero(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["wg_cert_mesh.py", "--root", str(tmp_path), "--json", "does-not-exist"],
+    )
+    with pytest.raises(SystemExit) as exc:
+        wg_cert_mesh.main()
+    assert exc.value.code not in (0, None)
+    _ = capsys.readouterr()
