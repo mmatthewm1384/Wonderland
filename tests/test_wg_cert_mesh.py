@@ -786,3 +786,53 @@ def test_dunder_main_invokes_cli_exit(
         runpy.run_module("wonderland_cli.wg_cert_mesh", run_name="__main__")
     assert exc.value.code not in (0, None)
     _ = capsys.readouterr()
+
+
+def test_wg_render_does_not_filter_self_named_m4_host_peer(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    mesh_dir = tmp_path / "mesh"
+    mesh_dir.mkdir(parents=True, exist_ok=True)
+    (mesh_dir / "peers.json").write_text(
+        json.dumps(
+            {
+                "peers": [
+                    {
+                        "name": "m4-host",
+                        "public_key": "PUBKEY_M4_HOST=",
+                        "allowed_ips": "10.77.0.1/32",
+                        "endpoint": "127.0.0.1:51820",
+                        "persistent_keepalive": 25,
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    out_conf = tmp_path / "wl0.conf"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "wg_cert_mesh.py",
+            "--root",
+            str(tmp_path),
+            "--json",
+            "wg-render",
+            "--iface",
+            "wl0",
+            "--out",
+            str(out_conf),
+        ],
+    )
+    rc = wg_cert_mesh.main()
+    envelope = json.loads(capsys.readouterr().out)
+    assert rc == 0
+    assert envelope["ok"] is True
+    assert envelope["findings"] == []
+    assert envelope["data"]["peer_count"] == 1
+    rendered = out_conf.read_text(encoding="utf-8")
+    assert rendered.count("[Peer]") == 1
+    assert "# m4-host" in rendered
+    assert "PublicKey = PUBKEY_M4_HOST=" in rendered
+    assert "AllowedIPs = 10.77.0.1/32" in rendered
