@@ -6,7 +6,7 @@ status: revising
 target_words: 2500
 word_count: 2239
 tags:
-  - book/silent-silicon
+  - book/wonderland-7ch
   - book/chapter
 ---
 
@@ -270,3 +270,8 @@ When a change or build fails verification, stop immediately, keep source files s
   (`KNOWN` for workspace tests, checksum/rollback/manifest timings; full end-to-end suite runtime `UNKNOWN`).
 
 - Revisit \[\[00-MOC\|00-MOC]] to update chapter statuses from planned
+
+## Figure Anchors
+![wl veil](../assets/diagrams/wl-veil.svg)
+![fig 05 veil containment](../assets/diagrams/fig-05-veil-containment.svg)
+![fig 05 secret hygiene](../assets/diagrams/fig-05-secret-hygiene.svg)

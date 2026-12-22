@@ -6,7 +6,7 @@ status: revising
 target_words: 2500
 word_count: 2119
 tags:
-  - book/silent-silicon
+  - book/wonderland-7ch
   - book/chapter
 ---
 
@@ -254,3 +254,8 @@ Incoming bundles and peer transfers should land in a dedicated quarantine stagin
 - Cross-reference \[\[chapters/08-secret-hygiene-keychain-profiles\|08 —
   Secret Hygiene, Keychain Isolation & Configuration Profiles]] for
   credential and profile protection across devices.
+
+## Figure Anchors
+![wl mesh](../assets/diagrams/wl-mesh.svg)
+![fig 06 mesh private sync](../assets/diagrams/fig-06-mesh-private-sync.svg)
+![fig 06 mesh failover](../assets/diagrams/fig-06-mesh-failover.svg)

@@ -1,9 +1,9 @@
 /* AURA Editorial Styling — Wonderland: Zero-Daemon Systems */
 :root {
   --aura-ground: #05070A;
-  --aura-surface: #0D1117;
-  --aura-ink: #E6EDF3;
-  --aura-muted: #9BA3B0;
+  --aura-surface: #05070A;
+  --aura-ink: #F5F0E6;
+  --aura-muted: #B00040;
   --aura-accent-primary: #B00040;
   --aura-atlas-cyan: #00F0FF;
   --aura-receipt-green: #00FF66;

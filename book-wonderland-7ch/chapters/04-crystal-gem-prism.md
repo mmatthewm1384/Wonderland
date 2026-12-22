@@ -6,7 +6,7 @@ status: revising
 target_words: 2500
 word_count: 2352
 tags:
-  - book/silent-silicon
+  - book/wonderland-7ch
   - book/chapter
 ---
 
@@ -284,3 +284,8 @@ SHA-256 suits broad interoperability and standardized verification across tools,
 - Cross-reference \[\[chapters/05-verification-and-recovery\|05 —
   Reproducible Verification & Clean Rollback]] for end-to-end
   verification and recovery harnesses.
+
+## Figure Anchors
+![wl crystals](../assets/diagrams/wl-crystals.svg)
+![fig 04 gem promotion gate](../assets/diagrams/fig-04-gem-promotion-gate.svg)
+![fig 04 prism lifecycle](../assets/diagrams/fig-04-prism-lifecycle.svg)
