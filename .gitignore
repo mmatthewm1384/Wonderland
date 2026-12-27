@@ -1,0 +1,37 @@
+# OS & editor artifacts
+.DS_Store
+*.swp
+*~
+
+# Staging, caches & ephemeral buffers
+/tmp/
+/tmp/wonderland-wcopy/
+*.log
+*.tmp
+
+# Rust & build outputs
+target/
+DerivedData/
+*.xcarchive
+build/
+
+# Large VM images, disk snapshots & archives (keep SHA256SUMS)
+*.img
+*.raw
+*.qcow2
+*.iso
+*.tar.gz
+*.tgz
+*.zip
+*.epub
+*.pdf
+!docs/**/*.pdf
+
+# Secrets, keys & local credentials
+*.pem
+*.key
+*.p12
+*.mobileprovision
+.env
+.env.*
+mesh/wireguard/peers/
