@@ -1,5 +1,7 @@
 # Golden Tier — Governance & Docs Baseline
 
+- **Lane:** `[PIN] Wonderland — Governance & Docs`
+
 - **Status:** LOCKED / ENFORCED (structural rules `KNOWN`; ongoing audits tracked in `silver.md`)
 - **Scope:** Canonical rules for Architecture Decision Records (`adr/`), four-metal lane docs, epistemic tagging, and policy audits across `/Users/wonderland/Wonderland`.
 
