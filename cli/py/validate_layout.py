@@ -35,6 +35,9 @@ CANONICAL_LANES = [
     "[PIN] Wonderland — Governance & Docs",
 ]
 
+ALLOWED_STATUSES = {"KNOWN", "INFERRED", "PROPOSED", "UNKNOWN"}
+REQUIRED_NODE_KEYS = {"node_id", "role", "status", "wireguard_pubkey"}
+
 EPISTEMIC_RE = re.compile(r"\b(KNOWN|INFERRED|PROPOSED|UNKNOWN)\b")
 GEODE_RE = re.compile(r"\bGeode\b")
 UBUNTU_RE = re.compile(r"\bUbuntu\b", re.IGNORECASE)
@@ -49,6 +52,70 @@ def _is_spark_or_golden_doc(rel: str, text: str) -> bool:
     return bool(SPARK_SCOPE_RE.search(text))
 
 
+def validate_personal_zone_manifest(root: Path) -> list[dict]:
+    manifest_path = root / "mesh" / "zones" / "personal.json"
+    rel = "mesh/zones/personal.json"
+    findings: list[dict] = []
+
+    if not manifest_path.is_file():
+        return [{"level": "ERROR", "code": "MISSING_ZONE_MANIFEST", "path": rel}]
+
+    try:
+        data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [{"level": "ERROR", "code": "INVALID_ZONE_JSON", "path": f"{rel}: {exc}"}]
+
+    if not isinstance(data, dict):
+        return [{"level": "ERROR", "code": "INVALID_ZONE_ROOT", "path": rel}]
+
+    if data.get("schema_version") != "1.0":
+        findings.append({"level": "ERROR", "code": "ZONE_SCHEMA_VERSION", "path": rel})
+
+    zone_id = data.get("zone_id")
+    if not isinstance(zone_id, str) or not zone_id.strip():
+        findings.append({"level": "ERROR", "code": "ZONE_ID_INVALID", "path": rel})
+
+    policy = data.get("cross_zone_policy")
+    if not isinstance(policy, dict) or policy.get("default") != "deny":
+        findings.append({"level": "ERROR", "code": "ZONE_POLICY_NOT_DENY", "path": rel})
+
+    nodes = data.get("nodes")
+    if not isinstance(nodes, list) or not nodes:
+        findings.append({"level": "ERROR", "code": "ZONE_NODES_EMPTY", "path": rel})
+        return findings
+
+    seen_ids: set[str] = set()
+    for idx, node in enumerate(nodes):
+        if not isinstance(node, dict):
+            findings.append({"level": "ERROR", "code": "ZONE_NODE_NOT_OBJECT", "path": f"{rel}#nodes[{idx}]"})
+            continue
+
+        missing = REQUIRED_NODE_KEYS - set(node.keys())
+        if missing:
+            findings.append({"level": "ERROR", "code": "ZONE_NODE_MISSING_KEYS", "path": f"{rel}#nodes[{idx}]"})
+            continue
+
+        node_id = node["node_id"]
+        if not isinstance(node_id, str) or not node_id.strip():
+            findings.append({"level": "ERROR", "code": "ZONE_NODE_ID_EMPTY", "path": f"{rel}#nodes[{idx}]"})
+        elif node_id in seen_ids:
+            findings.append({"level": "ERROR", "code": "ZONE_NODE_DUPLICATE", "path": f"{rel}:{node_id}"})
+        else:
+            seen_ids.add(node_id)
+
+        status = node["status"]
+        pubkey = node["wireguard_pubkey"]
+        if status not in ALLOWED_STATUSES:
+            findings.append({"level": "ERROR", "code": "ZONE_NODE_STATUS_INVALID", "path": f"{rel}:{node_id}"})
+
+        if not isinstance(pubkey, str) or not pubkey.strip():
+            findings.append({"level": "ERROR", "code": "ZONE_PUBKEY_EMPTY", "path": f"{rel}:{node_id}"})
+        elif status == "KNOWN" and pubkey == "UNKNOWN":
+            findings.append({"level": "ERROR", "code": "ZONE_KNOWN_PUBKEY_UNKNOWN", "path": f"{rel}:{node_id}"})
+
+    return findings
+
+
 def validate_root(root: Path) -> dict:
     findings = []
     missing_dirs = [rel for rel in REQUIRED_DIRS if not (root / rel).is_dir()]
@@ -57,6 +124,8 @@ def validate_root(root: Path) -> dict:
 
     if not (root / ".gitignore").is_file():
         findings.append({"level": "ERROR", "code": "MISSING_GITIGNORE", "path": ".gitignore"})
+
+    findings.extend(validate_personal_zone_manifest(root))
 
     doc_files = []
     for sub in ("adr", "docs"):
