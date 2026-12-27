@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "zone_id": "personal-core",
+  "epistemic_status": "PROPOSED",
+  "transport": "wireguard",
+  "path_normalization": "posix-nfc",
+  "access_policy": {
+    "default": "deny",
+    "allow_cross_zone_reads": false,
+    "allow_cross_zone_writes": false
+  },
+  "nodes": [
+    {
+      "node_id": "macbook-air-m4",
+      "role": "primary-host",
+      "status": "PROPOSED",
+      "wireguard_pubkey": "UNKNOWN"
+    }
+  ]
+}
