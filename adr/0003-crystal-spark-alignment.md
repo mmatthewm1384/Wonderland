@@ -1,0 +1,35 @@
+# ADR-0003: Crystal and Spark Alignment Baseline
+
+- **Status:** PROPOSED
+- **Date:** 2026-12-27
+- **Lane:** [PIN] Wonderland — Crystal & Spark Alignment
+- **Epistemic Tag:** `PROPOSED` (workspace layout and four-metal lane docs `KNOWN` at `main` @ `6719929`; live `virtio-vsock` round-trips and `SHA256SUMS` digests `UNKNOWN`)
+
+## Context
+`/Users/wonderland/Wonderland` establishes `Crystal` (durable memory and provenance) and `Spark` (isolated micro-VM compute on `Debian Slim` via `vfkit` and `guest/wl-vsock-agent`) alongside `docs/architecture/crystal-spark-metals/`. Without an explicit alignment ADR, guest workloads risk mutating durable state directly, leaking ephemeral scratch data, or bypassing provenance checks during artifact promotion.
+
+## Decision
+1. **Memory vs. Compute Separation:** `Crystal` owns durable records, schemas, and provenance; `Spark` executes isolated, ephemeral compute and never mutates durable `Crystal` stores in place.
+2. **Framed `virtio-vsock` Handoff Boundaries:** Pass inputs to `Spark` via read-only mounts or framed `virtio-vsock` (`AF_VSOCK` port `1024`) envelopes with explicit size limits, timeouts, and checksum verification. Ephemeral scratch disks are discarded on shutdown with zero host-daemon leakage.
+3. **Gem Promotion Gates:** Promote `Spark` outputs into durable `Crystal` only as validated `PRISM` artifacts after passing:
+   - Schema and epistemic-tag checks (`KNOWN`, `INFERRED`, `PROPOSED`, `UNKNOWN`).
+   - Digest/checksum verification against the staged payload.
+   - Explicit quarantine-to-`Crystal` boundary recording (source lineage, run ID, and rollback reference).
+
+## Alternatives Considered
+- **Direct host/guest shared writable mounts:** Rejected because mutable shared state blurs `Veil` isolation and makes rollback non-deterministic.
+- **Unframed ad-hoc IPC channels:** Rejected due to missing timeout, payload-cap, and integrity guarantees.
+- **Implicit auto-promotion of `Spark` outputs:** Rejected to prevent unverified or partial run artifacts from polluting `Crystal`.
+
+## Blast Radius
+- Affects `crates/wonderland-spark`, `guest/wl-vsock-agent`, `docs/architecture/crystal-spark-metals/`, and future `PRISM` promotion tooling.
+- Does not alter live `main` commits (`bb7b5f5` through `6719929`) or require changes to `mesh/zones/personal.json`.
+
+## Verification
+- Run `/Users/wonderland/Wonderland/cli/wl.zsh check` and confirm `validate_layout.py` exits cleanly with zero `ERROR` or `WARN` findings.
+- Verify no prohibited guest-baseline terms appear in `Spark` or `golden-debian` docs.
+- Record any `virtio-vsock` latency or round-trip results in `docs/architecture/crystal-spark-metals/silver.md` only after execution.
+
+## Rollback
+- Remove `adr/0003-crystal-spark-alignment.md` prior to commit; if committed, run `git revert <commit-sha>`.
+- Keep any experimental `wl-vsock-agent` framing changes behind feature flags until verified.
