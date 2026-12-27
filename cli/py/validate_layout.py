@@ -212,13 +212,24 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", default="/Users/wonderland/Wonderland")
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--warn-only", action="store_true", help="Show only WARN findings")
     args = parser.parse_args()
     report = validate_root(Path(args.root))
+    findings = (
+        [f for f in report["findings"] if f.get("level") == "WARN"]
+        if args.warn_only
+        else report["findings"]
+    )
     if args.json:
-        print(json.dumps(report, indent=2))
+        filtered_report = dict(report)
+        filtered_report["findings"] = findings
+        print(json.dumps(filtered_report, indent=2))
     else:
-        print(f"[validate_layout] ok={report['ok']} docs={report['docs_scanned']} missing={len(report['missing_dirs'])}")
-        for f in report["findings"]:
+        print(
+            f"[validate_layout] ok={report['ok']} docs={report['docs_scanned']} "
+            f"missing={len(report['missing_dirs'])} shown={len(findings)}"
+        )
+        for f in findings:
             print(f"[{f['level']}] {f['code']} {f['path']}")
     return 0 if report["ok"] else 1
 
