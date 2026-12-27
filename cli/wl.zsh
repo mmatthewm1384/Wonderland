@@ -82,6 +82,7 @@ wl_check() {
   local validator="${WL_ROOT}/cli/py/validate_layout.py"
   if [[ -f "$validator" ]]; then
     local -a _wl_check_args=()
+    local _wl_json_mode=0
     local _wl_arg
     for _wl_arg in "$@"; do
       if [[ "$_wl_arg" == "--warnings" ]]; then
@@ -89,13 +90,16 @@ wl_check() {
       else
         _wl_check_args+=("$_wl_arg")
       fi
+      if [[ "$_wl_arg" == "--json" ]]; then
+        _wl_json_mode=1
+      fi
     done
 
     if command -v python3 >/dev/null 2>&1; then
       if python3 "$validator" --root "${WL_ROOT}" "${_wl_check_args[@]}"; then
-        echo "[OK] validate_layout.py"
+        (( _wl_json_mode == 0 )) && echo "[OK] validate_layout.py"
       else
-        echo "[FAIL] validate_layout.py"
+        (( _wl_json_mode == 0 )) && echo "[FAIL] validate_layout.py"
         (( failures++ )) || true
       fi
     else
