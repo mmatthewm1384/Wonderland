@@ -45,10 +45,18 @@ SPARK_SCOPE_RE = re.compile(r"\b(spark|golden-debian|golden_debian)\b", re.IGNOR
 SPACED_HASH_RE = re.compile(r"(?m)(?<!^)(?<!#)(?<!\w)#\s+[A-Za-z0-9_-]+")
 
 ADR_FIELD_PATTERNS = {
-    "STATUS": re.compile(r"(?mi)^(?:#{1,6}\s+.*status\b|[-*]\s*\*{0,2}status\*{0,2}\s*:)", re.MULTILINE),
-    "DATE": re.compile(r"(?mi)^(?:#{1,6}\s+.*date\b|[-*]\s*\*{0,2}date\*{0,2}\s*:)", re.MULTILINE),
-    "VERIFICATION": re.compile(r"(?mi)^(?:#{1,6}\s+.*verification\b|[-*]\s*\*{0,2}verification\*{0,2}\s*:)", re.MULTILINE),
-    "ROLLBACK": re.compile(r"(?mi)^(?:#{1,6}\s+.*rollback\b|[-*]\s*\*{0,2}rollback\*{0,2}\s*:)", re.MULTILINE),
+    "STATUS": re.compile(
+        r"(?mi)^[ \t]*(?:#{1,6}\s+.*?\bstatus\b|[-*]\s+)?\*{0,2}(?:adr[ _-]?)?status\*{0,2}\s*:",
+    ),
+    "DATE": re.compile(
+        r"(?mi)^[ \t]*(?:#{1,6}\s+.*?\b(?:date|decided)\b|[-*]\s+)?\*{0,2}(?:effective[ _-]?)?date\*{0,2}\s*:",
+    ),
+    "VERIFICATION": re.compile(
+        r"(?mi)^[ \t]*(?:#{1,6}\s+.*?\b(?:verification|verify|validation|test(?:ing)?\s+plan)\b|[-*]\s*\*{0,2}(?:verification|validation)\*{0,2}\s*:)",
+    ),
+    "ROLLBACK": re.compile(
+        r"(?mi)^[ \t]*(?:#{1,6}\s+.*?\b(?:rollback|revert|backout|recovery)\b|[-*]\s*\*{0,2}(?:rollback|revert)\*{0,2}\s*:)",
+    ),
 }
 
 
