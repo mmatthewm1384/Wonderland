@@ -35,3 +35,8 @@ build/
 .env
 .env.*
 mesh/wireguard/peers/
+
+# Golden kernel and initrd binaries (keep on T7 seed)
+images/golden-debian/vmlinuz*
+images/golden-debian/initrd*
+!**/SHA256SUMS
