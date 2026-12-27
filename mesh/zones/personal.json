@@ -13,8 +13,8 @@
     {
       "node_id": "macbook-air-m4",
       "role": "primary-host",
-      "status": "PROPOSED",
-      "wireguard_pubkey": "UNKNOWN"
+      "status": "KNOWN",
+      "wireguard_pubkey": "kjAzkRV/LJ8K/AfjsJLXhUyPsPlhDZWkRKOeSnmL2xY="
     }
   ]
 }
