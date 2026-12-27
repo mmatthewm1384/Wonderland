@@ -15,6 +15,12 @@
       "role": "primary-host",
       "status": "KNOWN",
       "wireguard_pubkey": "kjAzkRV/LJ8K/AfjsJLXhUyPsPlhDZWkRKOeSnmL2xY="
+    },
+    {
+      "node_id": "peer-node-02",
+      "role": "peer-node",
+      "status": "UNKNOWN",
+      "wireguard_pubkey": "UNKNOWN"
     }
   ]
 }
