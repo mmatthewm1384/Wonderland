@@ -1,0 +1,21 @@
+# Non-secret WireGuard peer template for zone: personal-core
+# Source of truth: mesh/zones/personal.json (schema_version: "1.0")
+# Epistemic status: PROPOSED (keys and endpoints UNKNOWN until provisioned locally)
+# NEVER commit real private keys or live preshared keys to Git.
+
+[Interface]
+# Local node: macbook-air-m4 (role: primary-host)
+PrivateKey = <LOCAL_PRIVATE_KEY_DO_NOT_COMMIT>
+Address = 10.42.0.1/32
+ListenPort = 51820
+
+# Peer template: add one [Peer] block per explicitly allowed node in personal-core.
+# Cross-zone reads/writes are denied by default (allow_cross_zone_reads=false, allow_cross_zone_writes=false).
+[Peer]
+# Peer node_id: <PEER_NODE_ID>
+# PublicKey must match mesh/zones/personal.json once provisioned (currently "UNKNOWN").
+PublicKey = <PEER_WIREGUARD_PUBLIC_KEY>
+PresharedKey = <OPTIONAL_PSK_DO_NOT_COMMIT>
+AllowedIPs = 10.42.0.2/32
+Endpoint = <PEER_HOST_OR_IP>:51820
+PersistentKeepalive = 25
