@@ -39,7 +39,7 @@ EPISTEMIC_RE = re.compile(r"\b(KNOWN|INFERRED|PROPOSED|UNKNOWN)\b")
 GEODE_RE = re.compile(r"\bGeode\b")
 UBUNTU_RE = re.compile(r"\bUbuntu\b", re.IGNORECASE)
 SPARK_SCOPE_RE = re.compile(r"\b(spark|golden-debian|golden_debian)\b", re.IGNORECASE)
-SPACED_HASH_RE = re.compile(r"(?<!\w)#\s+[A-Za-z0-9_-]+")
+SPACED_HASH_RE = re.compile(r"(?m)(?<!^)(?<!#)(?<!\w)#\s+[A-Za-z0-9_-]+")
 
 
 def _is_spark_or_golden_doc(rel: str, text: str) -> bool:

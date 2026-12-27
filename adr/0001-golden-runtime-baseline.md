@@ -9,13 +9,13 @@
 `/Users/wonderland/Wonderland` is organized around local-first engineering on Apple M4 macOS with `Spark` micro-VMs, `cli/wl.zsh`, `cli/py/validate_layout.py`, and four-metal lane docs (`golden.md`, `silver.md`, `bronze.md`, `steel.md`). Earlier ad-hoc setups risked guest OS drift, unverified image promotion, and Zsh function shadowing.
 
 ## Decision
-1. **Guest OS:** Lock `Debian Slim` as the sole `Spark` guest OS baseline; prohibit `Ubuntu` in `Spark` / `golden-debian` docs and enforce this via `validate_layout.py` (`BANNED_TERM_UBUNTU_IN_SPARK_DOC`).
+1. **Guest OS:** Lock `Debian Slim` as the sole `Spark` guest OS baseline; prohibit non-Debian guest baselines in `Spark` / `golden-debian` docs and enforce this via `validate_layout.py` (`BANNED_TERM_UBUNTU_IN_SPARK_DOC`).
 2. **Integrity Gate:** Require `SHA256SUMS` verification under `images/golden-debian/` prior to image promotion.
 3. **Runtime Boundaries:** Enforce ephemeral scratch cleanup, explicit `vfkit` stdio/TTY and `virtio-vsock` framing boundaries, and zero host-daemon leakage.
 4. **Shell & Terminal:** Keep `wcopy`, `wbackup`, `wrestore`, and `_wcopy` in `~/.config/zsh/wonderland-helpers.zsh` (no shadowing definitions in `~/.zshrc`), and use Ghostty with `AURA` (`#0A0A0D` / `#B00040`) plus `Ctrl+Space` quick-terminal toggle.
 
 ## Alternatives Considered
-- **Ubuntu guest images for Spark:** Rejected to prevent baseline drift and keep `golden-debian` audits deterministic.
+- **Non-Debian guest images for Spark:** Rejected to prevent baseline drift and keep `golden-debian` audits deterministic.
 - **Unchecked image promotion:** Rejected due to supply-chain and rollback risk.
 - **Keeping `wcopy` inline in `~/.zshrc`:** Rejected after confirming function shadowing against `wonderland-helpers.zsh`.
 
