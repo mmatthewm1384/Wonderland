@@ -44,6 +44,13 @@ UBUNTU_RE = re.compile(r"\bUbuntu\b", re.IGNORECASE)
 SPARK_SCOPE_RE = re.compile(r"\b(spark|golden-debian|golden_debian)\b", re.IGNORECASE)
 SPACED_HASH_RE = re.compile(r"(?m)(?<!^)(?<!#)(?<!\w)#\s+[A-Za-z0-9_-]+")
 
+ADR_FIELD_PATTERNS = {
+    "STATUS": re.compile(r"(?mi)^(?:#{1,6}\s+.*status\b|[-*]\s*\*{0,2}status\*{0,2}\s*:)", re.MULTILINE),
+    "DATE": re.compile(r"(?mi)^(?:#{1,6}\s+.*date\b|[-*]\s*\*{0,2}date\*{0,2}\s*:)", re.MULTILINE),
+    "VERIFICATION": re.compile(r"(?mi)^(?:#{1,6}\s+.*verification\b|[-*]\s*\*{0,2}verification\*{0,2}\s*:)", re.MULTILINE),
+    "ROLLBACK": re.compile(r"(?mi)^(?:#{1,6}\s+.*rollback\b|[-*]\s*\*{0,2}rollback\*{0,2}\s*:)", re.MULTILINE),
+}
+
 
 def _is_spark_or_golden_doc(rel: str, text: str) -> bool:
     rel_lower = rel.lower()
@@ -116,6 +123,29 @@ def validate_personal_zone_manifest(root: Path) -> list[dict]:
     return findings
 
 
+def validate_adr_contracts(root: Path) -> list[dict]:
+    adr_dir = root / "adr"
+    if not adr_dir.is_dir():
+        return []
+
+    findings: list[dict] = []
+    for path in sorted(adr_dir.glob("*.md")):
+        if path.name.lower() == "readme.md":
+            continue
+        rel = str(path.relative_to(root))
+        text = path.read_text(encoding="utf-8", errors="replace")
+
+        for field, pattern in ADR_FIELD_PATTERNS.items():
+            if not pattern.search(text):
+                findings.append({
+                    "level": "WARN",
+                    "code": f"ADR_MISSING_{field}",
+                    "path": rel,
+                })
+
+    return findings
+
+
 def validate_root(root: Path) -> dict:
     findings = []
     missing_dirs = [rel for rel in REQUIRED_DIRS if not (root / rel).is_dir()]
@@ -126,6 +156,7 @@ def validate_root(root: Path) -> dict:
         findings.append({"level": "ERROR", "code": "MISSING_GITIGNORE", "path": ".gitignore"})
 
     findings.extend(validate_personal_zone_manifest(root))
+    findings.extend(validate_adr_contracts(root))
 
     doc_files = []
     for sub in ("adr", "docs"):
