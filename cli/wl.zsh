@@ -89,7 +89,16 @@ wl_check() {
         (( failures++ )) || true
       fi
     else
-      echo "[WARN] python3 not found; skipped validate_layout.py"
+      local -a _wl_check_args=()
+      local _wl_arg
+      for _wl_arg in "$@"; do
+        if [[ "$_wl_arg" == "--warnings" ]]; then
+          _wl_check_args+=(--warn-only)
+        else
+          _wl_check_args+=("$_wl_arg")
+        fi
+      done
+      echo "[WARN] python3 not found; skipped validate_layout.py" "${_wl_check_args[@]}"
     fi
   else
     echo "[INFO] validate_layout.py not present at ${validator}"
