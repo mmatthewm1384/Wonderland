@@ -81,24 +81,25 @@ wl_check() {
 
   local validator="${WL_ROOT}/cli/py/validate_layout.py"
   if [[ -f "$validator" ]]; then
+    local -a _wl_check_args=()
+    local _wl_arg
+    for _wl_arg in "$@"; do
+      if [[ "$_wl_arg" == "--warnings" ]]; then
+        _wl_check_args+=(--warn-only)
+      else
+        _wl_check_args+=("$_wl_arg")
+      fi
+    done
+
     if command -v python3 >/dev/null 2>&1; then
-      if python3 "$validator" --root "${WL_ROOT}"; then
+      if python3 "$validator" --root "${WL_ROOT}" "${_wl_check_args[@]}"; then
         echo "[OK] validate_layout.py"
       else
         echo "[FAIL] validate_layout.py"
         (( failures++ )) || true
       fi
     else
-      local -a _wl_check_args=()
-      local _wl_arg
-      for _wl_arg in "$@"; do
-        if [[ "$_wl_arg" == "--warnings" ]]; then
-          _wl_check_args+=(--warn-only)
-        else
-          _wl_check_args+=("$_wl_arg")
-        fi
-      done
-      echo "[WARN] python3 not found; skipped validate_layout.py" "${_wl_check_args[@]}"
+      echo "[WARN] python3 not found; skipped validate_layout.py"
     fi
   else
     echo "[INFO] validate_layout.py not present at ${validator}"
