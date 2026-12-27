@@ -82,8 +82,17 @@ def validate_personal_zone_manifest(root: Path) -> list[dict]:
     if not isinstance(zone_id, str) or not zone_id.strip():
         findings.append({"level": "ERROR", "code": "ZONE_ID_INVALID", "path": rel})
 
-    policy = data.get("cross_zone_policy")
-    if not isinstance(policy, dict) or policy.get("default") != "deny":
+    policy = data.get("access_policy")
+    if policy is None:
+        policy = data.get("cross_zone_policy")
+
+    default_mode = None
+    if isinstance(policy, dict):
+        default_mode = policy.get("default") or policy.get("default_policy") or policy.get("mode")
+    elif isinstance(policy, str):
+        default_mode = policy
+
+    if default_mode != "deny":
         findings.append({"level": "ERROR", "code": "ZONE_POLICY_NOT_DENY", "path": rel})
 
     nodes = data.get("nodes")
