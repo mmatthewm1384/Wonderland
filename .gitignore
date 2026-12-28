@@ -40,3 +40,7 @@ mesh/wireguard/peers/
 images/golden-debian/vmlinuz*
 images/golden-debian/initrd*
 !**/SHA256SUMS
+
+# Local Zsh mutation receipts and staging scripts
+.manifests/
+.stage/
