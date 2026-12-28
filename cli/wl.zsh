@@ -9,7 +9,7 @@ Usage: wl <subcommand> [options]
 
 Subcommands:
   check                 Read-only audit of Option C layout, hashes, and Zsh syntax
-  verify                Read-only ~/.zshrc manifest, staging, and golden image SHA-256 check
+  verify [--strict]     Read-only integrity check; --strict fails on missing golden payloads
   doctor                Read-only environment, Git, and Rust toolchain diagnostics
   rollback [--apply] [--ref <git-ref>] [--zshrc-bak <path>]
                         Dry-run by default; restore Git ref or ~/.zshrc backup with --apply
@@ -213,14 +213,62 @@ _wl_load_integrity_helper() {
   typeset -f wl-verify-integrity >/dev/null 2>&1
 }
 
-wl_cmd_verify() {
-  if (( $# > 0 )); then
-    print -u2 "usage: wl verify"
-    return 2
+_wl_verify_golden_strict() {
+  local repo_root="/Users/wonderland/Wonderland"
+  local golden_dir="$repo_root/images/golden-debian"
+  local sums_file="$golden_dir/SHA256SUMS"
+  local -a required=(
+    "golden-debian-trixie-1.0.0.img"
+    "vmlinuz"
+    "initrd.img"
+  )
+  local missing=0
+  local payload
+
+  if [[ ! -r "$sums_file" ]]; then
+    print -u2 "STRICT FAIL: unreadable $sums_file"
+    return 1
   fi
 
+  for payload in "${required[@]}"; do
+    if [[ ! -s "$golden_dir/$payload" ]]; then
+      print -u2 "STRICT FAIL: missing or empty golden payload $golden_dir/$payload"
+      missing=1
+    fi
+  done
+
+  if (( missing != 0 )); then
+    return 1
+  fi
+
+  print "OK: strict golden payloads present in $golden_dir"
+  return 0
+}
+
+wl_cmd_verify() {
+  local strict=0
+
+  while (( $# > 0 )); do
+    case "$1" in
+      --strict)
+        strict=1
+        shift
+        ;;
+      *)
+        print -u2 "usage: wl verify [--strict]"
+        return 2
+        ;;
+    esac
+  done
+
   _wl_load_integrity_helper || return 1
-  wl-verify-integrity
+  wl-verify-integrity || return $?
+
+  if (( strict == 1 )); then
+    _wl_verify_golden_strict || return $?
+  fi
+
+  return 0
 }
 # <<< WONDERLAND VERIFY SUBCOMMAND <<<
 
