@@ -9,6 +9,7 @@ Usage: wl <subcommand> [options]
 
 Subcommands:
   check                 Read-only audit of Option C layout, hashes, and Zsh syntax
+  verify                Read-only ~/.zshrc manifest, staging, and golden image SHA-256 check
   doctor                Read-only environment, Git, and Rust toolchain diagnostics
   rollback [--apply] [--ref <git-ref>] [--zshrc-bak <path>]
                         Dry-run by default; restore Git ref or ~/.zshrc backup with --apply
@@ -183,8 +184,49 @@ wl_rollback() {
 }
 
 subcmd="${1:-}"
+
+# >>> WONDERLAND VERIFY SUBCOMMAND >>>
+_wl_load_integrity_helper() {
+  if typeset -f wl-verify-integrity >/dev/null 2>&1; then
+    return 0
+  fi
+
+  local zshrc="${ZDOTDIR:-$HOME}/.zshrc"
+  if [[ ! -r "$zshrc" ]]; then
+    print -u2 "MISSING: unreadable $zshrc"
+    return 1
+  fi
+
+  local block
+  block=$(awk '
+    /# >>> WONDERLAND INTEGRITY HELPERS >>>/ { capture=1; next }
+    /# <<< WONDERLAND INTEGRITY HELPERS <<</ { capture=0; exit }
+    capture { print }
+  ' "$zshrc")
+
+  if [[ -z "$block" ]]; then
+    print -u2 "MISSING: WONDERLAND INTEGRITY HELPERS block in $zshrc"
+    return 1
+  fi
+
+  eval "$block"
+  typeset -f wl-verify-integrity >/dev/null 2>&1
+}
+
+wl_cmd_verify() {
+  if (( $# > 0 )); then
+    print -u2 "usage: wl verify"
+    return 2
+  fi
+
+  _wl_load_integrity_helper || return 1
+  wl-verify-integrity
+}
+# <<< WONDERLAND VERIFY SUBCOMMAND <<<
+
 case "$subcmd" in
   check)    shift; wl_check "$@" ;;
+  verify)    shift; wl_cmd_verify "$@" ;;
   doctor)   shift; wl_doctor "$@" ;;
   rollback) shift; wl_rollback "$@" ;;
   ""|-h|--help|help) wl_usage ;;
