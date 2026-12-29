@@ -3,9 +3,9 @@
 - **Status:** CHECKPOINT LEDGER
 - **Scope:** Point-in-time snapshots of `Crystal` ↔ `Spark` boundary health and verification runs.
 
-## Latest Snapshot (`2026-12-27`, `main`)
+## Latest Snapshot (`2026-12-29`, `main` @ `dce121c`; prior `f71950c` check)
 - **Workspace Layout:** `INFERRED` / drift noted — `guest/wl-vsock-agent/` and `images/golden-debian/` pass `cli/wl.zsh check`, while `crates/` is currently empty (`wonderland-spark` unscaffolded).
-- **Guest Image Digest:** `UNKNOWN` — `images/golden-debian/SHA256SUMS` remains unseeded until a local Debian Slim `.img` artifact is staged.
+- **Guest Image Digest:** `INFERRED` / parity pending — `golden-debian-trixie-1.0.0.img`, `vmlinuz`, and `initrd.img` reported `OK` at `f71950c`; T7 parity vs. `/Volumes/T7_VAULT_HOT/wonderland-seed-v1/golden` awaits fresh re-verification.
 - **Live `vsock` Handoff Test:** `UNKNOWN` — no end-to-end `Crystal` ↔ `Spark` payload round-trip executed in this session.
 
 ## `virtio-vsock` Verification Run (`PROPOSED` / Partial Evidence)
