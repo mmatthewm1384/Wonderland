@@ -8,7 +8,7 @@
 - **Gem Promotion Gate:** `PROPOSED` — capture validation steps required before promoting a `Spark` output artifact into durable `Crystal` storage.
 
 ## `virtio-vsock` Envelope Contract (`PROPOSED`)
-- **Transport:** `AF_VSOCK`, port `1024` between host (`wonderland-spark`) and guest (`guest/wl-vsock-agent`).
+- **Transport:** `AF_VSOCK`, port `1024` between host (planned/unscaffolded `wonderland-spark`; `crates/` is currently empty) and active guest (`guest/wl-vsock-agent`).
 - **Framing:** Length-prefixed JSON envelope (`4`-byte big-endian `u32` byte length + UTF-8 JSON body).
 - **Required Header Fields:** `schema_version` (`"1.0"`), `run_id` (string), `kind` (`"request"` | `"response"` | `"error"`), `sha256` (lowercase hex digest of serialized `payload`), and `payload` (object).
 - **Bounds & Timeouts:** Max frame size `1 MiB` (`1048576` bytes); default read/write timeout `5s`. Reject oversized, truncated, malformed, or digest-mismatched frames before execution.
