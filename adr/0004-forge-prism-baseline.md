@@ -1,8 +1,10 @@
 # ADR-0004: FORGE and PRISM Baseline — Stage Boundaries, Schema Contracts, and Artifact Promotion
 
+- **Owner:** Matthew Mahaney
 - **Status:** PROPOSED
 - **Date:** 2026-12-27
 - **Lane:** [PIN] Wonderland — FORGE & PRISM
+- **Provenance:** Prior baseline commits `bb7b5f5` through `20837b0`; current audited workspace `HEAD` `e29a07b` (no remote configured)
 - **Epistemic Tag:** `PROPOSED` (workspace layout and four-metal lane docs `KNOWN` at `main` @ `20837b0`; live `FORGE` build runs and automated `PRISM` promotion gates `UNKNOWN`)
 
 ## Context

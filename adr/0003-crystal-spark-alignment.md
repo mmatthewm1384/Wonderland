@@ -1,9 +1,12 @@
 # ADR-0003: Crystal and Spark Alignment Baseline
 
+- **Owner:** Matthew Mahaney
 - **Status:** PROPOSED
 - **Date:** 2026-12-27
 - **Lane:** [PIN] Wonderland — Crystal & Spark Alignment
-- **Epistemic Tag:** `PROPOSED` (workspace layout and four-metal lane docs `KNOWN` at `main` @ `6719929`; live `virtio-vsock` round-trips and `SHA256SUMS` digests `UNKNOWN`)
+- **Requires:** ADR-0001 (guest OS + digest gate), ADR-0004 (PRISM schema & TTL contracts)
+- **Provenance:** Prior baseline snapshot `main` @ `6719929`; current audited workspace `HEAD` `e29a07b` (no remote configured)
+- **Epistemic Tag:** `PROPOSED` (workspace layout and four-metal lane docs `KNOWN` at `e29a07b`; live `virtio-vsock` port `1024` round-trips, latency figures, and `SHA256SUMS` digests `UNKNOWN`)
 
 ## Context
 `/Users/wonderland/Wonderland` establishes `Crystal` (durable memory and provenance) and `Spark` (isolated micro-VM compute on `Debian Slim` via `vfkit` and `guest/wl-vsock-agent`) alongside `docs/architecture/crystal-spark-metals/`. Without an explicit alignment ADR, guest workloads risk mutating durable state directly, leaking ephemeral scratch data, or bypassing provenance checks during artifact promotion.
@@ -15,6 +18,7 @@
    - Schema and epistemic-tag checks (`KNOWN`, `INFERRED`, `PROPOSED`, `UNKNOWN`).
    - Digest/checksum verification against the staged payload.
    - Explicit quarantine-to-`Crystal` boundary recording (source lineage, run ID, and rollback reference).
+  - Alignment with `ADR-0004` default lifecycle bounds (`ephemeral: true` unless explicitly promoted, `ttl_minutes` default `1440`) so failed or partial runs never enter durable `Crystal`.
 
 ## Alternatives Considered
 - **Direct host/guest shared writable mounts:** Rejected because mutable shared state blurs `Veil` isolation and makes rollback non-deterministic.
@@ -23,7 +27,7 @@
 
 ## Blast Radius
 - Affects `crates/wonderland-spark`, `guest/wl-vsock-agent`, `docs/architecture/crystal-spark-metals/`, and future `PRISM` promotion tooling.
-- Does not alter live `main` commits (`bb7b5f5` through `6719929`) or require changes to `mesh/zones/personal.json`.
+- Does not alter live `main` commits (`bb7b5f5` through `e29a07b`) or require changes to `mesh/zones/personal.json`.
 
 ## Verification
 - Run `/Users/wonderland/Wonderland/cli/wl.zsh check` and confirm `validate_layout.py` exits cleanly with zero `ERROR` or `WARN` findings.

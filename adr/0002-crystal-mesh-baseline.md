@@ -1,8 +1,10 @@
 # ADR-0002: Crystal Mesh Transport, Zone Boundaries, and Path Normalization
 
+- **Owner:** Matthew Mahaney
 - **Status:** PROPOSED
 - **Date:** 2026-12-27
 - **Lane:** [PIN] Wonderland — Crystal Mesh
+- **Provenance:** Prior baseline commits `bb7b5f5` through `840fefe`; current audited workspace `HEAD` `e29a07b` (no remote configured)
 - **Epistemic Tag:** `PROPOSED` (directory layout and starter zone manifest `KNOWN` at `main` @ `840fefe`; live peer keys and failover drills `UNKNOWN`)
 
 ## Context

@@ -1,8 +1,10 @@
 # ADR-0001: Spark Golden Image & Host Runtime Baseline
 
+- **Owner:** Matthew Mahaney
 - **Status:** PROPOSED
 - **Date:** 2026-12-27
 - **Lane:** [PIN] Wonderland — Golden & Runtime
+- **Provenance:** Prior baseline commits `bb7b5f5`, `e281a6e`; current audited workspace `HEAD` `e29a07b` (no remote configured)
 - **Epistemic Tag:** `PROPOSED` (invariants `KNOWN` from prior workspace setup; digest verification pending)
 
 ## Context
