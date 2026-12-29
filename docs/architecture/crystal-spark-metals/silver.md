@@ -11,7 +11,7 @@
 ## `virtio-vsock` Verification Run (`PROPOSED` / Partial Evidence)
 
 - **Run ID / Timestamp:** `UNKNOWN` (UTC ISO-8601)
-- **Host / Guest Baseline:** `main` @ `df2cc00`; guest `guest/wl-vsock-agent` (`MAX_LINE_BYTES = 65536`, `AF_VSOCK` port `1024`); host `wonderland-spark` (`INFERRED` — unscaffolded / harness-only)
+- **Host / Guest Baseline:** `main` @ `49ef32d`; guest `guest/wl-vsock-agent` (`MAX_LINE_BYTES = 65536`, `AF_VSOCK` port `1024`); host `wonderland-spark` (`INFERRED` — unscaffolded / harness-only)
 - **Round-Trip Latency (`AF_VSOCK:1024`, N = `UNKNOWN` trials):**
   - `p50`: `UNKNOWN` ms
   - `p95`: `UNKNOWN` ms

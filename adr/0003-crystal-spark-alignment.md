@@ -5,8 +5,8 @@
 - **Date:** 2026-12-27
 - **Lane:** [PIN] Wonderland — Crystal & Spark Alignment
 - **Requires:** ADR-0001 (guest OS + digest gate), ADR-0004 (PRISM schema & TTL contracts)
-- **Provenance:** Prior baseline snapshot `main` @ `6719929`, `e29a07b`, `dce121c`; audited workspace `HEAD` `311f5ef` (checkpoint `im_bb2f5c56794a6712` pinned at `e29a07b`, no remote configured)
-- **Epistemic Tag:** `PROPOSED` (workspace layout and four-metal lane docs `KNOWN` at `311f5ef`; live `virtio-vsock` port `1024` round-trips, latency figures, and `SHA256SUMS` digests `UNKNOWN`)
+- **Provenance:** Prior baseline snapshot `main` @ `6719929`, `e29a07b`, `dce121c`, `311f5ef`; audited workspace `HEAD` `49ef32d` (checkpoint `im_bb2f5c56794a6712` pinned at `e29a07b`, no remote configured)
+- **Epistemic Tag:** `PROPOSED` (workspace layout and four-metal lane docs `KNOWN` at `49ef32d`; live `virtio-vsock` port `1024` round-trips, latency figures, and `SHA256SUMS` digests `UNKNOWN`)
 
 ## Context
 `/Users/wonderland/Wonderland` establishes `Crystal` (durable memory and provenance) and `Spark` (isolated micro-VM compute on `Debian Slim` via `vfkit` and `guest/wl-vsock-agent`) alongside `docs/architecture/crystal-spark-metals/`. Without an explicit alignment ADR, guest workloads risk mutating durable state directly, leaking ephemeral scratch data, or bypassing provenance checks during artifact promotion.
