@@ -4,8 +4,8 @@
 - **Status:** PROPOSED
 - **Date:** 2026-12-27
 - **Lane:** [PIN] Wonderland — FORGE & PRISM
-- **Provenance:** Prior baseline commits `bb7b5f5` through `20837b0`; current audited workspace `HEAD` `e29a07b` (no remote configured)
-- **Epistemic Tag:** `PROPOSED` (workspace layout and four-metal lane docs `KNOWN` at `main` @ `20837b0`; live `FORGE` build runs and automated `PRISM` promotion gates `UNKNOWN`)
+- **Provenance:** Prior baseline commits `bb7b5f5` through `20837b0`, `e29a07b`, `dce121c`; audited workspace `HEAD` `311f5ef` (checkpoint `im_bb2f5c56794a6712` pinned at `e29a07b`, no remote configured)
+- **Epistemic Tag:** `PROPOSED` (workspace layout and four-metal lane docs `KNOWN` at `main` @ `20837b0`; audited workspace `HEAD` `311f5ef`; live `FORGE` build runs and automated `PRISM` promotion gates `UNKNOWN`)
 
 ## Context
 `/Users/wonderland/Wonderland` already includes `docs/architecture/forge-prism-metals/` and references `PRISM` promotion gates in `ADR-0003`. Without an explicit baseline decision, `FORGE` build/generation steps risk mutating durable `Crystal` memory directly, and `PRISM` payload transforms lack standardized schema and expiration contracts.

@@ -4,8 +4,8 @@
 - **Status:** PROPOSED
 - **Date:** 2026-12-27
 - **Lane:** [PIN] Wonderland — Crystal Mesh
-- **Provenance:** Prior baseline commits `bb7b5f5` through `840fefe`; current audited workspace `HEAD` `e29a07b` (no remote configured)
-- **Epistemic Tag:** `PROPOSED` (directory layout and starter zone manifest `KNOWN` at `main` @ `840fefe`; live peer keys and failover drills `UNKNOWN`)
+- **Provenance:** Prior baseline commits `bb7b5f5` through `840fefe`, `e29a07b`, `dce121c`; audited workspace `HEAD` `311f5ef` (checkpoint `im_bb2f5c56794a6712` pinned at `e29a07b`, no remote configured)
+- **Epistemic Tag:** `PROPOSED` (directory layout and starter zone manifest `KNOWN` at `main` @ `840fefe`; audited workspace `HEAD` `311f5ef`; live peer keys and failover drills `UNKNOWN`)
 
 ## Context
 `/Users/wonderland/Wonderland` already includes `mesh/wireguard/`, `mesh/zones/personal.json`, and the four-metal reference docs under `docs/architecture/crystal-mesh-metals/`. Without an explicit baseline decision, peer-to-peer transport, cross-zone access rules, and cross-OS filename normalization risk drifting between macOS and Linux nodes.
