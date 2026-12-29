@@ -22,7 +22,7 @@
   - Oversized frame (`> 65536` bytes) rejected with `"frame exceeds 64 KiB cap"` and clean disconnect: `UNKNOWN` (`PASS` / `FAIL`)
   - Timeout clamp (`timeout_ms > 60000` bounded to `60s`): `UNKNOWN` (`PASS` / `FAIL`)
 - **FD & Process Cleanup (Post-Teardown):**
-  - Open `vsock` / `AF_VSOCK` FDs on host & guest: `0` (`lsof` PID `1024` hits were `com.apple` / `mediaaccessibilityd` noise)
+  - Open `vsock` / `AF_VSOCK` FDs on host & guest: `0` (idle pre-run check via `pgrep` + `lsof -p` excluding PID `1024`; re-verify post-teardown)
   - Leaked `try_clone_writer()` / `BufReader` descriptors: `UNKNOWN` (target: `0`)
   - Orphaned `vfkit` / `gvproxy` / `wl-vsock-agent` processes: `0` (`no active vsock/vm processes`)
 - **Artifact & Ledger Parity:**
