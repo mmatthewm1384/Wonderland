@@ -26,7 +26,7 @@
 - **Implicit auto-promotion of `Spark` outputs:** Rejected to prevent unverified or partial run artifacts from polluting `Crystal`.
 
 ## Blast Radius
-- Affects `crates/wonderland-spark`, `guest/wl-vsock-agent`, `docs/architecture/crystal-spark-metals/`, and future `PRISM` promotion tooling.
+- Planned/unscaffolded target `crates/wonderland-spark` (currently absent on disk; `crates/` is empty), active `guest/wl-vsock-agent`, `docs/architecture/crystal-spark-metals/`, and future `PRISM` promotion tooling.
 - Does not alter live `main` commits (`bb7b5f5` through `e29a07b`) or require changes to `mesh/zones/personal.json`.
 
 ## Verification
