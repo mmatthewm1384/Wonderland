@@ -40,6 +40,6 @@
 
 ## Verification Evidence
 - **Status Gate:** `PROPOSED` (do not promote to `ACCEPTED` until `ADR-0001` and `ADR-0004` gates are satisfied and `AF_VSOCK:1024`, teardown, and digest checks are `PASS`)
-- **Audited `HEAD`:** `6f58c93` (historical checkpoint `im_bb2f5c56794a6712` pinned at `e29a07b`, no remote configured)
+- **Audited `HEAD`:** `0d9fa0f` (historical checkpoint `im_bb2f5c56794a6712` pinned at `e29a07b`, no remote configured)
 - **Scope:** `Crystal` ↔ `Spark` boundary, `AF_VSOCK` port `1024` (`MAX_LINE_BYTES = 65536`), `guest/wl-vsock-agent`, `docs/architecture/crystal-spark-metals/`
-- **AF_VSOCK:1024:** `UNKNOWN` | **FD Teardown:** `PASS` | **SHA256SUMS:** `UNKNOWN` (`checked_at=2026-12-29T18:23:31Z`)
+- **AF_VSOCK:1024:** `UNKNOWN` | **FD Teardown:** `PASS` | **SHA256SUMS:** `PASS` (ok=3, fail=0, missing=0, checked_at=2026-12-29T18:31:36Z)
