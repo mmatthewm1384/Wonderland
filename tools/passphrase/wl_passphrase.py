@@ -2,8 +2,9 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
+import json
 import math
+import hashlib
 import secrets
 import sys
 from pathlib import Path
@@ -39,6 +40,7 @@ def main() -> int:
     parser.add_argument("--count", type=int, default=1)
     parser.add_argument("--capitalize", action="store_true")
     parser.add_argument("--append-digits", type=int, default=0)
+    parser.add_argument("--json", action="store_true", help="Emit JSON output")
     args = parser.parse_args()
 
     if args.words < 1 or args.count < 1 or args.append_digits < 0:
@@ -48,6 +50,7 @@ def main() -> int:
     bits_per_word = math.log2(len(words))
     total_bits = args.words * bits_per_word + args.append_digits * math.log2(10)
 
+    phrases: list[str] = []
     for _ in range(args.count):
         picks = [secrets.choice(words) for _ in range(args.words)]
         if args.capitalize:
@@ -56,9 +59,22 @@ def main() -> int:
         if args.append_digits:
             digits = "".join(str(secrets.randbelow(10)) for _ in range(args.append_digits))
             phrase = f"{phrase}{args.separator}{digits}"
-        print(phrase)
+        phrases.append(phrase)
 
-    print(f"# entropy_estimate_bits={total_bits:.1f}", file=sys.stderr)
+    entropy_bits = round(total_bits, 1)
+    if args.json:
+        payload = {
+            "words": args.words,
+            "count": args.count,
+            "entropy_estimate_bits": entropy_bits,
+            "passphrases": phrases,
+        }
+        print(json.dumps(payload))
+        return 0
+
+    for phrase in phrases:
+        print(phrase)
+    print(f"# entropy_estimate_bits={entropy_bits}", file=sys.stderr)
     return 0
 
 

@@ -54,6 +54,51 @@ assert isinstance(data.get("passphrases"), list) and len(data["passphrases"]) ==
 print(f"PASS: entropy_estimate_bits={val}")
 ' "$out"
 
+
+      - name: Verify wl_passphrase.py and wl-passphrase-rs JSON schema parity
+        shell: bash
+        run: |
+          set -euo pipefail
+          wl_dir="tools/passphrase"
+          rs_bin="tools/passphrase-rs/target/release/wl-passphrase-rs"
+
+          py_json="$(python3 "$wl_dir/wl_passphrase.py" \
+            --wordlist "$wl_dir/eff_large_wordlist.txt" \
+            --sha256 "$wl_dir/eff_large_wordlist.txt.sha256" \
+            --words 6 --count 1 --json)"
+
+          rs_json="$("$rs_bin" \
+            --wordlist "$wl_dir/eff_large_wordlist.txt" \
+            --sha256 "$wl_dir/eff_large_wordlist.txt.sha256" \
+            --words 6 --count 1 --json)"
+
+          python3 -c '
+import json, math, sys
+
+def parse_json_stdout(raw: str):
+    lines = [ln for ln in raw.splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
+    return json.loads("\n".join(lines))
+
+py_data = parse_json_stdout(sys.argv[1])
+rs_data = parse_json_stdout(sys.argv[2])
+
+assert set(py_data.keys()) == set(rs_data.keys()), f"key mismatch: {sorted(py_data.keys())} vs {sorted(rs_data.keys())}"
+
+for k in py_data:
+    pt, rt = type(py_data[k]), type(rs_data[k])
+    if k == "entropy_estimate_bits":
+        assert isinstance(py_data[k], (int, float)) and not isinstance(py_data[k], bool)
+        assert isinstance(rs_data[k], (int, float)) and not isinstance(rs_data[k], bool)
+        assert math.isclose(py_data[k], rs_data[k], rel_tol=1e-6, abs_tol=1e-6), f"entropy mismatch: {py_data[k]} vs {rs_data[k]}"
+    else:
+        assert pt is rt, f"type mismatch on {k}: {pt.__name__} vs {rt.__name__}"
+
+assert py_data.get("words") == rs_data.get("words") == 6
+assert py_data.get("count") == rs_data.get("count") == 1
+assert isinstance(py_data.get("passphrases"), list) and len(py_data["passphrases"]) == 1
+assert isinstance(rs_data.get("passphrases"), list) and len(rs_data["passphrases"]) == 1
+print(f"PASS: JSON schema parity verified (entropy={rs_data["entropy_estimate_bits"]})")
+' "$py_json" "$rs_json"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
