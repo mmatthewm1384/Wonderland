@@ -33,3 +33,9 @@
 ## Rollback
 - Remove `adr/0002-crystal-mesh-baseline.md` if rejected; if already committed, `git revert <commit-sha>`.
 - Keep any future WireGuard peer interface changes isolated behind backup configs before cutover.
+
+## Verification Evidence
+- **Status Gate:** `PROPOSED` (do not promote to `ACCEPTED` until peer-key, zone-boundary, `posix-nfc`, and failover checks are `PASS`)
+- **Audited `HEAD`:** `c874251` (historical checkpoint `im_bb2f5c56794a6712` pinned at `e29a07b`, no remote configured)
+- **Scope:** `mesh/wireguard/`, `mesh/zones/personal.json`, cross-OS `posix-nfc` normalization, failover drills
+- **Peer Keys:** `UNKNOWN` | **Zone Boundaries:** `UNKNOWN` | **posix-nfc:** `UNKNOWN` | **Failover Drill:** `UNKNOWN` (`checked_at=UNRECORDED`)
