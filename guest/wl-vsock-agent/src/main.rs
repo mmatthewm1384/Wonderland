@@ -173,6 +173,8 @@ fn validate_args(op: &str, args: &[String]) -> Result<(), String> {
 }
 
 fn run_with_timeout(args: &[String], timeout: Duration) -> ResponseEnvelope {
+    use std::io::{ErrorKind, Read};
+
     let request_id_placeholder = String::new();
     let mut child = match Command::new("nerdctl")
         .args(args)
@@ -195,47 +197,103 @@ fn run_with_timeout(args: &[String], timeout: Duration) -> ResponseEnvelope {
         }
     };
 
+    fn drain_capped<R: Read + Send + 'static>(
+        reader: R,
+        cap: usize,
+    ) -> thread::JoinHandle<std::io::Result<String>> {
+        thread::spawn(move || {
+            let mut buf = Vec::with_capacity(cap.min(8192));
+            let mut limited = reader.take(cap as u64);
+            limited.read_to_end(&mut buf)?;
+            let mut rest = limited.into_inner();
+            let mut sink = [0u8; 4096];
+            let mut truncated = false;
+            loop {
+                match rest.read(&mut sink) {
+                    Ok(0) => break,
+                    Ok(_) => truncated = true,
+                    Err(e) if e.kind() == ErrorKind::Interrupted => continue,
+                    Err(e) => return Err(e),
+                }
+            }
+            let mut text = String::from_utf8_lossy(&buf).into_owned();
+            if truncated {
+                text.push_str("\n[truncated at 64 KiB]");
+            }
+            Ok(text)
+        })
+    }
+
+    let out_handle = child.stdout.take().map(|r| drain_capped(r, MAX_LINE_BYTES));
+    let err_handle = child.stderr.take().map(|r| drain_capped(r, MAX_LINE_BYTES));
+
+    let join_streams = |oh: Option<thread::JoinHandle<std::io::Result<String>>>,
+                        eh: Option<thread::JoinHandle<std::io::Result<String>>>|
+     -> (String, String, Option<String>) {
+        let mut errs = Vec::new();
+        let stdout = match oh {
+            Some(h) => match h.join() {
+                Ok(Ok(s)) => s,
+                Ok(Err(e)) => {
+                    errs.push(format!("stdout read failed: {e}"));
+                    String::new()
+                }
+                Err(_) => {
+                    errs.push("stdout reader panicked".to_string());
+                    String::new()
+                }
+            },
+            None => String::new(),
+        };
+        let stderr = match eh {
+            Some(h) => match h.join() {
+                Ok(Ok(s)) => s,
+                Ok(Err(e)) => {
+                    errs.push(format!("stderr read failed: {e}"));
+                    String::new()
+                }
+                Err(_) => {
+                    errs.push("stderr reader panicked".to_string());
+                    String::new()
+                }
+            },
+            None => String::new(),
+        };
+        let err = if errs.is_empty() {
+            None
+        } else {
+            Some(errs.join("; "))
+        };
+        (stdout, stderr, err)
+    };
+
     let deadline = Instant::now() + timeout;
     loop {
         match child.try_wait() {
             Ok(Some(status)) => {
-                let output = child.wait_with_output();
-                match output {
-                    Ok(out) => {
-                        return ResponseEnvelope {
-                            request_id: request_id_placeholder,
-                            ok: status.success(),
-                            exit_code: status.code(),
-                            timed_out: false,
-                            stdout: String::from_utf8_lossy(&out.stdout).into_owned(),
-                            stderr: String::from_utf8_lossy(&out.stderr).into_owned(),
-                            error: None,
-                        };
-                    }
-                    Err(e) => {
-                        return ResponseEnvelope {
-                            request_id: request_id_placeholder,
-                            ok: false,
-                            exit_code: status.code(),
-                            timed_out: false,
-                            stdout: String::new(),
-                            stderr: String::new(),
-                            error: Some(format!("output read failed: {e}")),
-                        };
-                    }
-                }
+                let (stdout, stderr, stream_err) = join_streams(out_handle, err_handle);
+                return ResponseEnvelope {
+                    request_id: request_id_placeholder,
+                    ok: status.success() && stream_err.is_none(),
+                    exit_code: status.code(),
+                    timed_out: false,
+                    stdout,
+                    stderr,
+                    error: stream_err,
+                };
             }
             Ok(None) => {
                 if Instant::now() >= deadline {
                     let _ = child.kill();
                     let _ = child.wait();
+                    let (stdout, stderr, _) = join_streams(out_handle, err_handle);
                     return ResponseEnvelope {
                         request_id: request_id_placeholder,
                         ok: false,
                         exit_code: None,
                         timed_out: true,
-                        stdout: String::new(),
-                        stderr: String::new(),
+                        stdout,
+                        stderr,
                         error: Some("command timed out".to_string()),
                     };
                 }
@@ -244,13 +302,14 @@ fn run_with_timeout(args: &[String], timeout: Duration) -> ResponseEnvelope {
             Err(e) => {
                 let _ = child.kill();
                 let _ = child.wait();
+                let (stdout, stderr, _) = join_streams(out_handle, err_handle);
                 return ResponseEnvelope {
                     request_id: request_id_placeholder,
                     ok: false,
                     exit_code: None,
                     timed_out: false,
-                    stdout: String::new(),
-                    stderr: String::new(),
+                    stdout,
+                    stderr,
                     error: Some(format!("wait failed: {e}")),
                 };
             }
