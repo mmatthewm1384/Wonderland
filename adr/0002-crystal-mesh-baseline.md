@@ -36,6 +36,6 @@
 
 ## Verification Evidence
 - **Status Gate:** `PROPOSED` (do not promote to `ACCEPTED` until peer-key, zone-boundary, `posix-nfc`, and failover checks are `PASS`)
-- **Audited `HEAD`:** `bf26d6b` (historical checkpoint `im_bb2f5c56794a6712` pinned at `e29a07b`, no remote configured)
+- **Audited `HEAD`:** `6f58c93` (historical checkpoint `im_bb2f5c56794a6712` pinned at `e29a07b`, no remote configured)
 - **Scope:** `mesh/wireguard/`, `mesh/zones/personal.json`, cross-OS `posix-nfc` normalization, failover drills
-- **Peer Keys:** `UNKNOWN` | **Zone Boundaries:** `PASS` | **posix-nfc:** `UNKNOWN` | **Failover Drill:** `UNKNOWN` (`checked_at=2026-12-29T18:11:58Z`)
+- **Peer Keys:** `UNKNOWN` | **Zone Boundaries:** `PASS` | **posix-nfc:** `PASS` | **Failover Drill:** `UNKNOWN` (`checked_at=2026-12-29T18:20:30Z`)
