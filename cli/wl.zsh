@@ -214,7 +214,9 @@ _wl_load_integrity_helper() {
 }
 
 _wl_verify_golden_strict() {
-  local repo_root="/Users/wonderland/Wonderland"
+  local script_path="${(%):-%x}"
+  [[ -n "$script_path" ]] || script_path="${0:-}"
+  local repo_root="${script_path:A:h:h}"
   local golden_dir="$repo_root/images/golden-debian"
   local sums_file="$golden_dir/SHA256SUMS"
   local -a required=(
