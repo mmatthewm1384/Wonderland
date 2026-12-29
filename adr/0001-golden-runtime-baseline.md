@@ -4,8 +4,8 @@
 - **Status:** PROPOSED
 - **Date:** 2026-12-27
 - **Lane:** [PIN] Wonderland — Golden & Runtime
-- **Provenance:** Prior baseline commits `bb7b5f5`, `e281a6e`; current audited workspace `HEAD` `e29a07b` (no remote configured)
-- **Epistemic Tag:** `PROPOSED` (invariants `KNOWN` from prior workspace setup; digest verification pending)
+- **Provenance:** Prior baseline commits `bb7b5f5`, `e281a6e`, `e29a07b`, `dce121c`; audited workspace `HEAD` `8f3819e` (checkpoint `im_bb2f5c56794a6712` pinned at `e29a07b`, no remote configured)
+- **Epistemic Tag:** `PROPOSED` (invariants `KNOWN` at `8f3819e`; fresh T7 `SHA256SUMS` parity recording pending)
 
 ## Context
 `/Users/wonderland/Wonderland` is organized around local-first engineering on Apple M4 macOS with `Spark` micro-VMs, `cli/wl.zsh`, `cli/py/validate_layout.py`, and four-metal lane docs (`golden.md`, `silver.md`, `bronze.md`, `steel.md`). Earlier ad-hoc setups risked guest OS drift, unverified image promotion, and Zsh function shadowing.
