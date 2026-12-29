@@ -366,3 +366,141 @@ case "$subcmd" in
   ""|-h|--help|help) wl_usage ;;
   *) echo "wl: unknown subcommand: ${subcmd}" >&2; wl_usage; exit 2 ;;
 esac
+
+# >>> WL_SANDISK_CRYPTO_GUARD >>>
+wl_check_sandisk_crypto() {
+  local -a vols=("SANDISK_VAULT" "SANDISK_HOT" "SANDISK_SCRATCH")
+  local container="${WL_SANDISK_CONTAINER:-disk5}"
+
+  command -v python3 >/dev/null 2>&1 || {
+    echo "FAIL: python3 not found on PATH" >&2
+    return 1
+  }
+
+  local vol
+  for vol in "${vols[@]}"; do
+    if [[ ! -d "/Volumes/${vol}" ]]; then
+      echo "FAIL: missing mount /Volumes/${vol}" >&2
+      return 1
+    fi
+  done
+
+  python3 - "$container" "${vols[@]}" <<'PY'
+import plistlib
+import re
+import subprocess
+import sys
+from typing import Dict, Optional, Tuple
+
+container = sys.argv[1]
+targets = sys.argv[2:]
+
+def check_via_plist() -> Optional[Dict[str, Tuple[bool, str]]]:
+    proc = subprocess.run(
+        ["diskutil", "apfs", "list", "-plist", container],
+        capture_output=True,
+        text=False,
+        check=False,
+    )
+    if proc.returncode != 0 or not proc.stdout:
+        return None
+    try:
+        data = plistlib.loads(proc.stdout)
+    except Exception:
+        return None
+
+    found: Dict[str, Tuple[bool, str]] = {}
+    def walk(obj):
+        if isinstance(obj, dict):
+            name = obj.get("Name")
+            if isinstance(name, str) and name in targets:
+                encrypted = bool(obj.get("Encryption", False)) or bool(obj.get("FileVault", False))
+                locked = bool(obj.get("Locked", False))
+                state = "Encrypted (Unlocked)" if (encrypted and not locked) else f"encrypted={encrypted},locked={locked}"
+                found[name] = (encrypted and not locked, state)
+            for v in obj.values():
+                walk(v)
+        elif isinstance(obj, list):
+            for v in obj:
+                walk(v)
+    walk(data)
+    return found if found else None
+
+def check_via_text() -> Dict[str, Tuple[bool, str]]:
+    proc = subprocess.run(
+        ["diskutil", "apfs", "list", container],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(f"unable to query APFS container {container}")
+
+    found: Dict[str, Tuple[bool, str]] = {}
+    current_name = None
+    current_fv = None
+
+    def flush():
+        if current_name in targets:
+            fv = (current_fv or "unknown").strip()
+            ok = fv.startswith("Yes (Unlocked)")
+            found[current_name] = (ok, fv)
+
+    for line in proc.stdout.splitlines():
+        if line.lstrip().startswith("+-> Volume "):
+            flush()
+            current_name = None
+            current_fv = None
+        m_name = re.search(r"\bName:\s+([A-Za-z0-9_-]+)", line)
+        if m_name:
+            current_name = m_name.group(1)
+        m_fv = re.search(r"\bFileVault:\s+(.+)$", line)
+        if m_fv:
+            current_fv = m_fv.group(1)
+    flush()
+    return found
+
+try:
+    results = check_via_plist()
+    if results is None:
+        results = check_via_text()
+except Exception as exc:
+    print(f"FAIL: {exc}", file=sys.stderr)
+    sys.exit(1)
+
+failed = 0
+for vol in targets:
+    if vol not in results:
+        print(f"FAIL: {vol} not found in APFS container {container}", file=sys.stderr)
+        failed = 1
+        continue
+    ok, state = results[vol]
+    if not ok:
+        print(f"FAIL: {vol} FileVault state is '{state}' (expected 'Yes (Unlocked)')", file=sys.stderr)
+        failed = 1
+
+sys.exit(1 if failed else 0)
+PY
+}
+
+# >>> WL_OFFLOAD_ROLL >>>
+wl_offload_roll() {
+  local src="${1:?source roll path required}"
+  local roll="${2:?roll id required}"
+  local dest="/Volumes/SANDISK_HOT/Shoots/${roll}"
+  mkdir -p "$dest"
+  rsync -a --progress "${src%/}/" "$dest/"
+  (
+    cd "$dest" && find . -type f ! -name 'SHA256SUMS' -print0 | xargs -0 shasum -a 256 > SHA256SUMS
+  )
+}
+# <<< WL_OFFLOAD_ROLL <<<
+
+wl_offload_roll_guarded() {
+  wl_check_sandisk_crypto || {
+    echo "ABORT: SanDisk APFS pre-flight guard failed; refusing to offload." >&2
+    return 1
+  }
+  wl_offload_roll "$@"
+}
+# <<< WL_SANDISK_CRYPTO_GUARD <<<
