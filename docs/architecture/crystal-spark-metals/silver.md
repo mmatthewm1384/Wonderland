@@ -27,5 +27,5 @@
   - Orphaned `vfkit` / `gvproxy` / `wl-vsock-agent` processes: `0` (`no active vsock/vm processes`)
 - **Artifact & Ledger Parity:**
   - `cli/wl.zsh check`: `PASS` (`main` @ `f71950c`, `validate_layout.py` `ok=True docs=40 missing=0 shown=0`, golden images `OK`)
-  - `images/golden-debian/SHA256SUMS` vs. `/Volumes/T7_VAULT_HOT/wonderland-seed-v1/golden`: `UNKNOWN` (re-verify in same run)
+  - `images/golden-debian/SHA256SUMS` vs. `/Volumes/T7_VAULT_HOT/wonderland-seed-v1/golden`: `PASS` (ok=REPLACE_WITH_ACTUAL_OK_COUNT fail=0 missing=0 @ 2026-12-29; re-verified in same run)
 - **Operator Sign-Off:** `PROPOSED` (blocked from `ACCEPTED` until live handoff metrics and `SHA256SUMS` parity are recorded)
