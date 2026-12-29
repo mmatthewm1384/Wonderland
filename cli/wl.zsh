@@ -9,7 +9,8 @@ Usage: wl <subcommand> [options]
 
 Subcommands:
   check                 Read-only audit of Option C layout, hashes, and Zsh syntax
-  verify [--strict]     Read-only integrity check; --strict fails on missing golden payloads
+  verify [--strict] [--json]
+                        Read-only integrity check; --strict fails on missing golden payloads
   doctor                Read-only environment, Git, and Rust toolchain diagnostics
   rollback [--apply] [--ref <git-ref>] [--zshrc-bak <path>]
                         Dry-run by default; restore Git ref or ~/.zshrc backup with --apply
@@ -247,8 +248,27 @@ _wl_verify_golden_strict() {
   return 0
 }
 
+_wl_json_escape() {
+  local s="$1"
+  s="${s//\\/\\\\}"
+  s="${s//\"/\\\"}"
+  s="${s//$'\n'/\\n}"
+  s="${s//$'\r'/\\r}"
+  s="${s//$'\t'/\\t}"
+  print -r -- "$s"
+}
+
+_wl_latest_zshrc_manifest() {
+  local manifest_dir="${WL_ROOT}/.manifests"
+  local -a manifests=("$manifest_dir"/zshrc-*.sha256(N.On))
+  if (( ${#manifests[@]} > 0 )); then
+    print -r -- "${manifests[1]}"
+  fi
+}
+
 wl_cmd_verify() {
   local strict=0
+  local json_out=0
 
   while (( $# > 0 )); do
     case "$1" in
@@ -256,21 +276,85 @@ wl_cmd_verify() {
         strict=1
         shift
         ;;
+      --json)
+        json_out=1
+        shift
+        ;;
       *)
-        print -u2 "usage: wl verify [--strict]"
+        print -u2 "usage: wl verify [--strict] [--json]"
         return 2
         ;;
     esac
   done
 
-  _wl_load_integrity_helper || return 1
-  wl-verify-integrity || return $?
+  local out_fd=1
+  (( json_out == 1 )) && out_fd=2
 
-  if (( strict == 1 )); then
-    _wl_verify_golden_strict || return $?
+  local verify_rc=0
+  local strict_status="SKIP"
+  local overall_rc=0
+
+  if ! { _wl_load_integrity_helper && wl-verify-integrity; } >&"$out_fd"; then
+    verify_rc=$?
+    overall_rc="$verify_rc"
   fi
 
-  return 0
+  if (( strict == 1 )); then
+    if _wl_verify_golden_strict >&"$out_fd"; then
+      strict_status="OK"
+    else
+      strict_status="FAIL"
+      overall_rc=1
+    fi
+  fi
+
+  if (( json_out == 1 )); then
+    local overall_status="OK"
+    local integrity_status="OK"
+    local manifest_path
+    manifest_path="$(_wl_latest_zshrc_manifest)"
+    local head_sha=""
+
+    (( overall_rc != 0 )) && overall_status="FAIL"
+    (( verify_rc != 0 )) && integrity_status="FAIL"
+
+    if git -C "${WL_ROOT}" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+      head_sha="$(git -C "${WL_ROOT}" rev-parse --short HEAD 2>/dev/null || true)"
+    fi
+
+    if command -v jq >/dev/null 2>&1; then
+      jq -n \
+        --arg repo "${WL_ROOT}" \
+        --arg head "$head_sha" \
+        --arg status "$overall_status" \
+        --argjson exit_code "$overall_rc" \
+        --argjson strict "$( (( strict == 1 )) && print true || print false )" \
+        --arg integrity_status "$integrity_status" \
+        --arg strict_status "$strict_status" \
+        --arg latest_manifest "$manifest_path" \
+        '{
+          repo: $repo,
+          head: $head,
+          status: $status,
+          exit_code: $exit_code,
+          strict: $strict,
+          integrity: { status: $integrity_status, latest_manifest: $latest_manifest },
+          golden_strict: { status: $strict_status }
+        }'
+    else
+      printf '{"repo":"%s","head":"%s","status":"%s","exit_code":%d,"strict":%s,"integrity":{"status":"%s","latest_manifest":"%s"},"golden_strict":{"status":"%s"}}\n' \
+        "$(_wl_json_escape "${WL_ROOT}")" \
+        "$(_wl_json_escape "$head_sha")" \
+        "$(_wl_json_escape "$overall_status")" \
+        "$overall_rc" \
+        "$( (( strict == 1 )) && print true || print false )" \
+        "$(_wl_json_escape "$integrity_status")" \
+        "$(_wl_json_escape "$manifest_path")" \
+        "$(_wl_json_escape "$strict_status")"
+    fi
+  fi
+
+  return "$overall_rc"
 }
 # <<< WONDERLAND VERIFY SUBCOMMAND <<<
 
