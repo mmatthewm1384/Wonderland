@@ -36,6 +36,6 @@
 
 ## Verification Evidence
 - **Status Gate:** `PROPOSED` (do not promote to `ACCEPTED` until schema validator, TTL invariant, and quarantine checks are `PASS`)
-- **Audited `HEAD`:** `bb6bec6` (historical checkpoint `im_bb2f5c56794a6712` pinned at `e29a07b`, no remote configured)
+- **Audited `HEAD`:** `3fefdb1` (historical checkpoint `im_bb2f5c56794a6712` pinned at `e29a07b`, no remote configured)
 - **Scope:** `FORGE` stage boundaries, `PRISM` schema contracts, `ephemeral: true` default, `ttl_minutes` default `1440`, `ttl_minutes = days * 1440`
-- **Validator State:** `UNKNOWN` | **TTL Invariants:** `UNKNOWN` | **Quarantine Check:** `UNKNOWN` (`checked_at=UNRECORDED`)
+- **Validator State:** `PASS` | **TTL Invariants:** `PASS` | **Quarantine Check:** `UNKNOWN` (`checked_at=2026-12-29T18:16:40Z`)
