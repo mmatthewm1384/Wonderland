@@ -32,3 +32,10 @@
 ## Rollback
 - Revert or remove `adr/0001-golden-runtime-baseline.md` if rejected; if already committed, `git revert <commit-sha>`.
 - Restore prior shell/Ghostty configs from timestamped `~/.zshrc.bak.*` or `~/.config/ghostty/config.bak.*` backups if needed.
+
+## Verification Evidence
+- **Status Gate:** `PROPOSED` (do not promote to `ACCEPTED` until live parity is `PASS` with `fail=0` and `missing=0`)
+- **Audited `HEAD`:** `a07f58e` (historical checkpoint `im_bb2f5c56794a6712` pinned at `e29a07b`, no remote configured)
+- **Manifest:** `images/golden-debian/SHA256SUMS`
+- **Seed Target:** `/Volumes/T7_VAULT_HOT/wonderland-seed-v1/golden`
+- **Parity State:** `PASS` (`ok=3`, `fail=0`, `missing=0`, `checked_at=2026-12-29T18:07:29Z`)
