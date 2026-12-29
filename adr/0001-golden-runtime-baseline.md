@@ -35,7 +35,7 @@
 
 ## Verification Evidence
 - **Status Gate:** `PROPOSED` (do not promote to `ACCEPTED` until live parity is `PASS` with `fail=0` and `missing=0`)
-- **Audited `HEAD`:** `1b38101` (historical checkpoint `im_bb2f5c56794a6712` pinned at `e29a07b`, no remote configured)
+- **Audited `HEAD`:** `4d733e9` (historical checkpoint `im_bb2f5c56794a6712` pinned at `e29a07b`, no remote configured)
 - **Manifest:** `images/golden-debian/SHA256SUMS`
 - **Seed Target:** `/Volumes/T7_VAULT_HOT/wonderland-seed-v1/golden`
-- **Parity State:** `PASS` (ok=3, fail=0, missing=0, checked_at=2026-12-29T18:44:30Z)
+- **T7 Parity:** `PASS` (ok=3, fail=0, missing=0, checked_at=2026-12-29T19:00:50Z)
