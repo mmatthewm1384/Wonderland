@@ -4,8 +4,8 @@
 - **Status:** PROPOSED
 - **Date:** 2026-12-27
 - **Lane:** [PIN] Wonderland — FORGE & PRISM
-- **Provenance:** Prior baseline commits `bb7b5f5` through `20837b0`, `e29a07b`, `dce121c`; audited workspace `HEAD` `311f5ef` (checkpoint `im_bb2f5c56794a6712` pinned at `e29a07b`, no remote configured)
-- **Epistemic Tag:** `PROPOSED` (workspace layout and four-metal lane docs `KNOWN` at `main` @ `20837b0`; audited workspace `HEAD` `311f5ef`; live `FORGE` build runs and automated `PRISM` promotion gates `UNKNOWN`)
+- **Provenance:** Prior baseline commits `bb7b5f5` through `20837b0`, `e29a07b`, `dce121c`, `311f5ef`, `a07f58e`; audited workspace `HEAD` `bb6bec6` (checkpoint `im_bb2f5c56794a6712` pinned at `e29a07b`, no remote configured)
+- **Epistemic Tag:** `PROPOSED` (workspace layout and four-metal lane docs `KNOWN` at `main` @ `20837b0`; audited workspace `HEAD` `bb6bec6`; live `FORGE` build runs and automated `PRISM` promotion gates `UNKNOWN`)
 
 ## Context
 `/Users/wonderland/Wonderland` already includes `docs/architecture/forge-prism-metals/` and references `PRISM` promotion gates in `ADR-0003`. Without an explicit baseline decision, `FORGE` build/generation steps risk mutating durable `Crystal` memory directly, and `PRISM` payload transforms lack standardized schema and expiration contracts.
@@ -33,3 +33,9 @@
 ## Rollback
 - Remove `adr/0004-forge-prism-baseline.md` prior to commit; if committed, run `git revert <commit-sha>`.
 - Keep experimental `FORGE` → `PRISM` staging changes isolated from durable `Crystal` paths until verified.
+
+## Verification Evidence
+- **Status Gate:** `PROPOSED` (do not promote to `ACCEPTED` until schema validator, TTL invariant, and quarantine checks are `PASS`)
+- **Audited `HEAD`:** `bb6bec6` (historical checkpoint `im_bb2f5c56794a6712` pinned at `e29a07b`, no remote configured)
+- **Scope:** `FORGE` stage boundaries, `PRISM` schema contracts, `ephemeral: true` default, `ttl_minutes` default `1440`, `ttl_minutes = days * 1440`
+- **Validator State:** `UNKNOWN` | **TTL Invariants:** `UNKNOWN` | **Quarantine Check:** `UNKNOWN` (`checked_at=UNRECORDED`)
