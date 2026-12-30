@@ -1,0 +1,151 @@
+name: Passphrase CI
+
+on:
+  pull_request:
+    paths:
+      - "tools/passphrase/**"
+      - "tools/passphrase-rs/**"
+      - ".github/workflows/passphrase-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tools/passphrase/**"
+      - "tools/passphrase-rs/**"
+      - ".github/workflows/passphrase-ci.yml"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cargo check wl-passphrase-rs
+        run: cargo check --locked --manifest-path tools/passphrase-rs/Cargo.toml
+
+      - name: Build release wl-passphrase-rs
+        run: cargo build --release --locked --manifest-path tools/passphrase-rs/Cargo.toml
+
+      - name: Verify wl-passphrase-rs JSON entropy_estimate_bits
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$(tools/passphrase-rs/target/release/wl-passphrase-rs \
+            --wordlist tools/passphrase/eff_large_wordlist.txt \
+            --sha256 tools/passphrase/eff_large_wordlist.txt.sha256 \
+            --words 6 \
+            --count 1 \
+            --json)"
+
+          python3 -c '
+import json, math, sys
+
+data = json.loads(sys.argv[1])
+assert "entropy_estimate_bits" in data, "missing entropy_estimate_bits"
+val = data["entropy_estimate_bits"]
+assert isinstance(val, (int, float)) and not isinstance(val, bool), "invalid type"
+assert math.isfinite(val) and val > 0, "non-positive entropy"
+assert data.get("words") == 6, "unexpected words count"
+assert data.get("count") == 1, "unexpected count"
+assert isinstance(data.get("passphrases"), list) and len(data["passphrases"]) == 1, "invalid passphrases"
+print(f"PASS: entropy_estimate_bits={val}")
+' "$out"
+
+
+      - name: Verify wl_passphrase.py and wl-passphrase-rs JSON schema parity
+        shell: bash
+        run: |
+          set -euo pipefail
+          wl_dir="tools/passphrase"
+          rs_bin="tools/passphrase-rs/target/release/wl-passphrase-rs"
+
+          py_json="$(python3 "$wl_dir/wl_passphrase.py" \
+            --wordlist "$wl_dir/eff_large_wordlist.txt" \
+            --sha256 "$wl_dir/eff_large_wordlist.txt.sha256" \
+            --words 6 --count 1 --json)"
+
+          rs_json="$("$rs_bin" \
+            --wordlist "$wl_dir/eff_large_wordlist.txt" \
+            --sha256 "$wl_dir/eff_large_wordlist.txt.sha256" \
+            --words 6 --count 1 --json)"
+
+          python3 -c '
+import json, math, sys
+
+def parse_json_stdout(raw: str):
+    lines = [ln for ln in raw.splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
+    return json.loads("\n".join(lines))
+
+py_data = parse_json_stdout(sys.argv[1])
+rs_data = parse_json_stdout(sys.argv[2])
+
+assert set(py_data.keys()) == set(rs_data.keys()), f"key mismatch: {sorted(py_data.keys())} vs {sorted(rs_data.keys())}"
+
+for k in py_data:
+    pt, rt = type(py_data[k]), type(rs_data[k])
+    if k == "entropy_estimate_bits":
+        assert isinstance(py_data[k], (int, float)) and not isinstance(py_data[k], bool)
+        assert isinstance(rs_data[k], (int, float)) and not isinstance(rs_data[k], bool)
+        assert math.isclose(py_data[k], rs_data[k], rel_tol=1e-6, abs_tol=1e-6), f"entropy mismatch: {py_data[k]} vs {rs_data[k]}"
+    else:
+        assert pt is rt, f"type mismatch on {k}: {pt.__name__} vs {rt.__name__}"
+
+assert py_data.get("words") == rs_data.get("words") == 6
+assert py_data.get("count") == rs_data.get("count") == 1
+assert isinstance(py_data.get("passphrases"), list) and len(py_data["passphrases"]) == 1
+assert isinstance(rs_data.get("passphrases"), list) and len(rs_data["passphrases"]) == 1
+print(f"PASS: JSON schema parity verified (entropy={rs_data["entropy_estimate_bits"]})")
+' "$py_json" "$rs_json"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run wl_passphrase.py tamper check
+        shell: bash
+        run: |
+          set -euo pipefail
+          wl_dir="tools/passphrase"
+          tmp_wl="$(mktemp)"
+          trap 'rm -f "$tmp_wl"' EXIT
+
+          cp "$wl_dir/eff_large_wordlist.txt" "$tmp_wl"
+          printf '\ntampered_entry\n' >> "$tmp_wl"
+
+          if python3 "$wl_dir/wl_passphrase.py" \
+               --wordlist "$tmp_wl" \
+               --sha256 "$wl_dir/eff_large_wordlist.txt.sha256" \
+               >/dev/null 2>&1; then
+            echo "FAIL: tamper check did not reject modified wordlist"
+            exit 1
+          fi
+          echo "PASS: tamper check rejected modified wordlist"
+
+      - name: Run wl-passphrase-rs tamper check (exit code 3)
+        shell: bash
+        run: |
+          set -euo pipefail
+          wl_dir="tools/passphrase"
+          rs_bin="tools/passphrase-rs/target/release/wl-passphrase-rs"
+          tmp_wl="$(mktemp)"
+          trap 'rm -f "$tmp_wl"' EXIT
+
+          cp "$wl_dir/eff_large_wordlist.txt" "$tmp_wl"
+          printf '\ntampered_entry\n' >> "$tmp_wl"
+
+          set +e
+          "$rs_bin" \
+            --wordlist "$tmp_wl" \
+            --sha256 "$wl_dir/eff_large_wordlist.txt.sha256" \
+            >/dev/null 2>&1
+          rc=$?
+          set -e
+
+          if [[ "$rc" -ne 3 ]]; then
+            echo "FAIL: expected exit code 3 on tampered wordlist, got $rc"
+            exit 1
+          fi
+          echo "PASS: wl-passphrase-rs rejected modified wordlist with exit code 3"
