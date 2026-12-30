@@ -51,7 +51,7 @@ wl_check() {
       echo "[OK] dir ${d}"
     else
       echo "[MISSING] dir ${d}"
-      (( failures++ )) || true
+      failures=$((failures + 1))
     fi
   done
 
@@ -59,7 +59,7 @@ wl_check() {
     echo "[OK] .gitignore present"
   else
     echo "[MISSING] .gitignore"
-    (( failures++ )) || true
+    failures=$((failures + 1))
   fi
 
   local f
@@ -68,16 +68,16 @@ wl_check() {
       echo "[OK] zsh -n ${f}"
     else
       echo "[FAIL] zsh -n ${f}"
-      (( failures++ )) || true
+      failures=$((failures + 1))
     fi
   done
 
   local sums="${WL_ROOT}/images/golden-debian/SHA256SUMS"
   if [[ -f "$sums" ]]; then
     if command -v shasum >/dev/null 2>&1; then
-      (cd "${WL_ROOT}/images/golden-debian" && shasum -a 256 -c SHA256SUMS) || (( failures++ )) || true
+      (cd "${WL_ROOT}/images/golden-debian" && shasum -a 256 -c SHA256SUMS) || failures=$((failures + 1))
     elif command -v sha256sum >/dev/null 2>&1; then
-      (cd "${WL_ROOT}/images/golden-debian" && sha256sum -c SHA256SUMS) || (( failures++ )) || true
+      (cd "${WL_ROOT}/images/golden-debian" && sha256sum -c SHA256SUMS) || failures=$((failures + 1))
     else
       echo "[WARN] no SHA-256 verifier found (shasum/sha256sum)"
     fi
@@ -106,7 +106,7 @@ wl_check() {
         (( _wl_json_mode == 0 )) && echo "[OK] validate_layout.py"
       else
         (( _wl_json_mode == 0 )) && echo "[FAIL] validate_layout.py"
-        (( failures++ )) || true
+        failures=$((failures + 1))
       fi
     else
       echo "[WARN] python3 not found; skipped validate_layout.py"
@@ -116,6 +116,8 @@ wl_check() {
   fi
 
   return $(( failures > 0 ? 1 : 0 ))
+
+  return "${failures}"
 }
 
 wl_doctor() {
