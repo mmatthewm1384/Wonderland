@@ -1,5 +1,9 @@
 #!/usr/bin/env zsh
-set -euo pipefail
+# >>> WL_STRICT_EXEC_GUARD >>>
+if [[ "${ZSH_EVAL_CONTEXT}" != *:file* ]]; then
+  set -euo pipefail
+fi
+# <<< WL_STRICT_EXEC_GUARD >>>
 
 WL_ROOT="${WONDERLAND_ROOT:-/Users/wonderland/Wonderland}"
 
@@ -358,14 +362,18 @@ wl_cmd_verify() {
 }
 # <<< WONDERLAND VERIFY SUBCOMMAND <<<
 
-case "$subcmd" in
-  check)    shift; wl_check "$@" ;;
-  verify)    shift; wl_cmd_verify "$@" ;;
-  doctor)   shift; wl_doctor "$@" ;;
-  rollback) shift; wl_rollback "$@" ;;
-  ""|-h|--help|help) wl_usage ;;
-  *) echo "wl: unknown subcommand: ${subcmd}" >&2; wl_usage; exit 2 ;;
-esac
+# >>> WL_DISPATCH_EXEC_GUARD >>>
+if [[ "${ZSH_EVAL_CONTEXT}" != *:file* ]]; then
+  case "$subcmd" in
+    check)    shift; wl_check "$@" ;;
+    verify)    shift; wl_cmd_verify "$@" ;;
+    doctor)   shift; wl_doctor "$@" ;;
+    rollback) shift; wl_rollback "$@" ;;
+    ""|-h|--help|help) wl_usage ;;
+    *) echo "wl: unknown subcommand: ${subcmd}" >&2; wl_usage; exit 2 ;;
+  esac
+fi
+# <<< WL_DISPATCH_EXEC_GUARD >>>
 
 # >>> WL_SANDISK_CRYPTO_GUARD >>>
 wl_check_sandisk_crypto() {
@@ -488,11 +496,48 @@ wl_offload_roll() {
   local src="${1:?source roll path required}"
   local roll="${2:?roll id required}"
   local dest="/Volumes/SANDISK_HOT/Shoots/${roll}"
-  mkdir -p "$dest"
-  rsync -a --progress "${src%/}/" "$dest/"
+  local work_dir="/Volumes/SANDISK_SCRATCH/Work"
+  local ledger="${work_dir}/offload_ledger.jsonl"
+
+  mkdir -p "$dest" "$work_dir"
+  rsync -a --progress "${src%/}/" "$dest/" || return 1
+
   (
-    cd "$dest" && find . -type f ! -name 'SHA256SUMS' -print0 | xargs -0 shasum -a 256 > SHA256SUMS
-  )
+    cd "$dest" || exit 1
+    find . -type f ! -name 'SHA256SUMS' -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 > SHA256SUMS
+    shasum -a 256 -c SHA256SUMS >/dev/null
+  ) || {
+    echo "FAIL: SHA256SUMS verification failed for ${roll}" >&2
+    return 1
+  }
+
+  python3 - "$roll" "$src" "$dest" "$ledger" <<'PY'
+import datetime
+import hashlib
+import json
+import os
+import sys
+
+roll, src, dest, ledger = sys.argv[1:5]
+sums_path = os.path.join(dest, "SHA256SUMS")
+
+with open(sums_path, "rb") as fh:
+    sums_lines = [line for line in fh.read().splitlines() if line.strip()]
+    sums_sha256 = hashlib.sha256(b"\n".join(sums_lines) + b"\n").hexdigest()
+
+record = {
+    "ts_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    "roll": roll,
+    "src": os.path.abspath(src),
+    "dest": dest,
+    "file_count": len(sums_lines),
+    "sha256sums_sha256": sums_sha256,
+    "status": "VERIFIED",
+}
+
+with open(ledger, "a", encoding="utf-8") as out:
+    out.write(json.dumps(record, sort_keys=True) + "\n")
+PY
 }
 # <<< WL_OFFLOAD_ROLL <<<
 
@@ -504,3 +549,98 @@ wl_offload_roll_guarded() {
   wl_offload_roll "$@"
 }
 # <<< WL_SANDISK_CRYPTO_GUARD <<<
+
+# >>> WL_COMPLIANCE_2257_AUDIT >>>
+wl_audit_compliance_2257() {
+  local bundle="${WL_COMPLIANCE_BUNDLE:-/Volumes/SANDISK_VAULT/compliance_2257.sparsebundle}"
+  local mount_root="/tmp/wl_2257_ro.$$"
+  local ledger="/Volumes/SANDISK_SCRATCH/Work/compliance_audit_ledger.jsonl"
+  local rc=0
+  local attached_dev=""
+  local mounted_path=""
+
+  if command -v wl_check_sandisk_crypto >/dev/null 2>&1; then
+    wl_check_sandisk_crypto || {
+      echo "ABORT: SanDisk APFS pre-flight guard failed." >&2
+      return 1
+    }
+  fi
+
+  if [[ ! -e "$bundle" ]]; then
+    echo "FAIL: compliance bundle not found: ${bundle}" >&2
+    return 1
+  fi
+
+  mkdir -p "$mount_root" "/Volumes/SANDISK_SCRATCH/Work"
+
+  _wl_2257_cleanup() {
+    if [[ -n "$attached_dev" ]]; then
+      hdiutil detach "$attached_dev" >/dev/null 2>&1 || hdiutil detach -force "$attached_dev" >/dev/null 2>&1 || true
+    elif [[ -n "$mounted_path" && -d "$mounted_path" ]]; then
+      hdiutil detach "$mounted_path" >/dev/null 2>&1 || hdiutil detach -force "$mounted_path" >/dev/null 2>&1 || true
+    fi
+    rmdir "$mount_root" 2>/dev/null || true
+  }
+
+  trap '_wl_2257_cleanup' EXIT INT TERM
+
+  local attach_plist
+  attach_plist="$(hdiutil attach -readonly -nobrowse -noverify -mountpoint "$mount_root" -plist "$bundle" 2>&1)" || {
+    echo "FAIL: unable to attach read-only bundle: ${attach_plist}" >&2
+    rc=1
+    trap - EXIT INT TERM
+    _wl_2257_cleanup
+    return "$rc"
+  }
+
+  eval "$(
+    printf '%s' "$attach_plist" | python3 -c '
+import plistlib, shlex, sys
+data = plistlib.loads(sys.stdin.buffer.read())
+dev = ""
+mp = ""
+for item in data.get("system-entities", []):
+    if not dev and item.get("dev-entry"):
+        dev = item["dev-entry"]
+    if item.get("mount-point"):
+        mp = item["mount-point"]
+print(f"attached_dev={shlex.quote(dev)}")
+print(f"mounted_path={shlex.quote(mp)}")
+'
+  )"
+
+  local target_dir="${mounted_path:-$mount_root}"
+
+  if (( $# > 0 )); then
+    (
+      cd "$target_dir" || exit 1
+      "$@"
+    )
+    rc=$?
+  else
+    find "$target_dir" -maxdepth 3 -ls
+    rc=$?
+  fi
+
+  python3 - "$bundle" "$target_dir" "$rc" "$ledger" <<'PY'
+import datetime, json, os, sys
+bundle, target_dir, rc, ledger = sys.argv[1:5]
+entry = {
+    "ts_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    "bundle": bundle,
+    "mode": "read-only",
+    "exit_code": int(rc),
+    "status": "OK" if int(rc) == 0 else "FAILED",
+}
+try:
+    with open(ledger, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(entry, sort_keys=True) + "\n")
+except OSError:
+    pass
+PY
+
+  trap - EXIT INT TERM
+  _wl_2257_cleanup
+  return "$rc"
+}
+# <<< WL_COMPLIANCE_2257_AUDIT <<<
